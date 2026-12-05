@@ -1,0 +1,171 @@
+package dev.janisfox.command;
+
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+
+import dev.janisfox.Kumoe;
+import dev.janisfox.KumoeClient;
+import dev.janisfox.config.CoreSettings;
+import dev.janisfox.item.SkyBlockItem;
+import dev.janisfox.price.PriceKeys;
+import dev.janisfox.price.Prices;
+import dev.janisfox.price.Recipes;
+import dev.janisfox.screen.MenuScreen;
+import dev.janisfox.screen.settings.SettingsScreen;
+import dev.janisfox.screen.ShowcaseScreen;
+import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.ui.hud.HudEditorScreen;
+import dev.janisfox.util.TextUtil;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * {@code /kumoe} (alias {@code /km}):
+ * <ul>
+ *   <li>{@code /kumoe} – main menu</li>
+ *   <li>{@code /kumoe config} / {@code settings} – settings</li>
+ *   <li>{@code /kumoe hud} – HUD editor</li>
+ *   <li>{@code /kumoe showcase} – UI widget showcase</li>
+ *   <li>{@code /kumoe debug location} – detected Hypixel / SkyBlock location</li>
+ *   <li>{@code /kumoe debug item} – SkyBlock data of the held item</li>
+ *   <li>{@code /kumoe <module command>} – subcommands added with {@link #sub}</li>
+ *   <li>{@code /kumoe prices} – price data status; {@code /kumoe prices refresh} fetches now</li>
+ * </ul>
+ */
+public final class KumoeCommands {
+	private static final String[] NAMES = {"kumoe", "km"};
+
+	private static final List<Supplier<LiteralArgumentBuilder<FabricClientCommandSource>>> SUBCOMMANDS = new ArrayList<>();
+	private static boolean registered;
+
+	private KumoeCommands() {}
+
+	/**
+	 * Adds a subcommand {@code /kumoe <name> ...} (and {@code /km <name> ...}). Call from {@code Module.init()}; the
+	 * supplier is invoked once per alias, so it must build a fresh builder each time (a lambda does).
+	 *
+	 * <pre>{@code
+	 * KumoeCommands.sub(() -> ClientCommands.literal("remind")
+	 *     .then(ClientCommands.argument("text", StringArgumentType.greedyString())
+	 *         .executes(ctx -> {
+	 *             ctx.getSource().sendFeedback(Component.literal("ok"));
+	 *             return Command.SINGLE_SUCCESS;
+	 *         })));
+	 * }</pre>
+	 *
+	 * Use {@code ClientCommands.literal/argument} from {@code net.fabricmc.fabric.api.client.command.v2}. Name
+	 * clashes with built-in subcommands (config, hud, prices, debug, ...) are not checked.
+	 */
+	public static void sub(Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> subcommand) {
+		if (registered) Kumoe.LOGGER.warn("KumoeCommands.sub() called after the command tree was built; the subcommand is ignored.");
+		SUBCOMMANDS.add(subcommand);
+	}
+
+	public static void register() {
+		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> {
+			registered = true;
+			// Brigadier redirects don't work for argument-less nodes, so build the full tree per alias.
+			for (String name : NAMES) dispatcher.register(tree(name));
+		});
+	}
+
+	private static LiteralArgumentBuilder<FabricClientCommandSource> tree(String name) {
+		LiteralArgumentBuilder<FabricClientCommandSource> root = literal(name)
+			.executes(open(() -> new MenuScreen(null)))
+			.then(literal("config").executes(open(() -> new SettingsScreen(null))))
+			.then(literal("settings").executes(open(() -> new SettingsScreen(null))))
+			.then(literal("hud").executes(open(() -> new HudEditorScreen(null))))
+			.then(literal("showcase").executes(open(() -> new ShowcaseScreen(null))))
+			.then(literal("prices")
+				.executes(KumoeCommands::priceStatus)
+				.then(literal("refresh").executes(KumoeCommands::priceRefresh)))
+			.then(literal("debug")
+				.then(literal("location").executes(KumoeCommands::debugLocation))
+				.then(literal("item").executes(KumoeCommands::debugItem)));
+		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
+		return root;
+	}
+
+	private static int debugLocation(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource src = ctx.getSource();
+		src.sendFeedback(Component.literal("§d[Kumoe] §7Location"));
+		line(src, "Hypixel", SkyBlock.onHypixel());
+		line(src, "SkyBlock", SkyBlock.inSkyBlock());
+		line(src, "Island", SkyBlock.island() + (SkyBlock.islandName().isEmpty() ? "" : " (\"" + SkyBlock.islandName() + "\")"));
+		line(src, "Area", SkyBlock.area().isEmpty() ? "-" : SkyBlock.area());
+		line(src, "Sidebar", SkyBlock.scoreboardTitle().isEmpty() ? "-" : SkyBlock.scoreboardTitle());
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int debugItem(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource src = ctx.getSource();
+		SkyBlockItem item = SkyBlockItem.of(src.getPlayer().getMainHandItem());
+		if (item == null) {
+			src.sendError(Component.literal("[Kumoe] Not holding a SkyBlock item."));
+			return 0;
+		}
+		src.sendFeedback(Component.literal("§d[Kumoe] §7Held item"));
+		line(src, "ID", item.id());
+		line(src, "Rarity", item.rarity().displayName() + (item.recombobulated() ? " (recombobulated)" : ""));
+		line(src, "Reforge", item.hasReforge() ? item.reforge() : "-");
+		line(src, "Stars", item.stars());
+		line(src, "Potato books", item.hotPotatoBooks());
+		line(src, "Enchants", item.enchants().isEmpty() ? "-" : item.enchants().toString());
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int priceStatus(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource src = ctx.getSource();
+		src.sendFeedback(Component.literal("§d[Kumoe] §7Prices"));
+		line(src, "Bazaar", priceSource(Prices.bazaarCount(), Prices.bazaarAge()));
+		line(src, "Lowest BIN", priceSource(Prices.lowestBinCount(), Prices.lowestBinAge()));
+		line(src, "NPC", priceSource(Prices.npcCount(), Prices.npcAge()));
+		line(src, "Recipes", Recipes.loading() ? "loading..."
+			: Recipes.count() == 0 ? "not loaded"
+			: Recipes.count() + " items, NEU " + Recipes.commit().substring(0, Math.min(7, Recipes.commit().length())));
+		line(src, "Refresh", CoreSettings.PRICE_REFRESH_MINUTES.get() + " min");
+		String error = Prices.lastError();
+		if (!error.isEmpty()) line(src, "Last error", "§c" + error);
+		if (Recipes.error() != null) line(src, "Recipe error", "§c" + Recipes.error());
+		ItemStack held = src.getPlayer().getMainHandItem();
+		PriceKeys keys = PriceKeys.of(held);
+		if (keys != null) {
+			line(src, "Held item keys", keys.bazaar() + " / " + keys.auction());
+			Double craft = Recipes.craftCost(keys.auction());
+			line(src, "Craft cost", craft == null ? "-" : TextUtil.formatCoins(craft));
+		}
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static String priceSource(int count, Duration age) {
+		return age == null ? "not loaded" : count + " items, updated " + TextUtil.formatAge(age) + " ago";
+	}
+
+	private static int priceRefresh(CommandContext<FabricClientCommandSource> ctx) {
+		Prices.refresh(true);
+		ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Refreshing prices..."));
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static void line(FabricClientCommandSource src, String key, Object value) {
+		src.sendFeedback(Component.literal("§8 • §7" + key + ": §f" + value));
+	}
+
+	private static Command<FabricClientCommandSource> open(Supplier<Screen> screen) {
+		return ctx -> {
+			KumoeClient.openScreen(screen.get());
+			return Command.SINGLE_SUCCESS;
+		};
+	}
+}

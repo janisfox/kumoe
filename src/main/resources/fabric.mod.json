@@ -1,26 +1,34 @@
 {
 	"schemaVersion": 1,
-	"id": "kuome",
+	"id": "kumoe",
 	"version": "${version}",
-	"name": "Kuome",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Kumoe",
+	"description": "Client-side Hypixel SkyBlock mod.",
 	"authors": [
-		"Me!"
+		"janisfox"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
 	"license": "CC0-1.0",
-	"icon": "assets/kuome/icon.png",
-	"environment": "*",
+	"icon": "assets/kumoe/icon.png",
+	"environment": "client",
 	"entrypoints": {
-		"main": [
-			"dev.janisfox.Kuome"
+		"client": [
+			"dev.janisfox.KumoeClient"
 		]
 	},
 	"mixins": [
-		"kuome.mixins.json"
+		"kumoe.core.mixins.json",
+		"kumoe.economy.mixins.json",
+		"kumoe.hud.mixins.json",
+		"kumoe.qol.mixins.json",
+		"kumoe.waypoints.mixins.json",
+		"kumoe.market.mixins.json",
+		"kumoe.mining.mixins.json",
+		"kumoe.fishing.mixins.json",
+		"kumoe.farming.mixins.json",
+		"kumoe.slayer.mixins.json",
+		"kumoe.dungeons.mixins.json",
+		"kumoe.profile.mixins.json",
+		"kumoe.polish.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
