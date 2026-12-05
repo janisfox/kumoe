@@ -1,8 +1,13 @@
 # Roadmap implementation plan
 
 How the rest of `ROADMAP.md` gets built. Every workstream agent reads this file first.
-The **Rules** section of `ROADMAP.md` overrides everything here: information display only, no automation, no macros,
-never send packets or click for the player. Blocking the player's *own* accidental clicks/drops (item protection) is fine.
+The **Rules** section of `ROADMAP.md` overrides everything here: no automation, no macros, never click, aim or move for
+the player; solvers only highlight. Blocking the player's *own* accidental clicks/drops (item protection) is fine.
+Sending a chat message or command is fine only when the player triggers it (one key press / click = one action), always
+through `util/CommandSender` (§5.1). Messages without a direct trigger are opt-in and off by default.
+
+§1–§4 cover the original roadmap (done except Polish and two Dungeons/Farming leftovers). §5 onwards covers the items
+added after comparing with `REFERENCES/`.
 
 ## 0. Ground rules for every agent
 
@@ -233,3 +238,214 @@ Each owns the listed packages, its module entry class, its `kumoe.<ws>.mixins.js
 2. Wave 1 (W1–W4 in parallel) → review → build green.
 3. Wave 2 (W5–W8) → review → green.  4. Wave 3 (W9–W10) → green.  5. Wave 4 (W11) → green.
 6. Final review pass, `ROADMAP.md` checkboxes updated, notes on what needs in-game verification.
+
+## 5. Expansion: features from `REFERENCES/`
+
+Everything unchecked in `ROADMAP.md` below the original sections. Same ground rules as §0 (own files only, no new
+Gradle deps, patterns in `private static final Pattern` with an example line, nyxyl look, no per-frame allocations).
+
+**Using the references.** `REFERENCES/` holds other SkyBlock mods (SkyHanni, Skyblocker, SkyOcean, Odin, SBO, stella,
+CustomScoreboard, Enhanced-SkyRecipes, ScamScreener, ScamScreener-MarketGuard). They are GPL / LGPL / Apache / BSD or
+custom licensed, Kumoe is MIT: read them for **behaviour, message formats, data sources and edge cases only**. Never
+copy code, assets, repo data files or long regex lists verbatim; write Kumoe's own version. Each workstream below names
+the reference classes worth reading (paths are shortened: `SH` = `SkyHanni/src/main/java/at/hannibal2/skyhanni/features`,
+`SB` = `Skyblocker/src/main/java/de/hysky/skyblocker/skyblock`, `ODIN` = `Odin/**/features/impl`,
+`STELLA` = `stella/**/features`; use `find REFERENCES -name <Class>.*`).
+Reference mods also differ in what they allow: skip anything that clicks, aims or moves for the player (Odin auto
+features, SBO "Fast AOTV" and Sphinx answer key, auto invite / kick / requeue).
+
+### 5.1 Phase 1 – Platform 2 (one agent, before wave 5)
+
+Goal: the shared services that several new workstreams need, so they don't each build their own.
+
+- **Repo data** (`dev.janisfox.repo`): download the NEU repo archive (`https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO`,
+  zip of the default branch) via `Http`, unpack to `config/kumoe/repo/`, refresh when the latest commit changes (check
+  at most every 6 h). `RepoItems` (id → display name, lore, legacy item, wiki link), `RepoRecipes` (crafting, forge,
+  NPC shop, drops, essence, Kat), `RepoConstants` (fairy souls, enigma souls, essence costs, pet levels, reforges,
+  garden constants). Move `price/Recipes` onto it (keep its public API). Ref: SkyRecipes data loader, `SB/itemlist`.
+- **Profile state** (`skyblock/ProfileState`): profile name (`Profile: Apple` in tab, chat `You are playing on profile:`),
+  type icons (♲ ironman, ☀ stranded, Ⓑ bingo), co-op members, purse / bits / motes from the scoreboard,
+  `onProfileChange`. `DataStore` gets a per-profile variant (`data/<uuid>/<profile>/<name>.json`).
+- **Storage cache** (`dev.janisfox.storage`): when a backpack, ender chest page, sack, wardrobe, accessory bag, pets
+  menu, vault or museum menu is open, snapshot its items (via `ContainerHooks`) into a per-profile store with a
+  timestamp. API: `StorageCache.all()`, `find(Predicate<ItemStack>)`, `sack(id)`. Ref: `SB/storageoverlay`, SkyOcean item search.
+- **Profit tracker** (`dev.janisfox.tracker`): `ProfitTracker(id, name)` with `addItem(id, amount)`, `addCoins`,
+  `addCount(label)`, session + total stored in `DataStore`, price per line from `Prices` (bazaar instant sell / sell
+  offer / NPC option), AFK pause via `RateTracker`, hidden lines, sort modes, reset action; `TrackerHud` renders it as
+  a `TextHud`. Ref: SkyHanni `utils/tracker/SkyHanniTracker`, SBO Diana trackers.
+- **Mob detection** (`dev.janisfox.entity`): link nametag armor stands to the mob below them, parse
+  `[Lv25] ✯ Zombie 1,234/2,000❤`, expose `SkyBlockMob(name, level, hp, maxHp, starred, corrupted, entity)`,
+  `onMobSpawn / onMobDespawn`. Generalize slayer's glow into `render/Glow.register(predicate, colorSupplier)` (core
+  mixin), move `slayer/MobHighlight` onto it. Ref: `SH/combat/mobs`, `SB/entity`.
+- **Party** (`skyblock/Party`): members, leader, join / leave / disband / transfer chat lines, `/p list` output.
+- **Keybinds** (`dev.janisfox.input`): `KeybindSetting` (shown in settings, rebindable, unbound allowed), a
+  "Keybinds" category page listing every Kumoe key; `Keys` from QoL moves onto it.
+- **CommandSender** (`util/CommandSender`): the only way features send chat or commands. `send(String)` only works
+  inside a player trigger (key press, click, command execution: set by the input / container hooks for that frame),
+  max one send per trigger; `sendOptIn(String, BoolSetting)` for untriggered messages, which must be a setting that
+  defaults to off. Everything else is logged and dropped.
+- **Alert sounds**: `SoundSetting` (vanilla sound id or file in `config/kumoe/sounds/`, volume, test button);
+  `Notify` takes an optional `SoundSetting`.
+- **Categories**: add `SCOREBOARD, INVENTORY, RECIPES, SCAM, CRIMSON, FORAGING, DIANA, RIFT, EVENTS, MISC, RENDER`
+  (with description + icon). Module stubs and `kumoe.<ws>.mixins.json` for every new workstream below, listed in
+  `Modules` and `fabric.mod.json`.
+
+### 5.2 Wave 5 (parallel, after Platform 2 is green)
+
+**W11 Polish** (moved up: config migration matters before hundreds of new settings land) — scope from §3 plus:
+"what's new" list (settings added since the last run's version, shown on top of the settings index, option to start
+them off), toggle-everything-off (global kill switch, settings untouched), config backup / import / export, first-run
+setup screen, Discord Rich Presence over local IPC written by hand (no dependency; Unix socket / Windows named pipe).
+The HUD performance pass moves to W30. Ref: `SH/misc/discordrpc`, `SH/misc/update`, SBO "What's New".
+
+**W12 Scoreboard & tab list** — owns `dev.janisfox.scoreboard`, `dev.janisfox.tablist`. Entry: `scoreboard.ScoreboardModule`.
+- Custom scoreboard: hide the vanilla sidebar (mixin), render a themed panel with reorderable elements (settings list
+  with drag order or up/down buttons), each element a small class with `visible()` and `lines()`. Event lines with a
+  priority queue, unknown lines passed through. Hide while chat / F3 / tab list is open. Ref: CustomScoreboard
+  (whole mod), `SH/gui/customscoreboard`.
+- Compact tab list + pinned tab widgets: parse tab widgets (`SkyBlock.tabLines()` grouped by header), render as cards;
+  any widget can be pinned as a HUD element. Ref: `SB/tabhud`, `SH/misc/compacttablist`.
+
+**W13 Inventory** — owns `dev.janisfox.inventory`. Entry: `inventory.InventoryModule`.
+- Slot text, rarity backgrounds (core mixin hook `ContainerHooks.slotOverlay` + hotbar mixin), storage overlay and
+  storage preview tooltip (from `StorageCache`), global item search screen, inventory buttons with editor, slot binding,
+  wardrobe / pet / loadout keybinds and command keybinds (all via `CommandSender` or a single slot click inside the
+  open menu per key press), hotkey profiles with contexts, hide non-clickable items, extra tooltip lines, consumable
+  protection, middle-click fix / no cursor reset, open-last-storage, anvil / reforge helper, shift-click helpers.
+- Ref: `SB/item/slottext`, `SB/item/background`, `SB/storageoverlay`, `SB/quicknav`, `SH/inventory`,
+  STELLA `msc/InventoryButtons`, `msc/SlotBinding`, ODIN `skyblock/SlotBinds`, SkyOcean hotkeys / lore modifiers.
+
+**W14 Chat & commands** — owns `dev.janisfox.chatqol` (existing), `dev.janisfox.chatplus`. Entry: `chatplus.ChatPlusModule`.
+- Chat rules with editor screen (regex, replacement, actions, island filter; stored as settings JSON), player chat
+  formatting (profile icons from `ProfileState` of others via tab / chat prefix), rare drop / sack messages with price,
+  chat peek + longer history, translation (opt-in), mark players, party chat commands (opt-in via
+  `CommandSender.sendOptIn`), shortened coins.
+- Commands: tab completion for `/warp`, `/gfs`, `/viewrecipe`, players, `/joininstance` (Brigadier suggestion mixin
+  on the chat screen's command suggestions); `/kumoe calc`, `/kumoe sendcoords` + keybind.
+- Ref: `SB/chat` (ChatRule*), `SH/chat`, `SH/commands`, `SH/commands/tabcomplete`, SkyOcean chat config.
+
+**W15 Recipes** — owns `dev.janisfox.recipes`. Entry: `recipes.RecipesModule`.
+- Item list overlay beside container screens (search field, paged grid of `RepoItems`, prices in tooltip), recipe /
+  uses screen with one page type per recipe kind, R / U keybinds, `/kumoe recipe <item>` with completion, craft
+  helper HUD (missing materials vs. inventory + sacks), recipe tree with total raw cost. Built with Kumoe's UI library,
+  no recipe-viewer dependency. Ref: Enhanced-SkyRecipes (categories, search syntax), `SB/itemlist`, SkyOcean craft helper.
+
+**W16 Market & scam** — owns `dev.janisfox.market` (existing), `dev.janisfox.scam`. Entries: `market.MarketModule`, `scam.ScamModule`.
+- Market: misclick guard (cancel the confirm click via `ContainerHooks.onSlotClick` when the price is off by more than
+  the threshold, Shift-click overrides, toast explains why), auction price card HUD, sign-editor autocomplete, Bazaar
+  best sell method / limit tracker / cancelled order clipboard / order tooltip, AH outbid warning / copy underbid /
+  price website, trade window value, NPC shop helpers. Ref: ScamScreener-MarketGuard (whole mod),
+  `SH/inventory/bazaar`, `SH/inventory/auctionhouse`, `SH/inventory/TradeValue`, `SB/AuctionBazaarAutocomplete`.
+- Scam: rule-based scorer over incoming chat (patterns, weights, per-player history window), warning line with
+  "details / mark safe / blacklist" click actions, black / whitelist (`/kumoe scam ...` + screen), trade warnings,
+  review queue persisted in `DataStore`. No auto `/p leave` (would be untriggered). Ref: ScamScreener (pipeline
+  stages, rule categories; do not copy its rule data).
+
+**W17 Economy & HUD extras** — owns `dev.janisfox.economy`, `dev.janisfox.price`, `dev.janisfox.hudwidgets`. Entries: existing.
+- Economy: item value screen (keybind), more value sources, price basis setting, ironman / stranded NPC-only mode
+  (from `ProfileState`), sack value overlay, average BIN + volume tooltip line, own-networth HUD (`StorageCache`).
+  Ref: `SH/misc/items` (EstimatedItemValue*), `SB/item/ValueBreakdownPopup`, SkyOcean item value screen.
+- HUD: status bars (hide the matching action bar parts via `ChatHooks.onActionBar` rewrite), movable vanilla HUD
+  parts (mixins on `Gui`), mayor & minister overlay, quiver display + warning, item pickup log (inventory diff each
+  tick + sack chat lines), magical power / soulflow / bits, movement speed, Legion / Bobbin' counter, custom text HUD
+  with placeholders, to-do widget. Ref: `SB/fancybars`, `SH/gui` (Moveable*, MayorOverlay, QuiverDisplay,
+  LegionBobbinOverlay), `SH/inventory/ItemPickupLog`, `SH/misc/customtodos`.
+
+**W28 Waypoints 2** (in wave 5 because waves 6–7 use it) — owns `dev.janisfox.waypoint`, `dev.janisfox.render`.
+- Ordered routes (record / follow / auto-advance), import formats (Skytils, ColeWeight, Soopy JSON), line / tracer,
+  distance cutoff, scale and opacity, etherwarp target preview (raycast like the item's range, outline the target
+  block, red when invalid), waypoint groups. Public API for other workstreams: `Routes`, `WorldRender.line`,
+  `WaypointGroup` (temporary groups owned by a module, e.g. Diana burrows, enigma souls).
+- Ref: `SH/mining/orderedwaypoints`, `SB/waypoint`, ODIN `render/Etherwarp`, `render/waypoints`.
+
+### 5.3 Wave 6 (parallel, after wave 5 is green)
+
+**W18 Dungeons 2** — owns `dev.janisfox.dungeons` + `dungeons.map`. Entry: existing. Two agents: **W18a** map, room
+detection, secret waypoints and routes (owns `dungeons.map`, `dungeons.secrets`); **W18b** everything else (owns the
+rest of `dungeons`). Room data comes from the NEU / community room data in repo form; if not in the NEU repo, scan
+room cores at runtime and ship a Kumoe-made room table (never copy a reference mod's data file).
+- Device solvers (finish the existing item: arrows, Simon Says, align, lights; highlight only, default off), puzzle
+  solvers, spirit leap overlay (bigger menu, the player clicks), score alerts, crypt reminder, mimic / prince,
+  death counter, teammate features, door / key highlight, blood camp, boss helpers, terminal times / status /
+  tracker, Croesus helper, splits, sellable / salvage highlight, party join info.
+- Ref: ODIN `dungeon/*`, `dungeon/puzzlesolvers/*`, `dungeon/map/*`, `boss/*`; STELLA `stellanav`, `dungeons`,
+  `secrets`; `SB/dungeon`, `SB/dungeon/puzzle`, `SB/dungeon/secrets`; `SH/dungeon`.
+
+**W19 Mining 2** — owns `dev.janisfox.mining`. Entry: existing.
+- HOTM helper, commission highlights, mining events (community event API if reachable, else per-lobby from
+  scoreboard / chat), mineshaft + corpses, fossil solver, metal detector + wishing compass solvers, Fetchur / Puzzler,
+  Crystal Hollows extras, gemstone profit (`ProfitTracker`), powder chests, cold overlay, Scatha, highlights.
+- Ref: `SH/mining/*`, `SB/dwarven/*`, SkyOcean mining config.
+
+**W20 Farming 2** — owns `dev.janisfox.farming`. Entry: existing.
+- Medal thresholds (finish the existing item: elitebot contest brackets API), contest summary / PB / FF needed,
+  milestones, garden level, FF display, crop money, visitor extras, pest extras (`ProfitTracker`, waypoint via
+  `WaypointGroup`), composter, optimal speed / angles, lower sensitivity key, plot borders, greenhouse, Anita /
+  SkyMart, elite weight + leaderboards.
+- Ref: `SH/garden/*`, `SB/garden`, SkyOcean garden config.
+
+**W21 Slayer & Combat 2** — owns `dev.janisfox.slayer`, `dev.janisfox.combat`. Entry: existing `SlayerModule` + `combat.CombatModule`.
+- Boss health display (via `SkyBlockMob`), RNG meter, spawn soon / kill time / remaining kills, own boss line and
+  highlight, hide irrelevant mobs, per-slayer helpers (Voidgloom, Blaze, Vampire, Tarantula), deployables, bestiary +
+  ghosts, End dragons + ender nodes, Spider's Den timers.
+- Ref: `SH/slayer/*`, `SH/combat/*` (damageindicator, ghosttracker, end), `SB/slayers`, `SB/end`.
+
+**W22 Fishing 2 + Foraging & Hunting** — owns `dev.janisfox.fishing`, `dev.janisfox.foraging`. Entries: existing + `foraging.ForagingModule`.
+- Fishing: profit tracker, hotspots, bait, sea creature HP / timer / lootshare sphere, barn timer, trophy numbers in
+  chat, Odger, golden fish, totem, thunder sparks, hide bobbers, lava → water (visual fluid render mixin).
+- Foraging & Hunting: tree progress + tracker, HOTF helper (shares the tree overlay code shape with HOTM, but keep it
+  in its own package), Galatea helpers, hunting shard / lasso / attribute / box value, highlighters, Safari checklist.
+- Ref: `SH/fishing/*`, `SB/fishing`, `SH/foraging/*`, `SH/hunting/*`, `SB/foraging`, `SB/hunting`, SkyOcean fishing / foraging config.
+
+### 5.4 Wave 7 (parallel)
+
+**W23 Kuudra & Crimson Isle** — owns `dev.janisfox.crimson`. Entry: `crimson.CrimsonModule`.
+- Kuudra phases, supply / pearl waypoints (display only), build progress, danger / poison warnings, chest profit +
+  run tracker, reputation helper, miniboss timers, Ashfang, Vanquisher alert / share (share = player trigger), Dojo,
+  Matriarch, volcano. Ref: ODIN `nether/*`, `SB/crimson`, `SH/nether/*`.
+
+**W24 Diana** — owns `dev.janisfox.diana`. Entry: `diana.DianaModule`.
+- Spade guess (fit the particle trail, project to the burrow), arrow guess, particle burrow detection, chain step,
+  waypoints via `WaypointGroup`, nearest warp + warp keybind (`CommandSender`), trackers (`ProfitTracker`), rare mob
+  highlight / share / receive / HP alert / lootshare indicator, Sphinx solver (highlight), Griffin warning, mute spade.
+- Ref: SBO (whole mod; read the guess math for the approach, write our own), `SH/event/diana/*`.
+
+**W25 The Rift** — owns `dev.janisfox.rift`. Entry: `rift.RiftModule`.
+- Rift timer, motes, enigma souls (repo constants), effigies, Mirrorverse / Living Cave / area helpers, Vermin
+  tracker, Crux and Living Metal progress. Ref: `SH/rift/*`, `SB/rift`.
+
+**W26 Events** — owns `dev.janisfox.events`. Entry: `events.EventsModule`.
+- Event toasts (from `SkyBlockCalendar`), Hoppity (egg locator from particles / known spots, timers, stats),
+  Chocolate Factory (best upgrade per CPS cost, time tower, barn, stray highlight, reminders), Jerry's Workshop,
+  Spooky, Carnival, Dark Auction / Stonks, cake trackers, city projects / fame, Bingo card.
+- Ref: `SH/event/*`, `SH/inventory/chocolatefactory`, `SB/chocolatefactory`, `SB/events`, `SH/bingo`, `SH/fame`.
+
+**W27 Minions, pets & misc** — owns `dev.janisfox.misc`. Entry: `misc.MiscModule`.
+- Minion helpers, experimentation solvers (highlight) + dry streak / profit, harp helper (highlight), pet extras,
+  fairy souls (repo constants + `WaypointGroup`), Trevor. Ref: `SH/minion`, `SB/experiment`, `SH/pets`,
+  `SH/misc/trevor`, `SH/inventory/experimentationtable`.
+
+**W29 Profile viewer 2** — owns `dev.janisfox.profile`. Entry: existing.
+- New pages (collections, HOTM / HOTF, bestiary, dungeons, Kuudra, Rift, garden, museum via `skyblock/museum` API),
+  storage pages, profile switcher, player model render (`InventoryScreen.renderEntityInInventory`-style helper with a
+  fake player from the Mojang skin), `/kumoe pv party` (`Party`), click names in chat / party finder.
+- Ref: `SB/profileviewer2`, STELLA `msc/profileUtils`, SBO profile viewer.
+
+### 5.5 Wave 8
+
+**W30 Rendering & performance** — owns `dev.janisfox.renderqol` + the HUD performance pass from W11. Entry: `renderqol.RenderModule`.
+- Hide far entities / particles / armor / orbs / players (per island), block overlay, glowing dropped items, nametag
+  tweaks, client-side item customization (own items only, stored by UUID).
+- Performance pass over every HUD widget and overlay from all waves (may touch any package, but only for
+  allocation / caching fixes, no behaviour changes). Ref: ODIN `render/*`, `SH/misc` (HideFarEntities,
+  ParticleHider, HideArmor), SkyOcean item customisation.
+
+## 6. Order and verification (expansion)
+1. Platform 2 → review → build green.
+2. Wave 5 (W11, W12–W17, W28) → review → green.
+3. Wave 6 (W18a, W18b, W19–W22) → review → green.
+4. Wave 7 (W23–W27, W29) → review → green.
+5. Wave 8 (W30) → green.
+6. Final review: `ROADMAP.md` checkboxes, list of everything that needs in-game verification (all regexes, every
+   solver, every mixin), and a rules check: grep every call to `CommandSender` and every `onSlotClick` handler and
+   confirm each is player-triggered or opt-in / off by default.

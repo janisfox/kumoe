@@ -1,6 +1,8 @@
 # Roadmap
 
 Items are roughly ordered by priority within each section. Check them off as they land.
+Sections up to **Profile viewer** are the original scope; everything unchecked below them was added after comparing
+Kumoe with the mods in `REFERENCES/` (behaviour reference only, see `ROADMAP-PLAN.md` §5).
 
 ## Foundation
 Shared plumbing that most features below depend on.
@@ -13,6 +15,14 @@ Shared plumbing that most features below depend on.
 - [x] HTTP client with caching and rate limiting (Hypixel API, community price APIs)
 - [x] Per-feature toggles in the settings screen, grouped by category
 - [x] Settings search bar
+- [ ] Repo data: download and refresh the NEU item repo (items, recipes, NPC shops, mob drops, constants) once, shared by every feature that needs item names, recipes or locations
+- [ ] Profile state: current profile name, profile type (ironman / stranded / bingo), co-op members, purse, bits, motes, per-profile data folders
+- [ ] Storage cache: remember backpacks, ender chest, sacks, wardrobe, accessory bag, pets, vault and museum when their menus are opened (per profile, persisted)
+- [ ] Generic profit tracker: item/coin gains → price, session and total, per hour, AFK pause, hide/sort lines, reset; HUD + shared look (used by slayer, fishing, Diana, mining, foraging, ...)
+- [ ] SkyBlock mob detection: match nametag armor stands to their entity, read mob name, level, HP, starred/corrupted, owner
+- [ ] Party tracker: party members and leader from chat and `/p list`
+- [ ] Keybind framework: rebindable keys per feature, shown in a "Keybinds" settings page
+- [ ] Custom sounds per alert (pick vanilla sound or `.ogg` from `config/kumoe/sounds/`, volume per event)
 
 ## Start
 - [x] Bazaar/bin/npc prices
@@ -25,6 +35,13 @@ Shared plumbing that most features below depend on.
 - [x] Item value estimate: base price + enchants + reforge + recomb + stars, shown in tooltip
 - [x] Inventory / chest total value overlay
 - [x] Purse & bank tracker HUD widget (coins gained per hour)
+- [ ] Item value screen: keybind on a hovered item opens a full breakdown by source (stars, enchants, gems, recomb, upgrades)
+- [ ] More value sources: gemstones and unlocked slots, Art of War / Art of Peace, Jalapeño, Wood Singularity, Polarvoid, drill parts, rod parts, pet items, dyes, skins, Midas bid
+- [ ] Price basis setting: lowest BIN, 3-day / 7-day average, or median
+- [ ] Ironman / stranded mode: NPC prices only
+- [ ] Sack value: price per item in sack menus, total value, hide worthless items
+- [ ] Average BIN and sales volume line in tooltips
+- [ ] Networth HUD for your own profile (inventory + storage cache + purse + bank)
 
 ## HUD widgets
 - [x] Coordinates + current area
@@ -34,6 +51,23 @@ Shared plumbing that most features below depend on.
 - [x] Active potion effects / God Potion & Booster Cookie timers
 - [x] Pet display (current pet, level, XP progress)
 - [x] Day/time on SkyBlock calendar, upcoming events (Dark Auction, Jerry's Workshop, mayor elections)
+- [ ] Status bars: health, mana, overflow mana, defense, speed, SkyBlock XP as themed bars replacing the action bar text
+- [ ] Movable vanilla HUD parts: action bar, hotbar, XP bar, held item name
+- [ ] Mayor & minister overlay with active perks
+- [ ] Quiver display (arrow type + count) and low arrows warning
+- [ ] Item pickup log (items added to / removed from inventory and sacks)
+- [ ] Magical power, soulflow and bits display
+- [ ] Movement speed display
+- [ ] Legion / Bobbin' Time player counter
+- [ ] Custom text HUD (user text with placeholders like `{purse}`, `{area}`)
+- [ ] Custom to-do list widget (daily tasks, reset times)
+
+## Scoreboard & tab list
+- [ ] Custom scoreboard: replaces the sidebar with configurable, reorderable lines (purse, bank, bits, gems, motes, mayor & minister, cookie, god potion, pet, powder, cold, heat, slayer, party, events, lobby code, IRL time)
+- [ ] Event lines: dungeons, Kuudra, Dojo, Jacob's contest, Dark Auction, mining events, garden, Rift, winter, Spooky, Carnival, Safari, ... with unknown lines passed through
+- [ ] Hide the scoreboard while chat, F3 or the tab list is open; hover/click actions on lines
+- [ ] Compact tab list: tab widgets as themed cards, hide empty and boring widgets, keep player list optional
+- [ ] Tab widgets as movable HUD elements (any tab widget pinned on screen)
 
 ## Quality of life
 - [x] Item protection: lock slots / items so they can't be dropped or sold
@@ -43,12 +77,62 @@ Shared plumbing that most features below depend on.
 - [x] Highlight items in chests/AH that match a search
 - [x] Reminder notifications (custom timers, cake, forge completion)
 - [x] Bigger / scrollable tooltips
+- [ ] Slot text: numbers on items (pet level, enchant level, collection/skill level, minion tier, dungeon floor, potion level, crop milestone, bestiary tier)
+- [ ] Rarity backgrounds behind items in inventories and hotbar
+- [ ] Storage overlay: all backpacks and ender chest pages in one scrollable screen, with search
+- [ ] Storage preview: backpack / ender chest contents in the tooltip from the storage cache
+- [ ] Global item search: find an item across storage, sacks, wardrobe, accessory bag, forge, vault, museum, island chests
+- [ ] Inventory buttons: customizable buttons around the inventory that run a command (editor screen)
+- [ ] Command / warp keybinds: one key press runs one command
+- [ ] Wardrobe, pet and loadout keybinds (number keys pick the slot in the open menu)
+- [ ] Slot binding: bind a hotbar slot to an inventory slot, shift-click swaps them
+- [ ] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text
+- [ ] Hide non-clickable items in SkyBlock menus (glass panes, locked items)
+- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents
+- [ ] Consumable protection: confirm before using rare consumables (e.g. Kismet, Recombobulator) on the wrong item
+- [ ] Middle-click fix for SkyBlock menus, no cursor reset when switching menus
+- [ ] Tab completion: `/warp`, `/gfs` sack items, `/viewrecipe`, player names, `/joininstance`
+- [ ] `/kumoe calc <expression>` with SkyBlock suffixes (k, m, b, stacks)
+- [ ] `/kumoe sendcoords` and a keybind to share your coordinates in chat
+- [ ] Open last storage page command / keybind
+- [ ] Anvil combine helper and reforge helper (highlight the reforge you want)
+- [ ] Shift-click NPC sell and equipment helpers
+
+## Chat
+- [ ] Chat rules: user rules (regex → hide, replace, sound, title, toast), limited to islands, with an editor screen
+- [ ] Player chat formatting: profile type icons (ironman / stranded / bingo), consistent colors, shorter rank tags, level colors
+- [ ] Rare drop messages with price, compact sack change messages with value
+- [ ] Chat peek key (show chat while it's closed) and longer chat history
+- [ ] Chat translation (opt-in, sends message text to a translation API, off by default)
+- [ ] Mark players (highlight chosen names in chat and in the world)
+- [ ] Party chat commands like `!warp`, `!ptme`, `!allinvite` for party leaders (opt-in, off by default)
+- [ ] Shorten coin numbers in chat (`1,234,567` → `1.23M`)
+
+## Recipes & item list
+- [ ] Item list overlay next to inventories (search all SkyBlock items from the repo, item tooltips with prices)
+- [ ] Recipe screen: crafting, forge, NPC shop, mob drops, essence upgrades, reforges, Kat upgrades, garden mutations
+- [ ] "Uses" view (recipes that need this item), keybinds R / U on hovered items, `/kumoe recipe <item>`
+- [ ] Craft helper: pick an item and amount, HUD lists missing materials (checks inventory and sacks)
+- [ ] Recipe tree: total raw materials and cost for a craft tree
 
 ## Bazaar & Auction House
 - [x] Bazaar order tracker: outbid/filled notifications
 - [x] Flip helper: margin and profit-per-hour for Bazaar items
 - [x] AH: show lowest BIN and estimated value next to listings
 - [x] Price history graphs for an item (`/kumoe price <item>`)
+- [ ] Misclick guard: block buying a BIN far above lowest BIN and listing far below it (thresholds, Shift to confirm)
+- [ ] Auction price card HUD in the BIN view (price, market price, verdict, coin difference)
+- [ ] AH / Bazaar search autocomplete in the sign editor
+- [ ] Bazaar: best sell method (instant vs. offer), daily sell limit tracker, copy cancelled order amount, order tooltips
+- [ ] AH: outbid warning, copy underbid price, open item on a price website
+- [ ] Trade window value: both sides' value and a warning when it's lopsided
+- [ ] NPC shops: max affordable amount, cost per item in shop tooltips
+
+## Scam protection
+- [ ] Chat risk check: flag messages that match scam patterns (fake trades, "lend me", fake giveaways, Discord / link bait, urgency) with a warning line
+- [ ] Blacklist / whitelist with commands, a manager screen and a warning when a listed player messages, trades or parties you
+- [ ] Trade warnings: lopsided trade, unknown player, items in the trade that are worth far more than what you get
+- [ ] Review queue: past flagged messages with "safe" / "scam" tags
 
 ## Dungeons
 - [x] Party finder overlay: show cata level, secrets, class levels of applicants
@@ -56,44 +140,175 @@ Shared plumbing that most features below depend on.
 - [x] Secret counter / room tracker
 - [x] Dungeon chest profit (cost of opening vs. value of contents)
 - [ ] Terminal / device solvers for floor 7 (opt-in, check Hypixel rules first) (terminal highlights done, default off; devices and "Click the button on time!" missing)
+- [ ] Dungeon map: rooms, doors, checkmarks, player heads, room names, secrets per room, mimic and score info
+- [ ] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe
+- [ ] Secret waypoints per room (room detection + room data), secret routes with a recorder
+- [ ] Spirit leap overlay: bigger leap menu with class, name and status
+- [ ] Score alerts (270 / 300), crypt reminder, mimic / prince killed message, death counter
+- [ ] Teammate features: low health alert, class color outlines, leap announce, missing teammate warning
+- [ ] Wither / blood door and key highlight, blood camp timers, starred mob and Fel highlight
+- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers
+- [ ] Terminal times, terminal status HUD and terminal tracker per player
+- [ ] Croesus helper: opened chests, best chest per run, Kismet hint; splits / run timer
+- [ ] Sellable item and salvage highlighter after runs
+- [ ] Party join info: cata level and secrets of players joining your party (chat line)
+
+## Kuudra & Crimson Isle
+- [ ] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning
+- [ ] Kuudra chest profit and run tracker (profit per run, per hour, key cost)
+- [ ] Crimson Isle reputation helper: daily quests with location, progress and items needed
+- [ ] Miniboss respawn timers, Ashfang helpers, Vanquisher alert and share
+- [ ] Dojo rank and score display, Matriarch and volcano explosivity displays
 
 ## Mining
 - [x] Commission tracker HUD
 - [x] Powder (Mithril / Gemstone / Glacite) per hour
 - [x] Forge timers
 - [x] Crystal Hollows waypoints (manual + shared via chat coords)
+- [ ] HOTM tree helper: level as stack size, total progress, next level cost, powder needed to max, powder reminders
+- [ ] Commission highlights: commission mobs and blocks, completed commissions in the menu
+- [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...)
+- [ ] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count
+- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit
+- [ ] Metal detector solver (Mines of Divan) and wishing compass solver
+- [ ] Fetchur and Puzzler solvers
+- [ ] Crystal Hollows: chest highlight, nucleus run tracker and profit, area labels, walls
+- [ ] Gemstone / mining profit per hour, powder chest timer and highlight
+- [ ] Cold overlay and warnings (Glacite Tunnels)
+- [ ] Scatha: worm spawn cooldown, pet drop title
+- [ ] Golden goblin and precision mining highlights, block strength guide
 
 ## Farming
 - [x] Garden visitor helper: show required items and their cost
 - [x] Crop per hour / BPS tracker
 - [x] Pest tracker and plot highlighting
 - [ ] Jacob's contest timer and medal thresholds (timer done; medal thresholds missing)
+- [ ] Contest summary, personal best gains, farming fortune needed for each medal
+- [ ] Crop milestone display, garden level, farming fortune display, crop money per hour, best crop time
+- [ ] Visitor extras: shopping list HUD, visitor timer, reward warning (rare / copper value), visitor highlight, compact visitor chat
+- [ ] Pest extras: pest finder (plot + waypoint), pest profit tracker, spray timers, bait type info, pest warning at 4+
+- [ ] Composter display: organic matter / fuel levels, time left, cheapest refill
+- [ ] Optimal speed and yaw/pitch display per crop, lower mouse sensitivity keybind, lane switch notify
+- [ ] Plot borders, Greenhouse and mutation helpers
+- [ ] Anita medal profit, SkyMart copper prices
+- [ ] Elite farming weight and leaderboards (elitebot.dev)
 
 ## Slayer & Combat
 - [x] Slayer quest progress HUD + boss spawn alert
 - [x] Slayer profit tracker (drops, cost per boss)
 - [x] Mob highlighting (starred mobs, minibosses)
 - [x] Damage splash compacting
+- [ ] Boss health display: HP, phase and timer of slayer bosses, dungeon bosses and world bosses
+- [ ] RNG meter display, boss spawn soon alert, kill time message, remaining kills to spawn
+- [ ] Line to your own boss, highlight own boss, hide other players' bosses and irrelevant mobs
+- [ ] Voidgloom: beacon / Nukekubi / glyph alerts, hits phase
+- [ ] Inferno Demonlord: attunement colors, fire pillar timer, dagger helper
+- [ ] Riftstalker Bloodfiend: twinclaws, ichor, killer spring and steak stake alerts
+- [ ] Tarantula: egg sac highlight, cocoon warning
+- [ ] Deployables display (flares, orbs) with remaining time
+- [ ] Bestiary progress display and ghost tracker
+- [ ] The End: dragon fight profit, ender node tracker
+- [ ] Spider's Den: Arachne and Broodmother spawn timers, area miniboss timers
 
 ## Fishing
 - [x] Bobber timer and "fish on!" alert
 - [x] Sea creature catch tracker + rare catch notification
 - [x] Trophy fish tracker
+- [ ] Fishing profit tracker (catches → coins per hour)
+- [ ] Hotspot radar / highlight and "hotspot gone" warning
+- [ ] Bait display and bait warnings
+- [ ] Sea creature HP, kill timer, lootshare range sphere
+- [ ] Barn fishing timer (sea creatures alive, time since first)
+- [ ] Trophy fish numbers in the catch message, Odger total caught
+- [ ] Golden fish timer, Totem of Corruption display, thunder sparks highlight
+- [ ] Hide other players' bobbers, lava → water replacement (Crimson Isle, visual only)
+
+## Foraging & Hunting
+- [ ] Tree progress display and foraging profit tracker
+- [ ] HOTF tree helper: level as stack size, costs, whispers per hour, reminders
+- [ ] Galatea: mute phantoms, Moonglade beacon color, shulker recolor, Starlyn sisters profit
+- [ ] Hunting: shard tracker, lasso display, attribute shard overlay and levels, hunting box value
+- [ ] Hunting mob highlighters (Hideonleaf, Invisibug, Birries, ...), Safari shard checklist
+
+## Diana (Mythological Ritual)
+- [ ] Burrow guess from the spade particle trail, arrow guess after digging
+- [ ] Nearby burrow detection from particles (start, mob, treasure) with waypoints and chain step
+- [ ] Nearest warp suggestion + warp keybind (one press, one `/warp`)
+- [ ] Diana trackers: loot with profit, mobs, "mobs since Inquisitor", Magic Find, past events
+- [ ] Rare mob features: Inquisitor / King / Manticore / Sphinx highlight, share and receive coordinates, HP alerts, lootshare indicator
+- [ ] Sphinx question solver (highlight the answer only)
+- [ ] Griffin pet warning, mute bugged spade sounds
+
+## The Rift
+- [ ] Rift timer and time warnings
+- [ ] Motes: NPC sell value in tooltips, motes per session, motes orbs highlight
+- [ ] Enigma soul waypoints, blood effigies timers
+- [ ] Area helpers: Mirrorverse (dance room, upside down parkour, lava maze), Living Cave, Wilted Berberis, Timite, Larva / Odonata highlights
+- [ ] Vermin tracker, Crux talisman progress, Living Metal suit progress
+
+## Events & calendar
+- [ ] Event notifications: toast before calendar events start (Jacob, Dark Auction, Spooky, Fishing Festival, Mythological, ...)
+- [ ] Hoppity's Hunt: egg locator, egg spawn timers, collection stats, duplicate / new rabbit summary
+- [ ] Chocolate Factory: best upgrade per chocolate, time tower and rabbit barn helpers, stray rabbit highlight, upgrade reminders
+- [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints
+- [ ] Spooky Festival: chest alert, candy tracker; Carnival helpers (fruit digging solver, zombie shootout, goals)
+- [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers
+- [ ] New Year and Century cake trackers (missing years, cheapest missing)
+- [ ] City project and fame reminders, Bingo card display and next step helper
+
+## Minions, pets & misc islands
+- [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit
+- [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit
+- [ ] Harp helper (highlight next note)
+- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices
+- [ ] Fairy souls tracker with waypoints (repo data)
+- [ ] Trevor the Trapper: mob tracker and direction
 
 ## Waypoints
 - [x] Generic waypoint system (render beacon/box + label + distance)
 - [x] Import/export waypoints as text
 - [x] Per-island waypoint sets
+- [ ] Ordered waypoint routes: record, follow with "next" line, auto-advance when reached
+- [ ] Import formats from other tools (Skytils, ColeWeight, Soopy) and route sharing as text
+- [ ] Line to waypoint / tracer option, distance cutoff, scale and opacity options
+- [ ] Etherwarp target preview (show where the teleport lands)
+- [ ] Waypoint groups that can be toggled as a whole
 
 ## Profile viewer
 - [x] `/kumoe pv <player>`: skills, slayers, cata, networth using the Hypixel API
 - [x] Inventory/armor/pet preview using the existing `ItemSlot` widget
+- [ ] More pages: collections, HOTM / HOTF, bestiary, dungeons details (floors, PBs, class levels), Kuudra, Rift, garden, museum
+- [ ] Storage pages: backpacks, ender chest, wardrobe, accessory bag and magical power
+- [ ] Profile switcher, player model render, `/kumoe pv party`
+- [ ] Click a name in chat or party finder to open their profile
+
+## Rendering & performance
+- [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island)
+- [ ] Block overlay and glowing dropped items (rarity color)
+- [ ] Custom names / nametag tweaks for players (client-side only)
+- [ ] Item customization: client-side name, dye color, glint, armor trim for your own items
 
 ## Polish
 - [ ] Theme presets and accent color picker
 - [ ] Config migration between mod versions
 - [ ] Update checker
 - [ ] Performance pass: avoid per-frame allocations in HUD rendering
+- [ ] Localization: translation keys for core screens + `de_de`
+- [ ] "What's new" list after an update, option to start new features off
+- [ ] Toggle everything off temporarily without losing settings
+- [ ] Config backup, import and export (clipboard / file)
+- [ ] Discord Rich Presence (island, activity), no extra dependencies
+- [ ] First-run setup screen (pick common presets)
 
 ## Rules
-Keep everything within Hypixel's allowed-modifications policy: no automation, no macros, no features that send packets or click on the player's behalf. Information display only.
+Keep everything within Hypixel's allowed-modifications policy: no automation, no macros, no auto-clicking or features
+that play the game for the player. Display information, highlight, warn.
+
+- Blocking the player's **own** clicks or drops (item protection, misclick guard) is fine.
+- Sending a chat message or command is fine when the player triggers it (key press, button click, command): one
+  press, one action, never a sequence. Examples: share coords, inventory buttons, warp keybinds, party commands typed by
+  the player.
+- Messages Kumoe sends without a direct trigger (party chat command replies, drop announcements in party chat) are
+  opt-in and off by default.
+- Solvers only highlight. Never click, aim or move for the player. Features close to the line (F7 devices, terminals)
+  stay opt-in, default off, with a note in their description.
