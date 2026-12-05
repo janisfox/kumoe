@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "dev.janisfox.mixin.qol",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatComponentAccessor",
+		"ChatComponentMixin",
+		"ChatScreenMixin",
+		"GuiGraphicsExtractorMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
