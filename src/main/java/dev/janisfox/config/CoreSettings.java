@@ -1,0 +1,42 @@
+package dev.janisfox.config;
+
+import dev.janisfox.config.KumoeConfig.ThemeChoice;
+import dev.janisfox.feature.Category;
+import dev.janisfox.feature.Features;
+import dev.janisfox.ui.Theme;
+
+/**
+ * Settings owned by the platform itself: theme, alert sounds and the price data options. Read them directly,
+ * e.g. {@code CoreSettings.ALERT_SOUNDS.get()}. Call {@link #init()} once after {@link Features#init()}.
+ */
+public final class CoreSettings {
+	public static final EnumSetting<ThemeChoice> THEME = Settings.register(
+		new EnumSetting<>("general.theme", Category.GENERAL, "Theme", ThemeChoice.class, ThemeChoice.NYXYL)
+			.description("Color palette of Kumoe menus and HUD widgets.")
+			.onChange(v -> Theme.current = v.theme));
+
+	/** Gates every sound ping played by {@code Notify}. */
+	public static final BoolSetting ALERT_SOUNDS = Settings.register(
+		new BoolSetting("general.alert_sounds", Category.GENERAL, "Alert sounds", true)
+			.description("Play a short sound with toasts and alerts."));
+
+	public static final IntSetting PRICE_REFRESH_MINUTES = Settings.register(
+		new IntSetting("prices.refresh_minutes", Category.PRICES, "Refresh interval", 2, 1, 30)
+			.format(v -> v + " min")
+			.description("Minutes between Bazaar and lowest BIN price updates.")
+			.parent(Features.PRICE_TOOLTIP));
+
+	public static final String DEFAULT_BIN_URL = "https://sky.coflnet.com/api/prices/neu";
+
+	/** Lowest BIN source: a JSON object of NEU item key to price, e.g. {@code {"HYPERION": 5.1E8}}. */
+	public static final StringSetting PRICE_BIN_URL = Settings.register(
+		new StringSetting("prices.bin_url", Category.PRICES, "Lowest BIN URL", DEFAULT_BIN_URL)
+			.description("Source of lowest BIN prices: a JSON object of NEU item key to price.")
+			.maxLength(300)
+			.parent(Features.PRICE_TOOLTIP));
+
+	private CoreSettings() {}
+
+	/** Forces class loading (registers the settings above). */
+	public static void init() {}
+}
