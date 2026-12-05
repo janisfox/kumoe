@@ -15,14 +15,14 @@ Shared plumbing that most features below depend on.
 - [x] HTTP client with caching and rate limiting (Hypixel API, community price APIs)
 - [x] Per-feature toggles in the settings screen, grouped by category
 - [x] Settings search bar
-- [ ] Repo data: download and refresh the NEU item repo (items, recipes, NPC shops, mob drops, constants) once, shared by every feature that needs item names, recipes or locations
-- [ ] Profile state: current profile name, profile type (ironman / stranded / bingo), co-op members, purse, bits, motes, per-profile data folders
-- [ ] Storage cache: remember backpacks, ender chest, sacks, wardrobe, accessory bag, pets, vault and museum when their menus are opened (per profile, persisted)
-- [ ] Generic profit tracker: item/coin gains → price, session and total, per hour, AFK pause, hide/sort lines, reset; HUD + shared look (used by slayer, fishing, Diana, mining, foraging, ...)
-- [ ] SkyBlock mob detection: match nametag armor stands to their entity, read mob name, level, HP, starred/corrupted, owner
-- [ ] Party tracker: party members and leader from chat and `/p list`
-- [ ] Keybind framework: rebindable keys per feature, shown in a "Keybinds" settings page
-- [ ] Custom sounds per alert (pick vanilla sound or `.ogg` from `config/kumoe/sounds/`, volume per event)
+- [x] Repo data: download and refresh the NEU item repo (items, recipes, NPC shops, mob drops, constants) once, shared by every feature that needs item names, recipes or locations
+- [ ] Profile state: current profile name, profile type (ironman / stranded / bingo), co-op members, purse, bits, motes, per-profile data folders (co-op members missing: needs API source)
+- [x] Storage cache: remember backpacks, ender chest, sacks, wardrobe, accessory bag, pets, vault and museum when their menus are opened (per profile, persisted)
+- [x] Generic profit tracker: item/coin gains → price, session and total, per hour, AFK pause, hide/sort lines, reset; HUD + shared look (used by slayer, fishing, Diana, mining, foraging, ...)
+- [x] SkyBlock mob detection: match nametag armor stands to their entity, read mob name, level, HP, starred/corrupted, owner
+- [x] Party tracker: party members and leader from chat and `/p list`
+- [x] Keybind framework: rebindable keys per feature, shown in a "Keybinds" settings page
+- [x] Custom sounds per alert (pick vanilla sound or `.ogg` from `config/kumoe/sounds/`, volume per event)
 
 ## Start
 - [x] Bazaar/bin/npc prices
