@@ -1,0 +1,75 @@
+package dev.janisfox.ui;
+
+/**
+ * Color palette used by every built-in widget. Swap {@link #current} to restyle the whole UI.
+ */
+public record Theme(
+	int background,
+	int panel,
+	int panelHeader,
+	int border,
+	int widget,
+	int widgetHover,
+	int widgetDisabled,
+	int accent,
+	int text,
+	int textMuted,
+	int textDisabled,
+	int success,
+	int danger
+) {
+	/**
+	 * nyxyl design system: violet-tinted near-black neutrals with a single violet accent.
+	 * Success/danger stay soft so the accent remains the only strong hue.
+	 */
+	public static final Theme NYXYL = new Theme(
+		0xA0040307, // pit
+		0xE8100E16, // surface
+		0xF018151F, // raised
+		0xFF3A3448, // line-bright
+		0xFF18151F, // raised
+		0xFF241F30,
+		0xFF100E16,
+		0xFFA78BFA, // accent
+		0xFFECEAF2, // bone
+		0xFF8D879B, // ash
+		0xFF4F4A5C,
+		0xFF8FD6A8,
+		0xFFF28BA8
+	);
+
+	public static final Theme DARK = new Theme(
+		0xA0000000,
+		0xE01A1B26,
+		0xF0232533,
+		0xFF3B3F55,
+		0xFF2A2D3E,
+		0xFF363A50,
+		0xFF1F212C,
+		0xFF7AA2F7,
+		0xFFE6E8F0,
+		0xFF9AA0B8,
+		0xFF5C6077,
+		0xFF9ECE6A,
+		0xFFF7768E
+	);
+
+	/** Gold-on-dark palette that fits SkyBlock's colors. */
+	public static final Theme SKYBLOCK = new Theme(
+		0xA0000000,
+		0xE0141019,
+		0xF0201828,
+		0xFF4A3A60,
+		0xFF261E30,
+		0xFF33283F,
+		0xFF1A1520,
+		0xFFFFAA00,
+		0xFFF0F0F0,
+		0xFFAAAAAA,
+		0xFF555555,
+		0xFF55FF55,
+		0xFFFF5555
+	);
+
+	public static Theme current = NYXYL;
+}
