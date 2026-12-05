@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
+import dev.janisfox.render.Glow;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.util.TextUtil;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.AABB;
  * Client-side glow for mobs, found through their name armor stands. SkyBlock puts mob names on separate armor stands
  * above the entity, so every few ticks the stands whose name matches (a star {@code ✯}, a configured name, or
  * {@code Spawned by: <you>}) are mapped to the nearest living entity below them. The map id to color is replaced
- * wholesale and read by {@code EntityMixin}; information display only.
+ * wholesale and read through a {@link Glow} rule (core {@code EntityGlowMixin}); information display only.
  */
 public final class MobHighlight {
 	private static final int SCAN_TICKS = 5;
@@ -31,6 +32,7 @@ public final class MobHighlight {
 	private MobHighlight() {}
 
 	public static void init() {
+		Glow.register(e -> isMarked(e.getId()), e -> color(e.getId()));
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (++ticks < SCAN_TICKS) return;
 			ticks = 0;

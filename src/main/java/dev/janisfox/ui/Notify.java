@@ -5,6 +5,7 @@ import java.util.List;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.config.CoreSettings;
+import dev.janisfox.config.SoundSetting;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -94,6 +95,32 @@ public final class Notify {
 			Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(line);
 			if (sound) ping();
 		});
+	}
+
+	// ---------------------------------------------------------------- with a configurable sound
+
+	/** Toast that plays {@code sound} (a {@link SoundSetting}, may be null for silence). */
+	public static void toast(String title, String body, SoundSetting sound) {
+		toast(Component.literal(title), Component.literal(body), false);
+		ping(sound);
+	}
+
+	/** Big centered alert that plays {@code sound} (may be null for silence). */
+	public static void title(String text, String subtitle, SoundSetting sound) {
+		title(Component.literal(text), subtitle == null ? Component.empty() : Component.literal(subtitle), false);
+		ping(sound);
+	}
+
+	/** Chat line that plays {@code sound} (may be null for silence). */
+	public static void chat(Component message, SoundSetting sound) {
+		chat(message, false);
+		ping(sound);
+	}
+
+	/** Plays {@code sound} unless "Alert sounds" is off; a null sound plays nothing. */
+	public static void ping(SoundSetting sound) {
+		if (sound == null) return;
+		onMainThread(sound::play);
 	}
 
 	/** Plays the alert sound, unless "Alert sounds" is off. */

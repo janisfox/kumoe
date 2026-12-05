@@ -6,6 +6,14 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.config.CoreSettings;
 import dev.janisfox.config.KumoeConfig;
+import dev.janisfox.config.Settings;
+import dev.janisfox.input.KeybindSetting;
+import dev.janisfox.entity.MobDetector;
+import dev.janisfox.render.Glow;
+import dev.janisfox.repo.Repo;
+import dev.janisfox.skyblock.ProfileState;
+import dev.janisfox.skyblock.Party;
+import dev.janisfox.storage.StorageCache;
 import dev.janisfox.feature.Features;
 import dev.janisfox.price.PriceTooltip;
 import dev.janisfox.price.Prices;
@@ -18,12 +26,10 @@ import dev.janisfox.ui.hud.HudManager;
 import dev.janisfox.util.DataStore;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
 
 public class KumoeClient implements ClientModInitializer {
-	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Kumoe.id("main"));
 	private static KeyMapping openMenu;
 	private static Screen pendingScreen;
 
@@ -36,6 +42,12 @@ public class KumoeClient implements ClientModInitializer {
 		ChatHooks.init();
 		HudManager.init();
 		Prices.init();
+		Repo.init();
+		ProfileState.init();
+		Party.init();
+		Glow.init();
+		MobDetector.init();
+		StorageCache.init();
 		PriceTooltip.init();
 		DataStore.init();
 		Notify.init();
@@ -43,7 +55,7 @@ public class KumoeClient implements ClientModInitializer {
 		Modules.init();
 		KumoeCommands.register();
 
-		openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.kumoe.menu", GLFW.GLFW_KEY_RIGHT_SHIFT, CATEGORY));
+		openMenu = Settings.register(new KeybindSetting("menu", "Open the Kumoe menu", GLFW.GLFW_KEY_RIGHT_SHIFT)).mapping();
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (pendingScreen != null) {

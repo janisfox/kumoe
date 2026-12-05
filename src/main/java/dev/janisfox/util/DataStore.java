@@ -34,7 +34,12 @@ import net.fabricmc.loader.api.FabricLoader;
  *
  * // generic types
  * DataStore<List<Reminder>> r = DataStore.of("reminders", new TypeToken<List<Reminder>>() {}.getType(), ArrayList::new);
+ *
+ * // per SkyBlock profile: config/kumoe/data/<uuid>/<profile>/<name>.json, switches when the profile changes
+ * DataStore<Stash> s = DataStore.ofProfile("stash", Stash.class, Stash::new);
  * }</pre>
+ *
+ * A per-profile store holds the defaults (and does not save) while the profile is unknown.
  *
  * Create stores as {@code static final} fields or in {@code Module.init()}, on the client thread.
  */
@@ -43,17 +48,21 @@ public final class DataStore<T> {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final List<DataStore<?>> STORES = new ArrayList<>();
 	private static boolean initialized;
+	/** {@code <uuid>/<profile>} of the current SkyBlock profile, or null while unknown. */
+	private static String profileKey;
 
 	private final String name;
 	private final Type type;
 	private final Supplier<T> defaults;
+	private final boolean perProfile;
 	private T value;
 	private long saveAt; // 0 = clean
 
-	private DataStore(String name, Type type, Supplier<T> defaults) {
+	private DataStore(String name, Type type, Supplier<T> defaults, boolean perProfile) {
 		this.name = name;
 		this.type = type;
 		this.defaults = defaults;
+		this.perProfile = perProfile;
 		this.value = load();
 	}
 
@@ -78,13 +87,42 @@ public final class DataStore<T> {
 
 	/** Store for a generic type, pass {@code new TypeToken<...>() {}.getType()}. */
 	public static <T> DataStore<T> of(String name, Type type, Supplier<T> defaults) {
+		return create(name, type, defaults, false);
+	}
+
+	/** Like {@link #of(String, Class, Supplier)}, but stored per player and SkyBlock profile (see class docs). */
+	public static <T> DataStore<T> ofProfile(String name, Class<T> type, Supplier<T> defaults) {
+		return create(name, type, defaults, true);
+	}
+
+	/** Per-profile store for a generic type. */
+	public static <T> DataStore<T> ofProfile(String name, Type type, Supplier<T> defaults) {
+		return create(name, type, defaults, true);
+	}
+
+	private static <T> DataStore<T> create(String name, Type type, Supplier<T> defaults, boolean perProfile) {
 		if (!name.matches("[a-z0-9_-]+")) throw new IllegalArgumentException("Invalid data store name: " + name);
 		for (DataStore<?> s : STORES) {
 			if (s.name.equals(name)) throw new IllegalArgumentException("Duplicate data store: " + name);
 		}
-		DataStore<T> store = new DataStore<>(name, type, defaults);
+		DataStore<T> store = new DataStore<>(name, type, defaults, perProfile);
 		STORES.add(store);
 		return store;
+	}
+
+	/**
+	 * Switches every per-profile store to {@code key} ({@code <uuid>/<profile>}, or null when the profile is unknown):
+	 * unsaved changes are written to the old profile first. Called by {@code ProfileState}.
+	 */
+	public static void setProfile(String key) {
+		if (java.util.Objects.equals(key, profileKey)) return;
+		for (DataStore<?> s : STORES) {
+			if (s.perProfile && s.saveAt != 0) s.save();
+		}
+		profileKey = key;
+		for (DataStore<?> s : STORES) {
+			if (s.perProfile) s.reload();
+		}
 	}
 
 	/** Writes every store that has unsaved changes. */
@@ -122,13 +160,16 @@ public final class DataStore<T> {
 		saveAt = 0;
 	}
 
+	/** The file of this store, or null for a per-profile store while the profile is unknown. */
 	private Path file() {
-		return FabricLoader.getInstance().getConfigDir().resolve(Kumoe.MOD_ID).resolve("data").resolve(name + ".json");
+		Path base = FabricLoader.getInstance().getConfigDir().resolve(Kumoe.MOD_ID).resolve("data");
+		if (!perProfile) return base.resolve(name + ".json");
+		return profileKey == null ? null : base.resolve(profileKey).resolve(name + ".json");
 	}
 
 	private T load() {
 		Path file = file();
-		if (Files.exists(file)) {
+		if (file != null && Files.exists(file)) {
 			try (Reader r = Files.newBufferedReader(file)) {
 				T loaded = GSON.fromJson(r, type);
 				if (loaded != null) return loaded;
@@ -143,6 +184,7 @@ public final class DataStore<T> {
 	public void save() {
 		saveAt = 0;
 		Path file = file();
+		if (file == null) return;
 		Path tmp = file.resolveSibling(name + ".json.tmp");
 		try {
 			Files.createDirectories(file.getParent());

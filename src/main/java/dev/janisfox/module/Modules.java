@@ -13,6 +13,19 @@ import dev.janisfox.mining.MiningModule;
 import dev.janisfox.polish.PolishModule;
 import dev.janisfox.profile.ProfileModule;
 import dev.janisfox.qol.QolModule;
+import dev.janisfox.scoreboard.ScoreboardModule;
+import dev.janisfox.inventory.InventoryModule;
+import dev.janisfox.chatplus.ChatPlusModule;
+import dev.janisfox.recipes.RecipesModule;
+import dev.janisfox.scam.ScamModule;
+import dev.janisfox.combat.CombatModule;
+import dev.janisfox.foraging.ForagingModule;
+import dev.janisfox.crimson.CrimsonModule;
+import dev.janisfox.diana.DianaModule;
+import dev.janisfox.rift.RiftModule;
+import dev.janisfox.events.EventsModule;
+import dev.janisfox.misc.MiscModule;
+import dev.janisfox.renderqol.RenderModule;
 import dev.janisfox.slayer.SlayerModule;
 import dev.janisfox.waypoint.WaypointModule;
 
@@ -30,7 +43,20 @@ public final class Modules {
 		new SlayerModule(),
 		new DungeonsModule(),
 		new ProfileModule(),
-		new PolishModule());
+		new PolishModule(),
+		new ScoreboardModule(),
+		new InventoryModule(),
+		new ChatPlusModule(),
+		new RecipesModule(),
+		new ScamModule(),
+		new CombatModule(),
+		new ForagingModule(),
+		new CrimsonModule(),
+		new DianaModule(),
+		new RiftModule(),
+		new EventsModule(),
+		new MiscModule(),
+		new RenderModule());
 
 	private Modules() {}
 

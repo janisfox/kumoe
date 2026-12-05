@@ -6,6 +6,7 @@ import java.util.List;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.mixin.core.AbstractContainerScreenAccessor;
+import dev.janisfox.util.CommandSender;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -211,15 +212,18 @@ public final class ContainerHooks {
 
 	/** @return true if some hook cancelled the click. */
 	public static boolean fireSlotClick(AbstractContainerScreen<?> screen, Slot slot, int button, ContainerInput input) {
-		boolean cancel = false;
-		for (SlotClickHook hook : clickHooks) {
-			try {
-				cancel |= hook.onClick(screen, slot, button, input);
-			} catch (RuntimeException e) {
-				logError("slot click hook", e);
+		boolean[] cancel = new boolean[1];
+		// A slot click is a player trigger, so hooks may send one message through CommandSender.
+		CommandSender.trigger(() -> {
+			for (SlotClickHook hook : clickHooks) {
+				try {
+					cancel[0] |= hook.onClick(screen, slot, button, input);
+				} catch (RuntimeException e) {
+					logError("slot click hook", e);
+				}
 			}
-		}
-		return cancel;
+		});
+		return cancel[0];
 	}
 
 	/** @return true if some hook cancelled the drop. */

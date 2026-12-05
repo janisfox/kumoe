@@ -3,7 +3,6 @@
 	"package": "dev.janisfox.mixin.slayer",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"EntityMixin",
 		"EntityRendererMixin"
 	],
 	"injectors": {

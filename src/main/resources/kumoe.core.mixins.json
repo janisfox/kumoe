@@ -5,7 +5,9 @@
 	"client": [
 		"AbstractContainerScreenAccessor",
 		"AbstractContainerScreenMixin",
-		"LocalPlayerMixin"
+		"EntityGlowMixin",
+		"LocalPlayerMixin",
+		"SoundBufferLibraryMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

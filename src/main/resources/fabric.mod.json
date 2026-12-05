@@ -28,7 +28,20 @@
 		"kumoe.slayer.mixins.json",
 		"kumoe.dungeons.mixins.json",
 		"kumoe.profile.mixins.json",
-		"kumoe.polish.mixins.json"
+		"kumoe.polish.mixins.json",
+		"kumoe.scoreboard.mixins.json",
+		"kumoe.inventory.mixins.json",
+		"kumoe.chatplus.mixins.json",
+		"kumoe.recipes.mixins.json",
+		"kumoe.scam.mixins.json",
+		"kumoe.combat.mixins.json",
+		"kumoe.foraging.mixins.json",
+		"kumoe.crimson.mixins.json",
+		"kumoe.diana.mixins.json",
+		"kumoe.rift.mixins.json",
+		"kumoe.events.mixins.json",
+		"kumoe.misc.mixins.json",
+		"kumoe.renderqol.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

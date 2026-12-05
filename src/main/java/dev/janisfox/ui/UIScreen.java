@@ -1,5 +1,6 @@
 package dev.janisfox.ui;
 
+import dev.janisfox.util.CommandSender;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -86,7 +87,10 @@ public abstract class UIScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		UIComponent<?> hit = root == null ? null : root.mouseClicked(event.x(), event.y(), event.button());
+		// A click on a component is a player trigger (CommandSender allows one message per click).
+		UIComponent<?>[] result = new UIComponent<?>[1];
+		if (root != null) CommandSender.trigger(() -> result[0] = root.mouseClicked(event.x(), event.y(), event.button()));
+		UIComponent<?> hit = result[0];
 		setFocus(hit != null && hit.isFocusable() ? hit : null);
 		if (hit != null) {
 			pressed = hit;
@@ -133,7 +137,9 @@ public abstract class UIScreen extends Screen {
 				setFocus(null);
 				return true;
 			}
-			if (focused.keyPressed(event)) return true;
+			boolean[] handled = new boolean[1];
+			CommandSender.trigger(() -> handled[0] = focused.keyPressed(event));
+			if (handled[0]) return true;
 		}
 		return super.keyPressed(event);
 	}

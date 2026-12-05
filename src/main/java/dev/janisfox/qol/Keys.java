@@ -1,17 +1,26 @@
 package dev.janisfox.qol;
 
-import dev.janisfox.Kumoe;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import java.util.Locale;
+
+import dev.janisfox.input.KeybindSetting;
+import dev.janisfox.config.Settings;
 import net.minecraft.client.KeyMapping;
 
-/** Key bindings of the QoL module, in their own "Kumoe QoL" controls category. */
+/**
+ * Key bindings of the QoL module. They are {@link KeybindSetting}s now, so they appear on the "Keybinds" settings page
+ * and are rebindable there; this class keeps the old {@code register} / {@code matches} entry points.
+ */
 final class Keys {
-	static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Kumoe.id("qol"));
+	private static final String PREFIX = "key.kumoe.";
 
 	private Keys() {}
 
+	/** Registers {@code name} (a translation key such as {@code key.kumoe.wiki}) as a Kumoe keybind. */
 	static KeyMapping register(String name, int key) {
-		return KeyMappingHelper.registerKeyMapping(new KeyMapping(name, key, CATEGORY));
+		String id = name.startsWith(PREFIX) ? name.substring(PREFIX.length()) : name;
+		String label = id.replace('_', ' ');
+		label = label.substring(0, 1).toUpperCase(Locale.ROOT) + label.substring(1);
+		return Settings.register(new KeybindSetting(id, label, key)).mapping();
 	}
 
 	/** True if {@code key} is bound and is the key of the event (an unbound key never matches). */

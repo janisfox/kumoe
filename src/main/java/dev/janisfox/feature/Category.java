@@ -20,7 +20,19 @@ public enum Category {
 	SLAYER("Slayer & Combat", "Slayer quests, boss alerts, profit and mob highlights.", Items.DIAMOND_SWORD),
 	FISHING("Fishing", "Bobber timer, catch alerts and creature trackers.", Items.FISHING_ROD),
 	WAYPOINTS("Waypoints", "Saved locations, beams and shared coordinates.", Items.FILLED_MAP),
-	PROFILE("Profile", "Profile viewer and API access.", Items.PLAYER_HEAD);
+	PROFILE("Profile", "Profile viewer and API access.", Items.PLAYER_HEAD),
+	SCOREBOARD("Scoreboard & Tab List", "Custom sidebar and tab list layouts.", Items.OAK_SIGN),
+	INVENTORY("Inventory", "Item overlays, storage search, equipment and inventory buttons.", Items.CHEST),
+	RECIPES("Recipes & Item List", "Item list, recipe screen, craft helper and recipe tree.", Items.CRAFTING_TABLE),
+	SCAM("Scam Protection", "Warnings about scams, risky trades and suspicious offers.", Items.SHIELD),
+	CRIMSON("Kuudra & Crimson Isle", "Kuudra, reputation, miniboss timers and the Dojo.", Items.NETHERRACK),
+	FORAGING("Foraging & Hunting", "Trees, galatea and hunting helpers.", Items.OAK_SAPLING),
+	DIANA("Diana", "Mythological ritual burrow guesses and trackers.", Items.GOLDEN_SHOVEL),
+	RIFT("The Rift", "Rift puzzles, timers and trackers.", Items.ENDER_EYE),
+	EVENTS("Events", "Mayors, calendar events, jacob and other timed events.", Items.CLOCK),
+	MISC("Misc", "Minions, pets and small helpers.", Items.BUNDLE),
+	RENDER("Rendering", "Performance and rendering tweaks.", Items.SPYGLASS),
+	KEYBINDS("Keybinds", "Every Kumoe key. Click a key, then press the new one; Backspace unbinds.", Items.TRIPWIRE_HOOK);
 
 	public final String displayName;
 	/** One-line summary shown on the category card and at the top of the category page. */
