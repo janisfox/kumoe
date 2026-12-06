@@ -1,0 +1,105 @@
+package dev.janisfox.inventory;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import dev.janisfox.config.BoolSetting;
+import dev.janisfox.config.Settings;
+import dev.janisfox.feature.Category;
+import dev.janisfox.feature.Feature;
+import dev.janisfox.feature.Features;
+import dev.janisfox.item.SkyBlockItem;
+import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.storage.StorageCache;
+import dev.janisfox.ui.Theme;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+
+/**
+ * Extra tooltip lines read from item data: museum donation status, dungeon item quality and floor, dye color, prehistoric
+ * egg progress. Every line is separately switchable; none of them needs a network request.
+ */
+public final class ExtraTooltips {
+	public static final Feature EXTRA = Features.register(new Feature("inventory.extra_tooltips", Category.INVENTORY, "Extra tooltip lines")
+		.description("Adds lines from hidden item data: museum status, dungeon quality, dye color, prehistoric egg blocks walked."));
+	public static final BoolSetting MUSEUM = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.museum", Category.INVENTORY, "Museum donated", true)
+			.description("Says whether an item of this type is in your remembered museum (open the museum menus once).").parent(EXTRA));
+	public static final BoolSetting QUALITY = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.quality", Category.INVENTORY, "Dungeon quality and floor", true).parent(EXTRA));
+	public static final BoolSetting DYE = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.dye", Category.INVENTORY, "Dye color", true).parent(EXTRA));
+	public static final BoolSetting EGG = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.egg", Category.INVENTORY, "Prehistoric egg blocks walked", true).parent(EXTRA));
+
+	// Example: "255:0:128" (the `color` attribute of dyed leather armor, r:g:b)
+	private static final Pattern COLOR = Pattern.compile("^(\\d{1,3}):(\\d{1,3}):(\\d{1,3})$");
+
+	private static Set<String> museumIds = Set.of();
+	private static boolean museumDirty = true;
+
+	private ExtraTooltips() {}
+
+	public static void init() {
+		StorageCache.onUpdate(key -> {
+			if (key.startsWith("museum")) museumDirty = true;
+		});
+		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			if (!EXTRA.isEnabled() || !SkyBlock.inSkyBlock()) return;
+			SkyBlockItem sb = SkyBlockItem.of(stack);
+			if (sb == null) return;
+			List<Component> extra = lines(sb);
+			if (!extra.isEmpty()) lines.addAll(extra);
+		});
+	}
+
+	private static List<Component> lines(SkyBlockItem sb) {
+		List<Component> out = new ArrayList<>(3);
+		Theme t = Theme.current;
+		CompoundTag d = sb.data();
+		if (QUALITY.get() && d.contains("baseStatBoostPercentage")) {
+			int q = d.getIntOr("baseStatBoostPercentage", 0);
+			int floor = d.getIntOr("item_tier", -1);
+			String text = "Dungeon quality: " + q + "/50" + (floor >= 0 ? " (floor " + floor + ")" : "");
+			out.add(Component.literal(text).withColor(t.textMuted()));
+		}
+		if (DYE.get()) {
+			String color = d.getStringOr("color", "");
+			Matcher m = COLOR.matcher(color);
+			if (m.matches()) {
+				int rgb = (clamp(m.group(1)) << 16) | (clamp(m.group(2)) << 8) | clamp(m.group(3));
+				out.add(Component.literal(String.format(Locale.ROOT, "Dye color: #%06X", rgb)).withColor(t.textMuted()));
+			}
+		}
+		if (EGG.get() && d.contains("blocks_walked")) {
+			out.add(Component.literal("Blocks walked: " + d.getIntOr("blocks_walked", 0)).withColor(t.textMuted()));
+		}
+		if (MUSEUM.get() && museumIds().contains(sb.id())) {
+			out.add(Component.literal("In your museum").withColor(t.success()));
+		}
+		return out;
+	}
+
+	private static int clamp(String s) {
+		return Math.min(255, Integer.parseInt(s));
+	}
+
+	private static Set<String> museumIds() {
+		if (!museumDirty) return museumIds;
+		museumDirty = false;
+		Set<String> ids = new HashSet<>();
+		for (Map.Entry<String, StorageCache.Snapshot> e : StorageCache.menus().entrySet()) {
+			if (!e.getKey().startsWith("museum")) continue;
+			for (StorageCache.Entry item : e.getValue().items) if (!item.id.isEmpty()) ids.add(item.id);
+		}
+		museumIds = ids;
+		return ids;
+	}
+}
