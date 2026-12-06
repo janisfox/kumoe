@@ -154,11 +154,11 @@ Shared plumbing that most features below depend on.
 - [ ] Party join info: cata level and secrets of players joining your party (chat line) (class and class level only; cata level and secrets need an API)
 
 ## Kuudra & Crimson Isle
-- [ ] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning
-- [ ] Kuudra chest profit and run tracker (profit per run, per hour, key cost)
-- [ ] Crimson Isle reputation helper: daily quests with location, progress and items needed
-- [ ] Miniboss respawn timers, Ashfang helpers, Vanquisher alert and share
-- [ ] Dojo rank and score display, Matriarch and volcano explosivity displays
+- [ ] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning (pearl waypoints need data)
+- [x] Kuudra chest profit and run tracker (profit per run, per hour, key cost)
+- [x] Crimson Isle reputation helper: daily quests with location, progress and items needed
+- [x] Miniboss respawn timers, Ashfang helpers, Vanquisher alert and share
+- [x] Dojo rank and score display, Matriarch and volcano explosivity displays
 
 ## Mining
 - [x] Commission tracker HUD
@@ -231,38 +231,38 @@ Shared plumbing that most features below depend on.
 - [x] Hunting mob highlighters (Hideonleaf, Invisibug, Birries, ...), Safari shard checklist
 
 ## Diana (Mythological Ritual)
-- [ ] Burrow guess from the spade particle trail, arrow guess after digging
-- [ ] Nearby burrow detection from particles (start, mob, treasure) with waypoints and chain step
-- [ ] Nearest warp suggestion + warp keybind (one press, one `/warp`)
-- [ ] Diana trackers: loot with profit, mobs, "mobs since Inquisitor", Magic Find, past events
-- [ ] Rare mob features: Inquisitor / King / Manticore / Sphinx highlight, share and receive coordinates, HP alerts, lootshare indicator
-- [ ] Sphinx question solver (highlight the answer only)
-- [ ] Griffin pet warning, mute bugged spade sounds
+- [x] Burrow guess from the spade particle trail, arrow guess after digging
+- [x] Nearby burrow detection from particles (start, mob, treasure) with waypoints and chain step
+- [x] Nearest warp suggestion + warp keybind (one press, one `/warp`)
+- [x] Diana trackers: loot with profit, mobs, "mobs since Inquisitor", Magic Find, past events
+- [x] Rare mob features: Inquisitor / King / Manticore / Sphinx highlight, share and receive coordinates, HP alerts, lootshare indicator
+- [x] Sphinx question solver (highlight the answer only)
+- [x] Griffin pet warning, mute bugged spade sounds
 
 ## The Rift
-- [ ] Rift timer and time warnings
-- [ ] Motes: NPC sell value in tooltips, motes per session, motes orbs highlight
-- [ ] Enigma soul waypoints, blood effigies timers
-- [ ] Area helpers: Mirrorverse (dance room, upside down parkour, lava maze), Living Cave, Wilted Berberis, Timite, Larva / Odonata highlights
-- [ ] Vermin tracker, Crux talisman progress, Living Metal suit progress
+- [x] Rift timer and time warnings
+- [x] Motes: NPC sell value in tooltips, motes per session, motes orbs highlight
+- [x] Enigma soul waypoints, blood effigies timers
+- [ ] Area helpers: Mirrorverse (dance room, upside down parkour, lava maze), Living Cave, Wilted Berberis, Timite, Larva / Odonata highlights (Wilted Berberis and Larva/Odonata done; Mirrorverse, Living Cave and Timite need data)
+- [x] Vermin tracker, Crux talisman progress, Living Metal suit progress
 
 ## Events & calendar
-- [ ] Event notifications: toast before calendar events start (Jacob, Dark Auction, Spooky, Fishing Festival, Mythological, ...)
-- [ ] Hoppity's Hunt: egg locator, egg spawn timers, collection stats, duplicate / new rabbit summary
-- [ ] Chocolate Factory: best upgrade per chocolate, time tower and rabbit barn helpers, stray rabbit highlight, upgrade reminders
-- [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints
-- [ ] Spooky Festival: chest alert, candy tracker; Carnival helpers (fruit digging solver, zombie shootout, goals)
-- [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers
-- [ ] New Year and Century cake trackers (missing years, cheapest missing)
-- [ ] City project and fame reminders, Bingo card display and next step helper
+- [ ] Event notifications: toast before calendar events start (Jacob, Dark Auction, Spooky, Fishing Festival, Mythological, ...) (Jacob, Dark Auction, Spooky, Jerry, mayor done; Fishing Festival and Mythological have no fixed schedule)
+- [x] Hoppity's Hunt: egg locator, egg spawn timers, collection stats, duplicate / new rabbit summary
+- [x] Chocolate Factory: best upgrade per chocolate, time tower and rabbit barn helpers, stray rabbit highlight, upgrade reminders
+- [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints (present waypoints missing)
+- [ ] Spooky Festival: chest alert, candy tracker; Carnival helpers (fruit digging solver, zombie shootout, goals) (chest alert, candy and Carnival goals done; fruit digging and zombie shootout solvers missing)
+- [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers (Dark Auction countdown only; item display, Stonks timer and Year 400 missing)
+- [ ] New Year and Century cake trackers (missing years, cheapest missing) (missing years done; cheapest missing needs per-year prices)
+- [ ] City project and fame reminders, Bingo card display and next step helper (city project reminder and Bingo done; fame reminders missing)
 
 ## Minions, pets & misc islands
-- [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit
-- [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit
-- [ ] Harp helper (highlight next note)
-- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices
-- [ ] Fairy souls tracker with waypoints (repo data)
-- [ ] Trevor the Trapper: mob tracker and direction
+- [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (last collected time done; upgrade cost, XP and Inferno profit need data)
+- [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit (solvers done; dry streak and profit missing)
+- [x] Harp helper (highlight next note)
+- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (XP tooltip, current pet highlight and autopet done; candy and George prices missing)
+- [x] Fairy souls tracker with waypoints (repo data)
+- [ ] Trevor the Trapper: mob tracker and direction (tracker HUD done; mob glow and direction missing)
 
 ## Waypoints
 - [x] Generic waypoint system (render beacon/box + label + distance)
@@ -277,10 +277,10 @@ Shared plumbing that most features below depend on.
 ## Profile viewer
 - [x] `/kumoe pv <player>`: skills, slayers, cata, networth using the Hypixel API
 - [x] Inventory/armor/pet preview using the existing `ItemSlot` widget
-- [ ] More pages: collections, HOTM / HOTF, bestiary, dungeons details (floors, PBs, class levels), Kuudra, Rift, garden, museum
-- [ ] Storage pages: backpacks, ender chest, wardrobe, accessory bag and magical power
-- [ ] Profile switcher, player model render, `/kumoe pv party`
-- [ ] Click a name in chat or party finder to open their profile
+- [ ] More pages: collections, HOTM / HOTF, bestiary, dungeons details (floors, PBs, class levels), Kuudra, Rift, garden, museum (all but HOTF and Garden level done)
+- [x] Storage pages: backpacks, ender chest, wardrobe, accessory bag and magical power
+- [ ] Profile switcher, player model render, `/kumoe pv party` (switcher and pv party done; player model render missing)
+- [x] Click a name in chat or party finder to open their profile
 
 ## Rendering & performance
 - [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island)
