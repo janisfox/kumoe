@@ -147,18 +147,34 @@ public final class DungeonSettings {
 	public static final Feature PARTY_JOIN = Features.register(new Feature("dungeons.party_join", Category.DUNGEONS, "Party join info")
 		.description("A chat line with the class and class level of players joining your dungeon party (from the party finder message)."));
 
+	public static final BoolSetting PARTY_JOIN_API = Settings.register(
+		new BoolSetting("dungeons.party_join.api", Category.DUNGEONS, "Look up cata level and secrets", true)
+			.description("Asks the Hypixel API (needs your API key in the Profile settings) for the joiner's Catacombs level and secret count.").parent(PARTY_JOIN));
+
 	// ---- solvers (highlight only, off by default)
 	public static final Feature DEVICES = Features.register(new Feature("dungeons.devices", Category.DUNGEONS, "Device solvers (F7/M7)")
 		.description("Opt-in, highlight only (Simon Says order). Never clicks or sends anything. "
 			+ "Whether this is allowed is up to Hypixel's rules: use at your own risk.")
 		.defaultEnabled(false));
-	public static final Feature PUZZLES = Features.register(new Feature("dungeons.puzzles", Category.DUNGEONS, "Puzzle solvers")
-		.description("Opt-in, highlight only (Higher or Lower blazes). Never clicks or sends anything. "
-			+ "Whether this is allowed is up to Hypixel's rules: use at your own risk.")
-		.defaultEnabled(false));
 	public static final BoolSetting TIMING_TERMINAL = Settings.register(
 		new BoolSetting("dungeons.terminals.timing", Category.DUNGEONS, "Highlight 'Click the button on time!'", true)
 			.description("Marks the target pane of the timing terminal. Highlight only.").parent(TERMINALS));
+
+	// ---- boss helpers
+	public static final Feature BOSS_HELPERS = Features.register(new Feature("dungeons.boss_helpers", Category.DUNGEONS, "Boss and blood camp helpers")
+		.description("Livid finder (F5), Spirit Bear timer (F4), Terracotta respawn timers (F6) and the Watcher move timer. Display only."));
+	public static final BoolSetting LIVID = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.livid", Category.DUNGEONS, "Livid finder", true)
+			.description("Outlines the real Livid of the F5 boss (the one matching the color of the wool).").parent(BOSS_HELPERS));
+	public static final BoolSetting BEAR = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.bear", Category.DUNGEONS, "Spirit Bear timer", true)
+			.description("Shows the bear's progress (lanterns lit) and the time until it spawns in the F4 boss.").parent(BOSS_HELPERS));
+	public static final BoolSetting TERRACOTTA = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.terracotta", Category.DUNGEONS, "Terracotta timers", true)
+			.description("Shows when a killed terracotta respawns in the F6 boss.").parent(BOSS_HELPERS));
+	public static final BoolSetting BLOOD_TIMER = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.blood", Category.DUNGEONS, "Watcher move timer", true)
+			.description("Counts down until the Watcher moves in the blood room.").parent(BOSS_HELPERS));
 
 	// ---- croesus
 	public static final BoolSetting CROESUS_OPENED = Settings.register(

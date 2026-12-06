@@ -123,7 +123,7 @@ final class Highlights {
 	private static void scanBlazes() {
 		lowBlaze = null;
 		highBlaze = null;
-		if (!DungeonSettings.PUZZLES.isEnabled()) return;
+		if (!dev.janisfox.dungeons.puzzles.PuzzleSettings.PUZZLES.isEnabled()) return;
 		int count = 0;
 		for (SkyBlockMob m : MobDetector.mobs()) {
 			if (!m.name().equalsIgnoreCase("Blaze") || m.entity() == null) continue;
@@ -176,7 +176,7 @@ final class Highlights {
 			ctx.box(box, Colors.withAlpha(key.color(), 0x40), key.color(), 2f, true);
 			ctx.label(key.pos().add(0, 0.7, 0), key.label(), key.color(), 1f, true, true);
 		}
-		if (DungeonSettings.PUZZLES.isEnabled() && lowBlaze != null && highBlaze != null) {
+		if (dev.janisfox.dungeons.puzzles.PuzzleSettings.PUZZLES.isEnabled() && lowBlaze != null && highBlaze != null) {
 			Theme t = Theme.current;
 			ctx.outlineBox(lowBlaze.entity().getBoundingBox(), t.success(), 2f, true);
 			ctx.label(lowBlaze.entity().position().add(0, 2.4, 0), "Lowest", t.success(), 1f, true, true);

@@ -20,6 +20,10 @@ public final class PuzzleSettings {
 	public static final BoolSetting ICE_FILL = solver("ice_fill", "Ice Fill", "Draws the path over the three floors of the ice fill room.");
 	public static final BoolSetting TP_MAZE = solver("tp_maze", "Teleport Maze", "Marks the teleport pads: the one you are probably facing, and the ones you already used.");
 
+	public static final BoolSetting WATER = solver("water", "Water Board", "Shows which levers to flip and when, from the open gates and the block pattern.");
+	public static final BoolSetting ICE_PATH = solver("ice_path", "Ice Path", "Draws the slides the silverfish has to make to reach the exit.");
+	public static final BoolSetting TIC_TAC_TOE = solver("tic_tac_toe", "Tic Tac Toe", "Marks the best next move when it is your turn.");
+
 	private PuzzleSettings() {}
 
 	private static BoolSetting solver(String id, String name, String description) {

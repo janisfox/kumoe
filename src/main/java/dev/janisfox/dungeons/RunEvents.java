@@ -10,6 +10,10 @@ import java.util.regex.Pattern;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.entity.MobDetector;
 import dev.janisfox.entity.SkyBlockMob;
+import com.google.gson.JsonObject;
+
+import dev.janisfox.profile.ProfileApi;
+import dev.janisfox.profile.Levels;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
@@ -32,8 +36,8 @@ final class RunEvents {
 	private static final Pattern DEATH = Pattern.compile("^\\s*☠ (\\w{3,16}|You) .*became a ghost\\.?\\s*$");
 	// Chat: "Name activated a terminal! (3/7)", "Name completed a device! (1/1)", "Name activated a lever! (2/2)"
 	private static final Pattern PROGRESS = Pattern.compile("^(\\w{3,16}) (?:activated|completed) a (terminal|device|lever)! \\((\\d+)/(\\d+)\\)$");
-	// Chat: "[BOSS] The Watcher: Oh.. hello?" (blood door opened; verify wording)
-	private static final Pattern BLOOD_OPENED = Pattern.compile("^\\[BOSS\\] The Watcher: (?:Oh\\.\\. hello|Let's see how you can handle this).*$");
+	// Chat: "[BOSS] The Watcher: Oh.. hello?" (blood door opened; the Watcher greets differently per floor, verify wording)
+	private static final Pattern BLOOD_OPENED = Pattern.compile("^\\[BOSS\\] The Watcher: (?:Congratulations, you made it through the Entrance\\.|Ah, you've finally arrived\\.|Ah, we meet again.*|So you made it this far.*|You've managed to scratch and claw your way here, eh\\?|I'm starting to get tired of seeing you around here.*|Oh\\.\\. hello\\?|Things feel a little more roomy now, eh\\?)$");
 	// Chat: "[BOSS] The Watcher: You have proven yourself. You may pass." (blood cleared)
 	private static final Pattern BLOOD_DONE = Pattern.compile("^\\[BOSS\\] The Watcher: You have proven yourself.*$");
 	// Chat: "[BOSS] Maxor: WELL! WELL! WELL!" (first line of the floor boss)
@@ -106,6 +110,7 @@ final class RunEvents {
 		ChatHooks.onChat(PF_JOIN, m -> {
 			if (DungeonSettings.PARTY_JOIN.isEnabled()) {
 				Notify.chat(m.group(1) + " joined as " + m.group(2) + " " + m.group(3));
+				if (DungeonSettings.PARTY_JOIN_API.get()) lookupJoiner(m.group(1));
 			}
 		});
 		MobDetector.onMobDespawn(RunEvents::mobGone);
@@ -137,6 +142,26 @@ final class RunEvents {
 			.title("Splits").refreshTicks(10).at(0.80f, 0.75f).minWidth(90)
 			.showWhen(() -> DungeonSettings.SPLITS.isEnabled() && DungeonState.inRun())
 			.register();
+	}
+
+	/** Cata level and secrets of a joining player from the Hypixel API (needs the API key of the Profile settings; silent without). */
+	private static void lookupJoiner(String name) {
+		ProfileApi.load(name).thenAccept(result -> {
+			ProfileApi.Entry entry = null;
+			for (ProfileApi.Entry e : result.profiles()) {
+				if (entry == null || e.selected()) entry = e;
+			}
+			if (entry == null) return;
+			JsonObject dungeons = entry.member().has("dungeons") && entry.member().get("dungeons").isJsonObject()
+				? entry.member().getAsJsonObject("dungeons") : new JsonObject();
+			long secrets = dungeons.has("secrets") ? dungeons.get("secrets").getAsLong() : 0;
+			JsonObject types = dungeons.has("dungeon_types") && dungeons.get("dungeon_types").isJsonObject()
+				? dungeons.getAsJsonObject("dungeon_types") : new JsonObject();
+			JsonObject cata = types.has("catacombs") && types.get("catacombs").isJsonObject() ? types.getAsJsonObject("catacombs") : new JsonObject();
+			double xp = cata.has("experience") ? cata.get("experience").getAsDouble() : 0;
+			int level = Levels.compute(xp, Levels.CATACOMBS, 0, 200, Levels.CATA_OVERFLOW).level();
+			Notify.chat(name + ": Catacombs " + level + ", " + String.format("%,d", secrets) + " secrets");
+		}).exceptionally(e -> null);
 	}
 
 	private static String selfName() {

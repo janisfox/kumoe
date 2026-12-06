@@ -28,6 +28,19 @@ public final class RoomData {
 	private static final String ODIN_ROOMS = "src/main/resources/assets/odin/rooms.json";
 	private static final String SECRET_DIR = "src/main/resources/assets/skyblocker/dungeons/catacombs/";
 
+	/**
+	 * Rooms whose name in Odin's list differs from the file name (without {@code .json}) Skyblocker uses; the file
+	 * name is {@code <slug>-<secrets>}. Matched by shape and secret count; rooms without a clear counterpart
+	 * (Criss-Cross, Pirate, Staircase, Three Floors, Vinny 8 Ball, Redstone Crypt) are left out.
+	 */
+	private static final Map<String, String> FILE_ALIASES = Map.ofEntries(
+		Map.entry("Dino Site", "dino-dig-site-4"), Map.entry("Withermancer", "withermancers-4"),
+		Map.entry("Rare Carpets", "carpets-1"), Map.entry("Rare Overgrown", "overgrown-3"),
+		Map.entry("Rare Pillars", "pillars-1"), Map.entry("Silver Sword", "silvers-sword-1"),
+		Map.entry("Small Waterfall", "waterfall-2"), Map.entry("Rail Track", "mini-rail-track-3"),
+		Map.entry("Lava Pit", "lava-pool-3"), Map.entry("Supertall", "super-tall-6"),
+		Map.entry("Mines", "mithril-cave-10"), Map.entry("Rails", "rail-track-9"), Map.entry("Pipes", "sewer-7"));
+
 	private static volatile Map<Integer, Info> byCore = Map.of();
 	private static final Map<String, List<Secret>> SECRETS = new HashMap<>();
 	private static final Set<String> REQUESTED = new HashSet<>();
@@ -75,9 +88,13 @@ public final class RoomData {
 				case "L" -> "l-shape";
 				default -> info.shape();
 			};
-			String slug = info.name().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
+			String stem = FILE_ALIASES.get(info.name());
+			if (stem == null) {
+				String slug = info.name().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
+				stem = slug + "-" + info.maxSecrets();
+			}
 			String name = info.name();
-			RemoteData.json(RemoteData.Source.SKYBLOCKER, SECRET_DIR + dir + "/" + slug + "-" + info.maxSecrets() + ".json",
+			RemoteData.json(RemoteData.Source.SKYBLOCKER, SECRET_DIR + dir + "/" + stem + ".json",
 				json -> loadSecrets(name, json));
 		}
 		List<Secret> l = SECRETS.get(info.name());

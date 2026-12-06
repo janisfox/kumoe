@@ -24,6 +24,7 @@ public final class DungeonsModule implements Module {
 		Highlights.init();
 		SpiritLeap.init();
 		ItemMarks.init();
+		BossHelpers.init();
 		dev.janisfox.dungeons.map.DungeonMap.init();
 		dev.janisfox.dungeons.secrets.Secrets.init();
 		dev.janisfox.dungeons.puzzles.Puzzles.init();

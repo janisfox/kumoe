@@ -12,7 +12,8 @@ import net.minecraft.client.Minecraft;
 /** Runs the solvers of the room the player is in. Higher or Lower (blaze) lives in the dungeon highlights. */
 public final class Puzzles {
 	private static final List<Solver> SOLVERS = List.of(new QuizSolver(), new WeirdosSolver(), new BeamsSolver(),
-		new BoulderSolver(), new IceFillSolver(), new TpMazeSolver());
+		new BoulderSolver(), new IceFillSolver(), new TpMazeSolver(), new WaterBoardSolver(), new IcePathSolver(),
+		new TicTacToeSolver());
 
 	private static RoomInfo.Located active;
 	private static Solver activeSolver;
