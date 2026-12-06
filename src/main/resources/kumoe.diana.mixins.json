@@ -2,7 +2,10 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.diana",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"ParticleMixin",
+		"SoundEngineMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
