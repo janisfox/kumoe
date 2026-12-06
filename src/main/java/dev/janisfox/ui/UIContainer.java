@@ -171,32 +171,53 @@ public abstract class UIContainer<S extends UIContainer<S>> extends UIComponent<
 	}
 
 	@Override
+	public void translate(int dx, int dy) {
+		super.translate(dx, dy);
+		for (UIComponent<?> c : children) c.translate(dx, dy);
+	}
+
+	/** Lays out a child once at its current position and then shifts its subtree to the final position. */
+	private static void place(UIComponent<?> c, int nx, int ny) {
+		int dx = nx - c.x, dy = ny - c.y;
+		if (dx != 0 || dy != 0) c.translate(dx, dy);
+	}
+
+	@Override
 	public void layout() {
-		List<UIComponent<?>> visible = children.stream().filter(UIComponent::isVisible).toList();
+		List<UIComponent<?>> visible = new ArrayList<>(children.size());
+		for (UIComponent<?> c : children) if (c.isVisible()) visible.add(c);
 		int scrollOffset = scrollable ? Math.round(scroll.get()) : 0;
 		int scrollbarSpace = scrollable && maxScroll() > 0 ? SCROLLBAR_WIDTH + 2 : 0;
 
 		switch (layout) {
 			case COLUMN -> {
-				int natural = 0;
-				for (UIComponent<?> c : visible) {
-					prepare(c);
-					natural = Math.max(natural, c.width);
+				// Natural width is only needed to size an auto-width container; otherwise each child is laid out once.
+				boolean measure = autoWidth && !widthAssigned;
+				if (measure) {
+					int natural = 0;
+					for (UIComponent<?> c : visible) {
+						prepare(c);
+						natural = Math.max(natural, c.width);
+					}
+					width = Math.max(minWidth(), natural + padding * 2 + scrollbarSpace);
 				}
-				if (autoWidth && !widthAssigned) width = Math.max(minWidth(), natural + padding * 2 + scrollbarSpace);
 				int inner = width - padding * 2 - scrollbarSpace;
 
 				int cy = innerTop() - scrollOffset;
 				int start = cy;
 				for (UIComponent<?> c : visible) {
-					if (c.isFill()) assignWidth(c, inner);
+					if (c.isFill()) {
+						assignWidth(c, inner);
+						c.layout();
+					} else if (!measure) {
+						c.layout();
+					}
 					int cx = x + padding + switch (align) {
 						case START -> 0;
 						case CENTER -> (inner - c.width) / 2;
 						case END -> inner - c.width;
 					};
-					c.setPosition(cx, cy);
-					c.layout();
+					place(c, cx, cy);
 					cy += c.height + gap;
 				}
 				contentHeight = visible.isEmpty() ? 0 : cy - gap - start;
@@ -204,10 +225,18 @@ public abstract class UIContainer<S extends UIContainer<S>> extends UIComponent<
 			case ROW -> {
 				int fixed = 0, natural = 0, fills = 0, tallest = 0;
 				for (UIComponent<?> c : visible) {
-					prepare(c);
-					natural += c.width;
-					if (c.isFill()) fills++;
-					else fixed += c.width;
+					if (c.isFill()) {
+						fills++;
+						if (c instanceof UIContainer<?> box) box.widthAssigned = false;
+						if (autoWidth && !widthAssigned) {
+							c.layout();
+							natural += c.width;
+						}
+					} else {
+						c.layout();
+						natural += c.width;
+						fixed += c.width;
+					}
 				}
 				int gaps = Math.max(0, visible.size() - 1) * gap;
 				if (autoWidth && !widthAssigned) width = Math.max(minWidth(), natural + gaps + padding * 2);
@@ -231,8 +260,7 @@ public abstract class UIContainer<S extends UIContainer<S>> extends UIComponent<
 						case CENTER -> (innerH - c.height) / 2;
 						case END -> innerH - c.height;
 					};
-					c.setPosition(cx, cy);
-					c.layout();
+					place(c, cx, cy);
 					cx += c.width + gap;
 				}
 			}
@@ -273,7 +301,15 @@ public abstract class UIContainer<S extends UIContainer<S>> extends UIComponent<
 		int cmy = mouseInside ? mouseY : Integer.MIN_VALUE / 2;
 
 		if (clip) g.enableScissor(x, y + headerHeight(), x + width, y + height);
-		for (UIComponent<?> c : children) c.render(g, cmx, cmy, delta);
+		int top = y + headerHeight(), bottom = y + height;
+		for (UIComponent<?> c : children) {
+			// Cull rows outside the clip rectangle: nothing of them would be visible.
+			if (clip && (c.y + c.height < top || c.y > bottom)) {
+				c.hovered = false;
+				continue;
+			}
+			c.render(g, cmx, cmy, delta);
+		}
 		if (clip) g.disableScissor();
 
 		if (scrollable && maxScroll() > 0) drawScrollbar(g, mouseX, mouseY);

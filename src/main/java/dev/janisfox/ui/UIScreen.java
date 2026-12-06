@@ -62,8 +62,10 @@ public abstract class UIScreen extends Screen {
 		if (root == null) return;
 		root.layout();
 		if (centerRoot()) {
-			root.setPosition((width - root.getWidth()) / 2, (height - root.getHeight()) / 2);
-			root.layout();
+			int nx = (width - root.getWidth()) / 2, ny = (height - root.getHeight()) / 2;
+			if (nx != root.getX() || ny != root.getY()) {
+				root.translate(nx - root.getX(), ny - root.getY());
+			}
 		}
 	}
 

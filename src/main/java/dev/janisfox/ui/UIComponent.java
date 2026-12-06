@@ -117,6 +117,12 @@ public abstract class UIComponent<S extends UIComponent<S>> {
 		this.y = y;
 	}
 
+	/** Moves this component (and, for containers, its whole subtree) without re-running layout. */
+	public void translate(int dx, int dy) {
+		x += dx;
+		y += dy;
+	}
+
 	public boolean contains(double mx, double my) {
 		return mx >= x && my >= y && mx < x + width && my < y + height;
 	}
