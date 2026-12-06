@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.events",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": ["ParticleMixin"],
 	"injectors": {
 		"defaultRequire": 1
 	},
