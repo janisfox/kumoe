@@ -33,7 +33,11 @@ public class ProfileScreen extends UIScreen {
 		OVERVIEW("Overview", Items.PLAYER_HEAD), INVENTORY("Inventory", Items.CHEST), ARMOR("Armor", Items.DIAMOND_CHESTPLATE),
 		WARDROBE("Wardrobe", Items.LEATHER_CHESTPLATE), ENDER("Ender Chest", Items.ENDER_CHEST),
 		ACCESSORIES("Accessories", Items.NETHER_STAR), BACKPACKS("Backpacks", Items.BUNDLE), PETS("Pets", Items.BONE),
-		NETWORTH("Networth", Items.GOLD_INGOT);
+		NETWORTH("Networth", Items.GOLD_INGOT),
+		COLLECTIONS("Collections", Items.WRITABLE_BOOK), MINING("Mining", Items.DIAMOND_PICKAXE),
+		BESTIARY("Bestiary", Items.ROTTEN_FLESH), DUNGEONS("Dungeons", Items.WITHER_SKELETON_SKULL),
+		KUUDRA("Kuudra", Items.MAGMA_CREAM), RIFT("Rift", Items.ENDER_EYE), GARDEN("Garden", Items.WHEAT),
+		MUSEUM("Museum", Items.ITEM_FRAME);
 
 		final String label;
 		final net.minecraft.world.item.Item icon;
@@ -53,6 +57,10 @@ public class ProfileScreen extends UIScreen {
 	private boolean computing;
 	private Tab tab = Tab.OVERVIEW;
 	private int serial;
+	/** Lazily fetched pages (garden, museum) of the selected profile: tab name to groups, or an error message. */
+	private final java.util.Map<Tab, List<ProfilePages.Group>> remote = new java.util.EnumMap<>(Tab.class);
+	private final java.util.Map<Tab, String> remoteError = new java.util.EnumMap<>(Tab.class);
+	private final java.util.Set<Tab> remoteLoading = java.util.EnumSet.noneOf(Tab.class);
 
 	public ProfileScreen(String player) {
 		super(Component.literal("Profile"), null);
@@ -84,6 +92,9 @@ public class ProfileScreen extends UIScreen {
 
 	private void select(int index) {
 		profileIndex = index;
+		remote.clear();
+		remoteError.clear();
+		remoteLoading.clear();
 		view = null;
 		computing = true;
 		int mine = ++serial;
@@ -190,6 +201,7 @@ public class ProfileScreen extends UIScreen {
 			}
 			case ACCESSORIES -> {
 				if (noInv(body, v)) return;
+				groups(body, v.pages.getOrDefault("power", List.of()));
 				grid(body, v.items.getOrDefault("Accessories", List.of()), 9);
 			}
 			case BACKPACKS -> {
@@ -200,9 +212,66 @@ public class ProfileScreen extends UIScreen {
 					grid(body, list, 9);
 				});
 			}
+			case COLLECTIONS -> page(body, v, "collections", "No collection data (the Collections API may be off).");
+			case MINING -> page(body, v, "mining", "No mining data.");
+			case BESTIARY -> page(body, v, "bestiary", "No bestiary data.");
+			case DUNGEONS -> page(body, v, "dungeons", "No dungeon runs.");
+			case KUUDRA -> page(body, v, "kuudra", "No Kuudra data.");
+			case RIFT -> page(body, v, "rift", "No Rift data.");
+			case GARDEN, MUSEUM -> remotePage(body, v);
 			case PETS -> pets(body, v);
 			case NETWORTH -> networth(body, v);
 		}
+	}
+
+	private void page(Box body, ProfileView v, String key, String empty) {
+		List<ProfilePages.Group> groups = v.pages.getOrDefault(key, List.of());
+		if (groups.isEmpty()) body.add(muted(empty));
+		else groups(body, groups);
+	}
+
+	private static void groups(Box body, List<ProfilePages.Group> groups) {
+		for (ProfilePages.Group g : groups) {
+			body.add(heading(g.title()));
+			for (ProfilePages.Row r : g.rows()) {
+				if (r.fraction() >= 0) {
+					float f = r.fraction();
+					body.add(new ProgressBar(() -> f).text(() -> Component.literal(r.label() + "  " + r.value())).fill());
+				} else {
+					body.add(line(r.label(), r.value()));
+				}
+			}
+		}
+	}
+
+	/** Garden and museum come from their own endpoints, fetched when the tab is first opened. */
+	private void remotePage(Box body, ProfileView v) {
+		Tab t = tab;
+		if (remote.containsKey(t)) {
+			if (remote.get(t).isEmpty()) body.add(muted("Nothing to show (this player may have the API for it disabled)."));
+			else groups(body, remote.get(t));
+			return;
+		}
+		if (remoteError.containsKey(t)) {
+			body.add(new Label(remoteError.get(t)).color(() -> Theme.current.danger()).wrap(280).fill());
+			return;
+		}
+		body.add(muted("Loading..."));
+		if (!remoteLoading.add(t) || result == null) return;
+		int mine = serial;
+		String undashed = result.uuid().toString().replace("-", "");
+		String path = (t == Tab.GARDEN ? "skyblock/garden?profile=" : "skyblock/museum?profile=") + v.profileId;
+		ProfileApi.fetch(path).whenCompleteAsync((root, e) -> {
+			if (mine != serial) return;
+			if (e != null) {
+				Throwable c = e instanceof CompletionException && e.getCause() != null ? e.getCause() : e;
+				remoteError.put(t, c instanceof ProfileApi.ProfileException ? c.getMessage() : "Could not load this page.");
+			} else {
+				remote.put(t, t == Tab.GARDEN ? ProfilePages.garden(root) : ProfilePages.museum(root, undashed));
+			}
+			remoteLoading.remove(t);
+			refresh();
+		}, Http.CLIENT_THREAD);
 	}
 
 	private boolean noInv(Box body, ProfileView v) {

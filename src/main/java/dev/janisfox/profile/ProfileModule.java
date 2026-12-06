@@ -4,6 +4,8 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 import java.time.Duration;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -19,6 +21,13 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.module.Module;
 import dev.janisfox.net.Http;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.ui.Theme;
+import dev.janisfox.util.TextUtil;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.commands.SharedSuggestionProvider;
 
 /**
@@ -39,6 +48,13 @@ public final class ProfileModule implements Module {
 		new ActionSetting("profile.key_status", Category.PROFILE, "API key status", "Check",
 			() -> Notify.chat(status())));
 
+	public static final Feature CHAT_CLICK = Features.register(new Feature("profile.chat_click", Category.PROFILE, "Clickable names")
+		.description("Adds a [PV] button after party join and Party Finder join messages that opens that player's profile.")
+		.defaultEnabled(false).parent(VIEWER));
+
+	// Examples: "Party Finder > Notch joined the dungeon group! (Archer Level 50)", "[MVP+] Notch joined the party."
+	private static final Pattern JOIN_LINE = Pattern.compile("^(?:Party Finder > )?(?:\\[[^\\]]+\\] )?(\\w{1,16}) joined (?:the party\\.|the dungeon group!.*)$");
+
 	private static String status() {
 		String k = API_KEY.get();
 		return k == null || k.isBlank()
@@ -49,11 +65,31 @@ public final class ProfileModule implements Module {
 	@Override
 	public void init() {
 		Http.limit(ProfileApi.HYPIXEL_HOST, 60, Duration.ofMinutes(1));
+		ClientReceiveMessageEvents.MODIFY_GAME.register((message, overlay) -> overlay ? message : addButton(message));
 		KumoeCommands.sub(() -> literal("pv")
 			.executes(ctx -> open(null))
+			.then(literal("party").executes(ctx -> {
+				if (!VIEWER.isEnabled()) {
+					Notify.chat("§cThe profile viewer is disabled in settings.");
+					return 0;
+				}
+				KumoeClient.openScreen(new PartyScreen());
+				return Command.SINGLE_SUCCESS;
+			}))
 			.then(argument("player", StringArgumentType.word())
 				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), b))
 				.executes(ctx -> open(StringArgumentType.getString(ctx, "player")))));
+	}
+
+	/** Appends a clickable [PV] to join lines. The click runs the local {@code /kumoe pv} command, nothing is sent to the server. */
+	private static Component addButton(Component message) {
+		if (!CHAT_CLICK.isEnabled() || !VIEWER.isEnabled()) return message;
+		Matcher m = JOIN_LINE.matcher(TextUtil.strip(message.getString()));
+		if (!m.matches()) return message;
+		Style style = Style.EMPTY.withColor(Theme.current.accent())
+			.withClickEvent(new ClickEvent.RunCommand("kumoe pv " + m.group(1)))
+			.withHoverEvent(new HoverEvent.ShowText(Component.literal("Open " + m.group(1) + "'s profile")));
+		return Component.empty().append(message).append(Component.literal(" [PV]").withStyle(style));
 	}
 
 	private static int open(String player) {

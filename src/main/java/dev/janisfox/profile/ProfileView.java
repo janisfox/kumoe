@@ -53,6 +53,9 @@ public final class ProfileView {
 	public final List<Section> networthSections = new ArrayList<>();
 	public final List<Top> topItems = new ArrayList<>();
 	public double networth;
+	/** Page name (see {@link ProfileScreen}) to its groups: collections, mining, bestiary, dungeons, kuudra, rift, power. */
+	public final Map<String, List<ProfilePages.Group>> pages = new LinkedHashMap<>();
+	public final String profileId;
 
 	private static final String[] SKILL_NAMES = {"farming", "mining", "combat", "foraging", "fishing", "enchanting",
 		"alchemy", "taming", "carpentry", "runecrafting", "social"};
@@ -63,7 +66,15 @@ public final class ProfileView {
 
 	public ProfileView(ProfileApi.Entry entry) {
 		this.profileName = entry.name();
+		this.profileId = entry.id();
 		JsonObject m = entry.member();
+		pages.put("collections", ProfilePages.collections(m));
+		pages.put("mining", ProfilePages.mining(m));
+		pages.put("bestiary", ProfilePages.bestiary(m));
+		pages.put("dungeons", ProfilePages.dungeons(m));
+		pages.put("kuudra", ProfilePages.kuudra(m));
+		pages.put("rift", ProfilePages.rift(m));
+		pages.put("power", ProfilePages.magicalPower(m));
 
 		// ---- skills (average counts the nine non-cosmetic skills, fractional levels)
 		JsonObject exp = obj(obj(m, "player_data"), "experience");

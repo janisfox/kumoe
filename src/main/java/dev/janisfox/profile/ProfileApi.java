@@ -115,6 +115,51 @@ public final class ProfileApi {
 			});
 	}
 
+	private static final Map<String, Cached> EXTRA = new ConcurrentHashMap<>();
+
+	/**
+	 * Authenticated GET of another Hypixel endpoint (e.g. {@code skyblock/garden?profile=<id>}), cached for five
+	 * minutes. Completes with the root object or fails with a {@link ProfileException}.
+	 */
+	public static CompletableFuture<JsonObject> fetch(String path) {
+		String key = ProfileModule.API_KEY.get();
+		if (key == null || key.isBlank()) return CompletableFuture.failedFuture(new ProfileException("No Hypixel API key set."));
+		Cached cached = EXTRA.get(path);
+		if (cached != null && System.currentTimeMillis() - cached.time < 300_000) {
+			return CompletableFuture.completedFuture(JsonParser.parseString(cached.body).getAsJsonObject());
+		}
+		HttpRequest request = HttpRequest.newBuilder(URI.create("https://" + HYPIXEL_HOST + "/v2/" + path))
+			.timeout(Duration.ofSeconds(20))
+			.header("API-Key", key)
+			.header("Accept", "application/json")
+			.header("User-Agent", "Kumoe")
+			.GET().build();
+		long wait = LIMITER.reserve();
+		return CompletableFuture.supplyAsync(() -> null, CompletableFuture.delayedExecutor(wait, TimeUnit.MILLISECONDS))
+			.thenCompose(x -> CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString()))
+			.handle((resp, e) -> {
+				if (e != null) throw new ProfileException("Could not reach the Hypixel API.");
+				int status = resp.statusCode();
+				if (status == 429) {
+					long retry = resp.headers().firstValueAsLong("Retry-After").orElse(60);
+					LIMITER.blockUntil(System.currentTimeMillis() + retry * 1000);
+					throw new ProfileException("Hypixel API rate limit reached. Try again in " + retry + "s.");
+				}
+				if (status == 403) throw new ProfileException("Hypixel rejected your API key.");
+				if (status < 200 || status >= 300) throw new ProfileException("Hypixel API error (HTTP " + status + ").");
+				try {
+					JsonObject root = JsonParser.parseString(resp.body()).getAsJsonObject();
+					if (root.has("success") && !root.get("success").getAsBoolean()) {
+						throw new ProfileException("Hypixel API: " + str(root, "cause"));
+					}
+					EXTRA.put(path, new Cached(System.currentTimeMillis(), resp.body()));
+					return root;
+				} catch (IllegalStateException | com.google.gson.JsonParseException ex) {
+					throw new ProfileException("Unexpected answer from the Hypixel API.");
+				}
+			});
+	}
+
 	private static List<Entry> parse(String body, String undashed) {
 		JsonObject root;
 		try {
