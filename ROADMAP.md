@@ -16,7 +16,7 @@ Shared plumbing that most features below depend on.
 - [x] Per-feature toggles in the settings screen, grouped by category
 - [x] Settings search bar
 - [x] Repo data: download and refresh the NEU item repo (items, recipes, NPC shops, mob drops, constants) once, shared by every feature that needs item names, recipes or locations
-- [ ] Profile state: current profile name, profile type (ironman / stranded / bingo), co-op members, purse, bits, motes, per-profile data folders (co-op members missing: needs API source)
+- [x] Profile state: current profile name, profile type (ironman / stranded / bingo), co-op members, purse, bits, motes, per-profile data folders
 - [x] Storage cache: remember backpacks, ender chest, sacks, wardrobe, accessory bag, pets, vault and museum when their menus are opened (per profile, persisted)
 - [x] Generic profit tracker: item/coin gains → price, session and total, per hour, AFK pause, hide/sort lines, reset; HUD + shared look (used by slayer, fishing, Diana, mining, foraging, ...)
 - [x] SkyBlock mob detection: match nametag armor stands to their entity, read mob name, level, HP, starred/corrupted, owner
@@ -37,7 +37,7 @@ Shared plumbing that most features below depend on.
 - [x] Purse & bank tracker HUD widget (coins gained per hour)
 - [x] Item value screen: keybind on a hovered item opens a full breakdown by source (stars, enchants, gems, recomb, upgrades)
 - [ ] More value sources: gemstones and unlocked slots, Art of War / Art of Peace, Jalapeño, Wood Singularity, Polarvoid, drill parts, rod parts, pet items, dyes, skins, Midas bid (gemstone slot unlock costs missing)
-- [ ] Price basis setting: lowest BIN, 3-day / 7-day average, or median (median missing)
+- [x] Price basis setting: lowest BIN, 3-day / 7-day average, or median
 - [x] Ironman / stranded mode: NPC prices only
 - [x] Sack value: price per item in sack menus, total value, hide worthless items
 - [x] Average BIN and sales volume line in tooltips
@@ -52,7 +52,7 @@ Shared plumbing that most features below depend on.
 - [x] Pet display (current pet, level, XP progress)
 - [x] Day/time on SkyBlock calendar, upcoming events (Dark Auction, Jerry's Workshop, mayor elections)
 - [x] Status bars: health, mana, overflow mana, defense, speed, SkyBlock XP as themed bars replacing the action bar text
-- [ ] Movable vanilla HUD parts: action bar, hotbar, XP bar, held item name (XP bar missing)
+- [x] Movable vanilla HUD parts: action bar, hotbar, XP bar, held item name
 - [x] Mayor & minister overlay with active perks
 - [x] Quiver display (arrow type + count) and low arrows warning
 - [x] Item pickup log (items added to / removed from inventory and sacks)
@@ -81,26 +81,26 @@ Shared plumbing that most features below depend on.
 - [x] Rarity backgrounds behind items in inventories and hotbar
 - [x] Storage overlay: all backpacks and ender chest pages in one scrollable screen, with search
 - [x] Storage preview: backpack / ender chest contents in the tooltip from the storage cache
-- [ ] Global item search: find an item across storage, sacks, wardrobe, accessory bag, forge, vault, museum, island chests (forge and island chests missing)
+- [x] Global item search: find an item across storage, sacks, wardrobe, accessory bag, forge, vault, museum, island chests
 - [x] Inventory buttons: customizable buttons around the inventory that run a command (editor screen)
 - [x] Command / warp keybinds: one key press runs one command
 - [ ] Wardrobe, pet and loadout keybinds (number keys pick the slot in the open menu) (loadout missing)
 - [x] Slot binding: bind a hotbar slot to an inventory slot, shift-click swaps them
-- [ ] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text (only island and held-item contexts)
+- [ ] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text (island, dungeon class and held-item contexts done)
 - [x] Hide non-clickable items in SkyBlock menus (glass panes, locked items)
-- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents (pet XP, skill progress, Midas, compactor missing)
+- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents (Midas bid done; pet XP, skill progress and compactor contents missing)
 - [x] Consumable protection: confirm before using rare consumables (e.g. Kismet, Recombobulator) on the wrong item
 - [x] Middle-click fix for SkyBlock menus, no cursor reset when switching menus
 - [x] Tab completion: `/warp`, `/gfs` sack items, `/viewrecipe`, player names, `/joininstance`
 - [x] `/kumoe calc <expression>` with SkyBlock suffixes (k, m, b, stacks)
 - [x] `/kumoe sendcoords` and a keybind to share your coordinates in chat
 - [x] Open last storage page command / keybind
-- [ ] Anvil combine helper and reforge helper (highlight the reforge you want) (reforge helper done; anvil missing)
+- [x] Anvil combine helper and reforge helper (highlight the reforge you want)
 - [ ] Shift-click NPC sell and equipment helpers (not started)
 
 ## Chat
 - [x] Chat rules: user rules (regex → hide, replace, sound, title, toast), limited to islands, with an editor screen
-- [ ] Player chat formatting: profile type icons (ironman / stranded / bingo), consistent colors, shorter rank tags, level colors (consistent colors only via level colors)
+- [ ] Player chat formatting: profile type icons (ironman / stranded / bingo), consistent colors, shorter rank tags, level colors (icons and short ranks done in PlayerFormat; colors only via level colors)
 - [x] Rare drop messages with price, compact sack change messages with value
 - [x] Chat peek key (show chat while it's closed) and longer chat history
 - [x] Chat translation (opt-in, sends message text to a translation API, off by default)
@@ -139,19 +139,19 @@ Shared plumbing that most features below depend on.
 - [x] Score calculator HUD
 - [x] Secret counter / room tracker
 - [x] Dungeon chest profit (cost of opening vs. value of contents)
-- [ ] Terminal / device solvers for floor 7 (opt-in, check Hypixel rules first) (terminal highlights done, default off; Simon Says done; "Click the button on time!" done; arrows and lights missing)
+- [ ] Terminal / device solvers for floor 7 (opt-in, check Hypixel rules first) (terminal highlights, Simon Says and timing done, default off; arrows and lights need data that only exists in other mods' code)
 - [x] Dungeon map: rooms, doors, checkmarks, player heads, room names, secrets per room, mimic and score info
-- [ ] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe (all but Ice Path, Water Board and Tic Tac Toe; data downloaded from Odin at runtime)
+- [x] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe (all done; downloaded from Odin at runtime)
 - [x] Secret waypoints per room (room detection + room data), secret routes with a recorder
 - [x] Spirit leap overlay: bigger leap menu with class, name and status
 - [x] Score alerts (270 / 300), crypt reminder, mimic / prince killed message, death counter
 - [x] Teammate features: low health alert, class color outlines, leap announce, missing teammate warning
-- [ ] Wither / blood door and key highlight, blood camp timers, starred mob and Fel highlight (blood camp timer partial)
-- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers (not started: no reliable data)
+- [x] Wither / blood door and key highlight, blood camp timers, starred mob and Fel highlight
+- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers (Livid, Spirit Bear, Terracotta and Watcher done; M7 dragons, Goldor and Sadan/Necron timers missing)
 - [x] Terminal times, terminal status HUD and terminal tracker per player
 - [x] Croesus helper: opened chests, best chest per run, Kismet hint; splits / run timer
 - [x] Sellable item and salvage highlighter after runs
-- [ ] Party join info: cata level and secrets of players joining your party (chat line) (class and class level only; cata level and secrets need an API)
+- [x] Party join info: cata level and secrets of players joining your party (chat line)
 
 ## Kuudra & Crimson Isle
 - [x] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning
@@ -166,17 +166,17 @@ Shared plumbing that most features below depend on.
 - [x] Forge timers
 - [x] Crystal Hollows waypoints (manual + shared via chat coords)
 - [x] HOTM tree helper: level as stack size, total progress, next level cost, powder needed to max, powder reminders
-- [ ] Commission highlights: commission mobs and blocks, completed commissions in the menu (mobs only, not blocks)
+- [x] Commission highlights: commission mobs and blocks, completed commissions in the menu
 - [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...) (active events in your lobby only)
-- [ ] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count (no pity counter or corpse loot)
-- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit (skipped: needs fossil shape data)
+- [x] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count
+- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit (skipped: fossil shapes only exist inside other mods' code)
 - [x] Metal detector solver (Mines of Divan) and wishing compass solver
-- [ ] Fetchur and Puzzler solvers (skipped: needs answer data)
-- [ ] Crystal Hollows: chest highlight, nucleus run tracker and profit, area labels, walls (no nucleus profit or walls)
+- [ ] Fetchur and Puzzler solvers (skipped: answers only exist inside other mods' code)
+- [x] Crystal Hollows: chest highlight, nucleus run tracker and profit, area labels, walls
 - [x] Gemstone / mining profit per hour, powder chest timer and highlight
 - [x] Cold overlay and warnings (Glacite Tunnels)
 - [x] Scatha: worm spawn cooldown, pet drop title
-- [ ] Golden goblin and precision mining highlights, block strength guide (block strength guide missing)
+- [ ] Golden goblin and precision mining highlights, block strength guide (block strength data is in the SkyHanni repo, not downloaded yet)
 
 ## Farming
 - [x] Garden visitor helper: show required items and their cost
@@ -191,14 +191,14 @@ Shared plumbing that most features below depend on.
 - [x] Optimal speed and yaw/pitch display per crop, lower mouse sensitivity keybind, lane switch notify
 - [ ] Plot borders, Greenhouse and mutation helpers (greenhouse/mutation only mirrors tab lines)
 - [x] Anita medal profit, SkyMart copper prices
-- [ ] Elite farming weight and leaderboards (elitebot.dev) (own rank only, no leaderboard list)
+- [ ] Elite farming weight and leaderboards (elitebot.dev) (own rank only; default off: the new eliteskyblock.com API terms need permission for public use)
 
 ## Slayer & Combat
 - [x] Slayer quest progress HUD + boss spawn alert
 - [x] Slayer profit tracker (drops, cost per boss)
 - [x] Mob highlighting (starred mobs, minibosses)
 - [x] Damage splash compacting
-- [ ] Boss health display: HP, phase and timer of slayer bosses, dungeon bosses and world bosses (no dungeon boss phase/timer)
+- [x] Boss health display: HP, phase and timer of slayer bosses, dungeon bosses and world bosses
 - [x] RNG meter display, boss spawn soon alert, kill time message, remaining kills to spawn
 - [x] Line to your own boss, highlight own boss, hide other players' bosses and irrelevant mobs
 - [x] Voidgloom: beacon / Nukekubi / glyph alerts, hits phase
@@ -224,9 +224,9 @@ Shared plumbing that most features below depend on.
 - [x] Hide other players' bobbers, lava → water replacement (Crimson Isle, visual only)
 
 ## Foraging & Hunting
-- [ ] Tree progress display and foraging profit tracker (XP progress only, no per-tree growth)
+- [ ] Tree progress display and foraging profit tracker (nearest tree growth % done; foraging profit tracker missing)
 - [x] HOTF tree helper: level as stack size, costs, whispers per hour, reminders
-- [ ] Galatea: mute phantoms, Moonglade beacon color, shulker recolor, Starlyn sisters profit (Moonglade beacon color and Starlyn profit missing)
+- [ ] Galatea: mute phantoms, Moonglade beacon color, shulker recolor, Starlyn sisters profit (Starlyn shop values done; Moonglade beacon color missing)
 - [x] Hunting: shard tracker, lasso display, attribute shard overlay and levels, hunting box value
 - [x] Hunting mob highlighters (Hideonleaf, Invisibug, Birries, ...), Safari shard checklist
 
@@ -252,17 +252,17 @@ Shared plumbing that most features below depend on.
 - [x] Chocolate Factory: best upgrade per chocolate, time tower and rabbit barn helpers, stray rabbit highlight, upgrade reminders
 - [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints (present waypoints missing)
 - [ ] Spooky Festival: chest alert, candy tracker; Carnival helpers (fruit digging solver, zombie shootout, goals) (chest alert, candy and Carnival goals done; fruit digging and zombie shootout solvers missing)
-- [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers (Dark Auction countdown only; item display, Stonks timer and Year 400 missing)
+- [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers (Dark Auction countdown, Stonks timer and Year 400 countdown done; DA item display missing)
 - [ ] New Year and Century cake trackers (missing years, cheapest missing) (missing years done; cheapest missing needs per-year prices)
 - [ ] City project and fame reminders, Bingo card display and next step helper (city project reminder and Bingo done; fame reminders missing)
 
 ## Minions, pets & misc islands
 - [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (last collected time done; upgrade cost, XP and Inferno profit need data)
-- [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit (solvers done; dry streak and profit missing)
+- [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit (solvers and dry streak done; profit missing)
 - [x] Harp helper (highlight next note)
-- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (XP tooltip, current pet highlight and autopet done; candy and George prices missing)
+- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (XP tooltip, candy, current pet and autopet done; George prices missing)
 - [x] Fairy souls tracker with waypoints (repo data)
-- [ ] Trevor the Trapper: mob tracker and direction (tracker HUD done; mob glow and direction missing)
+- [x] Trevor the Trapper: mob tracker and direction
 
 ## Waypoints
 - [x] Generic waypoint system (render beacon/box + label + distance)
@@ -277,7 +277,7 @@ Shared plumbing that most features below depend on.
 ## Profile viewer
 - [x] `/kumoe pv <player>`: skills, slayers, cata, networth using the Hypixel API
 - [x] Inventory/armor/pet preview using the existing `ItemSlot` widget
-- [ ] More pages: collections, HOTM / HOTF, bestiary, dungeons details (floors, PBs, class levels), Kuudra, Rift, garden, museum (all but HOTF and Garden level done)
+- [ ] More pages: collections, HOTM / HOTF, bestiary, dungeons details (floors, PBs, class levels), Kuudra, Rift, garden, museum (all done; HOTF shows whispers only, no level)
 - [x] Storage pages: backpacks, ender chest, wardrobe, accessory bag and magical power
 - [ ] Profile switcher, player model render, `/kumoe pv party` (switcher and pv party done; player model render missing)
 - [x] Click a name in chat or party finder to open their profile
