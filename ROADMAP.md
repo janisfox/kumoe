@@ -140,9 +140,9 @@ Shared plumbing that most features below depend on.
 - [x] Secret counter / room tracker
 - [x] Dungeon chest profit (cost of opening vs. value of contents)
 - [ ] Terminal / device solvers for floor 7 (opt-in, check Hypixel rules first) (terminal highlights done, default off; Simon Says done; "Click the button on time!" done; arrows and lights missing)
-- [ ] Dungeon map: rooms, doors, checkmarks, player heads, room names, secrets per room, mimic and score info (secrets per room are player-recorded; no shipped room data)
-- [ ] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe (only Higher or Lower; others need answer/room data)
-- [ ] Secret waypoints per room (room detection + room data), secret routes with a recorder (room detection done; secrets recorded by the player, no shipped data)
+- [x] Dungeon map: rooms, doors, checkmarks, player heads, room names, secrets per room, mimic and score info
+- [ ] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe (all but Ice Path, Water Board and Tic Tac Toe; data downloaded from Odin at runtime)
+- [x] Secret waypoints per room (room detection + room data), secret routes with a recorder
 - [x] Spirit leap overlay: bigger leap menu with class, name and status
 - [x] Score alerts (270 / 300), crypt reminder, mimic / prince killed message, death counter
 - [x] Teammate features: low health alert, class color outlines, leap announce, missing teammate warning
@@ -154,7 +154,7 @@ Shared plumbing that most features below depend on.
 - [ ] Party join info: cata level and secrets of players joining your party (chat line) (class and class level only; cata level and secrets need an API)
 
 ## Kuudra & Crimson Isle
-- [ ] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning (pearl waypoints need data)
+- [x] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning
 - [x] Kuudra chest profit and run tracker (profit per run, per hour, key cost)
 - [x] Crimson Isle reputation helper: daily quests with location, progress and items needed
 - [x] Miniboss respawn timers, Ashfang helpers, Vanquisher alert and share
