@@ -35,13 +35,13 @@ Shared plumbing that most features below depend on.
 - [x] Item value estimate: base price + enchants + reforge + recomb + stars, shown in tooltip
 - [x] Inventory / chest total value overlay
 - [x] Purse & bank tracker HUD widget (coins gained per hour)
-- [ ] Item value screen: keybind on a hovered item opens a full breakdown by source (stars, enchants, gems, recomb, upgrades)
-- [ ] More value sources: gemstones and unlocked slots, Art of War / Art of Peace, Jalapeño, Wood Singularity, Polarvoid, drill parts, rod parts, pet items, dyes, skins, Midas bid
-- [ ] Price basis setting: lowest BIN, 3-day / 7-day average, or median
-- [ ] Ironman / stranded mode: NPC prices only
-- [ ] Sack value: price per item in sack menus, total value, hide worthless items
-- [ ] Average BIN and sales volume line in tooltips
-- [ ] Networth HUD for your own profile (inventory + storage cache + purse + bank)
+- [x] Item value screen: keybind on a hovered item opens a full breakdown by source (stars, enchants, gems, recomb, upgrades)
+- [ ] More value sources: gemstones and unlocked slots, Art of War / Art of Peace, Jalapeño, Wood Singularity, Polarvoid, drill parts, rod parts, pet items, dyes, skins, Midas bid (gemstone slot unlock costs missing)
+- [ ] Price basis setting: lowest BIN, 3-day / 7-day average, or median (median missing)
+- [x] Ironman / stranded mode: NPC prices only
+- [x] Sack value: price per item in sack menus, total value, hide worthless items
+- [x] Average BIN and sales volume line in tooltips
+- [x] Networth HUD for your own profile (inventory + storage cache + purse + bank)
 
 ## HUD widgets
 - [x] Coordinates + current area
@@ -51,23 +51,23 @@ Shared plumbing that most features below depend on.
 - [x] Active potion effects / God Potion & Booster Cookie timers
 - [x] Pet display (current pet, level, XP progress)
 - [x] Day/time on SkyBlock calendar, upcoming events (Dark Auction, Jerry's Workshop, mayor elections)
-- [ ] Status bars: health, mana, overflow mana, defense, speed, SkyBlock XP as themed bars replacing the action bar text
-- [ ] Movable vanilla HUD parts: action bar, hotbar, XP bar, held item name
-- [ ] Mayor & minister overlay with active perks
-- [ ] Quiver display (arrow type + count) and low arrows warning
-- [ ] Item pickup log (items added to / removed from inventory and sacks)
-- [ ] Magical power, soulflow and bits display
-- [ ] Movement speed display
-- [ ] Legion / Bobbin' Time player counter
-- [ ] Custom text HUD (user text with placeholders like `{purse}`, `{area}`)
-- [ ] Custom to-do list widget (daily tasks, reset times)
+- [x] Status bars: health, mana, overflow mana, defense, speed, SkyBlock XP as themed bars replacing the action bar text
+- [ ] Movable vanilla HUD parts: action bar, hotbar, XP bar, held item name (XP bar missing)
+- [x] Mayor & minister overlay with active perks
+- [x] Quiver display (arrow type + count) and low arrows warning
+- [x] Item pickup log (items added to / removed from inventory and sacks)
+- [x] Magical power, soulflow and bits display
+- [x] Movement speed display
+- [x] Legion / Bobbin' Time player counter
+- [x] Custom text HUD (user text with placeholders like `{purse}`, `{area}`)
+- [x] Custom to-do list widget (daily tasks, reset times)
 
 ## Scoreboard & tab list
-- [ ] Custom scoreboard: replaces the sidebar with configurable, reorderable lines (purse, bank, bits, gems, motes, mayor & minister, cookie, god potion, pet, powder, cold, heat, slayer, party, events, lobby code, IRL time)
-- [ ] Event lines: dungeons, Kuudra, Dojo, Jacob's contest, Dark Auction, mining events, garden, Rift, winter, Spooky, Carnival, Safari, ... with unknown lines passed through
-- [ ] Hide the scoreboard while chat, F3 or the tab list is open; hover/click actions on lines
-- [ ] Compact tab list: tab widgets as themed cards, hide empty and boring widgets, keep player list optional
-- [ ] Tab widgets as movable HUD elements (any tab widget pinned on screen)
+- [x] Custom scoreboard: replaces the sidebar with configurable, reorderable lines (purse, bank, bits, gems, motes, mayor & minister, cookie, god potion, pet, powder, cold, heat, slayer, party, events, lobby code, IRL time)
+- [x] Event lines: dungeons, Kuudra, Dojo, Jacob's contest, Dark Auction, mining events, garden, Rift, winter, Spooky, Carnival, Safari, ... with unknown lines passed through
+- [ ] Hide the scoreboard while chat, F3 or the tab list is open; hover/click actions on lines (hide done; hover/click actions missing)
+- [x] Compact tab list: tab widgets as themed cards, hide empty and boring widgets, keep player list optional
+- [x] Tab widgets as movable HUD elements (any tab widget pinned on screen)
 
 ## Quality of life
 - [x] Item protection: lock slots / items so they can't be dropped or sold
@@ -77,62 +77,62 @@ Shared plumbing that most features below depend on.
 - [x] Highlight items in chests/AH that match a search
 - [x] Reminder notifications (custom timers, cake, forge completion)
 - [x] Bigger / scrollable tooltips
-- [ ] Slot text: numbers on items (pet level, enchant level, collection/skill level, minion tier, dungeon floor, potion level, crop milestone, bestiary tier)
-- [ ] Rarity backgrounds behind items in inventories and hotbar
-- [ ] Storage overlay: all backpacks and ender chest pages in one scrollable screen, with search
-- [ ] Storage preview: backpack / ender chest contents in the tooltip from the storage cache
-- [ ] Global item search: find an item across storage, sacks, wardrobe, accessory bag, forge, vault, museum, island chests
-- [ ] Inventory buttons: customizable buttons around the inventory that run a command (editor screen)
-- [ ] Command / warp keybinds: one key press runs one command
-- [ ] Wardrobe, pet and loadout keybinds (number keys pick the slot in the open menu)
-- [ ] Slot binding: bind a hotbar slot to an inventory slot, shift-click swaps them
-- [ ] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text
-- [ ] Hide non-clickable items in SkyBlock menus (glass panes, locked items)
-- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents
-- [ ] Consumable protection: confirm before using rare consumables (e.g. Kismet, Recombobulator) on the wrong item
-- [ ] Middle-click fix for SkyBlock menus, no cursor reset when switching menus
-- [ ] Tab completion: `/warp`, `/gfs` sack items, `/viewrecipe`, player names, `/joininstance`
-- [ ] `/kumoe calc <expression>` with SkyBlock suffixes (k, m, b, stacks)
-- [ ] `/kumoe sendcoords` and a keybind to share your coordinates in chat
-- [ ] Open last storage page command / keybind
-- [ ] Anvil combine helper and reforge helper (highlight the reforge you want)
-- [ ] Shift-click NPC sell and equipment helpers
+- [x] Slot text: numbers on items (pet level, enchant level, collection/skill level, minion tier, dungeon floor, potion level, crop milestone, bestiary tier)
+- [x] Rarity backgrounds behind items in inventories and hotbar
+- [x] Storage overlay: all backpacks and ender chest pages in one scrollable screen, with search
+- [x] Storage preview: backpack / ender chest contents in the tooltip from the storage cache
+- [ ] Global item search: find an item across storage, sacks, wardrobe, accessory bag, forge, vault, museum, island chests (forge and island chests missing)
+- [x] Inventory buttons: customizable buttons around the inventory that run a command (editor screen)
+- [x] Command / warp keybinds: one key press runs one command
+- [ ] Wardrobe, pet and loadout keybinds (number keys pick the slot in the open menu) (loadout missing)
+- [x] Slot binding: bind a hotbar slot to an inventory slot, shift-click swaps them
+- [ ] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text (only island and held-item contexts)
+- [x] Hide non-clickable items in SkyBlock menus (glass panes, locked items)
+- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents (pet XP, skill progress, Midas, compactor missing)
+- [x] Consumable protection: confirm before using rare consumables (e.g. Kismet, Recombobulator) on the wrong item
+- [x] Middle-click fix for SkyBlock menus, no cursor reset when switching menus
+- [x] Tab completion: `/warp`, `/gfs` sack items, `/viewrecipe`, player names, `/joininstance`
+- [x] `/kumoe calc <expression>` with SkyBlock suffixes (k, m, b, stacks)
+- [x] `/kumoe sendcoords` and a keybind to share your coordinates in chat
+- [x] Open last storage page command / keybind
+- [ ] Anvil combine helper and reforge helper (highlight the reforge you want) (reforge helper done; anvil missing)
+- [ ] Shift-click NPC sell and equipment helpers (not started)
 
 ## Chat
-- [ ] Chat rules: user rules (regex → hide, replace, sound, title, toast), limited to islands, with an editor screen
-- [ ] Player chat formatting: profile type icons (ironman / stranded / bingo), consistent colors, shorter rank tags, level colors
-- [ ] Rare drop messages with price, compact sack change messages with value
-- [ ] Chat peek key (show chat while it's closed) and longer chat history
-- [ ] Chat translation (opt-in, sends message text to a translation API, off by default)
-- [ ] Mark players (highlight chosen names in chat and in the world)
-- [ ] Party chat commands like `!warp`, `!ptme`, `!allinvite` for party leaders (opt-in, off by default)
-- [ ] Shorten coin numbers in chat (`1,234,567` → `1.23M`)
+- [x] Chat rules: user rules (regex → hide, replace, sound, title, toast), limited to islands, with an editor screen
+- [ ] Player chat formatting: profile type icons (ironman / stranded / bingo), consistent colors, shorter rank tags, level colors (consistent colors only via level colors)
+- [x] Rare drop messages with price, compact sack change messages with value
+- [x] Chat peek key (show chat while it's closed) and longer chat history
+- [x] Chat translation (opt-in, sends message text to a translation API, off by default)
+- [x] Mark players (highlight chosen names in chat and in the world)
+- [x] Party chat commands like `!warp`, `!ptme`, `!allinvite` for party leaders (opt-in, off by default)
+- [x] Shorten coin numbers in chat (`1,234,567` → `1.23M`)
 
 ## Recipes & item list
-- [ ] Item list overlay next to inventories (search all SkyBlock items from the repo, item tooltips with prices)
-- [ ] Recipe screen: crafting, forge, NPC shop, mob drops, essence upgrades, reforges, Kat upgrades, garden mutations
-- [ ] "Uses" view (recipes that need this item), keybinds R / U on hovered items, `/kumoe recipe <item>`
-- [ ] Craft helper: pick an item and amount, HUD lists missing materials (checks inventory and sacks)
-- [ ] Recipe tree: total raw materials and cost for a craft tree
+- [x] Item list overlay next to inventories (search all SkyBlock items from the repo, item tooltips with prices)
+- [ ] Recipe screen: crafting, forge, NPC shop, mob drops, essence upgrades, reforges, Kat upgrades, garden mutations (garden mutations missing: no repo data)
+- [x] "Uses" view (recipes that need this item), keybinds R / U on hovered items, `/kumoe recipe <item>`
+- [x] Craft helper: pick an item and amount, HUD lists missing materials (checks inventory and sacks)
+- [x] Recipe tree: total raw materials and cost for a craft tree
 
 ## Bazaar & Auction House
 - [x] Bazaar order tracker: outbid/filled notifications
 - [x] Flip helper: margin and profit-per-hour for Bazaar items
 - [x] AH: show lowest BIN and estimated value next to listings
 - [x] Price history graphs for an item (`/kumoe price <item>`)
-- [ ] Misclick guard: block buying a BIN far above lowest BIN and listing far below it (thresholds, Shift to confirm)
-- [ ] Auction price card HUD in the BIN view (price, market price, verdict, coin difference)
-- [ ] AH / Bazaar search autocomplete in the sign editor
-- [ ] Bazaar: best sell method (instant vs. offer), daily sell limit tracker, copy cancelled order amount, order tooltips
-- [ ] AH: outbid warning, copy underbid price, open item on a price website
-- [ ] Trade window value: both sides' value and a warning when it's lopsided
-- [ ] NPC shops: max affordable amount, cost per item in shop tooltips
+- [x] Misclick guard: block buying a BIN far above lowest BIN and listing far below it (thresholds, Shift to confirm)
+- [x] Auction price card HUD in the BIN view (price, market price, verdict, coin difference)
+- [x] AH / Bazaar search autocomplete in the sign editor
+- [ ] Bazaar: best sell method (instant vs. offer), daily sell limit tracker, copy cancelled order amount, order tooltips (sell limit is a self-set threshold, not Hypixel's real limit)
+- [x] AH: outbid warning, copy underbid price, open item on a price website
+- [x] Trade window value: both sides' value and a warning when it's lopsided
+- [x] NPC shops: max affordable amount, cost per item in shop tooltips
 
 ## Scam protection
-- [ ] Chat risk check: flag messages that match scam patterns (fake trades, "lend me", fake giveaways, Discord / link bait, urgency) with a warning line
-- [ ] Blacklist / whitelist with commands, a manager screen and a warning when a listed player messages, trades or parties you
-- [ ] Trade warnings: lopsided trade, unknown player, items in the trade that are worth far more than what you get
-- [ ] Review queue: past flagged messages with "safe" / "scam" tags
+- [x] Chat risk check: flag messages that match scam patterns (fake trades, "lend me", fake giveaways, Discord / link bait, urgency) with a warning line
+- [x] Blacklist / whitelist with commands, a manager screen and a warning when a listed player messages, trades or parties you
+- [x] Trade warnings: lopsided trade, unknown player, items in the trade that are worth far more than what you get
+- [x] Review queue: past flagged messages with "safe" / "scam" tags
 
 ## Dungeons
 - [x] Party finder overlay: show cata level, secrets, class levels of applicants
@@ -268,11 +268,11 @@ Shared plumbing that most features below depend on.
 - [x] Generic waypoint system (render beacon/box + label + distance)
 - [x] Import/export waypoints as text
 - [x] Per-island waypoint sets
-- [ ] Ordered waypoint routes: record, follow with "next" line, auto-advance when reached
-- [ ] Import formats from other tools (Skytils, ColeWeight, Soopy) and route sharing as text
-- [ ] Line to waypoint / tracer option, distance cutoff, scale and opacity options
-- [ ] Etherwarp target preview (show where the teleport lands)
-- [ ] Waypoint groups that can be toggled as a whole
+- [x] Ordered waypoint routes: record, follow with "next" line, auto-advance when reached
+- [x] Import formats from other tools (Skytils, ColeWeight, Soopy) and route sharing as text
+- [x] Line to waypoint / tracer option, distance cutoff, scale and opacity options
+- [x] Etherwarp target preview (show where the teleport lands)
+- [x] Waypoint groups that can be toggled as a whole
 
 ## Profile viewer
 - [x] `/kumoe pv <player>`: skills, slayers, cata, networth using the Hypixel API
@@ -289,16 +289,16 @@ Shared plumbing that most features below depend on.
 - [ ] Item customization: client-side name, dye color, glint, armor trim for your own items
 
 ## Polish
-- [ ] Theme presets and accent color picker
-- [ ] Config migration between mod versions
-- [ ] Update checker
+- [x] Theme presets and accent color picker
+- [x] Config migration between mod versions
+- [x] Update checker
 - [ ] Performance pass: avoid per-frame allocations in HUD rendering
-- [ ] Localization: translation keys for core screens + `de_de`
-- [ ] "What's new" list after an update, option to start new features off
-- [ ] Toggle everything off temporarily without losing settings
-- [ ] Config backup, import and export (clipboard / file)
-- [ ] Discord Rich Presence (island, activity), no extra dependencies
-- [ ] First-run setup screen (pick common presets)
+- [x] Localization: translation keys for core screens + `de_de`
+- [x] "What's new" list after an update, option to start new features off
+- [x] Toggle everything off temporarily without losing settings
+- [x] Config backup, import and export (clipboard / file)
+- [x] Discord Rich Presence (island, activity), no extra dependencies
+- [x] First-run setup screen (pick common presets)
 
 ## Rules
 Keep everything within Hypixel's allowed-modifications policy: no automation, no macros, no auto-clicking or features
