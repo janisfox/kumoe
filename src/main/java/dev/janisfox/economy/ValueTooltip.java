@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.janisfox.price.ItemValue;
+import dev.janisfox.price.PriceKeys;
+import dev.janisfox.price.Prices;
 import dev.janisfox.price.ItemValue.Part;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.util.TextUtil;
@@ -30,7 +32,35 @@ public final class ValueTooltip {
 
 	/** Lines to append (without a leading blank line), empty if disabled or the item has no value. */
 	public static List<Component> lines(ItemStack stack) {
-		if (!ValueSettings.ITEM_VALUE.isEnabled()) return List.of();
+		Component sack = SackValue.tooltip(stack);
+		if (!ValueSettings.ITEM_VALUE.isEnabled()) return sack == null ? List.of() : List.of(sack);
+		List<Component> value = valueLines(stack);
+		Component avg = averageLine(stack);
+		if (avg == null && sack == null) return value;
+		List<Component> out = new ArrayList<>(value.size() + 2);
+		out.addAll(value);
+		if (avg != null) out.add(avg);
+		if (sack != null) out.add(sack);
+		return out;
+	}
+
+	/** {@code Avg BIN (3d)  1.2M · 14 sold}, or null without data. */
+	private static Component averageLine(ItemStack stack) {
+		if (!ValueSettings.AVG_LINE.get() || ValueSettings.npcOnly()) return null;
+		PriceKeys keys = PriceKeys.of(stack);
+		if (keys == null) return null;
+		Prices.Average a = Prices.average(keys.auction(), 3);
+		if (a == null || a.price() <= 0) return null;
+		Theme t = Theme.current;
+		MutableComponent line = Component.literal("Avg BIN (3d) ").withColor(t.textMuted() & 0xFFFFFF);
+		line.append(Component.literal(TextUtil.formatCoinsShort(a.price())).withColor(t.text() & 0xFFFFFF));
+		if (a.volume() > 0) {
+			line.append(Component.literal("  " + TextUtil.formatCoinsShort(Math.round(a.volume())) + " sold").withColor(t.textMuted() & 0xFFFFFF));
+		}
+		return line;
+	}
+
+	private static List<Component> valueLines(ItemStack stack) {
 		ItemValue.Estimate est = ItemValue.estimate(stack);
 		if (est == null) return List.of();
 		double total = est.total(ValueSettings.ENABLED);

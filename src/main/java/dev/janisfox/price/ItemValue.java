@@ -199,6 +199,12 @@ public final class ItemValue {
 		// ---- everything else
 		extraParts(parts, tag, factor * count);
 
+		// ---- Midas weapons: the winning bid plus coins added later (not discounted, it is what was paid)
+		if (keys.id().startsWith("MIDAS_")) {
+			double bid = tag.getLongOr("winning_bid", 0) + tag.getLongOr("additional_coins", 0);
+			if (bid > 0) addPart(parts, Kind.EXTRAS, "Midas bid", bid * count);
+		}
+
 		double total = 0;
 		for (Part p : parts) total += p.value();
 		if (total <= 0) return null;
@@ -212,12 +218,16 @@ public final class ItemValue {
 	// ---------------------------------------------------------------- base
 
 	private static double basePrice(PriceKeys keys, boolean singleBook) {
+		if (ValueSettings.npcOnly()) {
+			Double only = Prices.npcSell(keys.id());
+			return only != null && only > 0 ? only : 0;
+		}
 		Prices.BazaarPrice bz = Prices.bazaar(keys.bazaar());
 		if (bz != null) {
 			double p = bz.instantSell() > 0 ? bz.instantSell() : bz.instantBuy();
 			if (p > 0) return p;
 		}
-		Double bin = Prices.lowestBin(keys.auction());
+		Double bin = Prices.binPrice(keys.auction());
 		if (bin != null && bin > 0) return bin;
 		if (singleBook) return 0;
 		Double craft = Recipes.craftCost(keys.auction());
@@ -228,6 +238,7 @@ public final class ItemValue {
 
 	/** Price of something that is bought to apply: Bazaar instant buy, else instant sell, else lowest BIN, else 0. */
 	private static double componentPrice(String id) {
+		if (ValueSettings.npcOnly()) return 0;
 		Prices.BazaarPrice bz = Prices.bazaar(id);
 		if (bz != null) {
 			if (bz.instantBuy() > 0) return bz.instantBuy();
@@ -366,8 +377,38 @@ public final class ItemValue {
 				}
 			}
 		}
+		for (String slot : DRILL_PARTS) {
+			String id = tag.getStringOr(slot, "");
+			double v = id.isEmpty() ? 0 : componentPrice(id.toUpperCase(Locale.ROOT));
+			if (v > 0) {
+				sum += v;
+				appendName(names, prettify(id.toLowerCase(Locale.ROOT)));
+			}
+		}
+		for (String slot : ROD_PARTS) {
+			String id = tag.getCompoundOrEmpty(slot).getStringOr("part", "");
+			double v = id.isEmpty() ? 0 : componentPrice(id.toUpperCase(Locale.ROOT));
+			if (v > 0) {
+				sum += v;
+				appendName(names, prettify(id.toLowerCase(Locale.ROOT)));
+			}
+		}
+		String skin = tag.getStringOr("skin", "");
+		if (!skin.isEmpty()) {
+			double v = componentPrice(skin.toUpperCase(Locale.ROOT));
+			if (v <= 0) v = componentPrice("SKIN_" + skin.toUpperCase(Locale.ROOT));
+			if (v > 0) {
+				sum += v;
+				appendName(names, prettify(skin.toLowerCase(Locale.ROOT)) + " skin");
+			}
+		}
 		addPart(parts, Kind.EXTRAS, names.toString(), sum * scale);
 	}
+
+	/** Item data keys holding the ID of an applied drill part. */
+	private static final String[] DRILL_PARTS = {"drill_part_upgrade_module", "drill_part_fuel_tank", "drill_part_engine"};
+	/** Item data keys of the fishing rod part compounds ({@code {"part": "SHREDDED_LINE", ...}}). */
+	private static final String[] ROD_PARTS = {"line", "hook", "sinker"};
 
 	private static void appendName(StringBuilder sb, String s) {
 		if (sb.length() > 0) sb.append(", ");

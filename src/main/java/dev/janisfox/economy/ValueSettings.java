@@ -3,7 +3,12 @@ package dev.janisfox.economy;
 import java.util.function.Predicate;
 
 import dev.janisfox.config.BoolSetting;
+import dev.janisfox.config.EnumSetting;
 import dev.janisfox.config.IntSetting;
+import dev.janisfox.config.Named;
+import dev.janisfox.input.KeybindSetting;
+import dev.janisfox.skyblock.ProfileState;
+import org.lwjgl.glfw.GLFW;
 import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
@@ -31,6 +36,64 @@ public final class ValueSettings {
 			.description("Applied upgrades (enchants, stars, books, ...) rarely resell for what they cost. Percentage of their market price that counts toward the value.")
 			.onChange(v -> ItemValue.invalidate())
 			.parent(ITEM_VALUE));
+
+	/** Which market number stands for "what an auction item is worth". */
+	public enum Basis implements Named {
+		LOWEST_BIN("Lowest BIN"), AVG_3D("3-day average"), AVG_7D("7-day average");
+
+		private final String label;
+
+		Basis(String label) {
+			this.label = label;
+		}
+
+		@Override
+		public String displayName() {
+			return label;
+		}
+	}
+
+	public static final EnumSetting<Basis> BASIS = Settings.register(
+		new EnumSetting<>("economy.value.basis", Category.PRICES, "Auction price basis", Basis.class, Basis.LOWEST_BIN)
+			.description("Auction items are valued at the lowest BIN or at the average sale price of the last 3 / 7 days. Falls back to the lowest BIN when an item has no average.")
+			.onChange(v -> ItemValue.invalidate())
+			.parent(ITEM_VALUE));
+
+	public static final BoolSetting NPC_ONLY = Settings.register(
+		new BoolSetting("economy.value.npc_only", Category.PRICES, "NPC prices on Ironman / Stranded", true)
+			.description("On an Ironman or Stranded profile, value items at their NPC sell price only, since the markets are not available.")
+			.onChange(v -> ItemValue.invalidate())
+			.parent(ITEM_VALUE));
+
+	public static final BoolSetting AVG_LINE = Settings.register(
+		new BoolSetting("economy.value.avg_line", Category.PRICES, "Average BIN and volume line", true)
+			.description("Tooltip line with the 3-day average price and how often the item sold. Needs the average sales data.")
+			.parent(ITEM_VALUE));
+
+	public static final KeybindSetting VALUE_KEY = Settings.register(
+		new KeybindSetting("item_value", "Open item value breakdown", GLFW.GLFW_KEY_UNKNOWN)
+			.description("Hover an item in a container and press this key for the full value breakdown."));
+
+	public static final Feature SACK_VALUE = Features.register(new Feature("economy.sack_value", Category.PRICES, "Sack value")
+		.description("In sack menus: value of the stored amount in each item's tooltip and a panel with the total."));
+
+	public static final BoolSetting SACK_HIDE_WORTHLESS = Settings.register(
+		new BoolSetting("economy.sack_value.hide_worthless", Category.PRICES, "Hide worthless items", false)
+			.description("Dim sack items worth less than 1 coin in total so the valuable ones stand out.")
+			.parent(SACK_VALUE));
+
+	public static final Feature NETWORTH = Features.register(new Feature("economy.networth", Category.PRICES, "Networth HUD")
+		.description("Your own networth: inventory and armor, saved storage (ender chest, backpacks, wardrobe, sacks, ...), purse and bank."));
+
+	public static final BoolSetting NETWORTH_STORAGE = Settings.register(
+		new BoolSetting("economy.networth.storage", Category.PRICES, "Count saved storage", true)
+			.description("Include the contents of storage menus you opened before (see the storage cache). Stale if you changed them elsewhere.")
+			.parent(NETWORTH));
+
+	public static final BoolSetting NETWORTH_BREAKDOWN = Settings.register(
+		new BoolSetting("economy.networth.breakdown", Category.PRICES, "Show breakdown", true)
+			.description("One line per source instead of only the total.")
+			.parent(NETWORTH));
 
 	public static final BoolSetting ENCHANTS = component("enchants", "Enchantments", "Enchantment books on the item.");
 	public static final BoolSetting REFORGE = component("reforge", "Reforge stone", "Price of the reforge stone, for reforges that need one.");
@@ -68,7 +131,18 @@ public final class ValueSettings {
 
 	/** Whether prices must be fetched for the value features. */
 	public static boolean needsPrices() {
-		return ITEM_VALUE.isEnabled() || CONTAINER_VALUE.isEnabled();
+		return ITEM_VALUE.isEnabled() || CONTAINER_VALUE.isEnabled() || SACK_VALUE.isEnabled() || NETWORTH.isEnabled();
+	}
+
+	/** Whether the average sales data must be downloaded. */
+	public static boolean needsAverages() {
+		return (ITEM_VALUE.isEnabled() && (BASIS.get() != Basis.LOWEST_BIN || AVG_LINE.get()))
+			|| CONTAINER_VALUE.isEnabled() || NETWORTH.isEnabled();
+	}
+
+	/** True on Ironman / Stranded profiles when {@link #NPC_ONLY} is on: only NPC prices count. */
+	public static boolean npcOnly() {
+		return NPC_ONLY.get() && (ProfileState.isIronman() || ProfileState.isStranded());
 	}
 
 	/** Whether the component is switched on in the settings. */

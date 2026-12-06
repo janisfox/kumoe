@@ -12,6 +12,7 @@ import com.google.gson.JsonObject;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.config.CoreSettings;
+import dev.janisfox.economy.ValueSettings;
 import dev.janisfox.feature.Features;
 import dev.janisfox.net.Http;
 import dev.janisfox.skyblock.SkyBlock;
@@ -45,13 +46,28 @@ public final class Prices {
 	 */
 	public record BazaarPrice(double instantBuy, double instantSell) {}
 
+	/**
+	 * Average auction sale price over a period.
+	 *
+	 * @param price  average sale price
+	 * @param volume number of sales in the period (0 if the source does not say)
+	 */
+	public record Average(double price, double volume) {}
+
 	private static volatile Map<String, BazaarPrice> bazaar = Map.of();
 	private static volatile Map<String, Double> lowestBin = Map.of();
 	private static volatile Map<String, Double> npc = Map.of();
+	private static volatile Map<String, Average> avg3 = Map.of();
+	private static volatile Map<String, Average> avg7 = Map.of();
 
 	private static final Source BAZAAR = new Source("Bazaar");
 	private static final Source BIN = new Source("Lowest BIN");
 	private static final Source NPC = new Source("NPC");
+	private static final Source AVG3 = new Source("3-day average");
+	private static final Source AVG7 = new Source("7-day average");
+	/** Community endpoint, e.g. {@code {"HYPERION": {"price": 1.2e9, "count": 14.0}}}. */
+	private static final String AVG3_URL = "https://moulberry.codes/auction_averages/3day.json";
+	private static final String AVG7_URL = "https://moulberry.codes/auction_averages/7day.json";
 
 	private static int ticks;
 	private static volatile long stamp;
@@ -78,6 +94,26 @@ public final class Prices {
 
 	public static Double npcSell(String id) {
 		return id == null ? null : npc.get(id);
+	}
+
+	/** Average sale price of an auction item over 3 or 7 days, or null when unknown or not downloaded. */
+	public static Average average(String key, int days) {
+		if (key == null) return null;
+		return (days >= 7 ? avg7 : avg3).get(key);
+	}
+
+	/**
+	 * Price of an auction item under the configured basis ({@link ValueSettings#BASIS}): the 3 / 7-day average if
+	 * chosen and known, else the lowest BIN. Null when neither is known.
+	 */
+	public static Double binPrice(String key) {
+		if (key == null) return null;
+		ValueSettings.Basis basis = ValueSettings.BASIS.get();
+		if (basis != ValueSettings.Basis.LOWEST_BIN) {
+			Average a = (basis == ValueSettings.Basis.AVG_7D ? avg7 : avg3).get(key);
+			if (a != null && a.price() > 0) return a.price();
+		}
+		return lowestBin.get(key);
 	}
 
 	/** Changes whenever any price map is replaced. Use it to invalidate derived caches. */
@@ -114,6 +150,11 @@ public final class Prices {
 		BAZAAR.fetch(BAZAAR_URL, interval, force, Prices::parseBazaar, m -> bazaar = m);
 		BIN.fetch(binUrl, interval, force, Prices::parseLowestBin, m -> lowestBin = m);
 		NPC.fetch(ITEMS_URL, Duration.ofHours(NPC_REFRESH_HOURS), force, Prices::parseNpc, m -> npc = m);
+		if (ValueSettings.needsAverages()) {
+			Duration avgInterval = interval.compareTo(Duration.ofMinutes(30)) > 0 ? interval : Duration.ofMinutes(30);
+			AVG3.fetch(AVG3_URL, avgInterval, force, Prices::parseAverages, m -> avg3 = m);
+			AVG7.fetch(AVG7_URL, avgInterval.multipliedBy(2), force, Prices::parseAverages, m -> avg7 = m);
+		}
 		if (Features.PRICE_CRAFT.isEnabled()) Recipes.refresh(Duration.ofHours(NPC_REFRESH_HOURS), force);
 	}
 
@@ -191,6 +232,23 @@ public final class Prices {
 		for (Map.Entry<String, JsonElement> e : root.entrySet()) {
 			if (e.getValue().isJsonPrimitive() && e.getValue().getAsJsonPrimitive().isNumber()) {
 				out.put(e.getKey(), e.getValue().getAsDouble());
+			}
+		}
+		return out;
+	}
+
+	/** Entries are objects with {@code price} / {@code count}, or plain numbers. */
+	private static Map<String, Average> parseAverages(JsonElement json) {
+		JsonObject root = json.getAsJsonObject();
+		Map<String, Average> out = new HashMap<>(root.size() * 2);
+		for (Map.Entry<String, JsonElement> e : root.entrySet()) {
+			JsonElement v = e.getValue();
+			if (v.isJsonPrimitive() && v.getAsJsonPrimitive().isNumber()) {
+				out.put(e.getKey(), new Average(v.getAsDouble(), 0));
+			} else if (v.isJsonObject() && v.getAsJsonObject().has("price")) {
+				JsonObject o = v.getAsJsonObject();
+				double count = o.has("count") ? o.get("count").getAsDouble() : 0;
+				out.put(e.getKey(), new Average(o.get("price").getAsDouble(), count));
 			}
 		}
 		return out;

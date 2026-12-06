@@ -3,7 +3,8 @@
 	"package": "dev.janisfox.mixin.hud",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ClientPacketListenerMixin"
+		"ClientPacketListenerMixin",
+		"HudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

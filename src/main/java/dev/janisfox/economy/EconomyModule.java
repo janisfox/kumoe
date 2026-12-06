@@ -5,6 +5,13 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 import com.mojang.brigadier.Command;
 
 import dev.janisfox.command.KumoeCommands;
+import dev.janisfox.price.ItemValue;
+import dev.janisfox.screen.ContainerHooks;
+import dev.janisfox.skyblock.ProfileState;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.world.inventory.Slot;
 import dev.janisfox.module.Module;
 
 /**
@@ -19,6 +26,19 @@ public final class EconomyModule implements Module {
 		ValueSettings.init();
 		ContainerValueOverlay.init();
 		PurseTracker.init();
+		SackValue.init();
+		Networth.init();
+		ProfileState.onProfileChange(name -> ItemValue.invalidate());
+		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
+			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
+				if (!ValueSettings.VALUE_KEY.matches(event)) return true;
+				Slot hovered = ContainerHooks.hoveredSlot(container);
+				if (hovered == null || !hovered.hasItem()) return true;
+				ItemValueScreen.open(container, hovered.getItem());
+				return false;
+			});
+		});
 		KumoeCommands.sub(() -> literal("purse")
 			.then(literal("reset").executes(ctx -> {
 				PurseTracker.reset();
