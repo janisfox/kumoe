@@ -35,6 +35,14 @@ public final class BossHud {
 		"bladesoul", "barbarian duke", "mage outlaw", "ashfang", "magma boss", "thunder", "lord jawbus", "reindrake",
 		"yeti", "bal", "dragon", "arachne", "broodmother", "kuudra");
 
+	/** Dungeon boss speech: {@code "[BOSS] Maxor: ..."}. The speaker is the current fight stage. */
+	private static final Pattern DUNGEON_BOSS = Pattern.compile("^\\[BOSS] ([^:]{2,30}): ");
+	/** Master mode F7 speakers in fight order, shown as phase numbers. */
+	private static final List<String> F7_ORDER = List.of("Maxor", "Storm", "Goldor", "Necron", "Wither King");
+
+	private static String dungeonStage;
+	private static String dungeonFirst;
+	private static long dungeonStageMs, dungeonStartMs;
 	private static double rngPercent = -1;
 	private static String rngBoss = "";
 	private static double lastCurrent = -1;
@@ -51,6 +59,19 @@ public final class BossHud {
 			rngPercent = Double.parseDouble(m.group(1));
 			rngBoss = SlayerQuest.lastBoss() == null ? "" : SlayerQuest.lastBoss();
 		});
+		ChatHooks.onChat(DUNGEON_BOSS, m -> {
+			String who = m.group(1).strip();
+			long now = System.currentTimeMillis();
+			if (dungeonStage == null || now - dungeonStageMs > 600_000) {
+				dungeonStartMs = now;
+				dungeonFirst = who;
+			}
+			if (!who.equals(dungeonStage)) {
+				dungeonStage = who;
+				dungeonStageMs = now;
+			}
+		});
+		SkyBlock.onIslandChange(i -> dungeonStage = null);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (++ticks < 5) return;
 			ticks = 0;
@@ -134,7 +155,7 @@ public final class BossHud {
 		SkyBlockMob mob = OwnBoss.mob();
 		boolean own = mob != null;
 		if (!own) mob = otherBoss();
-		if (mob == null) return List.of();
+		if (mob == null) return dungeonOnly(t);
 		List<Component> out = new ArrayList<>(5);
 		out.add(SlayerQuest.colored(mob.name(), t.accent()));
 		long max = mob.maxHp() > 0 ? mob.maxHp() : (own ? OwnBoss.maxHp() : 0);
@@ -152,7 +173,27 @@ public final class BossHud {
 			long age = OwnBoss.ageMs();
 			if (age > 0) out.add(SlayerQuest.colored(String.format(Locale.ROOT, "Time: %d:%02d", age / 60000, age / 1000 % 60), t.textMuted()));
 		}
+		if (!own && dungeonStage != null) addDungeonStage(out, t);
 		return out;
+	}
+
+	/** Dungeon boss phase and fight time from the boss chat lines, when no boss entity is in range. */
+	private static List<Component> dungeonOnly(Theme t) {
+		if (dungeonStage == null || System.currentTimeMillis() - dungeonStageMs > 600_000) return List.of();
+		List<Component> out = new ArrayList<>(3);
+		out.add(SlayerQuest.colored(dungeonStage, t.accent()));
+		addDungeonStage(out, t);
+		return out;
+	}
+
+	private static void addDungeonStage(List<Component> out, Theme t) {
+		int idx = F7_ORDER.indexOf(dungeonStage);
+		boolean f7 = idx >= 0 && F7_ORDER.get(0).equals(dungeonFirst);
+		out.add(SlayerQuest.colored(f7 ? "Phase " + (idx + 1) : "Stage: " + dungeonStage, t.danger()));
+		long now = System.currentTimeMillis();
+		long stage = now - dungeonStageMs, total = now - dungeonStartMs;
+		out.add(SlayerQuest.colored(String.format(Locale.ROOT, "Phase time: %d:%02d  Fight: %d:%02d",
+			stage / 60000, stage / 1000 % 60, total / 60000, total / 1000 % 60), t.textMuted()));
 	}
 
 	private static SkyBlockMob otherBoss() {

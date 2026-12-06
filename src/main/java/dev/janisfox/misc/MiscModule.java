@@ -27,6 +27,9 @@ public final class MiscModule implements Module {
 	public static final ColorSetting EXPERIMENT_PAIR = Settings.register(
 		new ColorSetting("misc.experiments.pair", Category.MISC, "Known pair color", 0xFFFFAA00));
 
+	public static final Feature DRY_STREAK = Features.register(new Feature("misc.experiment_streak", Category.MISC, "Experiment dry streak")
+		.description("Counts claimed Superpairs and Enchanting XP since your last ultra-rare book."));
+
 	public static final Feature HARP = Features.register(new Feature("misc.harp", Category.MISC, "Harp helper")
 		.description("Marks the column of the next note in Melody's Harp. Highlight only, you click yourself."));
 	public static final ColorSetting HARP_NOW = Settings.register(
@@ -40,6 +43,8 @@ public final class MiscModule implements Module {
 		new ColorSetting("misc.current_pet.color", Category.MISC, "Current pet color", 0xFF55FF55).parent(CURRENT_PET));
 	public static final Feature PET_XP = Features.register(new Feature("misc.pet_xp", Category.MISC, "Pet XP left")
 		.description("Adds the XP missing to the next level to pet tooltips."));
+	public static final Feature PET_CANDY = Features.register(new Feature("misc.pet_candy", Category.MISC, "Pet candy count")
+		.description("Shows the pet candy used on each pet in the pets menu."));
 	public static final Feature AUTOPET = Features.register(new Feature("misc.autopet", Category.MISC, "Autopet toast")
 		.description("Shows a toast when an autopet rule swaps your pet."));
 
@@ -50,6 +55,11 @@ public final class MiscModule implements Module {
 
 	public static final Feature TREVOR = Features.register(new Feature("misc.trevor", Category.MISC, "Trevor the Trapper")
 		.description("Shows the animal and area Trevor gave you and how long you have been hunting it."));
+
+	public static final BoolSetting TREVOR_GLOW = Settings.register(
+		new BoolSetting("misc.trevor.glow", Category.MISC, "Glow the animal", true).parent(TREVOR));
+	public static final ColorSetting TREVOR_GLOW_COLOR = Settings.register(
+		new ColorSetting("misc.trevor.glow_color", Category.MISC, "Glow color", 0xFF55FF55).parent(TREVOR));
 
 	@Override
 	public void init() {

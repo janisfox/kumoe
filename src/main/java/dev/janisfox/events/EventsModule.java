@@ -85,6 +85,8 @@ public final class EventsModule implements Module {
 		.description("Shows the Carnival scoreboard lines (tickets, game goals) and the tickets earned this session."));
 	public static final Feature AUCTION = Features.register(new Feature("events.auction", Category.EVENTS, "Dark Auction timer")
 		.description("Countdown to the next Dark Auction."));
+	public static final Feature STONKS = Features.register(new Feature("events.stonks", Category.EVENTS, "Stonks Auction timer")
+		.description("Countdown to the end of the current Stonks Auction round (estimated from the calendar) and your bid."));
 	public static final Feature CAKES = Features.register(new Feature("events.cakes", Category.EVENTS, "New Year cake tracker")
 		.description("Cakes found in your cached storage and the years you are missing. /kumoe cakes lists them."));
 	public static final Feature CITY = Features.register(new Feature("events.city", Category.EVENTS, "City project reminder")

@@ -38,6 +38,10 @@ final class Cakes {
 			for (int y = current; y >= 1 && missing.size() < 12; y--) if (!owned.contains(y)) missing.add(y);
 			Notify.chat("New Year cakes in cached storage: " + owned.size() + (owned.isEmpty() ? " (open your storage menus to cache them)" : "") + ".");
 			if (!missing.isEmpty()) Notify.chat("Latest missing years: " + missing + ".");
+			long now = System.currentTimeMillis();
+			long year400 = SkyBlockCalendar.startOf(400, SkyBlockCalendar.Month.EARLY_SPRING, 1);
+			if (year400 > now) Notify.chat("Year 400 starts in " + EventsUtil.clock(year400 - now) + ".");
+			else if (!owned.contains(400)) Notify.chat("You are missing the Year 400 cake.");
 			return Command.SINGLE_SUCCESS;
 		}));
 	}

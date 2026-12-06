@@ -6,7 +6,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.screen.ContainerHooks;
+import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.ui.Notify;
+import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.DataStore;
+import dev.janisfox.util.TextUtil;
+import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -24,6 +34,21 @@ final class Experiments {
 	/** Phase item names: {@code "Remember the pattern!"} while showing, {@code "Timer: 12s"} while repeating. */
 	private static final String REMEMBER = "Remember the";
 	private static final String TIMER = "Timer";
+
+	/** Chat: {@code "You claimed the Superpairs rewards!"}. */
+	private static final Pattern CLAIM = Pattern.compile("^You claimed the (\\S+) rewards!$");
+	/** Chat: {@code "XX ULTRA-RARE BOOK! XX"} (the obfuscated XX are plain text once stripped). */
+	private static final Pattern ULTRA = Pattern.compile("ULTRA-RARE BOOK!");
+	/** Chat reward line: {@code " +149k Enchanting Exp"}. */
+	private static final Pattern EXP = Pattern.compile("^\\s*\\+\\s*([\\d,.]+[kKmMbB]?) Enchanting Exp");
+
+	/** Dry streak counters, remembered per profile. */
+	static final class Streak {
+		int attempts;
+		double xp;
+	}
+
+	private static DataStore<Streak> streak;
 
 	private enum Phase { NONE, SHOW, REPLAY }
 
@@ -44,6 +69,35 @@ final class Experiments {
 	private Experiments() {}
 
 	static void init() {
+		streak = DataStore.ofProfile("misc_experiment_streak", Streak.class, Streak::new);
+		ChatHooks.onChat(CLAIM, m -> {
+			if (!MiscModule.DRY_STREAK.isEnabled()) return;
+			if (m.group(1).equalsIgnoreCase("Superpairs")) streak.get().attempts++;
+			streak.markDirty();
+		});
+		ChatHooks.onChat(EXP, m -> {
+			if (!MiscModule.DRY_STREAK.isEnabled()) return;
+			double v = TextUtil.parseNumber(m.group(1));
+			if (!Double.isNaN(v)) streak.get().xp += v;
+			streak.markDirty();
+		});
+		ChatHooks.onChat(ULTRA, m -> {
+			if (!MiscModule.DRY_STREAK.isEnabled()) return;
+			Streak s = streak.get();
+			Notify.chat("Ultra-rare book after " + s.attempts + " Superpairs and " + TextUtil.formatCoinsShort(s.xp) + " Enchanting XP.");
+			s.attempts = 0;
+			s.xp = 0;
+			streak.markDirty();
+		});
+		TextHud.of("misc.experiment_streak", "Experiment dry streak", () -> List.of(
+				Component.literal("§7Superpairs: §f" + streak.get().attempts),
+				Component.literal("§7Enchanting XP: §f" + TextUtil.formatCoinsShort(streak.get().xp))))
+			.title("Ultra-rare dry streak")
+			.refreshTicks(20)
+			.minWidth(110)
+			.at(0.01f, 0.5f)
+			.showWhen(() -> MiscModule.DRY_STREAK.isEnabled() && SkyBlock.inSkyBlock())
+			.register();
 		ClientTickEvents.END_CLIENT_TICK.register(Experiments::tick);
 		ContainerHooks.slotOverlay(Experiments::overlay);
 		ContainerHooks.onSlotClick((screen, slot, button, input) -> {

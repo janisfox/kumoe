@@ -49,7 +49,23 @@ final class Pets {
 		});
 	}
 
+	private static final Pattern CANDY = Pattern.compile("^\\((\\d+)/(\\d+)\\) Pet Candy Used$");
+
+	private static void candy(AbstractContainerScreen<?> screen, Slot slot, GuiGraphicsExtractor g) {
+		if (!MiscModule.PET_CANDY.isEnabled() || !ContainerHooks.isContainerSlot(slot) || !slot.hasItem()) return;
+		if (!MiscUtil.title(screen).startsWith("Pets")) return;
+		for (String l : MiscUtil.lore(slot.getItem())) {
+			Matcher m = CANDY.matcher(l.trim());
+			if (!m.matches()) continue;
+			String s = m.group(1);
+			var font = net.minecraft.client.Minecraft.getInstance().font;
+			g.text(font, s, slot.x + 17 - font.width(s), slot.y + 9, dev.janisfox.ui.Theme.current.textMuted(), true);
+			return;
+		}
+	}
+
 	private static void overlay(AbstractContainerScreen<?> screen, Slot slot, GuiGraphicsExtractor g) {
+		candy(screen, slot, g);
 		if (!MiscModule.CURRENT_PET.isEnabled() || !ContainerHooks.isContainerSlot(slot) || !slot.hasItem()) return;
 		if (!MiscUtil.title(screen).startsWith("Pets")) return;
 		net.minecraft.world.item.component.ItemLore lore = slot.getItem().get(net.minecraft.core.component.DataComponents.LORE);

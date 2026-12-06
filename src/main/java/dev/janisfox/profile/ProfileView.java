@@ -70,6 +70,7 @@ public final class ProfileView {
 		JsonObject m = entry.member();
 		pages.put("collections", ProfilePages.collections(m));
 		pages.put("mining", ProfilePages.mining(m));
+		pages.put("foraging", ProfilePages.foraging(m));
 		pages.put("bestiary", ProfilePages.bestiary(m));
 		pages.put("dungeons", ProfilePages.dungeons(m));
 		pages.put("kuudra", ProfilePages.kuudra(m));

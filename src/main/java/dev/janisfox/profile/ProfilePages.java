@@ -68,6 +68,25 @@ public final class ProfilePages {
 		return out;
 	}
 
+	/** Heart of the Forest: whispers per area and per perk slot, from {@code foraging_core}. */
+	public static List<Group> foraging(JsonObject m) {
+		List<Group> out = new ArrayList<>();
+		JsonObject whispers = obj(obj(m, "foraging_core"), "whispers");
+		if (whispers == null) return out;
+		for (String area : new String[] {"forest", "desert"}) {
+			JsonObject a = obj(whispers, area);
+			if (a == null) continue;
+			Group g = group("Whispers: " + ProfileView.pretty(area));
+			row(g, "Total", num(a, "total"));
+			for (int i = 1; i <= 5; i++) {
+				JsonObject slot = obj(a, String.valueOf(i));
+				if (slot != null) row(g, "Slot " + i + " spent", num(slot, "spent") + num(slot, "spent_non_refundable"));
+			}
+			out.add(g);
+		}
+		return out;
+	}
+
 	public static List<Group> mining(JsonObject m) {
 		List<Group> out = new ArrayList<>();
 		JsonObject core = obj(m, "mining_core");
@@ -208,13 +227,29 @@ public final class ProfilePages {
 		return out;
 	}
 
+	/** Garden level from the per-level XP steps of the repo's garden constants (level 0 when unknown). */
+	static int gardenLevel(double xp) {
+		com.google.gson.JsonElement steps = dev.janisfox.repo.RepoConstants.garden().get("garden_exp");
+		if (!(steps instanceof JsonArray arr)) return 0;
+		double sum = 0;
+		int level = 0;
+		for (int i = 0; i < arr.size(); i++) {
+			sum += arr.get(i).getAsDouble();
+			if (sum > xp) break;
+			level = i;
+		}
+		return level;
+	}
+
 	/** Result of {@code skyblock/garden?profile=}. */
 	public static List<Group> garden(JsonObject root) {
 		List<Group> out = new ArrayList<>();
 		JsonObject g = obj(root, "garden");
 		if (g == null) return out;
 		Group a = group("Garden");
-		row(a, "Garden XP", num(g, "garden_experience"));
+		double xp = num(g, "garden_experience");
+		row(a, "Garden level", gardenLevel(xp));
+		row(a, "Garden XP", xp);
 		JsonArray plots = g.get("unlocked_plots_ids") instanceof JsonArray p ? p : null;
 		if (plots != null) row(a, "Plots unlocked", plots.size());
 		JsonObject commission = obj(g, "commission_data");

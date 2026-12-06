@@ -29,6 +29,11 @@ final class Seasonal {
 	// Example: "TRICK OR TREAT! A Trick or Treat chest has spawned!" (guessed, not verified)
 	private static final Pattern CHEST = Pattern.compile("^.*Trick or Treat.*(?:chest|Chest).*$");
 
+	private static final Pattern STONK_BID = Pattern.compile("^Successfully placed your Stonk bid of ([\\d,]+) Coins!$");
+	private static final Pattern STONK_RAISE = Pattern.compile("^Successfully increased your Stonk bid by ([\\d,]+) Coins!$");
+	private static long bidRoundEnd;
+	private static double bidAmount;
+
 	private static final int[] CANDY_NOW = new int[2];
 	private static final int[] CANDY_START = {-1, -1};
 	private static long candyStartMs;
@@ -42,6 +47,16 @@ final class Seasonal {
 		ChatHooks.onChat(CHEST, m -> {
 			if (EventsModule.SPOOKY.isEnabled()) Notify.title("Trick or Treat", "chest nearby", true);
 		});
+		ChatHooks.onChat(STONK_BID, m -> {
+			bidRoundEnd = stonksRoundEnd();
+			bidAmount = TextUtil.parseNumber(m.group(1));
+		});
+		ChatHooks.onChat(STONK_RAISE, m -> {
+			if (bidRoundEnd == stonksRoundEnd()) bidAmount += TextUtil.parseNumber(m.group(1));
+		});
+		TextHud.of("events.stonks", "Stonks Auction", Seasonal::stonksLines)
+			.title("Stonks Auction").refreshTicks(10).minWidth(110).at(0.01f, 0.9f)
+			.showWhen(() -> EventsModule.STONKS.isEnabled() && SkyBlock.inSkyBlock()).register();
 		ClientTickEvents.END_CLIENT_TICK.register(Seasonal::tick);
 		TextHud.of("events.spooky", "Spooky candy", Seasonal::spookyLines)
 			.title("Spooky Festival").refreshTicks(10).minWidth(110).at(0.01f, 0.6f)
@@ -106,6 +121,21 @@ final class Seasonal {
 		for (String s : CARNIVAL_LINES) out.add(Component.literal("§f" + s));
 		if (ticketsStart >= 0) out.add(Component.literal("§7Tickets this session: §e+" + (long) Math.max(0, ticketsNow - ticketsStart)));
 		return out;
+	}
+
+	/** Stonks rounds end on SkyBlock month boundaries (estimate). */
+	private static long stonksRoundEnd() {
+		long now = System.currentTimeMillis();
+		var d = SkyBlockCalendar.at(now);
+		return SkyBlockCalendar.startOf(d.year(), d.month(), 1) + SkyBlockCalendar.MONTH_MS;
+	}
+
+	private static List<Component> stonksLines() {
+		long end = stonksRoundEnd();
+		boolean bid = bidRoundEnd == end;
+		return List.of(
+			Component.literal("§7Round ends in §f" + EventsUtil.clock(end - System.currentTimeMillis())),
+			Component.literal(bid ? "§aBid: §e" + TextUtil.formatCoinsShort(bidAmount) : "§cNo bid this round"));
 	}
 
 	private static List<Component> auctionLines() {

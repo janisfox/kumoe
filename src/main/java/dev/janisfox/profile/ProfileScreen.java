@@ -34,7 +34,7 @@ public class ProfileScreen extends UIScreen {
 		WARDROBE("Wardrobe", Items.LEATHER_CHESTPLATE), ENDER("Ender Chest", Items.ENDER_CHEST),
 		ACCESSORIES("Accessories", Items.NETHER_STAR), BACKPACKS("Backpacks", Items.BUNDLE), PETS("Pets", Items.BONE),
 		NETWORTH("Networth", Items.GOLD_INGOT),
-		COLLECTIONS("Collections", Items.WRITABLE_BOOK), MINING("Mining", Items.DIAMOND_PICKAXE),
+		COLLECTIONS("Collections", Items.WRITABLE_BOOK), MINING("Mining", Items.DIAMOND_PICKAXE), FORAGING("Foraging", Items.JUNGLE_SAPLING),
 		BESTIARY("Bestiary", Items.ROTTEN_FLESH), DUNGEONS("Dungeons", Items.WITHER_SKELETON_SKULL),
 		KUUDRA("Kuudra", Items.MAGMA_CREAM), RIFT("Rift", Items.ENDER_EYE), GARDEN("Garden", Items.WHEAT),
 		MUSEUM("Museum", Items.ITEM_FRAME);
@@ -214,6 +214,7 @@ public class ProfileScreen extends UIScreen {
 			}
 			case COLLECTIONS -> page(body, v, "collections", "No collection data (the Collections API may be off).");
 			case MINING -> page(body, v, "mining", "No mining data.");
+			case FORAGING -> page(body, v, "foraging", "No Heart of the Forest data.");
 			case BESTIARY -> page(body, v, "bestiary", "No bestiary data.");
 			case DUNGEONS -> page(body, v, "dungeons", "No dungeon runs.");
 			case KUUDRA -> page(body, v, "kuudra", "No Kuudra data.");
