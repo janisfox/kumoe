@@ -7,7 +7,8 @@ import dev.janisfox.module.Module;
  * <ul><li>party finder overlay ({@link PartyFinderOverlay})</li>
  * <li>score calculator, secret counter and room tracker HUDs ({@link DungeonHuds}, {@link DungeonState})</li>
  * <li>dungeon chest profit ({@link ChestProfit})</li>
- * <li>opt-in, highlight-only terminal helper ({@link TerminalSolvers})</li></ul>
+ * <li>opt-in, highlight-only terminal, device and puzzle helpers ({@link TerminalSolvers}, {@link Highlights})</li>
+ * <li>run events, teammates, splits ({@link RunEvents}), spirit leap overlay ({@link SpiritLeap}), item marks ({@link ItemMarks})</li></ul>
  * Everything is information display only; nothing clicks or sends packets for the player.
  */
 public final class DungeonsModule implements Module {
@@ -18,5 +19,12 @@ public final class DungeonsModule implements Module {
 		DungeonHuds.init();
 		ChestProfit.init();
 		TerminalSolvers.init();
+		DungeonRoster.init();
+		RunEvents.init();
+		Highlights.init();
+		SpiritLeap.init();
+		ItemMarks.init();
+		dev.janisfox.dungeons.map.DungeonMap.init();
+		dev.janisfox.dungeons.secrets.Secrets.init();
 	}
 }

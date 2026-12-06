@@ -54,6 +54,10 @@ final class DungeonState {
 	static boolean mimicKilled;
 	static boolean finished;
 	static boolean alerted;
+	/** Alert flags of {@link RunEvents}, cleared together with the run. */
+	static boolean alerted270, announced270, announced300, cryptWarned;
+	/** Incremented whenever a run is reset, so other classes can drop their per-run state. */
+	static int runId;
 	/** Team score line from the end of run chat, or null. */
 	static String finalScore;
 
@@ -93,6 +97,11 @@ final class DungeonState {
 		mimicKilled = false;
 		finished = false;
 		alerted = false;
+		alerted270 = false;
+		announced270 = false;
+		announced300 = false;
+		cryptWarned = false;
+		runId++;
 		finalScore = null;
 	}
 

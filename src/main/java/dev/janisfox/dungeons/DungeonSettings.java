@@ -76,6 +76,95 @@ public final class DungeonSettings {
 		new IntSetting("dungeons.terminals.next", Category.DUNGEONS, "Numbers shown ahead", 3, 1, 3)
 			.description("How many upcoming panes to mark in 'Click in order!'.").parent(TERMINALS));
 
+
+	// ---- score alerts, run events
+	public static final BoolSetting ALERT_270 = Settings.register(
+		new BoolSetting("dungeons.score.alert_270", Category.DUNGEONS, "Alert at 270", true)
+			.description("Title alert once the estimate reaches S (270).").parent(SCORE));
+	public static final BoolSetting ANNOUNCE_SCORE = Settings.register(
+		new BoolSetting("dungeons.score.announce", Category.DUNGEONS, "Announce 270 / 300 in party chat", false)
+			.description("Sends '270 score' / '300 score' to the party chat when the estimate reaches it. Off by default.").parent(SCORE));
+	public static final Feature RUN_ALERTS = Features.register(new Feature("dungeons.run_alerts", Category.DUNGEONS, "Run alerts")
+		.description("Crypt reminder, mimic and prince killed messages and a death counter."));
+	public static final IntSetting CRYPT_REMINDER = Settings.register(
+		new IntSetting("dungeons.run_alerts.crypts", Category.DUNGEONS, "Crypt reminder after", 5, 0, 15)
+			.description("Minutes into the run after which you are reminded when fewer than 5 crypts are found. 0 = off.")
+			.format(v -> v == 0 ? "off" : v + " min").parent(RUN_ALERTS));
+	public static final BoolSetting ANNOUNCE_MIMIC = Settings.register(
+		new BoolSetting("dungeons.run_alerts.announce_mimic", Category.DUNGEONS, "Announce mimic in party chat", false)
+			.description("Sends 'Mimic Killed!' to the party chat when a mimic dies next to you. Off by default.").parent(RUN_ALERTS));
+	public static final BoolSetting DEATH_HUD = Settings.register(
+		new BoolSetting("dungeons.run_alerts.deaths", Category.DUNGEONS, "Death counter HUD", true)
+			.description("Shows who died how often (from the death chat lines).").parent(RUN_ALERTS));
+
+	// ---- teammates
+	public static final Feature TEAMMATES = Features.register(new Feature("dungeons.teammates", Category.DUNGEONS, "Teammate helpers")
+		.description("Low health alert, class colored outlines, leap announce and a warning when a teammate drops out of the tab list."));
+	public static final IntSetting LOW_HEALTH = Settings.register(
+		new IntSetting("dungeons.teammates.low_health", Category.DUNGEONS, "Low health alert", 30, 0, 80)
+			.description("Alert when a teammate's health falls below this percentage. 0 = off.")
+			.format(v -> v == 0 ? "off" : v + "%").parent(TEAMMATES));
+	public static final BoolSetting CLASS_OUTLINE = Settings.register(
+		new BoolSetting("dungeons.teammates.outline", Category.DUNGEONS, "Class colored outlines", true)
+			.description("Outlines teammates in the color of their class.").parent(TEAMMATES));
+	public static final BoolSetting MISSING_WARN = Settings.register(
+		new BoolSetting("dungeons.teammates.missing", Category.DUNGEONS, "Missing teammate warning", true)
+			.description("Warns when a teammate is no longer in the dungeon tab list.").parent(TEAMMATES));
+	public static final BoolSetting LEAP_ANNOUNCE = Settings.register(
+		new BoolSetting("dungeons.teammates.leap_announce", Category.DUNGEONS, "Announce leaps in party chat", false)
+			.description("Sends 'Leaped to <name>' to the party chat after you used a spirit leap. Off by default.").parent(TEAMMATES));
+
+	// ---- keys, mobs
+	public static final Feature HIGHLIGHTS = Features.register(new Feature("dungeons.highlights", Category.DUNGEONS, "Key and mob highlights")
+		.description("Marks dropped wither / blood keys and outlines starred mobs and Fels. Highlight only."));
+	public static final BoolSetting KEYS = Settings.register(
+		new BoolSetting("dungeons.highlights.keys", Category.DUNGEONS, "Highlight keys", true)
+			.description("Box and label on dropped wither and blood keys.").parent(HIGHLIGHTS));
+	public static final BoolSetting DOORS = Settings.register(
+		new BoolSetting("dungeons.highlights.doors", Category.DUNGEONS, "Highlight wither and blood doors", true)
+			.description("Box on closed wither (coal) and blood (red terracotta) doors. Highlight only.").parent(HIGHLIGHTS));
+	public static final BoolSetting STARRED = Settings.register(
+		new BoolSetting("dungeons.highlights.starred", Category.DUNGEONS, "Outline starred mobs", true)
+			.description("Glow outline on starred mobs.").parent(HIGHLIGHTS));
+	public static final BoolSetting FEL = Settings.register(
+		new BoolSetting("dungeons.highlights.fel", Category.DUNGEONS, "Outline Fels", true)
+			.description("Glow outline on Fel mobs.").parent(HIGHLIGHTS));
+
+	// ---- boss, terminal status, splits
+	public static final Feature BOSS = Features.register(new Feature("dungeons.boss", Category.DUNGEONS, "Terminal status and times")
+		.description("Terminal / device / lever progress, terminals per player and your own terminal times."));
+	public static final Feature SPLITS = Features.register(new Feature("dungeons.splits", Category.DUNGEONS, "Run splits")
+		.description("Run timer with blood opened, blood done, boss entered and end splits (also the blood camp duration)."));
+
+	// ---- spirit leap, sellable, party join
+	public static final Feature SPIRIT_LEAP = Features.register(new Feature("dungeons.spirit_leap", Category.DUNGEONS, "Spirit leap overlay")
+		.description("Big list of the leap targets with class, name and status above the leap menu. Display only: you still click the head yourself."));
+	public static final Feature SELLABLE = Features.register(new Feature("dungeons.sellable", Category.DUNGEONS, "Sellable dungeon items")
+		.description("Marks unstarred dungeon gear in your inventory while a sell, trade or salvage menu is open."));
+	public static final IntSetting SELL_RARITY = Settings.register(
+		new IntSetting("dungeons.sellable.rarity", Category.DUNGEONS, "Highest rarity", 3, 0, 5)
+			.description("0 common, 1 uncommon, 2 rare, 3 epic, 4 legendary, 5 mythic.").parent(SELLABLE));
+	public static final Feature PARTY_JOIN = Features.register(new Feature("dungeons.party_join", Category.DUNGEONS, "Party join info")
+		.description("A chat line with the class and class level of players joining your dungeon party (from the party finder message)."));
+
+	// ---- solvers (highlight only, off by default)
+	public static final Feature DEVICES = Features.register(new Feature("dungeons.devices", Category.DUNGEONS, "Device solvers (F7/M7)")
+		.description("Opt-in, highlight only (Simon Says order). Never clicks or sends anything. "
+			+ "Whether this is allowed is up to Hypixel's rules: use at your own risk.")
+		.defaultEnabled(false));
+	public static final Feature PUZZLES = Features.register(new Feature("dungeons.puzzles", Category.DUNGEONS, "Puzzle solvers")
+		.description("Opt-in, highlight only (Higher or Lower blazes). Never clicks or sends anything. "
+			+ "Whether this is allowed is up to Hypixel's rules: use at your own risk.")
+		.defaultEnabled(false));
+	public static final BoolSetting TIMING_TERMINAL = Settings.register(
+		new BoolSetting("dungeons.terminals.timing", Category.DUNGEONS, "Highlight 'Click the button on time!'", true)
+			.description("Marks the target pane of the timing terminal. Highlight only.").parent(TERMINALS));
+
+	// ---- croesus
+	public static final BoolSetting CROESUS_OPENED = Settings.register(
+		new BoolSetting("dungeons.chest_profit.opened", Category.DUNGEONS, "Mark opened Croesus runs", true)
+			.description("Marks runs in Croesus whose chest you already opened.").parent(CHEST_PROFIT));
+
 	private DungeonSettings() {}
 
 	/** Forces class loading (registers everything above). */

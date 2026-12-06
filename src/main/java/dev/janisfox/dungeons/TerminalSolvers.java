@@ -24,11 +24,12 @@ import net.minecraft.world.item.ItemStack;
  * mark; the slot overlay only draws that mark. It never clicks, cancels clicks or sends anything.
  */
 final class TerminalSolvers {
-	// Titles: "Click in order!", "Select all the RED items!", "What starts with: 'B'?", "Correct all the panes!", "Change all to same color!"
+	// Titles: "Click in order!", "Click the button on time!", "Select all the RED items!", "What starts with: 'B'?", "Correct all the panes!", "Change all to same color!"
 	private static final Pattern ORDER = Pattern.compile("^Click in order!$");
 	private static final Pattern COLOR = Pattern.compile("^Select all the (.+) items!$");
 	private static final Pattern STARTS = Pattern.compile("^What starts with: '(.)'\\?$");
 	private static final Pattern PANES = Pattern.compile("^Correct all the panes!$");
+	private static final Pattern TIMING = Pattern.compile("^Click the button on time!$");
 	private static final Pattern SAME = Pattern.compile("^Change all to same color!$");
 
 	/** Click order of the "same color" panes (verify): red, orange, yellow, green, blue. */
@@ -73,6 +74,7 @@ final class TerminalSolvers {
 		else if ((m = STARTS.matcher(title)).matches()) startsWith(screen, m.group(1).toLowerCase(Locale.ROOT));
 		else if (PANES.matcher(title).matches()) panes(screen);
 		else if (SAME.matcher(title).matches()) sameColor(screen);
+		else if (DungeonSettings.TIMING_TERMINAL.get() && TIMING.matcher(title).matches()) timing(screen);
 		else ok = false;
 		if (ok) planScreen = screen;
 	}
@@ -138,6 +140,20 @@ final class TerminalSolvers {
 			ItemStack st = s.getItem();
 			if (!st.isEmpty() && LoreUtil.path(st).equals("red_stained_glass_pane")) kind[s.index] = 1;
 		}
+	}
+
+	/** The lime pane is the target of the timing terminal (layout from memory, verify in game). */
+	private static void timing(AbstractContainerScreen<?> screen) {
+		for (Slot s : ContainerHooks.containerSlots(screen)) {
+			ItemStack st = s.getItem();
+			if (!st.isEmpty() && LoreUtil.path(st).equals("lime_stained_glass_pane")) kind[s.index] = 1;
+		}
+	}
+
+	/** True if {@code title} is one of the floor 7 terminal menus. */
+	static boolean isTerminalTitle(String title) {
+		return ORDER.matcher(title).matches() || COLOR.matcher(title).matches() || STARTS.matcher(title).matches()
+			|| PANES.matcher(title).matches() || SAME.matcher(title).matches() || TIMING.matcher(title).matches();
 	}
 
 	private static int cycleIndex(String path) {
