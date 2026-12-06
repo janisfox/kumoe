@@ -9,6 +9,10 @@ import java.util.regex.Pattern;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.render.WorldRender;
+import dev.janisfox.repo.RemoteData;
+import dev.janisfox.waypoint.WaypointGroup;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
@@ -74,6 +78,10 @@ final class Kuudra {
 	private static final List<Vec3> SUPPLY_POS = new ArrayList<>();
 	private static List<Component> lines = List.of();
 
+	private static final WaypointGroup PEARLS = WaypointGroup.of("crimson_kuudra_pearls", "Kuudra pearl spots").islands(Island.KUUDRA).beam(false);
+	/** Landing spots from Skyblocker's pearl_waypoints.json ({"waypoints": [{x, y, z}, ...]}); empty until downloaded. */
+	private static volatile List<int[]> pearlSpots = List.of();
+
 	private Kuudra() {}
 
 	static void init() {
@@ -86,6 +94,8 @@ final class Kuudra {
 		SkyBlock.onIslandChange(i -> {
 			if (i != Island.KUUDRA) reset();
 		});
+		RemoteData.json(RemoteData.Source.SKYBLOCKER,
+			"src/main/resources/assets/skyblocker/crimson/kuudra/pearl_waypoints.json", Kuudra::readPearls);
 		ClientTickEvents.END_CLIENT_TICK.register(Kuudra::tick);
 		WorldRender.onRender(Kuudra::render);
 		TextHud.of("crimson.kuudra", "Kuudra", Kuudra::lines)
@@ -94,6 +104,29 @@ final class Kuudra {
 			.at(0.01f, 0.35f)
 			.showWhen(() -> CrimsonModule.KUUDRA.isEnabled() && SkyBlock.isOn(Island.KUUDRA))
 			.register();
+	}
+
+	private static void readPearls(JsonElement json) {
+		List<int[]> out = new ArrayList<>();
+		for (JsonElement e : json.getAsJsonObject().getAsJsonArray("waypoints")) {
+			JsonObject o = e.getAsJsonObject();
+			out.add(new int[] {o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("z").getAsInt()});
+		}
+		pearlSpots = List.copyOf(out);
+		syncPearls();
+	}
+
+	/** Shows the pearl spots only while the supply phase runs and the setting is on. */
+	private static void syncPearls() {
+		boolean show = phase == Phase.SUPPLIES && CrimsonModule.KUUDRA.isEnabled() && CrimsonModule.PEARL_SPOTS.get();
+		if (!show) {
+			if (!PEARLS.list().isEmpty()) PEARLS.clear();
+			return;
+		}
+		if (PEARLS.list().size() == pearlSpots.size()) return;
+		PEARLS.clear();
+		int argb = CrimsonModule.PEARL_COLOR.get() | 0xFF000000;
+		for (int[] p : pearlSpots) PEARLS.add("Pearl", p[0], p[1], p[2], argb);
 	}
 
 	// ---------------------------------------------------------------- phases
@@ -158,6 +191,7 @@ final class Kuudra {
 	// ---------------------------------------------------------------- scan
 
 	private static void tick(Minecraft mc) {
+		syncPearls();
 		if (++ticks < 5) return;
 		ticks = 0;
 		if (mc.level == null || mc.player == null || !CrimsonModule.KUUDRA.isEnabled() || !SkyBlock.isOn(Island.KUUDRA)) {

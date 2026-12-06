@@ -28,6 +28,12 @@ public final class CrimsonModule implements Module {
 			.description("Labels and draws a line to the supply piles (giants) during the supply phase.").parent(KUUDRA));
 	public static final ColorSetting SUPPLY_COLOR = Settings.register(
 		new ColorSetting("crimson.kuudra.supply_color", Category.CRIMSON, "Supply color", 0xFFFFAA00).parent(KUUDRA));
+	public static final BoolSetting PEARL_SPOTS = Settings.register(
+		new BoolSetting("crimson.kuudra.pearls", Category.CRIMSON, "Pearl waypoints", true)
+			.description("Shows ender pearl landing spots during the supply phase. The list is downloaded from the Skyblocker repo (see the community data setting).")
+			.parent(KUUDRA));
+	public static final ColorSetting PEARL_COLOR = Settings.register(
+		new ColorSetting("crimson.kuudra.pearl_color", Category.CRIMSON, "Pearl waypoint color", 0xFF55FFFF).parent(KUUDRA));
 	public static final IntSetting HP_WARN = Settings.register(
 		new IntSetting("crimson.kuudra.hp_warn", Category.CRIMSON, "Kuudra health warning (%)", 25, 0, 100)
 			.description("Title when Kuudra falls below this health. 0 turns it off.").parent(KUUDRA));
