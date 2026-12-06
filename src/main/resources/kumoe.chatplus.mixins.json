@@ -2,7 +2,11 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.chatplus",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"ChatHistoryMixin",
+		"HudChatPeekMixin",
+		"CommandSuggestionsMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
