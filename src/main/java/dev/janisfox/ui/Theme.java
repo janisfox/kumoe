@@ -83,6 +83,22 @@ public record Theme(
 	/** Dark overlay used to dim a slot or area (argb). */
 	public int dim() { return 0xB0000000; }
 
+	/** Pale frost tint (rgb, no alpha) for cold vignettes. */
+	public int frost() { return 0xBFE3FF; }
+
+	/** Wither door fill on the dungeon map: near-black. */
+	public int doorWither() { return 0xFF111015; }
+
+	/** Dungeon map room tints, muted so the accent stays the strongest hue. */
+	public int roomUnexplored() { return 0xFF2A2634; }
+	public int roomEntrance() { return success; }
+	public int roomNormal() { return 0xFF7A6652; }
+	public int roomPuzzle() { return accent; }
+	public int roomTrap() { return 0xFFC48A4A; }
+	public int roomFairy() { return 0xFFC47FA8; }
+	public int roomMiniboss() { return 0xFFC4B04A; }
+	public int roomBlood() { return danger; }
+
 	public static Theme current = NYXYL;
 
 	/** Same palette with a different accent color (alpha is forced opaque). */

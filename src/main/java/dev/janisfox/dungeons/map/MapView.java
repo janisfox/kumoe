@@ -16,19 +16,19 @@ final class MapView extends UIComponent<MapView> {
 	private static final int CELL = 14, GAP = 4, PAD = 5, GRID = 6 * CELL + 5 * GAP;
 	private static final int INFO_REFRESH_MS = 500;
 
-	// Room tints by type. Semantic colors (the map has to tell room kinds apart), kept muted.
-	private static final int[] TYPE_COLOR = new int[Type.values().length];
-
-	static {
-		TYPE_COLOR[Type.NONE.ordinal()] = 0;
-		TYPE_COLOR[Type.UNEXPLORED.ordinal()] = 0xFF2A2634;
-		TYPE_COLOR[Type.ENTRANCE.ordinal()] = 0xFF5FA37A;
-		TYPE_COLOR[Type.NORMAL.ordinal()] = 0xFF7A6652;
-		TYPE_COLOR[Type.PUZZLE.ordinal()] = 0xFF8E6BC4;
-		TYPE_COLOR[Type.TRAP.ordinal()] = 0xFFC48A4A;
-		TYPE_COLOR[Type.FAIRY.ordinal()] = 0xFFC47FA8;
-		TYPE_COLOR[Type.MINIBOSS.ordinal()] = 0xFFC4B04A;
-		TYPE_COLOR[Type.BLOOD.ordinal()] = 0xFFB5504F;
+	private static int roomColor(Type type, Theme t) {
+		return switch (type) {
+			case NONE -> 0;
+			case UNEXPLORED -> t.roomUnexplored();
+			case ENTRANCE -> t.roomEntrance();
+			case NORMAL -> t.roomNormal();
+			case PUZZLE -> t.roomPuzzle();
+			case TRAP -> t.roomTrap();
+			case FAIRY -> t.roomFairy();
+			case MINIBOSS -> t.roomMiniboss();
+			case BLOOD -> t.roomBlood();
+			default -> 0;
+		};
 	}
 
 	private String[] info = new String[0];
@@ -100,7 +100,7 @@ final class MapView extends UIComponent<MapView> {
 			Type type = l.type[i];
 			if (type == Type.NONE) continue;
 			int cx = ox + (i % 6) * (CELL + GAP), cy = oy + (i / 6) * (CELL + GAP);
-			int color = TYPE_COLOR[type.ordinal()];
+			int color = roomColor(type, t);
 			Draw.rect(g, cx, cy, CELL, CELL, color);
 			if (l.mergedRight[i]) Draw.rect(g, cx + CELL, cy, GAP, CELL, color);
 			if (l.mergedDown[i]) Draw.rect(g, cx, cy + CELL, CELL, GAP, color);
@@ -133,7 +133,7 @@ final class MapView extends UIComponent<MapView> {
 
 	private static int doorColor(int kind, Theme t) {
 		return switch (kind) {
-			case MapLayout.DOOR_WITHER -> 0xFF111015;
+			case MapLayout.DOOR_WITHER -> t.doorWither();
 			case MapLayout.DOOR_BLOOD -> t.danger();
 			default -> t.textDisabled();
 		};

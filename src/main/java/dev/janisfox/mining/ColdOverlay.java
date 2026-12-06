@@ -2,6 +2,7 @@ package dev.janisfox.mining;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.ui.Draw;
+import dev.janisfox.ui.Theme;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 
 /** Frost vignette on the screen edges that grows with your cold. Purely visual. */
@@ -18,7 +19,7 @@ final class ColdOverlay {
 			int steps = 6;
 			for (int i = 0; i < steps; i++) {
 				int a = (int) (110 * f * (steps - i) / steps);
-				int color = a << 24 | 0xBFE3FF;
+				int color = a << 24 | Theme.current.frost();
 				int off = edge * i / steps, thick = Math.max(1, edge / steps);
 				Draw.rect(g, off, off, w - 2 * off, thick, color);
 				Draw.rect(g, off, h - off - thick, w - 2 * off, thick, color);
