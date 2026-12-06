@@ -62,6 +62,9 @@ public final class KumoeConfig {
 	/** Feature on/off state by feature id. Missing entries fall back to the feature's default. */
 	public Map<String, Boolean> features = new LinkedHashMap<>();
 
+	/** Format version of this file, see {@link ConfigMigration}. 0 for files written before versioning. */
+	public int configVersion;
+
 	public static KumoeConfig get() {
 		return instance;
 	}
@@ -93,7 +96,8 @@ public final class KumoeConfig {
 
 	public static void load() {
 		Path file = file();
-		if (Files.exists(file)) {
+		boolean existed = Files.exists(file);
+		if (existed) {
 			try (Reader r = Files.newBufferedReader(file)) {
 				KumoeConfig loaded = GSON.fromJson(r, KumoeConfig.class);
 				if (loaded != null) instance = loaded;
@@ -103,6 +107,7 @@ public final class KumoeConfig {
 		}
 		instance.apply();
 		instance.migrateLegacy();
+		ConfigMigration.run(instance, file, existed);
 	}
 
 	public static void save() {

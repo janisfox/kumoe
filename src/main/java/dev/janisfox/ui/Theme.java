@@ -71,5 +71,20 @@ public record Theme(
 		0xFFFF5555
 	);
 
+	/** Nyxyl neutrals with a cool blue accent. */
+	public static final Theme MIDNIGHT = NYXYL.withAccent(0xFF8AB4F8);
+	/** Nyxyl neutrals with a warm amber accent. */
+	public static final Theme EMBER = NYXYL.withAccent(0xFFF0A070);
+	/** Nyxyl neutrals with a soft green accent. */
+	public static final Theme MOSS = NYXYL.withAccent(0xFF86C9A0);
+	/** Nyxyl neutrals with an orchid accent. */
+	public static final Theme ORCHID = NYXYL.withAccent(0xFFE8A0D0);
+
 	public static Theme current = NYXYL;
+
+	/** Same palette with a different accent color (alpha is forced opaque). */
+	public Theme withAccent(int argb) {
+		return new Theme(background, panel, panelHeader, border, widget, widgetHover, widgetDisabled,
+			argb | 0xFF000000, text, textMuted, textDisabled, success, danger);
+	}
 }
