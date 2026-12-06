@@ -48,7 +48,10 @@ final class MapView extends UIComponent<MapView> {
 	private static String[] buildInfo() {
 		Rooms.Room room = Rooms.current();
 		String name = room == null ? "Room: ?" : "Room: " + displayName(room);
+		RoomData.Info known = room == null || !MapSettings.ROOM_SECRETS.get() ? null : RoomInfo.infoOf(room.cells());
+		if (known != null && RoomNames.get(room.id()) == null) name = "Room: " + known.name();
 		if (DungeonMap.roomSecretsFresh()) name += "  " + DungeonMap.roomFound + "/" + DungeonMap.roomTotal;
+		else if (known != null && known.maxSecrets() > 0) name += "  " + known.maxSecrets() + " secrets";
 		String run = (DungeonMap.floor.isEmpty() ? "" : DungeonMap.floor + "  ")
 			+ (DungeonMap.score < 0 ? "" : "Score " + DungeonMap.score + "  ")
 			+ (DungeonMap.secretsPercent.isEmpty() ? "" : DungeonMap.secretsPercent + "% secrets");
@@ -95,7 +98,7 @@ final class MapView extends UIComponent<MapView> {
 	}
 
 	private void drawRooms(GuiGraphicsExtractor g, MapLayout l, int ox, int oy, Theme t) {
-		boolean doors = MapSettings.DOORS.get(), marks = MapSettings.MARKS.get();
+		boolean doors = MapSettings.DOORS.get(), marks = MapSettings.MARKS.get(), roomSecrets = MapSettings.ROOM_SECRETS.get();
 		for (int i = 0; i < 36; i++) {
 			Type type = l.type[i];
 			if (type == Type.NONE) continue;
@@ -108,6 +111,13 @@ final class MapView extends UIComponent<MapView> {
 			if (doors) {
 				if (l.doorRight[i] != MapLayout.DOOR_NONE) Draw.rect(g, cx + CELL, cy + CELL / 2 - 2, GAP, 4, doorColor(l.doorRight[i], t));
 				if (l.doorDown[i] != MapLayout.DOOR_NONE) Draw.rect(g, cx + CELL / 2 - 2, cy + CELL, 4, GAP, doorColor(l.doorDown[i], t));
+			}
+			if (roomSecrets && l.mark[i] == Mark.NONE && i == lowestCell(l, i)) {
+				RoomData.Info info = RoomInfo.infoOf(l.roomCells(i));
+				if (info != null && info.maxSecrets() > 0) {
+					String n = String.valueOf(info.maxSecrets());
+					g.text(font(), n, cx + (CELL - font().width(n)) / 2, cy + (CELL - font().lineHeight) / 2 + 1, t.textMuted(), false);
+				}
 			}
 			if (marks && l.mark[i] != Mark.NONE) {
 				String glyph = switch (l.mark[i]) {
@@ -129,6 +139,12 @@ final class MapView extends UIComponent<MapView> {
 				Draw.border(g, ox + (c % 6) * (CELL + GAP) - 1, oy + (c / 6) * (CELL + GAP) - 1, CELL + 2, CELL + 2, t.accent());
 			}
 		}
+	}
+
+	private static int lowestCell(MapLayout l, int cell) {
+		int min = cell;
+		for (int c : l.roomCells(cell)) min = Math.min(min, c);
+		return min;
 	}
 
 	private static int doorColor(int kind, Theme t) {

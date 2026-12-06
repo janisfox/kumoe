@@ -53,6 +53,7 @@ public final class DungeonMap {
 		if (inited) return;
 		inited = true;
 		MapSettings.init();
+		RoomData.init();
 		HudManager.register(new HudWidget("dungeons.map", "Dungeon map", new MapView(), 0.01f, 0.05f)
 			.showWhen(() -> MapSettings.MAP.isEnabled() && active()));
 		ChatHooks.onChat(MIMIC, m -> {
@@ -88,6 +89,7 @@ public final class DungeonMap {
 			layout = data == null ? null : MapLayout.read(data, px, pz);
 			readInfo();
 		}
+		if (ticks % 20 == 0) Rooms.scanOdin(mc.level);
 		Rooms.update(mc.level, px, pz, layout);
 	}
 
@@ -101,6 +103,7 @@ public final class DungeonMap {
 		mimicKilled = false;
 		roomFound = roomTotal = -1;
 		Rooms.reset();
+		RoomInfo.reset();
 	}
 
 	/** The dungeon map: a filled map in the hotbar (it sits in the last slot during runs). */

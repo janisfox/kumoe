@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Locale;
 
 import dev.janisfox.dungeons.map.DungeonGrid;
+import dev.janisfox.dungeons.map.RoomData;
+import dev.janisfox.dungeons.map.RoomInfo;
 import dev.janisfox.dungeons.map.Rooms;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.Island;
@@ -38,6 +40,7 @@ public final class Secrets {
 	private static int shownAnchor = -1;
 	private static int shownVersion = -1;
 	private static int shownRoute = -1;
+	private static int shownInfo = -1;
 	private static boolean mismatch;
 
 	private static String routeName = "";
@@ -75,8 +78,10 @@ public final class Secrets {
 			if (!shownId.isEmpty()) clear();
 			return;
 		}
+		if (SecretSettings.COMMUNITY.get()) RoomInfo.current();
 		int routeSel = routeName.hashCode();
-		if (!room.id().equals(shownId) || room.anchor() != shownAnchor || SecretStore.version != shownVersion || routeSel != shownRoute) {
+		if (!room.id().equals(shownId) || room.anchor() != shownAnchor || SecretStore.version != shownVersion || routeSel != shownRoute
+			|| RoomInfo.version() != shownInfo) {
 			rebuild(room);
 		}
 		tickProgress(mc);
@@ -103,7 +108,9 @@ public final class Secrets {
 		shownAnchor = room.anchor();
 		shownVersion = SecretStore.version;
 		shownRoute = routeName.hashCode();
+		shownInfo = RoomInfo.version();
 		mismatch = false;
+		addCommunity();
 		SecretStore.Entry e = SecretStore.get(room.id());
 		if (e == null) return;
 		int k = room.rotationFrom(e.signature);
@@ -118,6 +125,31 @@ public final class Secrets {
 		}
 		SecretStore.Route r = pickRoute(e);
 		if (r != null) setRoute(r.points, ax, az, k);
+	}
+
+	/** Secrets of the community room data (downloaded at runtime), placed by the room's detected orientation. */
+	private static void addCommunity() {
+		if (!SecretSettings.COMMUNITY.get()) return;
+		RoomInfo.Located loc = RoomInfo.current();
+		if (loc == null) return;
+		for (RoomData.Secret s : RoomData.secrets(loc.info())) {
+			BlockPos p = loc.toWorld(s.x(), s.y(), s.z());
+			String label = s.name().isEmpty() ? s.category() : s.name();
+			GROUP.add(label, p.getX(), p.getY(), p.getZ(), colorOf(typeOf(s.category())));
+		}
+	}
+
+	private static String typeOf(String category) {
+		return switch (category.toLowerCase(Locale.ROOT)) {
+			case "chest" -> "Chest";
+			case "item" -> "Item";
+			case "bat" -> "Bat";
+			case "wither" -> "Essence";
+			case "key" -> "Key";
+			case "lever" -> "Lever";
+			case "fairysoul" -> "Fairy";
+			default -> "Other";
+		};
 	}
 
 	private static SecretStore.Route pickRoute(SecretStore.Entry e) {

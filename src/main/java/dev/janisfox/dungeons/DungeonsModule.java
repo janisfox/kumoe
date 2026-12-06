@@ -26,5 +26,6 @@ public final class DungeonsModule implements Module {
 		ItemMarks.init();
 		dev.janisfox.dungeons.map.DungeonMap.init();
 		dev.janisfox.dungeons.secrets.Secrets.init();
+		dev.janisfox.dungeons.puzzles.Puzzles.init();
 	}
 }

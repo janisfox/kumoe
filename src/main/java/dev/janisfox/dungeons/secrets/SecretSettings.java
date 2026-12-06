@@ -25,6 +25,11 @@ public final class SecretSettings {
 		new BoolSetting("dungeons.secret_waypoints.walls", Category.DUNGEONS, "Show through walls", true)
 			.description("Route lines are drawn through walls.").parent(SECRET_WAYPOINTS));
 
+	public static final BoolSetting COMMUNITY = Settings.register(
+		new BoolSetting("dungeons.secret_waypoints.community", Category.DUNGEONS, "Community room secrets", true)
+			.description("Also shows the secrets of the room from the public Skyblocker room data, downloaded at runtime "
+				+ "(see Download community data in General). Your own recorded secrets are shown as well.").parent(SECRET_WAYPOINTS));
+
 	public static final Feature ROUTES = Features.register(new Feature("dungeons.secret_routes", Category.DUNGEONS, "Secret routes")
 		.description("Draws the recorded route of the room as lines between numbered points and highlights the next one. "
 			+ "Only displayed, nothing moves or aims for you."));

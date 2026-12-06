@@ -8,6 +8,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -56,6 +57,9 @@ public final class Rooms {
 
 	private static final Map<Block, Integer> KEYS = new IdentityHashMap<>();
 	private static final int[] CORES = new int[36];
+	/** Core hashes in the scheme of the community room list (see {@link #odinCore}), 0 = not scanned yet. */
+	private static final int[] ODIN = new int[36];
+	private static final Map<Block, String> BLOCK_STR = new IdentityHashMap<>();
 
 	private static Room current;
 
@@ -69,6 +73,7 @@ public final class Rooms {
 	static void reset() {
 		current = null;
 		Arrays.fill(CORES, 0);
+		Arrays.fill(ODIN, 0);
 	}
 
 	/** Recomputes the current room. {@code layout} may be null (then only the player's own cell is used). */
@@ -150,5 +155,59 @@ public final class Rooms {
 		int key = skip ? 0 : Math.max(1, path.hashCode());
 		KEYS.put(block, key);
 		return key;
+	}
+
+	/** Community-list core hash of a cell, 0 when not scanned yet. */
+	static int odinCore(int cell) {
+		return ODIN[cell];
+	}
+
+	/** Scans the cells that have no community-list core yet (chunk loaded); cheap once everything is known. */
+	static void scanOdin(ClientLevel level) {
+		for (int c = 0; c < 36; c++) {
+			if (ODIN[c] != 0) continue;
+			int x = DungeonGrid.centerOf(c % 6), z = DungeonGrid.centerOf(c / 6);
+			if (level.hasChunkAt(x, z)) ODIN[c] = odinCore(level, x, z);
+		}
+	}
+
+	/**
+	 * Hash of the text built from the column through a cell middle, top down: one '0' per block of air (or gold block)
+	 * above the highest solid block, then the block names from there down, planks and chests left out, until air
+	 * follows two bedrock blocks below y 69 (then '0' for every remaining level down to y 12). The room list's cores
+	 * were made this way, so this must stay exactly like that. 0 when the column is empty.
+	 */
+	private static int odinCore(ClientLevel level, int x, int z) {
+		int h = 0, bedrock = 0;
+		boolean found = false;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int y = 140; y >= 12; y--) {
+			BlockState state = level.getBlockState(pos.set(x, y, z));
+			Block block = state.getBlock();
+			if (!found) {
+				if (!state.isAir() && block != Blocks.GOLD_BLOCK) found = true;
+				else {
+					h = h * 31 + '0';
+					continue;
+				}
+			}
+			if (state.isAir() && bedrock >= 2 && y < 69) {
+				for (int i = y - 11; i > 0; i--) h = h * 31 + '0';
+				break;
+			}
+			if (block == Blocks.BEDROCK) bedrock++;
+			else {
+				bedrock = 0;
+				if (block == Blocks.OAK_PLANKS || block == Blocks.TRAPPED_CHEST || block == Blocks.CHEST) continue;
+			}
+			String str = BLOCK_STR.computeIfAbsent(block, Block::toString);
+			for (int i = 0; i < str.length(); i++) h = h * 31 + str.charAt(i);
+		}
+		return found ? (h == 0 ? 1 : h) : 0;
+	}
+
+	/** True when {@code level} has a loaded block column at the cell middle. */
+	static boolean loaded(ClientLevel level, int cell) {
+		return level.hasChunkAt(DungeonGrid.centerOf(cell % 6), DungeonGrid.centerOf(cell / 6));
 	}
 }

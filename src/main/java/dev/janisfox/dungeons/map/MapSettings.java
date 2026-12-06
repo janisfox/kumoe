@@ -24,6 +24,11 @@ public final class MapSettings {
 		new BoolSetting("dungeons.map.info", Category.DUNGEONS, "Run info below the map", true)
 			.description("Room name, secrets in this room, score, secrets percent, crypts, deaths and mimic.").parent(MAP));
 
+	public static final BoolSetting ROOM_SECRETS = Settings.register(
+		new BoolSetting("dungeons.map.room_secrets", Category.DUNGEONS, "Secret count on rooms", true)
+			.description("Shows how many secrets a room has (from the community room list, downloaded at runtime) in the room, "
+				+ "and the room name in the info lines.").parent(MAP));
+
 	private MapSettings() {}
 
 	/** Forces the registrations above; call before the config loads. */
