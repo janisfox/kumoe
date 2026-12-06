@@ -83,6 +83,9 @@ public record Theme(
 	/** Dark overlay used to dim a slot or area (argb). */
 	public int dim() { return 0xB0000000; }
 
+	/** Warning amber (argb) for highlights that are neither success nor danger. */
+	public int warning() { return 0xFFFACC15; }
+
 	/** Pale frost tint (rgb, no alpha) for cold vignettes. */
 	public int frost() { return 0xBFE3FF; }
 
