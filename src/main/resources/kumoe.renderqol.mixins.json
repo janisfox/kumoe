@@ -2,7 +2,14 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.renderqol",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"CustomDataMixin",
+		"EntityRenderDispatcherMixin",
+		"EntityRendererMixin",
+		"HumanoidMobRendererMixin",
+		"ItemStackMixin",
+		"ParticleEngineMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
