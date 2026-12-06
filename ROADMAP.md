@@ -283,16 +283,16 @@ Shared plumbing that most features below depend on.
 - [x] Click a name in chat or party finder to open their profile
 
 ## Rendering & performance
-- [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island)
-- [ ] Block overlay and glowing dropped items (rarity color)
-- [ ] Custom names / nametag tweaks for players (client-side only)
-- [ ] Item customization: client-side name, dye color, glint, armor trim for your own items
+- [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island) (all done except lesser orbs, which is unclear)
+- [x] Block overlay and glowing dropped items (rarity color)
+- [x] Custom names / nametag tweaks for players (client-side only)
+- [x] Item customization: client-side name, dye color, glint, armor trim for your own items
 
 ## Polish
 - [x] Theme presets and accent color picker
 - [x] Config migration between mod versions
 - [x] Update checker
-- [ ] Performance pass: avoid per-frame allocations in HUD rendering
+- [x] Performance pass: avoid per-frame allocations in HUD rendering
 - [x] Localization: translation keys for core screens + `de_de`
 - [x] "What's new" list after an update, option to start new features off
 - [x] Toggle everything off temporarily without losing settings
