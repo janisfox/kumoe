@@ -89,6 +89,7 @@ public final class PestTracker {
 		if (tabSeen && alive == 0) CHAT_PLOTS.clear();
 		if (FarmingConfig.PEST_ENTITIES.isEnabled()) scanEntities(mc); else pestBoxes = List.of();
 		buildLines(plots);
+		PestExtras.update(infested, alive);
 	}
 
 	private static void readTab() {

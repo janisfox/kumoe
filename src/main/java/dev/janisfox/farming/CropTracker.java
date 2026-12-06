@@ -49,7 +49,29 @@ public final class CropTracker {
 	private static double cropValue;
 	private static List<Component> lines = List.of();
 
+	/** Best crops per hour reached per crop (name of {@link Crops}), shown by the garden info HUD. */
+	public static final class Best {
+		public java.util.Map<String, Double> perHour = new java.util.HashMap<>();
+	}
+
+	private static final dev.janisfox.util.DataStore<Best> BEST = dev.janisfox.util.DataStore.of("garden_best", Best.class, Best::new);
+	private static long lastBlockBreak;
+
 	private CropTracker() {}
+
+	/** The crop currently farmed (from the tool, else from the last broken block), or null. */
+	static Crops currentCrop() {
+		return crop != null ? crop : blockCrop;
+	}
+
+	/** True while a farming tool is held. */
+	static boolean isHoldingTool() { return holdingTool; }
+
+	/** Nanos since the last crop block broke near the player (large when none did). */
+	static long sinceLastBreak() { return lastBlockBreak == 0 ? Long.MAX_VALUE : System.nanoTime() - lastBlockBreak; }
+
+	/** Best recorded crops/hour for a crop, 0 if none. */
+	static double best(Crops c) { return BEST.get().perHour.getOrDefault(c.name(), 0.0); }
 
 	static void init() {
 		ClientTickEvents.END_CLIENT_TICK.register(CropTracker::tick);
@@ -72,6 +94,7 @@ public final class CropTracker {
 		if (!holdingTool || !FarmingConfig.CROPS.isEnabled() || !SkyBlock.isOn(Island.GARDEN)) return;
 		if (distanceSq > REACH * REACH) return;
 		blockCrop = broken;
+		lastBlockBreak = System.nanoTime();
 		BREAKS[breakHead] = System.nanoTime();
 		breakHead = (breakHead + 1) % RING;
 		if (breakCount < RING) breakCount++;
@@ -141,6 +164,11 @@ public final class CropTracker {
 		Crops shown = crop != null ? crop : blockCrop;
 		cropValue = shown == null ? 0 : shown.value(FarmingConfig.PRICE_MODE.get());
 		double perHour = RATE.perHour();
+		if (shown != null && !RATE.isPaused() && RATE.total() > 500 && perHour > best(shown)) {
+			String key = shown.name();
+			double ph = perHour;
+			BEST.edit(d -> d.perHour.put(key, ph));
+		}
 		String status = RATE.isPaused() ? " §8(paused)" : "";
 		lines = List.of(
 			Component.literal("§7Crop: §f" + (shown == null ? "?" : shown.displayName) + status),

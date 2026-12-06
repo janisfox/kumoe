@@ -8,7 +8,10 @@ import dev.janisfox.config.EnumSetting;
 import dev.janisfox.config.IntSetting;
 import dev.janisfox.config.Named;
 import dev.janisfox.config.Settings;
+import dev.janisfox.config.DoubleSetting;
 import dev.janisfox.config.StringListSetting;
+import dev.janisfox.input.KeybindSetting;
+import org.lwjgl.glfw.GLFW;
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
@@ -71,4 +74,75 @@ public final class FarmingConfig {
 	public static final StringListSetting FAVORITE_CROPS = Settings.register(
 		new StringListSetting("farming.contest.favorites", Category.FARMING, "Favorite crops", List.of())
 			.placeholder("e.g. Wheat (empty = any)").parent(CONTEST_ALERT));
+	// ---------------------------------------------------------------- contest extras
+	public static final Feature CONTEST_MEDALS = Features.register(new Feature("farming.contest.medals", Category.FARMING, "Medal thresholds")
+		.parent(CONTEST).description("Medal brackets of the current contest's crops (elitebot.dev), the farming fortune needed for each medal and how far your score is from the next one."));
+	public static final IntSetting ASSUMED_BPS = Settings.register(
+		new IntSetting("farming.contest.bps", Category.FARMING, "Assumed blocks per second", 18, 5, 20)
+			.format(v -> v + " BPS").parent(CONTEST_MEDALS));
+	public static final Feature CONTEST_SUMMARY = Features.register(new Feature("farming.contest.summary", Category.FARMING, "Contest summary")
+		.parent(CONTEST).description("After a contest: your score, medal, gain over your personal best and the medal brackets."));
+
+	// ---------------------------------------------------------------- garden info
+	public static final Feature GARDEN_INFO = Features.register(new Feature("farming.garden_info", Category.FARMING, "Garden info HUD")
+		.description("Garden level, farming fortune, crop milestone (tab list) and the best crops/hour per crop."));
+	public static final Feature SPEED_ANGLES = Features.register(new Feature("farming.speed", Category.FARMING, "Optimal speed and angles")
+		.description("Shows the speed stat and yaw/pitch next to the commonly recommended values for the crop you farm. Reference values only."));
+	public static final Feature LANE_NOTIFY = Features.register(new Feature("farming.lane", Category.FARMING, "Lane switch notice")
+		.defaultEnabled(false).description("Short notice when crops stop breaking for a moment while farming, e.g. at the end of a lane."));
+	public static final IntSetting LANE_SECONDS = Settings.register(
+		new IntSetting("farming.lane.seconds", Category.FARMING, "Idle time", 2, 1, 10).format(v -> v + " s").parent(LANE_NOTIFY));
+	public static final DoubleSetting SENS_FACTOR = Settings.register(
+		new DoubleSetting("farming.sens.factor", Category.FARMING, "Lowered sensitivity", 0.25, 0.05, 1.0, 0.05)
+			.format(v -> Math.round(v * 100) + "% of normal"));
+	public static final KeybindSetting SENS_KEY = Settings.register(
+		new KeybindSetting("lower_sensitivity", "Lower mouse sensitivity (hold)", GLFW.GLFW_KEY_UNKNOWN)
+			.description("While held, mouse sensitivity is multiplied by the lowered value. Nothing else changes."));
+	public static final Feature PLOT_BORDERS = Features.register(new Feature("farming.plot_borders", Category.FARMING, "Plot borders")
+		.defaultEnabled(false).description("Outline of the Garden plot you stand in."));
+	public static final BoolSetting PLOT_ALL = Settings.register(
+		new BoolSetting("farming.plot_borders.all", Category.FARMING, "Show every plot", false).parent(PLOT_BORDERS));
+
+	// ---------------------------------------------------------------- visitor extras
+	public static final Feature VISITOR_SHOPPING = Features.register(new Feature("farming.visitor_shopping", Category.FARMING, "Shopping list HUD")
+		.description("Total of every item the waiting visitors asked for last time, from your cached visitor requests."));
+	public static final Feature VISITOR_TIMER = Features.register(new Feature("farming.visitor_timer", Category.FARMING, "Visitor timer")
+		.description("Time until the next visitor arrives (tab list)."));
+	public static final Feature VISITOR_WARN = Features.register(new Feature("farming.visitor_warn", Category.FARMING, "Reward warning")
+		.description("Warns in the visitor menu when the reward is rare or worth a lot of Copper."));
+	public static final IntSetting WARN_COPPER = Settings.register(
+		new IntSetting("farming.visitor_warn.copper", Category.FARMING, "Copper to warn at", 100, 0, 1000).parent(VISITOR_WARN));
+	public static final IntSetting WARN_COINS = Settings.register(
+		new IntSetting("farming.visitor_warn.coins", Category.FARMING, "Reward item value to warn at", 500000, 0, 20000000)
+			.step(50000).format(v -> dev.janisfox.util.TextUtil.formatCoinsShort(v)).parent(VISITOR_WARN));
+	public static final Feature VISITOR_HIGHLIGHT = Features.register(new Feature("farming.visitor_highlight", Category.FARMING, "Highlight visitors")
+		.description("Box around waiting visitors in the Garden."));
+	public static final Feature VISITOR_COMPACT = Features.register(new Feature("farming.visitor_compact", Category.FARMING, "Compact visitor chat")
+		.defaultEnabled(false).description("Hides visitor dialogue lines in the Garden, keeps the arrival message."));
+
+	// ---------------------------------------------------------------- pest extras
+	public static final Feature PEST_FINDER = Features.register(new Feature("farming.pests.finder", Category.FARMING, "Pest finder")
+		.parent(PESTS).description("Waypoint at the middle of every infested plot (group \"Pests\")."));
+	public static final Feature PEST_PROFIT = Features.register(new Feature("farming.pests.profit", Category.FARMING, "Pest profit tracker")
+		.parent(PESTS).description("Tracks pest drops and their value."));
+	public static final Feature PEST_SPRAY = Features.register(new Feature("farming.pests.spray", Category.FARMING, "Spray timers")
+		.parent(PESTS).description("Remaining time of Sprayonator sprays per plot."));
+	public static final Feature PEST_WARN = Features.register(new Feature("farming.pests.warn", Category.FARMING, "Pest count warning")
+		.parent(PESTS).description("Title when this many pests are alive (pests stop your crops from growing at 4 or more)."));
+	public static final IntSetting PEST_WARN_AT = Settings.register(
+		new IntSetting("farming.pests.warn_at", Category.FARMING, "Warn at", 4, 1, 8).parent(PEST_WARN));
+	public static final Feature PEST_BAIT = Features.register(new Feature("farming.pests.bait", Category.FARMING, "Bait price")
+		.parent(PESTS).description("Adds the Bazaar buy price to pest bait tooltips."));
+
+	// ---------------------------------------------------------------- composter, greenhouse, shops, elite
+	public static final Feature COMPOSTER = Features.register(new Feature("farming.composter", Category.FARMING, "Composter overlay")
+		.description("In the Composter menu: organic matter and fuel levels, time left and the cheapest refill."));
+	public static final Feature GREENHOUSE = Features.register(new Feature("farming.greenhouse", Category.FARMING, "Greenhouse helper")
+		.description("In the Greenhouse: the mutation and crop lines of the tab list as a HUD."));
+	public static final Feature ANITA = Features.register(new Feature("farming.anita", Category.FARMING, "Anita medal profit")
+		.description("Coins per medal on Anita's shop tooltips."));
+	public static final Feature SKYMART = Features.register(new Feature("farming.skymart", Category.FARMING, "SkyMart copper prices")
+		.description("Coins per Copper on SkyMart tooltips."));
+	public static final Feature ELITE = Features.register(new Feature("farming.elite", Category.FARMING, "Elite farming weight")
+		.description("Your farming weight and leaderboard rank from elitebot.dev."));
 }

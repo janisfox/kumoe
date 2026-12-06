@@ -15,5 +15,11 @@ public final class FarmingModule implements Module {
 		CropTracker.init();
 		PestTracker.init();
 		ContestTracker.init();
+		GardenInfo.init();
+		FarmingTools.init();
+		PestExtras.init();
+		GardenShops.init();
+		Composter.init();
+		EliteWeight.init();
 	}
 }

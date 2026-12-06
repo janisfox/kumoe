@@ -54,6 +54,9 @@ public final class ContestTracker {
 	private static volatile long lastFetch;
 	private static boolean fetching;
 	private static long notifiedFor;
+	private static boolean wasActive;
+	private static long lastCollected = -1;
+	private static String lastMedal;
 	private static int ticks;
 	private static List<Component> lines = List.of();
 
@@ -83,6 +86,15 @@ public final class ContestTracker {
 		long start = contestStart(now);
 		boolean active = now >= start;
 		maybeFetch(now);
+		if (FarmingConfig.CONTEST_MEDALS.isEnabled()) ContestMedals.maybeFetch(now);
+		if (wasActive && !active) {
+			Crops farmed = CropTracker.currentCrop();
+			if (farmed == null || !crops.contains(farmed)) farmed = crops.isEmpty() ? farmed : crops.get(0);
+			ContestMedals.finish(farmed, lastCollected, lastMedal);
+			lastCollected = -1;
+			lastMedal = null;
+		}
+		wasActive = active;
 		if (!active && FarmingConfig.CONTEST_ALERT.isEnabled()) maybeAlert(now, start);
 		lines = build(now, start, active);
 	}
@@ -190,11 +202,17 @@ public final class ContestTracker {
 			for (String raw : SkyBlock.scoreboardLines()) {
 				String line = TextUtil.clean(raw);
 				Matcher m;
-				if ((m = SB_COLLECTED.matcher(line)).find()) out.add(Component.literal("§7Collected: §f" + m.group(1)));
-				else if ((m = SB_MEDAL.matcher(line)).find()) out.add(Component.literal("§7" + capitalize(m.group(1)) + ": §f" + m.group(2)));
-				else if (SB_POSITION.matcher(line).find()) out.add(Component.literal("§7Position: §f" + line));
+				if ((m = SB_COLLECTED.matcher(line)).find()) {
+					lastCollected = (long) TextUtil.parseNumber(m.group(1));
+					out.add(Component.literal("§7Collected: §f" + m.group(1)));
+				} else if ((m = SB_MEDAL.matcher(line)).find()) {
+					lastMedal = m.group(1);
+					if (lastCollected < 0) lastCollected = (long) TextUtil.parseNumber(m.group(2));
+					out.add(Component.literal("§7" + capitalize(m.group(1)) + ": §f" + m.group(2)));
+				} else if (SB_POSITION.matcher(line).find()) out.add(Component.literal("§7Position: §f" + line));
 			}
 		}
+		if (FarmingConfig.CONTEST_MEDALS.isEnabled()) out.addAll(ContestMedals.lines(cur, active ? lastCollected : -1, CropTracker.currentCrop()));
 		return out;
 	}
 

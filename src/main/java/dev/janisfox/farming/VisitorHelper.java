@@ -7,7 +7,12 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.price.Prices;
+import dev.janisfox.render.WorldRender;
+import dev.janisfox.ui.Colors;
+import dev.janisfox.ui.Notify;
+import net.minecraft.world.phys.AABB;
 import dev.janisfox.price.Recipes;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
@@ -54,6 +59,12 @@ public final class VisitorHelper {
 	private static final Pattern REW_LINE = Pattern.compile("^\\+?([\\d,]+)x? (.+)$");
 	/** Tab list: {@code Visitors: (3)}. */
 	private static final Pattern TAB_VISITORS = Pattern.compile("^\\s*Visitors: \\((\\d+)\\)");
+	/** Tab list: {@code Next Visitor: 2m 10s}. */
+	private static final Pattern TAB_NEXT = Pattern.compile("^\\s*Next Visitor:\\s*(.+)$");
+	/** Chat: {@code [NPC] Jack: Hello there!} (visitor dialogue). */
+	private static final Pattern NPC_CHAT = Pattern.compile("\\[NPC\\] .+?: .*");
+	/** Reward names that are always worth a warning (substring, lower case). Unverified list. */
+	private static final String[] RARE_REWARDS = {"space helmet", "dedication", "cultivating", "turbo-", "overgrown grass", "jungle key", "rune", "pet", "bandana", "fine flour"};
 
 	/** One required item (display name and count). */
 	public static final class Req {
@@ -86,6 +97,12 @@ public final class VisitorHelper {
 	private static List<Component> panel = List.of();
 	private static List<Component> hud = List.of();
 	private static int hudTicks;
+	private static List<Component> shopping = List.of();
+	private static List<Component> timer = List.of();
+	private static volatile List<String> waiting = List.of();
+	private static volatile List<AABB> visitorBoxes = List.of();
+	private static ChatHooks.Hook compactHook;
+	private static Analysis warnedFor;
 
 	private VisitorHelper() {}
 
@@ -104,9 +121,34 @@ public final class VisitorHelper {
 			.at(0.02f, 0.25f)
 			.showWhen(() -> FarmingConfig.VISITOR_HUD.isEnabled() && SkyBlock.isOn(Island.GARDEN))
 			.register();
+		TextHud.of("farming.visitor_shopping", "Visitor shopping list", () -> shopping)
+			.title("Shopping list")
+			.refreshTicks(20)
+			.at(0.02f, 0.15f)
+			.showWhen(() -> FarmingConfig.VISITOR_SHOPPING.isEnabled() && SkyBlock.isOn(Island.GARDEN) && !shopping.isEmpty())
+			.register();
+		TextHud.of("farming.visitor_timer", "Next visitor", () -> timer)
+			.refreshTicks(20)
+			.at(0.02f, 0.12f)
+			.showWhen(() -> FarmingConfig.VISITOR_TIMER.isEnabled() && SkyBlock.isOn(Island.GARDEN) && !timer.isEmpty())
+			.register();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-			if (!FarmingConfig.VISITOR_HUD.isEnabled() || !SkyBlock.isOn(Island.GARDEN)) return;
-			if (++hudTicks % 20 == 0) rebuildHud();
+			boolean garden = SkyBlock.isOn(Island.GARDEN);
+			boolean compact = garden && FarmingConfig.VISITOR_COMPACT.isEnabled();
+			if (compact && compactHook == null) compactHook = ChatHooks.hide(NPC_CHAT);
+			else if (!compact && compactHook != null) { compactHook.remove(); compactHook = null; }
+			if (!garden) return;
+			if (!FarmingConfig.VISITOR_HUD.isEnabled() && !FarmingConfig.VISITOR_SHOPPING.isEnabled()
+				&& !FarmingConfig.VISITOR_TIMER.isEnabled() && !FarmingConfig.VISITOR_HIGHLIGHT.isEnabled()) return;
+			if (++hudTicks % 20 == 0) {
+				rebuildHud();
+				scanVisitors(mc);
+			}
+		});
+		WorldRender.onRender(ctx -> {
+			if (!FarmingConfig.VISITOR_HIGHLIGHT.isEnabled() || !SkyBlock.isOn(Island.GARDEN)) return;
+			int stroke = Colors.withAlpha(Theme.current.accent(), 0xFF), fill = Colors.withAlpha(Theme.current.accent(), 0x28);
+			for (AABB b : visitorBoxes) ctx.box(b, fill, stroke, 2f, true);
 		});
 	}
 
@@ -196,11 +238,33 @@ public final class VisitorHelper {
 		String q = a.unknownCost > 0 ? " §8(+" + a.unknownCost + " unpriced)" : "";
 		String rq = a.unknownReward > 0 ? " §8(+" + a.unknownReward + " unpriced)" : "";
 		double profit = a.profit();
+		String warn = warning(a);
+		if (warn != null) {
+			return List.of(
+				Component.literal("§7Cost: §6" + TextUtil.formatCoins(a.cost) + q),
+				Component.literal("§7Rewards: §6" + TextUtil.formatCoins(a.rewardValue) + rq),
+				Component.literal("§7Copper: §f" + a.copper + " §8(" + FarmingConfig.COINS_PER_COPPER.get() + " each)"),
+				Component.literal("§7Profit: " + (profit >= 0 ? "§a+" : "§c") + TextUtil.formatCoins(profit)),
+				Component.literal("§c! " + warn));
+		}
 		return List.of(
 			Component.literal("§7Cost: §6" + TextUtil.formatCoins(a.cost) + q),
 			Component.literal("§7Rewards: §6" + TextUtil.formatCoins(a.rewardValue) + rq),
 			Component.literal("§7Copper: §f" + a.copper + " §8(" + FarmingConfig.COINS_PER_COPPER.get() + " each)"),
 			Component.literal("§7Profit: " + (profit >= 0 ? "§a+" : "§c") + TextUtil.formatCoins(profit)));
+	}
+
+	/** Why this offer deserves attention (rare reward, much Copper, valuable item), or null. */
+	private static String warning(Analysis a) {
+		if (!FarmingConfig.VISITOR_WARN.isEnabled()) return null;
+		if (FarmingConfig.WARN_COPPER.get() > 0 && a.copper >= FarmingConfig.WARN_COPPER.get()) return a.copper + " Copper reward";
+		double itemValue = a.rewardValue - a.copper * (double) FarmingConfig.COINS_PER_COPPER.get();
+		if (FarmingConfig.WARN_COINS.get() > 0 && itemValue >= FarmingConfig.WARN_COINS.get()) return "Reward worth " + TextUtil.formatCoinsShort(itemValue);
+		for (Req r : a.rewardItems) {
+			String lower = r.name.toLowerCase(java.util.Locale.ROOT);
+			for (String rare : RARE_REWARDS) if (lower.contains(rare)) return "Rare reward: " + r.name;
+		}
+		return null;
 	}
 
 	// ---------------------------------------------------------------- container panel
@@ -215,6 +279,11 @@ public final class VisitorHelper {
 		Analysis a = analyze(offer);
 		if (a == null) return;
 		remember(ContainerHooks.title(screen), a);
+		if (a != warnedFor) {
+			warnedFor = a;
+			String w = warning(a);
+			if (w != null) Notify.toast("Visitor reward", w, true);
+		}
 
 		if (panel.isEmpty() || a != panelFor) {
 			panelFor = a;
@@ -262,14 +331,21 @@ public final class VisitorHelper {
 		boolean inSection = false;
 		double total = 0;
 		int known = 0;
+		List<String> names = new ArrayList<>();
+		Map<String, Integer> need = new java.util.TreeMap<>();
+		List<Component> nextTimer = List.of();
 		for (String raw : SkyBlock.tabLines()) {
 			String line = TextUtil.clean(raw);
+			Matcher nm = TAB_NEXT.matcher(line);
+			if (nm.find()) nextTimer = List.of(Component.literal("§7Next visitor: §f" + nm.group(1).trim()));
 			if (!inSection) {
 				if (TAB_VISITORS.matcher(line).find()) inSection = true;
 				continue;
 			}
 			if (line.isEmpty() || line.endsWith(":") || line.contains(": (")) break;
+			names.add(line);
 			Request req = lookup(line);
+			if (req != null) for (Req r : req.items) need.merge(r.name, r.count, Integer::sum);
 			if (req == null) {
 				out.add(Component.literal("§f" + line + " §8?"));
 				continue;
@@ -284,7 +360,39 @@ public final class VisitorHelper {
 			out.add(Component.literal("§f" + line + " §6" + TextUtil.formatCoinsShort(cost)));
 		}
 		if (known > 1) out.add(Component.literal("§7Total: §6" + TextUtil.formatCoinsShort(total)));
-		hud = out;
+		hud = FarmingConfig.VISITOR_HUD.isEnabled() ? out : List.of();
+		waiting = names;
+		timer = nextTimer;
+		List<Component> list = new ArrayList<>();
+		double cost = 0;
+		for (Map.Entry<String, Integer> e : need.entrySet()) {
+			Double unit = buyUnit(ItemNames.idOf(e.getKey()));
+			if (unit != null) cost += unit * e.getValue();
+			list.add(Component.literal("§7" + e.getValue() + "x §f" + e.getKey() + (unit == null ? " §8?" : " §6" + TextUtil.formatCoinsShort(unit * e.getValue()))));
+		}
+		if (!list.isEmpty()) list.add(Component.literal("§7Total: §6" + TextUtil.formatCoinsShort(cost)));
+		shopping = list;
+	}
+
+	/** Boxes around nametags that carry a waiting visitor's name. */
+	private static void scanVisitors(Minecraft mc) {
+		if (mc.level == null || mc.player == null || !FarmingConfig.VISITOR_HIGHLIGHT.isEnabled() || waiting.isEmpty()) {
+			visitorBoxes = List.of();
+			return;
+		}
+		List<AABB> boxes = new ArrayList<>();
+		for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+			if (e == mc.player || !e.hasCustomName() || e.distanceToSqr(mc.player) > 96 * 96) continue;
+			String name = TextUtil.clean(e.getCustomName().getString());
+			for (String w : waiting) {
+				if (!w.isEmpty() && name.contains(w)) {
+					AABB b = e.getBoundingBox();
+					boxes.add(new AABB(b.minX - 0.4, b.minY - 2.2, b.minZ - 0.4, b.maxX + 0.4, b.maxY, b.maxZ + 0.4));
+					break;
+				}
+			}
+		}
+		visitorBoxes = boxes;
 	}
 
 	private static Request lookup(String tabName) {
