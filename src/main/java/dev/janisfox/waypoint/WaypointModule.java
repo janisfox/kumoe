@@ -15,5 +15,7 @@ public final class WaypointModule implements Module {
 		WaypointCommands.init();
 		ChatWaypoints.init();
 		CrystalHollows.init();
+		EtherwarpPreview.init();
+		RouteControls.init();
 	}
 }

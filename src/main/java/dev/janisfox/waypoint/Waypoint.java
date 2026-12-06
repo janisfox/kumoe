@@ -16,6 +16,8 @@ public final class Waypoint {
 	/** Crystal Hollows lobby waypoint: dropped when entering a new lobby unless {@link #pinned}. */
 	public boolean lobby;
 	public boolean pinned;
+	/** Name of the user group this waypoint belongs to, empty for none. Groups are toggled as a whole, see {@link Waypoints#setGroupVisible}. */
+	public String group = "";
 
 	transient String label;
 	transient int labelDist = -1;

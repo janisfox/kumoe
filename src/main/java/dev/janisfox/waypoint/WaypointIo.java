@@ -1,10 +1,15 @@
 package dev.janisfox.waypoint;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.zip.GZIPInputStream;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -46,6 +51,7 @@ public final class WaypointIo {
 		List<Waypoint> out = new ArrayList<>();
 		String t = text == null ? "" : text.trim();
 		if (t.isEmpty()) return out;
+		t = unwrap(t);
 		if (t.startsWith("[") || t.startsWith("{")) {
 			try {
 				walk(JsonParser.parseString(t), defaultColor, out, "");
@@ -59,6 +65,32 @@ public final class WaypointIo {
 			if (w != null) out.add(w);
 		}
 		return out;
+	}
+
+	/**
+	 * Some tools share waypoints as a tagged or bare base64 blob (optionally gzipped JSON), e.g. a
+	 * {@code <Skytils-Waypoint-Data>(V1):} prefix. Returns the decoded JSON text, or {@code t} when it is not such a blob.
+	 */
+	private static String unwrap(String t) {
+		String s = t;
+		if (s.startsWith("<")) {
+			int end = s.indexOf(':');
+			if (end < 0 || !s.substring(0, end).contains(">")) return t;
+			s = s.substring(end + 1).trim();
+		}
+		if (s.length() < 16 || !s.matches("[A-Za-z0-9+/=_\\-\\s]+") || s.contains("|") || s.contains(" ") && s.length() < 64) return t;
+		try {
+			byte[] raw = Base64.getMimeDecoder().decode(s.replace('-', '+').replace('_', '/'));
+			if (raw.length > 2 && (raw[0] & 0xFF) == 0x1F && (raw[1] & 0xFF) == 0x8B) {
+				try (GZIPInputStream in = new GZIPInputStream(new ByteArrayInputStream(raw))) {
+					raw = in.readNBytes(1 << 20);
+				}
+			}
+			String decoded = new String(raw, StandardCharsets.UTF_8).trim();
+			return decoded.startsWith("[") || decoded.startsWith("{") ? decoded : t;
+		} catch (IOException | IllegalArgumentException e) {
+			return t;
+		}
 	}
 
 	private static Waypoint parseLine(String line, int defaultColor) {

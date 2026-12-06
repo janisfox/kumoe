@@ -1,5 +1,7 @@
 package dev.janisfox.waypoint;
 
+import org.lwjgl.glfw.GLFW;
+
 import dev.janisfox.config.ActionSetting;
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.ColorSetting;
@@ -9,6 +11,7 @@ import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
+import dev.janisfox.input.KeybindSetting;
 
 /** Features and settings of the Waypoints category. Load this class from {@code WaypointModule.init()}. */
 final class WaypointSettings {
@@ -38,6 +41,40 @@ final class WaypointSettings {
 		.parent(ENABLED).description("Draw boxes, labels and lines even when terrain is in the way. Beams are always hidden by terrain."));
 	static final ColorSetting DEFAULT_COLOR = Settings.register(new ColorSetting("waypoints.default_color", Category.WAYPOINTS, "Default color", 0xFFA78BFA)
 		.description("Color of new waypoints."));
+
+	static final IntSetting BOX_OPACITY = Settings.register(new IntSetting("waypoints.box_opacity", Category.WAYPOINTS, "Box fill opacity", 25, 0, 100)
+		.step(5).format(v -> v + "%").parent(BOX).description("How solid the tint of the waypoint block is. The outline is always drawn."));
+	static final DoubleSetting LINE_WIDTH = Settings.register(new DoubleSetting("waypoints.line_width", Category.WAYPOINTS, "Line and outline width", 2.0, 1.0, 6.0, 0.5)
+		.format(v -> String.format("%.1f", v)).parent(ENABLED).description("Thickness of box outlines and tracer lines."));
+	static final IntSetting TRACER_MAX = Settings.register(new IntSetting("waypoints.tracer_max", Category.WAYPOINTS, "Line cutoff distance", 2000, 20, 2000)
+		.step(20).format(v -> v >= 2000 ? "unlimited" : v + " blocks").parent(TRACER)
+		.description("No line is drawn to waypoints farther away than this."));
+
+	static final Feature ROUTES = Features.register(new Feature("waypoints.routes", Category.WAYPOINTS, "Routes")
+		.description("Ordered waypoint routes: record with /kumoe wp route record, follow with /kumoe wp route follow <name>. Only the next point is shown."));
+	static final BoolSetting ROUTE_AUTO = Settings.register(new BoolSetting("waypoints.route_auto", Category.WAYPOINTS, "Advance when reached", true)
+		.parent(ROUTES).description("Show the following point once you get close to the current one. Nothing moves you."));
+	static final IntSetting ROUTE_RADIUS = Settings.register(new IntSetting("waypoints.route_radius", Category.WAYPOINTS, "Reach distance", 4, 1, 16)
+		.format(v -> v + " blocks").parent(ROUTES).description("How close you must get to a route point for it to count as reached."));
+	static final IntSetting ROUTE_PREVIEW = Settings.register(new IntSetting("waypoints.route_preview", Category.WAYPOINTS, "Upcoming points shown", 2, 0, 6)
+		.format(v -> v == 0 ? "none" : String.valueOf(v)).parent(ROUTES).description("Draw a thin path through this many points after the current one."));
+	static final BoolSetting ROUTE_LINE = Settings.register(new BoolSetting("waypoints.route_line", Category.WAYPOINTS, "Line to next point", true)
+		.parent(ROUTES).description("Draw a line from your crosshair to the current route point."));
+	static final KeybindSetting ROUTE_NEXT_KEY = Settings.register(new KeybindSetting("route_next", "Route: next point", GLFW.GLFW_KEY_UNKNOWN)
+		.description("Skip to the next point of the followed route."));
+	static final KeybindSetting ROUTE_PREV_KEY = Settings.register(new KeybindSetting("route_prev", "Route: previous point", GLFW.GLFW_KEY_UNKNOWN)
+		.description("Go back to the previous point of the followed route."));
+	static final KeybindSetting ROUTE_RECORD_KEY = Settings.register(new KeybindSetting("route_record", "Route: add recording point", GLFW.GLFW_KEY_UNKNOWN)
+		.description("While recording a route, adds the block you stand on."));
+
+	static final Feature ETHERWARP = Features.register(new Feature("waypoints.etherwarp", Category.WAYPOINTS, "Etherwarp preview")
+		.description("While sneaking with an etherwarp item, outline the block the teleport would land on. Shown in a warning color when the spot is not valid."));
+	static final IntSetting ETHER_RANGE = Settings.register(new IntSetting("waypoints.ether_range", Category.WAYPOINTS, "Base etherwarp range", 57, 20, 120)
+		.format(v -> v + " blocks").parent(ETHERWARP).description("Range of the item without Tuned Transmission. Each Tuned Transmission level adds a block."));
+	static final ColorSetting ETHER_VALID = Settings.register(new ColorSetting("waypoints.ether_valid", Category.WAYPOINTS, "Valid target color", 0xFFA78BFA)
+		.parent(ETHERWARP).description("Outline color when you can teleport there."));
+	static final ColorSetting ETHER_INVALID = Settings.register(new ColorSetting("waypoints.ether_invalid", Category.WAYPOINTS, "Invalid target color", 0xFFE5484D)
+		.parent(ETHERWARP).description("Outline color when the target is blocked or out of range."));
 
 	static final Feature CHAT = Features.register(new Feature("waypoints.chat", Category.WAYPOINTS, "Chat coordinates")
 		.description("Turn coordinates shared in party, guild, co-op and public chat into temporary waypoints named after the sender."));

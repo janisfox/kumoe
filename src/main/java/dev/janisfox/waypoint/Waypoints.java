@@ -19,6 +19,8 @@ public final class Waypoints {
 	/** Persisted data. */
 	public static final class Data {
 		public Map<String, List<Waypoint>> sets = new LinkedHashMap<>();
+		/** Ids / names of groups switched off by the player. */
+		public List<String> hiddenGroups = new ArrayList<>();
 	}
 
 	private static final DataStore<Data> STORE = DataStore.of("waypoints", Data.class, Data::new);
@@ -114,5 +116,29 @@ public final class Waypoints {
 		boolean any = false;
 		for (List<Waypoint> l : STORE.get().sets.values()) any |= l.removeIf(w -> w.expired(now));
 		if (any) changed();
+	}
+
+	// ---------------------------------------------------------------- groups
+
+	/** Whether the group is switched on. An empty name (no group) is always on. */
+	public static boolean groupVisible(String group) {
+		return group == null || group.isEmpty() || !STORE.get().hiddenGroups.contains(group.toLowerCase(Locale.ROOT));
+	}
+
+	/** Switches a whole group on or off (user groups by name, temporary groups by {@code "~" + id}). */
+	public static void setGroupVisible(String group, boolean visible) {
+		if (group == null || group.isEmpty()) return;
+		String g = group.toLowerCase(Locale.ROOT);
+		boolean changed = visible ? STORE.get().hiddenGroups.remove(g) : !STORE.get().hiddenGroups.contains(g) && STORE.get().hiddenGroups.add(g);
+		if (changed) changed();
+	}
+
+	/** Distinct user group names used in a set, in first-use order. */
+	public static List<String> groups(String key) {
+		List<String> out = new ArrayList<>();
+		for (Waypoint w : list(key)) {
+			if (w.group != null && !w.group.isEmpty() && out.stream().noneMatch(g -> g.equalsIgnoreCase(w.group))) out.add(w.group);
+		}
+		return out;
 	}
 }

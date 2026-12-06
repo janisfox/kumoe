@@ -56,6 +56,8 @@ final class WaypointCommands {
 						Waypoints.current().stream().map(w -> w.name).toList(), b))
 					.executes(WaypointCommands::remove)))
 			.then(ClientCommands.literal("list").executes(WaypointCommands::list))
+			.then(RouteControls.routeTree())
+			.then(RouteControls.groupTree())
 			.then(ClientCommands.literal("clear").executes(ctx -> {
 				String key = Waypoints.currentKey();
 				if (key == null) return noIsland();
