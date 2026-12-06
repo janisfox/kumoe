@@ -68,7 +68,7 @@ public final class MobHighlight {
 			if (!(e instanceof ArmorStand stand) || !stand.hasCustomName()) continue;
 			String s = TextUtil.strip(stand.getCustomName().getString());
 			int color = 0;
-			if (boss && s.contains(spawnedBy)) color = SlayerSettings.HL_BOSS_COLOR.get();
+			if (boss && s.contains(spawnedBy)) color = BossHelpers.tint(SlayerSettings.HL_BOSS_COLOR.get());
 			else if (starred && s.indexOf('✯') >= 0 && !s.contains("Magic Find")) color = SlayerSettings.HL_STARRED_COLOR.get();
 			else if (named) {
 				String lower = s.toLowerCase(Locale.ROOT);

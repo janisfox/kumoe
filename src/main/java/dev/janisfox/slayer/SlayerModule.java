@@ -15,6 +15,10 @@ public final class SlayerModule implements Module {
 	@Override
 	public void init() {
 		SlayerSettings.init();
+		BossSettings.init();
+		OwnBoss.init();
+		BossHud.init();
+		BossHelpers.init();
 		SlayerProfit.init();
 		SlayerQuest.init();
 		MobHighlight.init();
