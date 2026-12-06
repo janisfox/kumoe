@@ -138,7 +138,13 @@ final class SeaCreatures {
 		RATE.reset();
 	}
 
-	private static boolean isRare(String name) {
+	/** True if {@code name} is a creature this tracker knows (used to pick sea creatures out of all mobs). */
+	static boolean isCreature(String name) {
+		for (Creature c : LINES.values()) if (c.name().equalsIgnoreCase(name)) return true;
+		return false;
+	}
+
+	static boolean isRare(String name) {
 		for (String r : FishingModule.RARES.get()) if (r.equalsIgnoreCase(name)) return true;
 		return false;
 	}
@@ -161,6 +167,7 @@ final class SeaCreatures {
 		SESSION.merge(c.name(), n, Integer::sum);
 		sessionCatches += n;
 		RATE.add(n);
+		FishingProfit.onCatch(c.name(), n);
 
 		if (rare && FishingModule.RARE_ALERT.get()) {
 			Notify.title(c.name(), "Rare catch! " + gap + " catches since last", FishingModule.ALERT_SOUND.get());

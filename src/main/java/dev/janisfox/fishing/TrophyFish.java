@@ -8,17 +8,23 @@ import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
+import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 /** Trophy fish tracker: counts per fish and tier from the catch chat line, session and persistent. */
 final class TrophyFish {
 	/** Chat: {@code "TROPHY FISH! You caught a Sulphur Skitter BRONZE."} (also "an Obfuscated Fish 1 SILVER."). */
 	private static final Pattern CATCH = Pattern.compile("^TROPHY FISH! You caught an? (.+?) (BRONZE|SILVER|GOLD|DIAMOND)\\.?$");
+
+	/** Odger's menu title (unverified). */
+	private static final String ODGER_TITLE = "Trophy Fishing";
 
 	static final String[] TIERS = {"BRONZE", "SILVER", "GOLD", "DIAMOND"};
 	/** Minecraft colors used for the tier names (item style colors). */
@@ -49,6 +55,18 @@ final class TrophyFish {
 			store.get().counts.computeIfAbsent(fish, k -> new int[4])[tier]++;
 			store.markDirty();
 			SESSION.computeIfAbsent(fish, k -> new int[4])[tier]++;
+			if (FishingModule.TROPHY_NUMBERS.isEnabled()) {
+				int[] c = store.get().counts.get(fish);
+				Notify.chat(fish + " " + TIER_COLORS[tier] + TIERS[tier] + "§r: #" + c[tier] + " of this tier, " + sum(c) + " of this fish.");
+			}
+		});
+		ContainerHooks.onRender((screen, g, mx, my) -> {
+			if (!FishingModule.ODGER.isEnabled() || !ContainerHooks.title(screen).equals(ODGER_TITLE)) return;
+			int[] tiers = new int[4];
+			for (int[] c : store.get().counts.values()) for (int i = 0; i < 4; i++) tiers[i] += c[i];
+			String text = "Kumoe total caught: " + (tiers[0] + tiers[1] + tiers[2] + tiers[3]) + "  (" + TIER_COLORS[0] + tiers[0]
+				+ " §7/ " + TIER_COLORS[1] + tiers[1] + " §7/ " + TIER_COLORS[2] + tiers[2] + " §7/ " + TIER_COLORS[3] + tiers[3] + "§7)";
+			g.text(Minecraft.getInstance().font, text, ContainerHooks.left(screen), ContainerHooks.top(screen) - 11, Theme.current.textMuted(), true);
 		});
 		TextHud.of("fishing.trophy", "Trophy fish", TrophyFish::lines)
 			.title("Trophy fish")
@@ -66,6 +84,10 @@ final class TrophyFish {
 	/** Persistent counts (live map, do not modify). */
 	static Map<String, int[]> counts() {
 		return store.get().counts;
+	}
+
+	private static int sum(int[] c) {
+		return c[0] + c[1] + c[2] + c[3];
 	}
 
 	private static int tier(String name) {

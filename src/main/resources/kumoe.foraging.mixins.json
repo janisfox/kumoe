@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.foraging",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"SoundEngineMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
