@@ -139,19 +139,19 @@ Shared plumbing that most features below depend on.
 - [x] Score calculator HUD
 - [x] Secret counter / room tracker
 - [x] Dungeon chest profit (cost of opening vs. value of contents)
-- [ ] Terminal / device solvers for floor 7 (opt-in, check Hypixel rules first) (terminal highlights done, default off; devices and "Click the button on time!" missing)
-- [ ] Dungeon map: rooms, doors, checkmarks, player heads, room names, secrets per room, mimic and score info
-- [ ] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe
-- [ ] Secret waypoints per room (room detection + room data), secret routes with a recorder
-- [ ] Spirit leap overlay: bigger leap menu with class, name and status
-- [ ] Score alerts (270 / 300), crypt reminder, mimic / prince killed message, death counter
-- [ ] Teammate features: low health alert, class color outlines, leap announce, missing teammate warning
-- [ ] Wither / blood door and key highlight, blood camp timers, starred mob and Fel highlight
-- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers
-- [ ] Terminal times, terminal status HUD and terminal tracker per player
-- [ ] Croesus helper: opened chests, best chest per run, Kismet hint; splits / run timer
-- [ ] Sellable item and salvage highlighter after runs
-- [ ] Party join info: cata level and secrets of players joining your party (chat line)
+- [ ] Terminal / device solvers for floor 7 (opt-in, check Hypixel rules first) (terminal highlights done, default off; Simon Says done; "Click the button on time!" done; arrows and lights missing)
+- [ ] Dungeon map: rooms, doors, checkmarks, player heads, room names, secrets per room, mimic and score info (secrets per room are player-recorded; no shipped room data)
+- [ ] Puzzle solvers (highlight only): Quiz, Three Weirdos, Creeper Beams, Higher or Lower (Blaze), Boulder, Ice Fill, Ice Path, Teleport Maze, Water Board, Tic Tac Toe (only Higher or Lower; others need answer/room data)
+- [ ] Secret waypoints per room (room detection + room data), secret routes with a recorder (room detection done; secrets recorded by the player, no shipped data)
+- [x] Spirit leap overlay: bigger leap menu with class, name and status
+- [x] Score alerts (270 / 300), crypt reminder, mimic / prince killed message, death counter
+- [x] Teammate features: low health alert, class color outlines, leap announce, missing teammate warning
+- [ ] Wither / blood door and key highlight, blood camp timers, starred mob and Fel highlight (blood camp timer partial)
+- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers (not started: no reliable data)
+- [x] Terminal times, terminal status HUD and terminal tracker per player
+- [x] Croesus helper: opened chests, best chest per run, Kismet hint; splits / run timer
+- [x] Sellable item and salvage highlighter after runs
+- [ ] Party join info: cata level and secrets of players joining your party (chat line) (class and class level only; cata level and secrets need an API)
 
 ## Kuudra & Crimson Isle
 - [ ] Kuudra: phase tracker, supply and pearl waypoints, build progress, Kuudra HP and danger warnings, arrow poison warning
@@ -165,70 +165,70 @@ Shared plumbing that most features below depend on.
 - [x] Powder (Mithril / Gemstone / Glacite) per hour
 - [x] Forge timers
 - [x] Crystal Hollows waypoints (manual + shared via chat coords)
-- [ ] HOTM tree helper: level as stack size, total progress, next level cost, powder needed to max, powder reminders
-- [ ] Commission highlights: commission mobs and blocks, completed commissions in the menu
-- [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...)
-- [ ] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count
-- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit
-- [ ] Metal detector solver (Mines of Divan) and wishing compass solver
-- [ ] Fetchur and Puzzler solvers
-- [ ] Crystal Hollows: chest highlight, nucleus run tracker and profit, area labels, walls
-- [ ] Gemstone / mining profit per hour, powder chest timer and highlight
-- [ ] Cold overlay and warnings (Glacite Tunnels)
-- [ ] Scatha: worm spawn cooldown, pet drop title
-- [ ] Golden goblin and precision mining highlights, block strength guide
+- [x] HOTM tree helper: level as stack size, total progress, next level cost, powder needed to max, powder reminders
+- [ ] Commission highlights: commission mobs and blocks, completed commissions in the menu (mobs only, not blocks)
+- [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...) (active events in your lobby only)
+- [ ] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count (no pity counter or corpse loot)
+- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit (skipped: needs fossil shape data)
+- [x] Metal detector solver (Mines of Divan) and wishing compass solver
+- [ ] Fetchur and Puzzler solvers (skipped: needs answer data)
+- [ ] Crystal Hollows: chest highlight, nucleus run tracker and profit, area labels, walls (no nucleus profit or walls)
+- [x] Gemstone / mining profit per hour, powder chest timer and highlight
+- [x] Cold overlay and warnings (Glacite Tunnels)
+- [x] Scatha: worm spawn cooldown, pet drop title
+- [ ] Golden goblin and precision mining highlights, block strength guide (block strength guide missing)
 
 ## Farming
 - [x] Garden visitor helper: show required items and their cost
 - [x] Crop per hour / BPS tracker
 - [x] Pest tracker and plot highlighting
-- [ ] Jacob's contest timer and medal thresholds (timer done; medal thresholds missing)
-- [ ] Contest summary, personal best gains, farming fortune needed for each medal
-- [ ] Crop milestone display, garden level, farming fortune display, crop money per hour, best crop time
-- [ ] Visitor extras: shopping list HUD, visitor timer, reward warning (rare / copper value), visitor highlight, compact visitor chat
-- [ ] Pest extras: pest finder (plot + waypoint), pest profit tracker, spray timers, bait type info, pest warning at 4+
-- [ ] Composter display: organic matter / fuel levels, time left, cheapest refill
-- [ ] Optimal speed and yaw/pitch display per crop, lower mouse sensitivity keybind, lane switch notify
-- [ ] Plot borders, Greenhouse and mutation helpers
-- [ ] Anita medal profit, SkyMart copper prices
-- [ ] Elite farming weight and leaderboards (elitebot.dev)
+- [x] Jacob's contest timer and medal thresholds
+- [x] Contest summary, personal best gains, farming fortune needed for each medal
+- [x] Crop milestone display, garden level, farming fortune display, crop money per hour, best crop time
+- [x] Visitor extras: shopping list HUD, visitor timer, reward warning (rare / copper value), visitor highlight, compact visitor chat
+- [ ] Pest extras: pest finder (plot + waypoint), pest profit tracker, spray timers, bait type info, pest warning at 4+ (bait type info is only a price line)
+- [x] Composter display: organic matter / fuel levels, time left, cheapest refill
+- [x] Optimal speed and yaw/pitch display per crop, lower mouse sensitivity keybind, lane switch notify
+- [ ] Plot borders, Greenhouse and mutation helpers (greenhouse/mutation only mirrors tab lines)
+- [x] Anita medal profit, SkyMart copper prices
+- [ ] Elite farming weight and leaderboards (elitebot.dev) (own rank only, no leaderboard list)
 
 ## Slayer & Combat
 - [x] Slayer quest progress HUD + boss spawn alert
 - [x] Slayer profit tracker (drops, cost per boss)
 - [x] Mob highlighting (starred mobs, minibosses)
 - [x] Damage splash compacting
-- [ ] Boss health display: HP, phase and timer of slayer bosses, dungeon bosses and world bosses
-- [ ] RNG meter display, boss spawn soon alert, kill time message, remaining kills to spawn
-- [ ] Line to your own boss, highlight own boss, hide other players' bosses and irrelevant mobs
-- [ ] Voidgloom: beacon / Nukekubi / glyph alerts, hits phase
-- [ ] Inferno Demonlord: attunement colors, fire pillar timer, dagger helper
-- [ ] Riftstalker Bloodfiend: twinclaws, ichor, killer spring and steak stake alerts
-- [ ] Tarantula: egg sac highlight, cocoon warning
-- [ ] Deployables display (flares, orbs) with remaining time
-- [ ] Bestiary progress display and ghost tracker
-- [ ] The End: dragon fight profit, ender node tracker
-- [ ] Spider's Den: Arachne and Broodmother spawn timers, area miniboss timers
+- [ ] Boss health display: HP, phase and timer of slayer bosses, dungeon bosses and world bosses (no dungeon boss phase/timer)
+- [x] RNG meter display, boss spawn soon alert, kill time message, remaining kills to spawn
+- [x] Line to your own boss, highlight own boss, hide other players' bosses and irrelevant mobs
+- [x] Voidgloom: beacon / Nukekubi / glyph alerts, hits phase
+- [ ] Inferno Demonlord: attunement colors, fire pillar timer, dagger helper (dagger helper missing)
+- [x] Riftstalker Bloodfiend: twinclaws, ichor, killer spring and steak stake alerts
+- [x] Tarantula: egg sac highlight, cocoon warning
+- [x] Deployables display (flares, orbs) with remaining time
+- [x] Bestiary progress display and ghost tracker
+- [ ] The End: dragon fight profit, ender node tracker (dragon profit only counts rare drops)
+- [ ] Spider's Den: Arachne and Broodmother spawn timers, area miniboss timers (Broodmother state only)
 
 ## Fishing
 - [x] Bobber timer and "fish on!" alert
 - [x] Sea creature catch tracker + rare catch notification
 - [x] Trophy fish tracker
-- [ ] Fishing profit tracker (catches → coins per hour)
-- [ ] Hotspot radar / highlight and "hotspot gone" warning
-- [ ] Bait display and bait warnings
-- [ ] Sea creature HP, kill timer, lootshare range sphere
-- [ ] Barn fishing timer (sea creatures alive, time since first)
-- [ ] Trophy fish numbers in the catch message, Odger total caught
-- [ ] Golden fish timer, Totem of Corruption display, thunder sparks highlight
-- [ ] Hide other players' bobbers, lava → water replacement (Crimson Isle, visual only)
+- [x] Fishing profit tracker (catches → coins per hour)
+- [x] Hotspot radar / highlight and "hotspot gone" warning
+- [x] Bait display and bait warnings
+- [x] Sea creature HP, kill timer, lootshare range sphere
+- [x] Barn fishing timer (sea creatures alive, time since first)
+- [x] Trophy fish numbers in the catch message, Odger total caught
+- [x] Golden fish timer, Totem of Corruption display, thunder sparks highlight
+- [x] Hide other players' bobbers, lava → water replacement (Crimson Isle, visual only)
 
 ## Foraging & Hunting
-- [ ] Tree progress display and foraging profit tracker
-- [ ] HOTF tree helper: level as stack size, costs, whispers per hour, reminders
-- [ ] Galatea: mute phantoms, Moonglade beacon color, shulker recolor, Starlyn sisters profit
-- [ ] Hunting: shard tracker, lasso display, attribute shard overlay and levels, hunting box value
-- [ ] Hunting mob highlighters (Hideonleaf, Invisibug, Birries, ...), Safari shard checklist
+- [ ] Tree progress display and foraging profit tracker (XP progress only, no per-tree growth)
+- [x] HOTF tree helper: level as stack size, costs, whispers per hour, reminders
+- [ ] Galatea: mute phantoms, Moonglade beacon color, shulker recolor, Starlyn sisters profit (Moonglade beacon color and Starlyn profit missing)
+- [x] Hunting: shard tracker, lasso display, attribute shard overlay and levels, hunting box value
+- [x] Hunting mob highlighters (Hideonleaf, Invisibug, Birries, ...), Safari shard checklist
 
 ## Diana (Mythological Ritual)
 - [ ] Burrow guess from the spade particle trail, arrow guess after digging
