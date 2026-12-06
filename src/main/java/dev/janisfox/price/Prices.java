@@ -109,6 +109,19 @@ public final class Prices {
 	public static Double binPrice(String key) {
 		if (key == null) return null;
 		ValueSettings.Basis basis = ValueSettings.BASIS.get();
+		if (basis == ValueSettings.Basis.MEDIAN) {
+			Double bin = lowestBin.get(key);
+			Average a3 = avg3.get(key), a7 = avg7.get(key);
+			double[] v = new double[3];
+			int n = 0;
+			if (bin != null && bin > 0) v[n++] = bin;
+			if (a3 != null && a3.price() > 0) v[n++] = a3.price();
+			if (a7 != null && a7.price() > 0) v[n++] = a7.price();
+			if (n == 0) return bin;
+			if (n == 1) return v[0];
+			if (n == 2) return (v[0] + v[1]) / 2;
+			return Math.max(Math.min(v[0], v[1]), Math.min(Math.max(v[0], v[1]), v[2]));
+		}
 		if (basis != ValueSettings.Basis.LOWEST_BIN) {
 			Average a = (basis == ValueSettings.Basis.AVG_7D ? avg7 : avg3).get(key);
 			if (a != null && a.price() > 0) return a.price();

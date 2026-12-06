@@ -18,11 +18,16 @@ import dev.janisfox.Kumoe;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.repo.RepoItems;
 import dev.janisfox.screen.ContainerHooks;
+import dev.janisfox.skyblock.Island;
+import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.util.DataStore;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,6 +64,10 @@ public final class StorageCache {
 	private static final Pattern VAULT = Pattern.compile("^Personal Vault$");
 	// Examples: "Your Museum", "Museum Weapons"
 	private static final Pattern MUSEUM = Pattern.compile("^(?:Your )?Museum(?: .*)?$");
+	// Example: "Forge" (the items being forged, with their lore)
+	private static final Pattern FORGE = Pattern.compile("^(?:The )?Forge$");
+	// Examples: "Chest", "Large Chest" (a chest you placed on your island; keyed by its position)
+	private static final Pattern ISLAND_CHEST = Pattern.compile("^(?:Large )?Chest$");
 	// Examples: "Mining Sack", "Enchanted Agronomy Sack" (not "Sack of Sacks")
 	private static final Pattern SACK = Pattern.compile("^(?!Sack of Sacks).*\\bSack$");
 	// Example (sack item lore): "Stored: 12,345/20,000" or "Stored: 1.2M/2.4M"
@@ -95,6 +104,8 @@ public final class StorageCache {
 	private static int ticks;
 	private static int lastSignature;
 	private static String lastKey = "";
+	/** Key of the island chest that is open now ({@code chest:x,y,z}), empty if none. */
+	private static String chestKey = "";
 
 	private StorageCache() {}
 
@@ -114,6 +125,12 @@ public final class StorageCache {
 		});
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
+			chestKey = "";
+			if (SkyBlock.isOn(Island.PRIVATE_ISLAND) && ISLAND_CHEST.matcher(ContainerHooks.title(container)).matches()
+				&& client.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
+				BlockPos pos = hit.getBlockPos();
+				chestKey = "chest:" + pos.getX() + "," + pos.getY() + "," + pos.getZ();
+			}
 			ScreenEvents.remove(screen).register(s -> {
 				try {
 					snapshot(container, true);
@@ -185,6 +202,7 @@ public final class StorageCache {
 		if (VAULT.matcher(title).matches()) return "vault";
 		if (MUSEUM.matcher(title).matches()) return "museum:" + title;
 		if (SACK.matcher(title).matches()) return "sack:" + title;
+		if (FORGE.matcher(title).matches()) return "forge";
 		return null;
 	}
 
@@ -193,6 +211,10 @@ public final class StorageCache {
 		if (mc.level == null) return;
 		String title = ContainerHooks.title(screen);
 		String key = keyFor(title);
+		if (key == null && !chestKey.isEmpty() && ISLAND_CHEST.matcher(title).matches()) {
+			key = chestKey;
+			title = "Island chest (" + key.substring("chest:".length()) + ")";
+		}
 		if (key == null) return;
 
 		List<Slot> slots = ContainerHooks.containerSlots(screen);

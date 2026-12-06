@@ -16,7 +16,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
  * Lets the player move parts of the vanilla HUD in the HUD editor: the action bar, the held item name and the hotbar
- * (the XP bar and the health row are not movable). Each part gets a placeholder widget; while the widget is drawn it
+ * and the XP / contextual bar (the health row is not movable). Each part gets a placeholder widget; while the widget is drawn it
  * records where the editor put it, and the {@code Hud} mixin translates the vanilla part by the difference to the
  * widget's default position ({@link #begin} / {@link #end}). The offset applies from the frame after the widget
  * moved. A part is untouched while its toggle is off or the widget is hidden.
@@ -25,7 +25,8 @@ public final class VanillaHud {
 	public enum Part {
 		ACTION_BAR("Action bar", 170, 12, 0.5f, 0.72f),
 		ITEM_NAME("Held item name", 120, 10, 0.5f, 0.77f),
-		HOTBAR("Hotbar", 182, 22, 0.5f, 1f);
+		HOTBAR("Hotbar", 182, 22, 0.5f, 1f),
+		XP_BAR("XP bar", 182, 5, 0.5f, 0.91f);
 
 		final String label;
 		final int w, h;
@@ -44,11 +45,12 @@ public final class VanillaHud {
 	}
 
 	static final Feature FEATURE = Features.register(new Feature("hud.movable_vanilla", Category.HUD, "Movable vanilla HUD")
-		.description("Move the action bar, the held item name and the hotbar in the HUD editor. The widgets of the parts you want to move must be placed first.")
+		.description("Move the action bar, the held item name, the hotbar and the XP bar in the HUD editor. The widgets of the parts you want to move must be placed first.")
 		.defaultEnabled(false));
 	static final BoolSetting ACTION_BAR = part("action_bar", Part.ACTION_BAR);
 	static final BoolSetting ITEM_NAME = part("item_name", Part.ITEM_NAME);
 	static final BoolSetting HOTBAR = part("hotbar", Part.HOTBAR);
+	static final BoolSetting XP_BAR = part("xp_bar", Part.XP_BAR);
 
 	private VanillaHud() {}
 
@@ -68,6 +70,7 @@ public final class VanillaHud {
 			case ACTION_BAR -> ACTION_BAR.enabled();
 			case ITEM_NAME -> ITEM_NAME.enabled();
 			case HOTBAR -> HOTBAR.enabled();
+			case XP_BAR -> XP_BAR.enabled();
 		};
 	}
 

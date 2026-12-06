@@ -18,6 +18,7 @@ import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -38,6 +39,10 @@ public final class ExtraTooltips {
 		new BoolSetting("inventory.extra_tooltips.dye", Category.INVENTORY, "Dye color", true).parent(EXTRA));
 	public static final BoolSetting EGG = Settings.register(
 		new BoolSetting("inventory.extra_tooltips.egg", Category.INVENTORY, "Prehistoric egg blocks walked", true).parent(EXTRA));
+
+	public static final BoolSetting MIDAS = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.midas", Category.INVENTORY, "Midas bid", true)
+			.description("Midas' Sword / Staff: coins paid so far (winning bid plus added coins) and what is left to the maximum.").parent(EXTRA));
 
 	// Example: "255:0:128" (the `color` attribute of dyed leather armor, r:g:b)
 	private static final Pattern COLOR = Pattern.compile("^(\\d{1,3}):(\\d{1,3}):(\\d{1,3})$");
@@ -80,6 +85,12 @@ public final class ExtraTooltips {
 		}
 		if (EGG.get() && d.contains("blocks_walked")) {
 			out.add(Component.literal("Blocks walked: " + d.getIntOr("blocks_walked", 0)).withColor(t.textMuted()));
+		}
+		if (MIDAS.get() && (sb.id().equals("MIDAS_SWORD") || sb.id().equals("MIDAS_STAFF")) && d.contains("winning_bid")) {
+			long paid = d.getLongOr("winning_bid", 0) + d.getLongOr("additional_coins", 0);
+			long max = sb.id().equals("MIDAS_STAFF") ? 100_000_000L : 50_000_000L;
+			String text = "Midas bid: " + TextUtil.formatCoinsShort(paid) + " / " + TextUtil.formatCoinsShort(max);
+			out.add(Component.literal(text).withColor(paid >= max ? t.success() : t.textMuted()));
 		}
 		if (MUSEUM.get() && museumIds().contains(sb.id())) {
 			out.add(Component.literal("In your museum").withColor(t.success()));

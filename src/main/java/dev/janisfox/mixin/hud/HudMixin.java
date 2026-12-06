@@ -53,4 +53,16 @@ public abstract class HudMixin {
 	private void kumoe$hotbarEnd(GuiGraphicsExtractor g, DeltaTracker deltaTracker, CallbackInfo ci) {
 		VanillaHud.end(VanillaHud.Part.HOTBAR, g);
 	}
+
+	@Inject(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE",
+		target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
+	private void kumoe$xpBarStart(GuiGraphicsExtractor g, DeltaTracker deltaTracker, CallbackInfo ci) {
+		VanillaHud.begin(VanillaHud.Part.XP_BAR, g);
+	}
+
+	@Inject(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+		target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
+	private void kumoe$xpBarEnd(GuiGraphicsExtractor g, DeltaTracker deltaTracker, CallbackInfo ci) {
+		VanillaHud.end(VanillaHud.Part.XP_BAR, g);
+	}
 }

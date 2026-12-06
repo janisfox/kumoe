@@ -39,7 +39,7 @@ public final class ValueSettings {
 
 	/** Which market number stands for "what an auction item is worth". */
 	public enum Basis implements Named {
-		LOWEST_BIN("Lowest BIN"), AVG_3D("3-day average"), AVG_7D("7-day average");
+		LOWEST_BIN("Lowest BIN"), AVG_3D("3-day average"), AVG_7D("7-day average"), MEDIAN("Median of BIN, 3d, 7d");
 
 		private final String label;
 
@@ -55,7 +55,7 @@ public final class ValueSettings {
 
 	public static final EnumSetting<Basis> BASIS = Settings.register(
 		new EnumSetting<>("economy.value.basis", Category.PRICES, "Auction price basis", Basis.class, Basis.LOWEST_BIN)
-			.description("Auction items are valued at the lowest BIN or at the average sale price of the last 3 / 7 days. Falls back to the lowest BIN when an item has no average.")
+			.description("Auction items are valued at the lowest BIN, the average sale price of the last 3 / 7 days, or the median of lowest BIN, 3-day and 7-day average (resists outliers). Falls back to the lowest BIN when an item has no average.")
 			.onChange(v -> ItemValue.invalidate())
 			.parent(ITEM_VALUE));
 

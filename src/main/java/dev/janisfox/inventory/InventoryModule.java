@@ -36,6 +36,7 @@ public final class InventoryModule implements Module {
 		MenuKeys.init();
 		SlotBinding.init();
 		MenuTweaks.init();
+		AnvilHelper.init();
 
 		STORAGE_KEY.onPress(() -> {
 			if (STORAGE.isEnabled()) StorageScreen.open("");

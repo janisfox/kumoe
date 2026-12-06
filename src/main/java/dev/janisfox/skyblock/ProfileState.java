@@ -64,7 +64,7 @@ public final class ProfileState {
 
 	private static String name = "";
 	private static Type type = Type.NORMAL;
-	private static Set<String> coop = Set.of();
+	private static volatile Set<String> coop = Set.of();
 	private static double purse = -1, bits = -1, motes = -1;
 	private static int ticks;
 
@@ -147,6 +147,7 @@ public final class ProfileState {
 		Minecraft mc = Minecraft.getInstance();
 		String uuid = mc.player == null ? null : mc.player.getUUID().toString();
 		DataStore.setProfile(uuid == null ? null : uuid + "/" + newName.toLowerCase(Locale.ROOT));
+		CoopLookup.refresh(newName);
 		for (Consumer<String> l : LISTENERS) {
 			try {
 				l.accept(newName);
