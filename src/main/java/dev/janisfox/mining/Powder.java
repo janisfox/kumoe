@@ -64,6 +64,12 @@ final class Powder {
 			.register();
 	}
 
+	/** Current amount of {@code type} ("Mithril", "Gemstone", "Glacite"), or -1 if not known. */
+	static long current(String type) {
+		int i = index(type);
+		return i < 0 ? -1 : CURRENT[i];
+	}
+
 	static void reset() {
 		for (RateTracker r : RATES) r.reset();
 	}

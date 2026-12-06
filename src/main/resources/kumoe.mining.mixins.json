@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.mining",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"ParticleMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
