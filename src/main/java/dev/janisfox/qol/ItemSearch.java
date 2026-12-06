@@ -43,7 +43,7 @@ public final class ItemSearch {
 	private ItemSearch() {}
 
 	/** True while the search field has keyboard focus (other QoL key handlers must stay quiet). */
-	static boolean isTyping() {
+	public static boolean isTyping() {
 		return field != null && field.isFocused() && screenOf != null;
 	}
 

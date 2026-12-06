@@ -58,7 +58,7 @@ public class CategorySettingsScreen extends UIScreen {
 	private UIComponent<?> rail(int railW, int innerH, boolean compact) {
 		Box items = Box.column().gap(2).height(compact ? innerH : innerH - 24).scrollable();
 		for (Category c : SettingsUi.visibleCategories()) {
-			RailItem item = new RailItem(new ItemStack(c.icon), c.displayName, c == category,
+			RailItem item = new RailItem(new ItemStack(c.icon), dev.janisfox.polish.Lang.categoryName(c), c == category,
 				() -> Minecraft.getInstance().gui.setScreen(new CategorySettingsScreen(c, index)));
 			if (compact) item.iconOnly();
 			items.add(item.fill());
@@ -74,11 +74,11 @@ public class CategorySettingsScreen extends UIScreen {
 		Box header = Box.row().gap(6).add(
 			new Button("< Back", b -> onClose()).width(44).height(18),
 			new Label("Settings \u203A").color(() -> Theme.current.textMuted()),
-			new Label(category.displayName).color(() -> Theme.current.accent())
+			new Label(dev.janisfox.polish.Lang.categoryName(category)).color(() -> Theme.current.accent())
 		);
 
 		Box scroll = Box.column().gap(5).height(innerH - 18 - 5 - 8).scrollable();
-		scroll.add(SettingsUi.muted(category.description).fill());
+		scroll.add(SettingsUi.muted(dev.janisfox.polish.Lang.categoryDescription(category)).fill());
 
 		List<Setting<?>> options = SettingsUi.standaloneSettings(category);
 		List<Feature> features = SettingsUi.topFeatures(category);

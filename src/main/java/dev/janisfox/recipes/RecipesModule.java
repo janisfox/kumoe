@@ -57,7 +57,7 @@ public final class RecipesModule implements Module {
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
-				if (!RECIPE_KEYS.isEnabled() || ItemListOverlay.isTyping()) return true;
+				if (!RECIPE_KEYS.isEnabled() || ItemListOverlay.isTyping() || dev.janisfox.qol.ItemSearch.isTyping()) return true;
 				boolean recipe = RECIPE_KEY.matches(event), uses = USES_KEY.matches(event);
 				if (!recipe && !uses) return true;
 				Slot hovered = ContainerHooks.hoveredSlot(container);

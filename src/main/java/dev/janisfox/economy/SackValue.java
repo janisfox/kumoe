@@ -56,7 +56,7 @@ public final class SackValue {
 		ContainerHooks.slotOverlay((screen, slot, g) -> {
 			if (!ValueSettings.SACK_HIDE_WORTHLESS.get() || !ValueSettings.SACK_VALUE.isEnabled() || !isSack(screen)) return;
 			ensure(screen);
-			if (slot.index < worthless.length && worthless[slot.index]) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xB0000000);
+			if (slot.index < worthless.length && worthless[slot.index]) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, dev.janisfox.ui.Theme.current.dim());
 		});
 	}
 

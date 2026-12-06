@@ -65,8 +65,15 @@ public final class Feature {
 	public String description() { return description; }
 	public boolean defaultEnabled() { return defaultEnabled; }
 
+	/** Global pause: while true every feature reports as disabled; stored settings are untouched. */
+	private static volatile boolean paused;
+
+	public static boolean paused() { return paused; }
+
+	public static void setPaused(boolean p) { paused = p; }
+
 	public boolean isEnabled() {
-		return KumoeConfig.get().features.getOrDefault(id, defaultEnabled);
+		return !paused && KumoeConfig.get().features.getOrDefault(id, defaultEnabled);
 	}
 
 	public void setEnabled(boolean enabled) {

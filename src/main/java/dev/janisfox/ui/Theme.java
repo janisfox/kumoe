@@ -80,6 +80,9 @@ public record Theme(
 	/** Nyxyl neutrals with an orchid accent. */
 	public static final Theme ORCHID = NYXYL.withAccent(0xFFE8A0D0);
 
+	/** Dark overlay used to dim a slot or area (argb). */
+	public int dim() { return 0xB0000000; }
+
 	public static Theme current = NYXYL;
 
 	/** Same palette with a different accent color (alpha is forced opaque). */

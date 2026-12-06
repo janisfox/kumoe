@@ -73,7 +73,7 @@ public final class MenuKeys {
 			var event0 = ScreenKeyboardEvents.allowKeyPress(screen);
 			event0.addPhaseOrdering(Event.DEFAULT_PHASE, LATE);
 			event0.register(LATE, (s, event) -> {
-				if (container.getFocused() instanceof EditBox) return true;
+				if (container.getFocused() instanceof EditBox || dev.janisfox.qol.ItemSearch.isTyping()) return true;
 				if (!NUMBER_KEYS.isEnabled() || !SkyBlock.inSkyBlock()) return true;
 				int n = event.key() - GLFW.GLFW_KEY_1;
 				if (n < 0 || n > 8 || event.modifiers() != 0) return true;

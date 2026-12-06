@@ -111,7 +111,10 @@ public final class PolishModule implements Module {
 	@Override
 	public void init() {
 		ThemeManager.apply();
-		ClientLifecycleEvents.CLIENT_STARTED.register(mc -> WhatsNew.scan());
+		ClientLifecycleEvents.CLIENT_STARTED.register(mc -> {
+			KillSwitch.restore();
+			WhatsNew.scan();
+		});
 		ClientTickEvents.END_CLIENT_TICK.register(PolishModule::tick);
 		KumoeCommands.sub(() -> literal("whatsnew").executes(open(() -> new WhatsNewScreen(null))));
 		KumoeCommands.sub(() -> literal("setup").executes(open(() -> new FirstRunScreen(null))));

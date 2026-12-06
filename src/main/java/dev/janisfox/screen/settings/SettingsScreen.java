@@ -1,5 +1,7 @@
 package dev.janisfox.screen.settings;
 
+import dev.janisfox.polish.Lang;
+import dev.janisfox.polish.WhatsNew;
 import java.util.List;
 import java.util.Locale;
 
@@ -52,7 +54,7 @@ public class SettingsScreen extends UIScreen {
 		int listHeight = Math.clamp(height - 104, 30, 280);
 
 		search = new TextField()
-			.placeholder("Search settings...")
+			.placeholder(Lang.tr("kumoe.settings.search", "Search settings..."))
 			.setText(query)
 			.onChange(q -> {
 				query = q;
@@ -63,11 +65,11 @@ public class SettingsScreen extends UIScreen {
 		list = Box.column().gap(4).height(listHeight).scrollable();
 		rebuildList(panelW);
 
-		return new Panel("Settings").width(panelW).add(
+		return new Panel(Lang.tr("kumoe.settings.title", "Settings")).width(panelW).add(
 			search,
 			list.fill(),
 			Spacer.divider(),
-			new Button("Done", b -> onClose()).accent().fill()
+			new Button(Lang.tr("kumoe.settings.done", "Done"), b -> onClose()).accent().fill()
 		);
 	}
 
@@ -88,9 +90,21 @@ public class SettingsScreen extends UIScreen {
 	// ---------------------------------------------------------------- grid
 
 	private void buildGrid(int panelW) {
+		List<String> fresh = WhatsNew.pendingNames();
+		if (!fresh.isEmpty()) {
+			list.add(SettingsUi.heading("What's new (" + fresh.size() + ")").fill());
+			int max = Math.min(fresh.size(), 6);
+			for (int i = 0; i < max; i++) list.add(SettingsUi.muted("+ " + fresh.get(i)).fill());
+			if (fresh.size() > max) list.add(SettingsUi.muted("... and " + (fresh.size() - max) + " more").fill());
+			list.add(new Button("Turn the new features off", b -> {
+				int n = WhatsNew.disablePending();
+				b.text(Component.literal(n == 0 ? "Nothing to turn off" : "Turned off " + n));
+			}).fill());
+			list.add(Spacer.divider());
+		}
 		List<Category> categories = SettingsUi.visibleCategories();
 		if (categories.isEmpty()) {
-			list.add(SettingsUi.muted("Nothing to configure yet.").fill());
+			list.add(SettingsUi.muted(Lang.tr("kumoe.settings.nothing", "Nothing to configure yet.")).fill());
 			return;
 		}
 		int columns = panelW - 12 >= 270 ? 2 : 1;
@@ -104,7 +118,7 @@ public class SettingsScreen extends UIScreen {
 	}
 
 	private Card card(Category category) {
-		return new Card(new ItemStack(category.icon), category.displayName, category.description, () -> SettingsUi.meta(category),
+		return new Card(new ItemStack(category.icon), Lang.categoryName(category), Lang.categoryDescription(category), () -> SettingsUi.meta(category),
 			() -> openCategory(category)).marked(category == lastCategory);
 	}
 
@@ -139,12 +153,12 @@ public class SettingsScreen extends UIScreen {
 				shown++;
 			}
 		}
-		if (shown == 0) list.add(SettingsUi.muted("No settings match \"" + query.trim() + "\".").fill());
+		if (shown == 0) list.add(SettingsUi.muted(String.format(Lang.tr("kumoe.settings.no_match", "No settings match \"%s\"."), query.trim())).fill());
 	}
 
 	private UIComponent<?> withTag(Category category, UIComponent<?> content) {
 		Button tag = SettingsUi.tag(category, () -> openCategory(category));
-		tag.tooltip("Open " + category.displayName);
+		tag.tooltip(String.format(Lang.tr("kumoe.settings.open", "Open %s"), Lang.categoryName(category)));
 		return Box.row().gap(6).add(content, tag).fill();
 	}
 

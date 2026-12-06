@@ -1,5 +1,6 @@
 package dev.janisfox.screen;
 
+import dev.janisfox.polish.Lang;
 import dev.janisfox.screen.settings.SettingsScreen;
 
 import dev.janisfox.ui.Panel;
@@ -21,14 +22,14 @@ public class MenuScreen extends UIScreen {
 
 	@Override
 	protected UIComponent<?> build() {
-		return new Panel("Kumoe").width(180).add(
+		return new Panel(Lang.tr("kumoe.menu.title", "Kumoe")).width(180).add(
 			new Label("§7/kumoe · /km").centered().fill(),
 			Spacer.divider(),
-			new Button("Settings", b -> open(new SettingsScreen(this))).fill(),
-			new Button("Edit HUD", b -> open(new HudEditorScreen(this))).fill(),
-			new Button("UI Showcase", b -> open(new ShowcaseScreen(this))).fill(),
+			new Button(Lang.tr("kumoe.menu.settings", "Settings"), b -> open(new SettingsScreen(this))).fill(),
+			new Button(Lang.tr("kumoe.menu.edit_hud", "Edit HUD"), b -> open(new HudEditorScreen(this))).fill(),
+			new Button(Lang.tr("kumoe.menu.showcase", "UI Showcase"), b -> open(new ShowcaseScreen(this))).fill(),
 			Spacer.divider(),
-			new Button("Done", b -> onClose()).accent().fill()
+			new Button(Lang.tr("kumoe.menu.done", "Done"), b -> onClose()).accent().fill()
 		);
 	}
 

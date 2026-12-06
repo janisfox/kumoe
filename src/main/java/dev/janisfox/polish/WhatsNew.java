@@ -15,7 +15,7 @@ import dev.janisfox.ui.Notify;
  * {@link PolishState#known}; anything new is queued in {@link PolishState#pending} until the player has looked at
  * the "What's new" screen. Optionally new features start switched off.
  */
-final class WhatsNew {
+public final class WhatsNew {
 	private static boolean notified;
 
 	private WhatsNew() {}
@@ -63,17 +63,24 @@ final class WhatsNew {
 		return e;
 	}
 
+	/** Names of the unseen new features and options, for the settings index. */
+	public static List<String> pendingNames() {
+		List<String> out = new ArrayList<>();
+		for (PolishState.NewEntry e : PolishState.get().pending) out.add(e.name + (e.feature ? "" : " (option)"));
+		return out;
+	}
+
 	static List<PolishState.NewEntry> pending() {
 		return PolishState.get().pending;
 	}
 
-	static void markSeen() {
+	public static void markSeen() {
 		PolishState.get().pending.clear();
 		PolishState.save();
 	}
 
 	/** Turns off every pending entry that is a feature. */
-	static int disablePending() {
+	public static int disablePending() {
 		int n = 0;
 		for (PolishState.NewEntry e : PolishState.get().pending) {
 			if (!e.feature) continue;
