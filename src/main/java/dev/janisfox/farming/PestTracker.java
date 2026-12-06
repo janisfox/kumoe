@@ -1,5 +1,6 @@
 package dev.janisfox.farming;
 
+import dev.janisfox.util.LabelCache;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -76,7 +77,7 @@ public final class PestTracker {
 		CHAT_PLOTS.merge(plot, count, Integer::sum);
 		if (!tabSeen) alive += count;
 		if (FarmingConfig.PESTS.isEnabled() && FarmingConfig.PEST_ALERT.isEnabled()) {
-			Notify.title("Pest spawned", "Plot " + plot, true);
+			Notify.title("Pest spawned", PLOT_LABEL.get(plot), true);
 		}
 	}
 
@@ -133,6 +134,8 @@ public final class PestTracker {
 		lines = out;
 	}
 
+	private static final LabelCache PLOT_LABEL = new LabelCache("Plot ", "", 64);
+
 	private static void render(WorldRender.Ctx ctx) {
 		if (!SkyBlock.isOn(Island.GARDEN) || !FarmingConfig.PESTS.isEnabled()) return;
 		Theme theme = Theme.current;
@@ -146,7 +149,7 @@ public final class PestTracker {
 				if (b == null) continue;
 				ctx.box(b, Colors.withAlpha(theme.danger(), 0x18), Colors.withAlpha(theme.danger(), 0xFF), 2f, walls);
 				Vec3 c = GardenPlots.center(b, cam.y);
-				ctx.label(c.add(0, 4, 0), "Plot " + plot, theme.text(), 2f, true, walls);
+				ctx.label(c.add(0, 4, 0), PLOT_LABEL.get(plot), theme.text(), 2f, true, walls);
 				double d = c.distanceToSqr(cam.x, cam.y, cam.z);
 				if (d < best) {
 					best = d;

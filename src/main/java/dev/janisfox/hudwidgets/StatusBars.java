@@ -52,6 +52,7 @@ public final class StatusBars {
 	private static volatile int health = -1, maxHealth, mana = -1, maxMana, overflow = -1, defense = -1;
 	private static volatile long seen;
 	private static String healthText = "", manaText = "", overflowText = "", defenseText = "";
+	private static String defenseLabel = "", overflowLabel = "";
 
 	private StatusBars() {}
 
@@ -89,10 +90,12 @@ public final class StatusBars {
 		m = OVERFLOW.matcher(plain);
 		overflow = m.find() ? num(m.group(1) != null ? m.group(1) : m.group(2)) : -1;
 		overflowText = overflow >= 0 ? fmt(overflow) : "";
+		overflowLabel = overflow >= 0 ? overflowText + " overflow" : "";
 		m = DEFENSE.matcher(plain);
 		if (m.find()) {
 			defense = num(m.group(1) != null ? m.group(1) : m.group(2));
 			defenseText = fmt(defense);
+			defenseLabel = defenseText + " Defense";
 		}
 		seen = System.currentTimeMillis();
 	}
@@ -165,10 +168,10 @@ public final class StatusBars {
 			bar(g, y + BAR_H + GAP, mp.target(mf).get(), t.accent(), manaText.isEmpty() ? "Mana" : manaText, t);
 			int ty = y + BAR_H * 2 + GAP * 2;
 			if (SHOW_DEFENSE.enabled() && !defenseText.isEmpty()) {
-				g.text(font(), defenseText + " Defense", x + 1, ty, t.textMuted(), false);
+				g.text(font(), defenseLabel, x + 1, ty, t.textMuted(), false);
 			}
 			if (SHOW_OVERFLOW.enabled() && !overflowText.isEmpty()) {
-				String s = overflowText + " overflow";
+				String s = overflowLabel;
 				g.text(font(), s, x + width - font().width(s) - 1, ty, t.accent(), false);
 			}
 		}

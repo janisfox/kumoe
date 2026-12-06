@@ -1,5 +1,6 @@
 package dev.janisfox.crimson;
 
+import dev.janisfox.util.LabelCache;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -234,13 +235,15 @@ final class Kuudra {
 		return lines;
 	}
 
+	private static final LabelCache SUPPLY_LABEL = new LabelCache("Supply ", "m", 512);
+
 	private static void render(WorldRender.Ctx ctx) {
 		if (!CrimsonModule.KUUDRA.isEnabled() || !CrimsonModule.SUPPLY_MARKERS.get() || SUPPLY_POS.isEmpty()) return;
 		if (!SkyBlock.isOn(Island.KUUDRA)) return;
 		int argb = CrimsonModule.SUPPLY_COLOR.get() | 0xFF000000;
 		for (Vec3 p : SUPPLY_POS) {
 			ctx.box(new AABB(p.x - 1, p.y, p.z - 1, p.x + 1, p.y + 2, p.z + 1), argb & 0x40FFFFFF, argb, 2f, true);
-			ctx.label(p.add(0, 2.6, 0), "Supply " + (int) ctx.distanceTo(p) + "m", argb, 1f, true, true);
+			ctx.label(p.add(0, 2.6, 0), SUPPLY_LABEL.get((int) ctx.distanceTo(p)), argb, 1f, true, true);
 			ctx.lineFromCrosshair(p.add(0, 1, 0), argb & 0x90FFFFFF, 1.5f, true);
 		}
 	}

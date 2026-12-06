@@ -1,5 +1,6 @@
 package dev.janisfox.fishing;
 
+import dev.janisfox.util.LabelCache;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,12 +58,14 @@ final class Hotspots {
 		current = found;
 	}
 
+	private static final LabelCache HOTSPOT_LABEL = new LabelCache("Hotspot ", "m", 512);
+
 	private static void render(WorldRender.Ctx ctx) {
 		if (!FishingModule.HOTSPOT.isEnabled()) return;
 		int argb = FishingModule.HOTSPOT_COLOR.argb();
 		for (Vec3 p : current) {
 			ctx.box(new AABB(p.x - 1.5, p.y - 1.5, p.z - 1.5, p.x + 1.5, p.y + 0.5, p.z + 1.5), argb & 0x40FFFFFF, argb | 0xFF000000, 2f, true);
-			ctx.label(p.add(0, 1.2, 0), "Hotspot " + (int) ctx.distanceTo(p) + "m", argb | 0xFF000000, 1f, true, true);
+			ctx.label(p.add(0, 1.2, 0), HOTSPOT_LABEL.get((int) ctx.distanceTo(p)), argb | 0xFF000000, 1f, true, true);
 		}
 	}
 }

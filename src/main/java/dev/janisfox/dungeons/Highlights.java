@@ -1,5 +1,6 @@
 package dev.janisfox.dungeons;
 
+import dev.janisfox.util.LabelCache;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -160,6 +161,8 @@ final class Highlights {
 		if (seq != null) simonSeq = seq;
 	}
 
+	private static final LabelCache SIMON_LABEL = new LabelCache("", "", 32);
+
 	private static void render(WorldRender.Ctx ctx) {
 		for (Door d : doors) {
 			int color = d.blood() ? Theme.current.danger() : Theme.current.accent();
@@ -187,7 +190,7 @@ final class Highlights {
 				BlockPos b = seq.get(i);
 				int color = i == 0 ? t.success() : t.accent();
 				ctx.box(new AABB(b), Colors.withAlpha(color, 0x40), color, 2f, true);
-				ctx.label(Vec3.atCenterOf(b).add(0, 0.7, 0), String.valueOf(i + 1), color, 1f, true, true);
+				ctx.label(Vec3.atCenterOf(b).add(0, 0.7, 0), SIMON_LABEL.get(i + 1), color, 1f, true, true);
 			}
 		}
 	}

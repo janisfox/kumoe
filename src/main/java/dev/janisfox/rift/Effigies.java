@@ -1,5 +1,6 @@
 package dev.janisfox.rift;
 
+import dev.janisfox.util.LabelCache;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -75,6 +76,17 @@ final class Effigies {
 		return ((h * 60 + min) * 60 + sec) * 1000;
 	}
 
+	private static int lastSecs = -1;
+	private static String lastLabel = "";
+
+	private static String effigyLabel(int secs) {
+		if (secs != lastSecs) {
+			lastSecs = secs;
+			lastLabel = "Effigy " + RiftTimer.format(secs);
+		}
+		return lastLabel;
+	}
+
 	private static void render(WorldRender.Ctx ctx) {
 		if (!RiftModule.EFFIGIES.isEnabled() || !SkyBlock.isOn(Island.THE_RIFT)) return;
 		long now = System.currentTimeMillis();
@@ -87,7 +99,7 @@ final class Effigies {
 				ctx.label(c.add(0, 1, 0), "Effigy ready", danger, 1f, true, true);
 			} else {
 				int secs = (int) ((s.readyAt - now) / 1000);
-				ctx.label(c.add(0, 1, 0), "Effigy " + RiftTimer.format(secs), theme.text(), 1f, true, true);
+				ctx.label(c.add(0, 1, 0), effigyLabel(secs), theme.text(), 1f, true, true);
 			}
 		}
 	}
