@@ -30,6 +30,12 @@ public final class MarketModule implements Module {
 		OrderTracker.init();
 		FlipTooltip.init();
 		AuctionHelper.init();
+		MarketGuard.init();
+		TradeValue.init();
+		BazaarExtras.init();
+		AhExtras.init();
+		SignComplete.init();
+		NpcShop.init();
 
 		KumoeCommands.sub(() -> literal("flips").executes(ctx -> {
 			KumoeClient.openScreen(new FlipsScreen(null));
