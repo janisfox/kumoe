@@ -33,6 +33,11 @@ public final class ForagingModule implements Module {
 	public static final ColorSetting SHULKER_COLOR = Settings.register(
 		new ColorSetting("foraging.shulkers.color", Category.FORAGING, "Shulker color", 0xFFA78BFA).parent(SHULKERS));
 
+	public static final Feature TREE_PROGRESS = Features.register(new Feature("foraging.tree_progress", Category.FORAGING, "Tree growth display")
+		.description("Shows the growth percentage of the nearest Galatea tree while you hold an axe."));
+	public static final Feature STARLYN = Features.register(new Feature("foraging.starlyn", Category.FORAGING, "Starlyn sisters profit")
+		.description("In Agatha's and Miria's shops: profit per coupon (item sell value minus the cost) on each item's tooltip."));
+
 	public static final Feature SHARDS = Features.register(new Feature("foraging.shards", Category.FORAGING, "Hunting shard tracker")
 		.description("Counts and values the shards you catch."));
 	public static final Feature LASSO = Features.register(new Feature("foraging.lasso", Category.FORAGING, "Lasso display")
@@ -59,6 +64,8 @@ public final class ForagingModule implements Module {
 		ForagingProfit.init();
 		Hotf.init();
 		Galatea.init();
+		TreeProgress.init();
+		Starlyn.init();
 		Hunting.init();
 	}
 }

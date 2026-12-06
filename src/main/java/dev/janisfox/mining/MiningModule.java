@@ -93,6 +93,12 @@ public final class MiningModule implements Module {
 	public static final Feature AREA_LABELS = Features.register(new Feature("mining.area_labels", Category.MINING, "Crystal Hollows area label")
 		.description("Shows the current hollows area and the distance to the nucleus."));
 
+	public static final Feature COMMISSION_BLOCKS = Features.register(new Feature("mining.commission_blocks", Category.MINING, "Commission block highlights")
+		.description("Boxes around the blocks your active Mithril, gemstone, glacite, umber and tungsten commissions need (within 12 blocks)."));
+
+	public static final Feature HOLLOWS_WALLS = Features.register(new Feature("mining.hollows_walls", Category.MINING, "Crystal Hollows area walls")
+		.description("Translucent walls near you at the borders of the Hollows areas, the nucleus and the heat line."));
+
 	/** Dwarven Mines (incl. Glacite areas), Crystal Hollows and Mineshaft. */
 	static boolean inMiningArea() {
 		return SkyBlock.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS, Island.MINESHAFT);
@@ -105,6 +111,7 @@ public final class MiningModule implements Module {
 		Forge.init();
 		HotmHelper.init();
 		CommissionHighlights.init();
+		CommissionBlocks.init();
 		MiningEvents.init();
 		Mineshaft.init();
 		MiningProfit.init();
