@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class TpMazeSolver implements Solver {
 	private List<BlockPos> pads = List.of();
+	private List<AABB> padBoxes = List.of();
 	private final Set<BlockPos> visited = new HashSet<>();
 	private final List<BlockPos> likely = new ArrayList<>();
 	private Vec3 last;
@@ -92,16 +93,20 @@ final class TpMazeSolver implements Solver {
 				if (level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME)) l.add(p);
 			}
 		}
+		List<AABB> boxes = new ArrayList<>(l.size());
+		for (BlockPos p : l) boxes.add(new AABB(p));
+		padBoxes = boxes;
 		pads = l;
 	}
 
 	@Override
 	public void render(WorldRender.Ctx ctx, RoomInfo.Located loc) {
 		Theme t = Theme.current;
-		for (BlockPos p : pads) {
+		for (int i = 0; i < pads.size(); i++) {
+			BlockPos p = pads.get(i);
 			int c = likely.contains(p) ? t.success() : visited.contains(p) ? t.textDisabled() : t.warning();
 			boolean hot = likely.contains(p);
-			ctx.box(new AABB(p.getX(), p.getY(), p.getZ(), p.getX() + 1, p.getY() + 1, p.getZ() + 1),
+			ctx.box(padBoxes.get(i),
 				hot ? Puzzles.fill(c) : 0x30000000 | (c & 0xFFFFFF), Puzzles.solid(c), hot ? 2.5f : 1f, hot);
 		}
 	}
@@ -109,6 +114,7 @@ final class TpMazeSolver implements Solver {
 	@Override
 	public void reset() {
 		pads = List.of();
+		padBoxes = List.of();
 		visited.clear();
 		likely.clear();
 		last = null;

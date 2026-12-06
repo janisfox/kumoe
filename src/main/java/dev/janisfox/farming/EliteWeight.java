@@ -21,6 +21,9 @@ import net.minecraft.network.chat.Component;
  * <p><b>ASSUMED endpoints, verify:</b> {@code /weight/<uuid>} and {@code /leaderboard/rank/farmingweight/<uuid>}. The
  * JSON is searched for the first numeric field called {@code totalWeight} / {@code weight} and {@code rank} /
  * {@code position}. Failures leave the HUD showing "unavailable".
+ *
+ * <p><b>Default OFF:</b> api.elitebot.dev now redirects to api.eliteskyblock.com, whose terms forbid unapproved
+ * public use. The feature stays disabled by default until approval is obtained.
  */
 final class EliteWeight {
 	private static final String BASE = "https://api.elitebot.dev";

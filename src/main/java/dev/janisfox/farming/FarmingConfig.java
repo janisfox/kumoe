@@ -144,5 +144,6 @@ public final class FarmingConfig {
 	public static final Feature SKYMART = Features.register(new Feature("farming.skymart", Category.FARMING, "SkyMart copper prices")
 		.description("Coins per Copper on SkyMart tooltips."));
 	public static final Feature ELITE = Features.register(new Feature("farming.elite", Category.FARMING, "Elite farming weight")
+		.defaultEnabled(false)
 		.description("Your farming weight and leaderboard rank from elitebot.dev."));
 }
