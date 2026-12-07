@@ -68,7 +68,13 @@ public final class Glow {
 
 	/** Outline color (RGB) of {@code entity}, or -1 if no rule matches. */
 	public static int color(Entity entity) {
-		int id = entity.getId();
+		int id;
+		try {
+			id = entity.getId();
+		} catch (IllegalStateException e) {
+			// not in a world (e.g. the profile viewer's player model): never glows
+			return NONE;
+		}
 		int cached = CACHE.get(id);
 		if (cached != UNKNOWN) return cached;
 		int result = NONE;

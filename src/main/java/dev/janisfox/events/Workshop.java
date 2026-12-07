@@ -50,7 +50,7 @@ final class Workshop {
 	private Workshop() {}
 
 	static void init() {
-		tracker = new ProfitTracker("events.workshop", "Jerry's Workshop", Category.EVENTS);
+		tracker = new ProfitTracker("events_workshop", "Jerry's Workshop", Category.EVENTS);
 		store = DataStore.ofProfile("events_workshop", Data.class, Data::new);
 		TrackerHud.register(tracker, () -> EventsModule.WORKSHOP.isEnabled() && SkyBlock.isOn(Island.JERRYS_WORKSHOP), 0.01f, 0.35f);
 

@@ -105,7 +105,7 @@ public final class HudDefaults {
 		put("events.hoppity", LEFT, 900, "events");
 		put("events.spooky", LEFT, 910, "events");
 		put("events.carnival", LEFT, 920, "events");
-		put("tracker.events.workshop", LEFT, 930, "events");
+		put("tracker.events_workshop", LEFT, 930, "events");
 		put("misc.trevor", LEFT, 950, "misc");
 		put("recipes.craft_helper", LEFT, 960, "misc");
 		put("market.orders", LEFT, 970, "economy");
