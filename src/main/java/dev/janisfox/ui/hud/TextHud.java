@@ -31,8 +31,9 @@ import net.minecraft.util.FormattedCharSequence;
  * }</pre>
  *
  * Lines may use formatting codes / styles; unstyled text uses the theme text color. An empty list hides the widget
- * (it still shows a placeholder in the HUD editor so it can be moved). Gate the widget with a {@code Feature} through
- * {@link #showWhen}; position and scale are edited by the player in the HUD editor.
+ * (it still shows a placeholder in the HUD editor so it can be moved) and frees its slot in its HUD list. Gate the
+ * widget with a {@code Feature} through {@link #showWhen}; the default list and order come from {@link HudDefaults}
+ * (or {@link #dock}), and the player can move, scale and limit it to islands in the HUD editor.
  */
 public final class TextHud {
 	private static final int PAD = 5;
@@ -48,6 +49,10 @@ public final class TextHud {
 	private float x = 0.02f, y = 0.3f;
 	private BooleanSupplier showWhen = () -> true;
 	private int minWidth;
+	private HudAnchor dock;
+	private int dockOrder;
+	private java.util.Collection<dev.janisfox.skyblock.Island> islands;
+	private boolean hidden;
 
 	private TextHud(String id, String name, Supplier<List<Component>> lines) {
 		this.id = id;
@@ -95,10 +100,33 @@ public final class TextHud {
 		return this;
 	}
 
+	/** Default list (see {@link HudAnchor}) and position in it; otherwise derived from {@link #at}. */
+	public TextHud dock(HudAnchor anchor, int order) {
+		this.dock = anchor;
+		this.dockOrder = order;
+		return this;
+	}
+
+	/** Default islands the widget is limited to; the player can change them in the HUD editor. */
+	public TextHud islands(dev.janisfox.skyblock.Island... islands) {
+		this.islands = java.util.List.of(islands);
+		return this;
+	}
+
+	/** Start hidden; the player turns it on in the HUD editor or the setup. */
+	public TextHud hiddenByDefault() {
+		this.hidden = true;
+		return this;
+	}
+
 	/** Creates the widget without registering it. */
 	public HudWidget build() {
 		hookTicks();
-		return new HudWidget(id, name, new Body(this), x, y).showWhen(showWhen);
+		HudWidget w = new HudWidget(id, name, new Body(this), x, y).showWhen(showWhen);
+		if (dock != null) w.dock(dock, dockOrder);
+		if (islands != null) w.islands(islands);
+		if (hidden) w.hiddenByDefault();
+		return w;
 	}
 
 	/** Creates the widget and registers it with {@link HudManager}. */
@@ -112,7 +140,7 @@ public final class TextHud {
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> ticks++);
 	}
 
-	private static final class Body extends UIComponent<Body> {
+	private static final class Body extends UIComponent<Body> implements HudWidget.Stretchable {
 		private final TextHud cfg;
 		private FormattedCharSequence[] seqs = new FormattedCharSequence[0];
 		private FormattedCharSequence titleSeq;
@@ -121,10 +149,16 @@ public final class TextHud {
 		private int contentWidth;
 		private int lastRefresh = Integer.MIN_VALUE / 2;
 		private boolean placeholder;
+		private int stretch;
 
 		Body(TextHud cfg) {
 			this.cfg = cfg;
 			if (cfg.title != null) titleSeq = cfg.title.getVisualOrderText();
+		}
+
+		@Override
+		public void stretch(int width) {
+			this.stretch = width;
 		}
 
 		@Override
@@ -141,6 +175,7 @@ public final class TextHud {
 			int n = Math.max(1, lineCount);
 			width = Math.max(cfg.minWidth, Math.max(contentWidth, titleWidth)) + PAD * 2;
 			if (placeholder) width = Math.max(width, font().width(cfg.name) + PAD * 2);
+			width = Math.max(width, stretch);
 			height = PAD * 2 + n * (lh + 1) - 1 + (titleSeq != null ? lh + 4 : 0);
 		}
 
