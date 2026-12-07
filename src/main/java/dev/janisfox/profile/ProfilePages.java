@@ -60,8 +60,8 @@ public final class ProfilePages {
 		List<Group> out = new ArrayList<>();
 		JsonObject c = obj(m, "collection");
 		if (c == null) return out;
-		Group g = group("Collections (" + c.size() + ")");
-		List<Map.Entry<String, JsonElement>> list = new ArrayList<>(c.entrySet());
+		List<Map.Entry<String, JsonElement>> list = numeric(c);
+		Group g = group("Collections (" + list.size() + ")");
 		list.sort((a, b) -> Double.compare(b.getValue().getAsDouble(), a.getValue().getAsDouble()));
 		for (var e : list) row(g, ProfileView.pretty(e.getKey()), e.getValue().getAsDouble());
 		out.add(g);
@@ -117,6 +117,15 @@ public final class ProfilePages {
 		return nonEmpty(out);
 	}
 
+	/** Entries of {@code o} whose value is a number; the API mixes in strings and objects (e.g. last_killed_mob). */
+	private static List<Map.Entry<String, JsonElement>> numeric(JsonObject o) {
+		List<Map.Entry<String, JsonElement>> out = new ArrayList<>();
+		for (var e : o.entrySet()) {
+			if (e.getValue().isJsonPrimitive() && e.getValue().getAsJsonPrimitive().isNumber()) out.add(e);
+		}
+		return out;
+	}
+
 	public static List<Group> bestiary(JsonObject m) {
 		List<Group> out = new ArrayList<>();
 		JsonObject kills = obj(obj(m, "bestiary"), "kills");
@@ -124,7 +133,8 @@ public final class ProfilePages {
 		Map<String, Double> byMob = new TreeMap<>();
 		double total = 0;
 		for (var e : kills.entrySet()) {
-			if (!e.getValue().isJsonPrimitive() || e.getKey().equals("total")) continue;
+			// skip non-counts such as last_killed_mob: "graveyard_zombie_1"
+			if (!e.getValue().isJsonPrimitive() || !e.getValue().getAsJsonPrimitive().isNumber() || e.getKey().equals("total")) continue;
 			double n = e.getValue().getAsDouble();
 			byMob.merge(TRAILING_NUMBER.matcher(e.getKey()).replaceFirst(""), n, Double::sum);
 			total += n;
@@ -260,7 +270,7 @@ public final class ProfilePages {
 		if (res != null) {
 			Group c = group("Crops collected");
 			Map<String, Double> sorted = new LinkedHashMap<>();
-			res.entrySet().stream().sorted((x, y) -> Double.compare(y.getValue().getAsDouble(), x.getValue().getAsDouble()))
+			numeric(res).stream().sorted((x, y) -> Double.compare(y.getValue().getAsDouble(), x.getValue().getAsDouble()))
 				.forEach(e -> sorted.put(e.getKey(), e.getValue().getAsDouble()));
 			sorted.forEach((k, v) -> row(c, ProfileView.pretty(k), v));
 			out.add(c);
@@ -268,7 +278,7 @@ public final class ProfilePages {
 		JsonObject up = obj(g, "crop_upgrade_levels");
 		if (up != null) {
 			Group u = group("Crop upgrades");
-			for (var e : up.entrySet()) row(u, ProfileView.pretty(e.getKey()), "Lv " + e.getValue().getAsInt());
+			for (var e : numeric(up)) row(u, ProfileView.pretty(e.getKey()), "Lv " + e.getValue().getAsInt());
 			out.add(u);
 		}
 		return nonEmpty(out);

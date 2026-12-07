@@ -202,6 +202,6 @@ public final class ProfileApi {
 
 	static double num(JsonObject o, String key) {
 		JsonElement e = o == null ? null : o.get(key);
-		return e != null && e.isJsonPrimitive() ? e.getAsDouble() : 0;
+		return e != null && e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber() ? e.getAsDouble() : 0;
 	}
 }
