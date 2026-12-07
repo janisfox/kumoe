@@ -52,6 +52,8 @@ public class PlayerModel extends UIComponent<PlayerModel> {
 	private final UUID uuid;
 	private final String name;
 	private Supplier<PlayerSkin> skin;
+	private static final java.util.concurrent.atomic.AtomicInteger NEXT_ID = new java.util.concurrent.atomic.AtomicInteger(-1_000_000);
+
 	private RemotePlayer entity;
 	private Model.Simple wide, slim;
 	private ItemStack[] armor = new ItemStack[4];
@@ -115,6 +117,9 @@ public class PlayerModel extends UIComponent<PlayerModel> {
 					return true;
 				}
 			};
+			// never added to the level, so no id gets assigned; renderers read it (item models, glow). Negative ids
+			// can't clash with server-assigned ones.
+			entity.setId(NEXT_ID.getAndDecrement());
 			applyEquipment();
 		}
 		return entity;
