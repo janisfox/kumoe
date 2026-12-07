@@ -31,7 +31,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.commands.SharedSuggestionProvider;
 
 /**
- * Profile viewer (W10): {@code /kumoe pv [player]} opens {@link ProfileScreen}, which shows skills, slayers, catacombs,
+ * Profile viewer (W10): {@code /kumoe pv [player]} (and {@code /kumoe pets [player]} for the pets tab) opens {@link ProfileScreen}, which shows skills, slayers, catacombs,
  * inventories, pets and networth of a SkyBlock profile fetched from the Hypixel API with the player's own API key.
  */
 public final class ProfileModule implements Module {
@@ -66,6 +66,11 @@ public final class ProfileModule implements Module {
 	public void init() {
 		Http.limit(ProfileApi.HYPIXEL_HOST, 60, Duration.ofMinutes(1));
 		ClientReceiveMessageEvents.MODIFY_GAME.register((message, overlay) -> overlay ? message : addButton(message));
+		KumoeCommands.sub(() -> literal("pets")
+			.executes(ctx -> open(null, ProfileScreen.Tab.PETS))
+			.then(argument("player", StringArgumentType.word())
+				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), b))
+				.executes(ctx -> open(StringArgumentType.getString(ctx, "player"), ProfileScreen.Tab.PETS))));
 		KumoeCommands.sub(() -> literal("pv")
 			.executes(ctx -> open(null))
 			.then(literal("party").executes(ctx -> {
@@ -93,11 +98,16 @@ public final class ProfileModule implements Module {
 	}
 
 	private static int open(String player) {
+		return open(player, ProfileScreen.Tab.OVERVIEW);
+	}
+
+	/** Opens the viewer on a tab; used by the commands and the main menu. */
+	public static int open(String player, ProfileScreen.Tab tab) {
 		if (!VIEWER.isEnabled()) {
 			Notify.chat("§cThe profile viewer is disabled in settings.");
 			return 0;
 		}
-		KumoeClient.openScreen(new ProfileScreen(player));
+		KumoeClient.openScreen(new ProfileScreen(player, tab));
 		return Command.SINGLE_SUCCESS;
 	}
 }

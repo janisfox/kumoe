@@ -29,9 +29,10 @@ public final class RepoItems {
 	 * @param damage    legacy damage value
 	 * @param wikiUrl   wiki page, or null
 	 * @param rarity    parsed from the last lore line
+	 * @param texture   base64 skin texture of skull items (pets, talismans), or null
 	 */
 	public record Item(String id, String rawName, String name, List<String> lore, String legacyId, int damage,
-		String wikiUrl, Rarity rarity) {
+		String wikiUrl, Rarity rarity, String texture) {
 		/** Last lore line without formatting, e.g. {@code LEGENDARY DUNGEON SWORD}; empty if none. */
 		public String typeLine() {
 			return lore.isEmpty() ? "" : TextUtil.strip(lore.getLast());
@@ -107,9 +108,19 @@ public final class RepoItems {
 			String legacy = string(o, "itemid");
 			int damage = o.has("damage") && o.get("damage").isJsonPrimitive() ? o.get("damage").getAsInt() : 0;
 			Item item = new Item(id, raw, TextUtil.strip(raw).strip(), List.copyOf(lore), legacy == null ? "" : legacy,
-				damage, wiki(o), rarity);
+				damage, wiki(o), rarity, texture(o));
 			items.put(id, item);
 			byName.putIfAbsent(item.name().toLowerCase(Locale.ROOT), item);
+		}
+
+		private static final java.util.regex.Pattern TEXTURE = java.util.regex.Pattern.compile("Value:\\\\?\"([A-Za-z0-9+/=]{20,})\\\\?\"");
+
+		/** Skin texture from the SNBT {@code nbttag} of skull items. */
+		private static String texture(JsonObject o) {
+			String nbt = string(o, "nbttag");
+			if (nbt == null || !nbt.contains("textures")) return null;
+			java.util.regex.Matcher m = TEXTURE.matcher(nbt);
+			return m.find() ? m.group(1) : null;
 		}
 
 		/** Prefers the official wiki link of the {@code info} array. */

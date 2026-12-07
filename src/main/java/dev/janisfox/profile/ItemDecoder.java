@@ -84,21 +84,30 @@ public final class ItemDecoder {
 
 		CompoundTag skull = tag.getCompoundOrEmpty("SkullOwner");
 		String texture = skull.getCompoundOrEmpty("Properties").getListOrEmpty("textures").getCompoundOrEmpty(0).getStringOr("Value", "");
-		if (!texture.isEmpty()) {
-			try {
-				UUID uuid;
-				try {
-					uuid = UUID.fromString(skull.getStringOr("Id", ""));
-				} catch (IllegalArgumentException e) {
-					uuid = UUID.nameUUIDFromBytes(texture.getBytes());
-				}
-				PropertyMap props = new PropertyMap(ImmutableMultimap.of("textures", new Property("textures", texture)));
-				stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(new GameProfile(uuid, "head", props)));
-			} catch (RuntimeException e) {
-				// skin not displayable: the plain head is fine
-			}
-		}
+		if (!texture.isEmpty()) applyTexture(stack, texture, skull.getStringOr("Id", ""));
 		return stack;
+	}
+
+	/** A player head showing the given base64 skin texture (as in a SkullOwner's {@code textures} property). */
+	public static ItemStack head(String texture) {
+		ItemStack stack = new ItemStack(net.minecraft.world.item.Items.PLAYER_HEAD);
+		if (texture != null && !texture.isEmpty()) applyTexture(stack, texture, "");
+		return stack;
+	}
+
+	private static void applyTexture(ItemStack stack, String texture, String id) {
+		try {
+			UUID uuid;
+			try {
+				uuid = UUID.fromString(id);
+			} catch (IllegalArgumentException e) {
+				uuid = UUID.nameUUIDFromBytes(texture.getBytes());
+			}
+			PropertyMap props = new PropertyMap(ImmutableMultimap.of("textures", new Property("textures", texture)));
+			stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(new GameProfile(uuid, "head", props)));
+		} catch (RuntimeException e) {
+			// skin not displayable: the plain head is fine
+		}
 	}
 
 	/** Converts a legacy {@code §}-coded string to a component (non italic by default, unlike vanilla names/lore). */

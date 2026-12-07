@@ -11,11 +11,22 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe` | Main menu |
 | `/kumoe config` / `/kumoe settings` | Settings |
 | `/kumoe hud` | HUD editor |
+| `/kumoe pv [player]` | Profile viewer (3D model, gear, wardrobe preview, skills) |
+| `/kumoe pets [player]` | Profile viewer on the pets tab (stats and abilities at the pet's level) |
+| `/kumoe setup` | Setup wizard: pick what you play, the HUD arranges itself |
 | `/kumoe showcase` | UI widget showcase |
 | `/kumoe debug location` | Prints detected Hypixel / SkyBlock island / area |
 | `/kumoe debug item` | Prints SkyBlock data of the held item |
 
 Every command also works with `/km`.
+
+## HUD layout
+
+Widgets are docked to lists at the screen edges (left: current activity, right: info, top: boss/run timers,
+bottom: next to the crosshair). Each list stacks its visible widgets with a fixed gap and a shared width, and keeps
+clear of chat, status effects, the vanilla sidebar, boss bars and the hotbar. Hidden or empty widgets take no space.
+In the HUD editor, drag a widget into a list (Shift to place it freely, with snapping) and limit it to islands from the
+sidebar inspector. The default layout lives in `ui/hud/HudDefaults`.
 
 ## Project layout
 

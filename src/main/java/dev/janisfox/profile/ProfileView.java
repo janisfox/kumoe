@@ -30,7 +30,8 @@ import net.minecraft.world.item.ItemStack;
 public final class ProfileView {
 	public record Skill(String name, Levels.Level level, double xp, boolean counts) {}
 	public record Named(String name, Levels.Level level, double xp) {}
-	public record Pet(String type, String tier, int level, double progress, double exp, String held, boolean active, double value) {
+	public record Pet(String type, String tier, int level, double progress, double exp, String held, boolean active, double value,
+		int candy, PetInfo.Detail detail) {
 		public String displayName() { return pretty(type); }
 	}
 	public record Section(String name, double value) {}
@@ -151,12 +152,16 @@ public final class ProfileView {
 				JsonObject p = el.getAsJsonObject();
 				String type = ProfileApi.str(p, "type"), tier = ProfileApi.str(p, "tier");
 				double xp = num(p, "exp");
-				Levels.Level lv = Levels.compute(xp, Levels.PET, Levels.petOffset(tier), 100, 0);
 				String held = p.has("heldItem") && !p.get("heldItem").isJsonNull() ? p.get("heldItem").getAsString() : "";
 				boolean active = p.has("active") && p.get("active").getAsBoolean();
-				pets.add(new Pet(type, tier, Math.max(1, lv.level() + 1 > 100 ? 100 : lv.level() + 1), lv.progress(), xp, held, active, petValue(type, tier, held)));
+				String skin = p.has("skin") && !p.get("skin").isJsonNull() ? p.get("skin").getAsString() : "";
+				PetInfo.Detail d = PetInfo.describe(type, tier, xp, held, skin);
+				pets.add(new Pet(type, tier, d.level(), d.progress(), xp, held, active, petValue(type, tier, held),
+					(int) num(p, "candyUsed"), d));
 			}
-			pets.sort((a, b) -> a.active != b.active ? (a.active ? -1 : 1) : Double.compare(b.value, a.value));
+			pets.sort((a, b) -> a.active != b.active ? (a.active ? -1 : 1)
+				: !a.detail.tier().equals(b.detail.tier()) ? Integer.compare(PetInfo.tierIndex(b.detail.tier()), PetInfo.tierIndex(a.detail.tier()))
+				: Integer.compare(b.level, a.level));
 		}
 
 		computeNetworth();
