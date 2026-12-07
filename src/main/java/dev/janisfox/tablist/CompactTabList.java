@@ -59,7 +59,9 @@ final class CompactTabList {
 		}
 
 		Font font = Minecraft.getInstance().font;
-		Theme t = Theme.current;
+		Theme t = TabListModule.OWN_OPACITY.get()
+			? Theme.base.withOpacity(TabListModule.BACKGROUND_OPACITY.get() / 100f, TabListModule.BORDER_OPACITY.get() / 100f)
+			: Theme.current;
 		int lh = font.lineHeight;
 		for (Card c : cards) {
 			Draw.rect(g, c.x, c.y, c.w, c.h, t.panel());

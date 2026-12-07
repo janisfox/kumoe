@@ -103,6 +103,8 @@ public record Theme(
 	public int roomBlood() { return danger; }
 
 	public static Theme current = NYXYL;
+	/** {@link #current} before the General background / border opacity was applied, for surfaces with their own. */
+	public static Theme base = NYXYL;
 
 	/**
 	 * Same palette with the alpha of the backgrounds ({@code background}, {@code panel}, {@code panelHeader}) scaled by

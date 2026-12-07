@@ -41,6 +41,7 @@ final class ThemeManager {
 		Theme base = preset.theme != null ? preset.theme : CoreSettings.THEME.get().theme;
 		lastBase = CoreSettings.THEME.get().theme;
 		if (PolishModule.CUSTOM_ACCENT.get()) base = base.withAccent(PolishModule.ACCENT.get());
+		Theme.base = base;
 		base = base.withOpacity(PolishModule.BACKGROUND_OPACITY.get() / 100f, PolishModule.STROKE_OPACITY.get() / 100f);
 		if (Theme.current != base && !Theme.current.equals(base)) Theme.current = base;
 	}

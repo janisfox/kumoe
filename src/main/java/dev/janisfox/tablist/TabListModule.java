@@ -5,6 +5,7 @@ import java.util.List;
 
 import dev.janisfox.config.ActionSetting;
 import dev.janisfox.config.BoolSetting;
+import dev.janisfox.config.IntSetting;
 import dev.janisfox.config.Settings;
 import dev.janisfox.config.StringListSetting;
 import dev.janisfox.config.StringSetting;
@@ -26,6 +27,12 @@ public final class TabListModule {
 		"Show player list", false).description("Keep the player list card.").parent(COMPACT));
 	public static final BoolSetting HIDE_BORING = Settings.register(new BoolSetting("tablist.hide_boring", Category.SCOREBOARD,
 		"Hide empty widgets", true).description("Hides widgets with no lines or only \"None\" / \"Not active\" style lines.").parent(COMPACT));
+	public static final BoolSetting OWN_OPACITY = Settings.register(new BoolSetting("tablist.own_opacity", Category.SCOREBOARD,
+		"Own opacity", false).description("Use the opacity below instead of General's background / border opacity.").parent(COMPACT));
+	public static final IntSetting BACKGROUND_OPACITY = Settings.register(new IntSetting("tablist.background_opacity", Category.SCOREBOARD,
+		"Background opacity", 100, 0, 100).format(v -> v + "%").description("Used while \"Own opacity\" is on.").parent(COMPACT));
+	public static final IntSetting BORDER_OPACITY = Settings.register(new IntSetting("tablist.border_opacity", Category.SCOREBOARD,
+		"Border opacity", 100, 0, 100).format(v -> v + "%").description("Used while \"Own opacity\" is on.").parent(COMPACT));
 	public static final StringListSetting HIDDEN = Settings.register(new StringListSetting("tablist.hidden", Category.SCOREBOARD,
 		"Hidden widgets", List.of()).placeholder("widget title...")
 		.description("Tab widgets (by title, case-insensitive prefix) that are never shown.").parent(COMPACT));

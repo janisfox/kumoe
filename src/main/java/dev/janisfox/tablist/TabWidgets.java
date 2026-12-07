@@ -122,11 +122,43 @@ public final class TabWidgets {
 			}
 		}
 		if (!current.lines.isEmpty() || !current.title.isEmpty()) out.add(current.build());
+		out = mergePlayers(out);
 
 		if (!sameContent(out, widgets)) {
 			widgets = List.copyOf(out);
 			version++;
 		}
+	}
+
+	/**
+	 * Hypixel repeats the {@code Players (N)} header at the top of every tab column the player list spills into, which
+	 * would split it into several widgets. Folds every later player widget into the first one.
+	 */
+	private static List<TabWidget> mergePlayers(List<TabWidget> in) {
+		int first = -1;
+		for (int i = 0; i < in.size(); i++) {
+			if (in.get(i).players()) {
+				first = i;
+				break;
+			}
+		}
+		if (first < 0) return in;
+		List<Component> lines = new ArrayList<>(in.get(first).lines());
+		List<String> plain = new ArrayList<>(in.get(first).plain());
+		List<TabWidget> out = new ArrayList<>(in.size());
+		boolean merged = false;
+		for (int i = 0; i < in.size(); i++) {
+			TabWidget w = in.get(i);
+			if (i == first) out.add(null); // placeholder, filled below
+			else if (w.players()) {
+				lines.addAll(w.lines());
+				plain.addAll(w.plain());
+				merged = true;
+			} else out.add(w);
+		}
+		if (!merged) return in;
+		out.set(first, new TabWidget(in.get(first).title(), List.copyOf(lines), List.copyOf(plain), true));
+		return out;
 	}
 
 	private static boolean sameContent(List<TabWidget> a, List<TabWidget> b) {
