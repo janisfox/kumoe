@@ -139,7 +139,7 @@ public class SettingsScreen extends UIScreen {
 				shown++;
 			}
 			for (Setting<?> s : Settings.in(category)) {
-				if (!s.matches(q)) continue;
+				if (!s.isVisible() || !s.matches(q)) continue;
 				UIComponent<?> row = SettingsUi.settingRow(s).fill();
 				Group g = new Group();
 				if (s.parent() != null) {

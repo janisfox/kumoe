@@ -5,7 +5,8 @@ import dev.janisfox.config.Named;
 import dev.janisfox.ui.Theme;
 
 /**
- * Combines the base theme (General, Theme), the optional preset from Polish and the optional custom accent into
+ * Combines the base theme (General, Theme), the optional preset from Polish, the optional custom accent and the
+ * background / border opacity into
  * {@link Theme#current}.
  */
 final class ThemeManager {
@@ -40,6 +41,7 @@ final class ThemeManager {
 		Theme base = preset.theme != null ? preset.theme : CoreSettings.THEME.get().theme;
 		lastBase = CoreSettings.THEME.get().theme;
 		if (PolishModule.CUSTOM_ACCENT.get()) base = base.withAccent(PolishModule.ACCENT.get());
+		base = base.withOpacity(PolishModule.BACKGROUND_OPACITY.get() / 100f, PolishModule.STROKE_OPACITY.get() / 100f);
 		if (Theme.current != base && !Theme.current.equals(base)) Theme.current = base;
 	}
 

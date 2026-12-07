@@ -19,6 +19,7 @@ import dev.janisfox.config.ColorSetting;
 import dev.janisfox.config.ConfigMigration;
 import dev.janisfox.config.CoreSettings;
 import dev.janisfox.config.EnumSetting;
+import dev.janisfox.config.IntSetting;
 import dev.janisfox.config.Settings;
 import dev.janisfox.config.StringSetting;
 import dev.janisfox.feature.Category;
@@ -37,7 +38,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
  * Polish (W11): theme presets and accent, config migration / backup / import / export, update checker, "what's new",
  * global pause, first-run setup, localization helper and Discord Rich Presence.
  *
- * <p>Commands: {@code /kumoe whatsnew | setup | toggleall | backup | export [file] | import [file <name>]}.
+ * <p>Commands: {@code /kumoe whatsnew | setup | packs | toggleall | backup | export [file] | import [file <name>]}.
  */
 public final class PolishModule implements Module {
 	// ---------------------------------------------------------------- theme
@@ -53,6 +54,16 @@ public final class PolishModule implements Module {
     	public static final ColorSetting ACCENT = Settings.register(
         new ColorSetting("polish.accent", Category.GENERAL, "Accent color", Theme.NYXYL.accent())
             .description("Used while \"Custom accent color\" is on."));
+
+	public static final IntSetting BACKGROUND_OPACITY = Settings.register(
+		new IntSetting("polish.background_opacity", Category.GENERAL, "Background opacity", 100, 0, 100)
+			.format(v -> v + "%")
+			.description("Opacity of menu and HUD widget backgrounds."));
+
+	public static final IntSetting STROKE_OPACITY = Settings.register(
+		new IntSetting("polish.stroke_opacity", Category.GENERAL, "Border opacity", 100, 0, 100)
+			.format(v -> v + "%")
+			.description("Opacity of the outlines and dividers of menus and HUD widgets."));
 
 	// ---------------------------------------------------------------- updates / what's new
 
@@ -71,9 +82,12 @@ public final class PolishModule implements Module {
 			.description("Show \"Playing Hypixel SkyBlock\" and your island on Discord. Talks to the Discord app on this computer only.")
 			.defaultEnabled(false));
 
+	/** Kumoe's own Discord application. */
+	public static final String DEFAULT_DISCORD_CLIENT_ID = "1579500746645311588";
+
 	public static final StringSetting DISCORD_CLIENT_ID = Settings.register(
-		new StringSetting("polish.discord_client_id", Category.GENERAL, "Discord application ID", "")
-			.description("Application ID of a Discord developer application (its name and images are what Discord shows). Empty turns the presence off.")
+		new StringSetting("polish.discord_client_id", Category.GENERAL, "Discord application ID", DEFAULT_DISCORD_CLIENT_ID)
+			.description("Application ID of a Discord developer application (its name and images are what Discord shows). Defaults to Kumoe's own; empty turns the presence off.")
 			.allowEmpty()
 			.maxLength(40)
 			.parent(DISCORD));
@@ -99,8 +113,13 @@ public final class PolishModule implements Module {
 			PolishModule::exportClipboard).description("Copy your settings to the clipboard. /kumoe export file writes a file instead."));
 		Settings.register(new ActionSetting("polish.import", Category.GENERAL, "Import config", "Paste from clipboard",
 			PolishModule::importClipboard).description("Replace your settings with the ones on the clipboard. A backup is made first."));
+		Settings.register(new ActionSetting("polish.reset_defaults", Category.GENERAL, "Reset to default settings", "Reset all",
+			PolishModule::resetDefaults).confirm()
+			.description("Put every setting and feature back to its default. The config is backed up first; HUD layout and tracked data are kept."));
 		Settings.register(new ActionSetting("polish.whatsnew", Category.GENERAL, "What's new", "Open",
 			() -> KumoeClient.openScreen(new WhatsNewScreen(null))).description("Features and options added since you last looked."));
+		Settings.register(new ActionSetting("polish.texture_packs", Category.GENERAL, "Texture packs", "Browse",
+			TexturePackScreen::open).description("Download popular SkyBlock texture packs like FurfSky Reborn and switch them on."));
 		Settings.register(new ActionSetting("polish.setup", Category.GENERAL, "Setup screen", "Open",
 			() -> KumoeClient.openScreen(new FirstRunScreen(null))).description("Pick a theme and a feature preset."));
 	}
@@ -118,6 +137,7 @@ public final class PolishModule implements Module {
 		ClientTickEvents.END_CLIENT_TICK.register(PolishModule::tick);
 		KumoeCommands.sub(() -> literal("whatsnew").executes(open(() -> new WhatsNewScreen(null))));
 		KumoeCommands.sub(() -> literal("setup").executes(open(() -> new FirstRunScreen(null))));
+		KumoeCommands.sub(() -> literal("packs").executes(open(() -> new TexturePackScreen(null))));
 		KumoeCommands.sub(() -> literal("toggleall").executes(ctx -> {
 			KillSwitch.toggle();
 			return Command.SINGLE_SUCCESS;
@@ -182,6 +202,13 @@ public final class PolishModule implements Module {
 	private static void backup() {
 		Path file = ConfigIo.backupNow();
 		Notify.chat(file == null ? "§cCould not back up the config." : "§7Config backed up to §f" + file.getFileName());
+	}
+
+	private static void resetDefaults() {
+		Path file = ConfigIo.resetToDefaults();
+		Notify.chat("§7Settings reset to defaults." + (file == null ? "" : " Backup: §f" + file.getFileName()));
+		// reopen the current screen next tick so its widgets show the default values
+		if (Minecraft.getInstance().gui.screen() instanceof dev.janisfox.ui.UIScreen screen) KumoeClient.openScreen(screen);
 	}
 
 	private static void exportClipboard() {

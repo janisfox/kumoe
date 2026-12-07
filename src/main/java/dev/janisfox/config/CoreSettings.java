@@ -20,6 +20,11 @@ public final class CoreSettings {
 		new BoolSetting("general.alert_sounds", Category.GENERAL, "Alert sounds", true)
 			.description("Play a short sound with toasts and alerts."));
 
+	/** Shows developer tools: the UI showcase, {@code /kumoe debug} and settings marked {@code debugOnly()}. */
+	public static final BoolSetting DEBUG_MODE = Settings.register(
+		new BoolSetting("general.debug_mode", Category.GENERAL, "Debug mode", false)
+			.description("Show developer tools: the UI showcase, /kumoe debug commands and advanced settings."));
+
 	public static final IntSetting PRICE_REFRESH_MINUTES = Settings.register(
 		new IntSetting("prices.refresh_minutes", Category.PRICES, "Refresh interval", 2, 1, 30)
 			.format(v -> v + " min")
@@ -33,6 +38,7 @@ public final class CoreSettings {
 		new StringSetting("prices.bin_url", Category.PRICES, "Lowest BIN URL", DEFAULT_BIN_URL)
 			.description("Source of lowest BIN prices: a JSON object of NEU item key to price.")
 			.maxLength(300)
+			.debugOnly()
 			.parent(Features.PRICE_TOOLTIP));
 
 	private CoreSettings() {}

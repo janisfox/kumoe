@@ -29,7 +29,7 @@ final class SettingsUi {
 	static List<Category> visibleCategories() {
 		List<Category> out = new ArrayList<>();
 		for (Category c : Category.values()) {
-			if (!Features.in(c).isEmpty() || !Settings.in(c).isEmpty()) out.add(c);
+			if (!Features.in(c).isEmpty() || !shownIn(c).isEmpty()) out.add(c);
 		}
 		return out;
 	}
@@ -38,7 +38,7 @@ final class SettingsUi {
 	static String meta(Category c) {
 		List<Feature> features = Features.in(c);
 		if (features.isEmpty()) {
-			int n = Settings.in(c).size();
+			int n = shownIn(c).size();
 			return n + (n == 1 ? " setting" : " settings");
 		}
 		long on = features.stream().filter(Feature::isEnabled).count();
@@ -74,7 +74,7 @@ final class SettingsUi {
 		if (top && !f.description().isEmpty()) block.add(muted(f.description()).fill());
 
 		List<Feature> childFeatures = Features.childrenOf(f);
-		List<Setting<?>> childSettings = Settings.childrenOf(f);
+		List<Setting<?>> childSettings = Settings.childrenOf(f).stream().filter(Setting::isVisible).toList();
 		if (!childFeatures.isEmpty() || !childSettings.isEmpty()) {
 			Gate gate = new Gate(f::isEnabled);
 			for (Setting<?> s : childSettings) gate.add(settingRow(s).fill());
@@ -90,7 +90,12 @@ final class SettingsUi {
 
 	/** Settings of a category that do not belong to a feature. */
 	static List<Setting<?>> standaloneSettings(Category c) {
-		return Settings.in(c).stream().filter(s -> s.parent() == null).toList();
+		return shownIn(c).stream().filter(s -> s.parent() == null).toList();
+	}
+
+	/** Settings of a category that are listed right now (debug-only ones need Debug mode). */
+	static List<Setting<?>> shownIn(Category c) {
+		return Settings.in(c).stream().filter(Setting::isVisible).toList();
 	}
 
 	static List<Feature> topFeatures(Category c) {

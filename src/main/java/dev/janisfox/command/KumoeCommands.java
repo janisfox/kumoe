@@ -36,7 +36,7 @@ import net.minecraft.world.item.ItemStack;
  *   <li>{@code /kumoe} – main menu</li>
  *   <li>{@code /kumoe config} / {@code settings} – settings</li>
  *   <li>{@code /kumoe hud} – HUD editor</li>
- *   <li>{@code /kumoe showcase} – UI widget showcase</li>
+ *   <li>{@code /kumoe showcase} – UI widget showcase (Debug mode only)</li>
  *   <li>{@code /kumoe debug location} – detected Hypixel / SkyBlock location</li>
  *   <li>{@code /kumoe debug item} – SkyBlock data of the held item</li>
  *   <li>{@code /kumoe <module command>} – subcommands added with {@link #sub}</li>
@@ -86,11 +86,11 @@ public final class KumoeCommands {
 			.then(literal("config").executes(open(() -> new SettingsScreen(null))))
 			.then(literal("settings").executes(open(() -> new SettingsScreen(null))))
 			.then(literal("hud").executes(open(() -> new HudEditorScreen(null))))
-			.then(literal("showcase").executes(open(() -> new ShowcaseScreen(null))))
+			.then(literal("showcase").requires(src -> CoreSettings.DEBUG_MODE.get()).executes(open(() -> new ShowcaseScreen(null))))
 			.then(literal("prices")
 				.executes(KumoeCommands::priceStatus)
 				.then(literal("refresh").executes(KumoeCommands::priceRefresh)))
-			.then(literal("debug")
+			.then(literal("debug").requires(src -> CoreSettings.DEBUG_MODE.get())
 				.then(literal("location").executes(KumoeCommands::debugLocation))
 				.then(literal("item").executes(KumoeCommands::debugItem)));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());

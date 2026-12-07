@@ -43,6 +43,7 @@ public abstract class Setting<T> {
 	String description = "";
 	Feature parent;
 	Consumer<T> onChange;
+	boolean debugOnly;
 
 	private T value;
 	private boolean registered;
@@ -65,6 +66,13 @@ public abstract class Setting<T> {
 	/** The feature this setting belongs to, or null for a standalone setting. */
 	public final Feature parent() { return parent; }
 	public final T defaultValue() { return defaultValue; }
+	/** True if the settings screen lists this only while {@link CoreSettings#DEBUG_MODE} is on. */
+	public final boolean isDebugOnly() { return debugOnly; }
+
+	/** Whether the settings screen lists this setting right now (debug-only settings need Debug mode). */
+	public final boolean isVisible() {
+		return !debugOnly || CoreSettings.DEBUG_MODE.get();
+	}
 
 	/** True if there is no parent feature or the parent (and its own ancestors) are enabled. */
 	public final boolean isActive() {

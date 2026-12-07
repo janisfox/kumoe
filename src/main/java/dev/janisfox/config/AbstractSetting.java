@@ -34,6 +34,12 @@ public abstract class AbstractSetting<T, S extends AbstractSetting<T, S>> extend
 		return self();
 	}
 
+	/** Lists this setting in the settings screen only while Debug mode (General) is on. Its value still applies. */
+	public S debugOnly() {
+		this.debugOnly = true;
+		return self();
+	}
+
 	/**
 	 * Called with the new value whenever it changes, and once on registration with the loaded value (so it can push
 	 * the value into whatever uses it).

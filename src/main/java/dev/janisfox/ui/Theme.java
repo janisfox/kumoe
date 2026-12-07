@@ -104,6 +104,20 @@ public record Theme(
 
 	public static Theme current = NYXYL;
 
+	/**
+	 * Same palette with the alpha of the backgrounds ({@code background}, {@code panel}, {@code panelHeader}) scaled by
+	 * {@code fill} and of {@code border} scaled by {@code stroke}, both 0..1.
+	 */
+	public Theme withOpacity(float fill, float stroke) {
+		if (fill >= 1f && stroke >= 1f) return this;
+		return new Theme(scaleAlpha(background, fill), scaleAlpha(panel, fill), scaleAlpha(panelHeader, fill),
+			scaleAlpha(border, stroke), widget, widgetHover, widgetDisabled, accent, text, textMuted, textDisabled, success, danger);
+	}
+
+	private static int scaleAlpha(int argb, float factor) {
+		return Colors.withAlpha(argb, Math.round((argb >>> 24) * Math.clamp(factor, 0f, 1f)));
+	}
+
 	/** Same palette with a different accent color (alpha is forced opaque). */
 	public Theme withAccent(int argb) {
 		return new Theme(background, panel, panelHeader, border, widget, widgetHover, widgetDisabled,

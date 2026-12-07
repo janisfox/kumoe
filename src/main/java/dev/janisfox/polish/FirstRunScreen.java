@@ -26,8 +26,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Setup shown on the first launch (and with {@code /kumoe setup}). Three short steps: what you play, how much you want
- * on screen (plus theme), done. The HUD is arranged automatically from the answers, so nothing has to be positioned by
+ * Setup shown on the first launch (and with {@code /kumoe setup}). Four short steps: what you play, how much you want
+ * on screen (plus theme), optional texture packs, done. The HUD is arranged automatically from the answers, so nothing has to be positioned by
  * hand; the HUD editor is one click away for anyone who wants to.
  */
 public final class FirstRunScreen extends UIScreen {
@@ -48,13 +48,15 @@ public final class FirstRunScreen extends UIScreen {
 	protected UIComponent<?> build() {
 		int panelW = Math.clamp(width - 16, Math.min(240, width), 360);
 		Panel panel = new Panel(switch (step) {
-			case 0 -> "Welcome to Kumoe  ·  1 / 3";
-			case 1 -> "Your HUD  ·  2 / 3";
-			default -> "All set  ·  3 / 3";
+			case 0 -> "Welcome to Kumoe  ·  1 / 4";
+			case 1 -> "Your HUD  ·  2 / 4";
+			case 2 -> "Texture packs  ·  3 / 4";
+			default -> "All set  ·  4 / 4";
 		}).width(panelW);
 		switch (step) {
 			case 0 -> interestsStep(panel, panelW);
 			case 1 -> hudStep(panel, panelW);
+			case 2 -> packsStep(panel, panelW);
 			default -> doneStep(panel, panelW);
 		}
 		return panel;
@@ -127,6 +129,21 @@ public final class FirstRunScreen extends UIScreen {
 			}).accent().fill()).fill());
 	}
 
+	private void packsStep(Panel panel, int panelW) {
+		panel.add(new Label("§7Optional: grab a SkyBlock texture pack. Click one to download and switch it on.")
+			.wrap(panelW - 16).fill());
+		panel.add(TexturePackScreen.list(this, panelW, height - 110));
+		panel.add(Spacer.divider().fill(), Box.row().gap(4).add(
+			new Button("‹  Back", b -> {
+				step = 1;
+				rebuild();
+			}).fill(),
+			new Button("Next  ›", b -> {
+				step = 3;
+				rebuild();
+			}).accent().fill()).fill());
+	}
+
 	private void doneStep(Panel panel, int panelW) {
 		panel.add(new Label("§aYour HUD is ready.").fill(),
 			new Label("§7Widgets stack themselves in lists: what you're doing on the left, info on the right, timers at the top. "
@@ -165,7 +182,7 @@ public final class FirstRunScreen extends UIScreen {
 
 	@Override
 	public void onClose() {
-		boolean wasDone = step == 2;
+		boolean wasDone = step == 3;
 		FirstRun.finish();
 		super.onClose();
 		if (wasDone) Notify.toast("Kumoe is ready", "Right Shift opens the menu.");

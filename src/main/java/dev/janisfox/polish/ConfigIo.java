@@ -91,6 +91,23 @@ final class ConfigIo {
 		return importJson(Files.readString(file));
 	}
 
+	/**
+	 * Puts every setting and feature back to its default after backing up the config. HUD layout, trackers and other
+	 * saved data are kept. Returns the backup file, or null if none was written.
+	 */
+	static Path resetToDefaults() {
+		KumoeConfig.save();
+		Path backup = ConfigMigration.backup(configFile(), "before-reset");
+		KumoeConfig cfg = KumoeConfig.get();
+		cfg.settings.clear();
+		cfg.features.clear();
+		Settings.reloadAll();
+		Features.applyAll();
+		KumoeConfig.save();
+		ThemeManager.apply();
+		return backup;
+	}
+
 	static int importJson(String text) {
 		JsonObject o;
 		try {

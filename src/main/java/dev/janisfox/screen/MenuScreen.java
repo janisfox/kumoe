@@ -1,5 +1,6 @@
 package dev.janisfox.screen;
 
+import dev.janisfox.config.CoreSettings;
 import dev.janisfox.polish.Lang;
 import dev.janisfox.screen.settings.SettingsScreen;
 
@@ -22,7 +23,7 @@ public class MenuScreen extends UIScreen {
 
 	@Override
 	protected UIComponent<?> build() {
-		return new Panel(Lang.tr("kumoe.menu.title", "Kumoe")).width(180).add(
+		Panel panel = new Panel(Lang.tr("kumoe.menu.title", "Kumoe")).width(180).add(
 			new Label("§7/kumoe · /km").centered().fill(),
 			Spacer.divider(),
 			new Button(Lang.tr("kumoe.menu.settings", "Settings"), b -> open(new SettingsScreen(this))).fill(),
@@ -30,8 +31,12 @@ public class MenuScreen extends UIScreen {
 			new Button(Lang.tr("kumoe.menu.profile", "My profile"), b -> dev.janisfox.profile.ProfileModule.open(null, dev.janisfox.profile.ProfileScreen.Tab.OVERVIEW))
 				.tooltip("Your SkyBlock profile: gear, pets with stats, skills. Needs a Hypixel API key.").fill(),
 			new Button(Lang.tr("kumoe.menu.setup", "Setup wizard"), b -> open(new dev.janisfox.polish.FirstRunScreen(this)))
-				.tooltip("Pick what you play and let Kumoe arrange the HUD again.").fill(),
-			new Button(Lang.tr("kumoe.menu.showcase", "UI Showcase"), b -> open(new ShowcaseScreen(this))).fill(),
+				.tooltip("Pick what you play and let Kumoe arrange the HUD again.").fill()
+		);
+		if (CoreSettings.DEBUG_MODE.get()) {
+			panel.add(new Button(Lang.tr("kumoe.menu.showcase", "UI Showcase"), b -> open(new ShowcaseScreen(this))).fill());
+		}
+		return panel.add(
 			Spacer.divider(),
 			new Button(Lang.tr("kumoe.menu.done", "Done"), b -> onClose()).accent().fill()
 		);
