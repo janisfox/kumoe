@@ -33,6 +33,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 /**
  * Profile viewer (W10): {@code /kumoe pv [player]} (and {@code /kumoe pets [player]} for the pets tab) opens {@link ProfileScreen}, which shows skills, slayers, catacombs,
  * inventories, pets and networth of a SkyBlock profile fetched from the Hypixel API with the player's own API key.
+ * {@code /kumoe export [player] [profile]} writes the same data, and everything else the API has, to a JSON file.
  */
 public final class ProfileModule implements Module {
 	public static final Feature VIEWER = Features.register(new Feature("profile.viewer", Category.PROFILE, "Profile viewer")
@@ -71,6 +72,13 @@ public final class ProfileModule implements Module {
 			.then(argument("player", StringArgumentType.word())
 				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), b))
 				.executes(ctx -> open(StringArgumentType.getString(ctx, "player"), ProfileScreen.Tab.PETS))));
+		KumoeCommands.sub(() -> literal("export")
+			.executes(ctx -> export(null, null))
+			.then(argument("player", StringArgumentType.word())
+				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), b))
+				.executes(ctx -> export(StringArgumentType.getString(ctx, "player"), null))
+				.then(argument("profile", StringArgumentType.word())
+					.executes(ctx -> export(StringArgumentType.getString(ctx, "player"), StringArgumentType.getString(ctx, "profile"))))));
 		KumoeCommands.sub(() -> literal("pv")
 			.executes(ctx -> open(null))
 			.then(literal("party").executes(ctx -> {
@@ -95,6 +103,12 @@ public final class ProfileModule implements Module {
 			.withClickEvent(new ClickEvent.RunCommand("kumoe pv " + m.group(1)))
 			.withHoverEvent(new HoverEvent.ShowText(Component.literal("Open " + m.group(1) + "'s profile")));
 		return Component.empty().append(message).append(Component.literal(" [PV]").withStyle(style));
+	}
+
+	/** {@code /kumoe export [player] [profile]}: writes the profile to a JSON file, see {@link ProfileExport}. */
+	private static int export(String player, String profile) {
+		ProfileExport.run(player, profile);
+		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int open(String player) {

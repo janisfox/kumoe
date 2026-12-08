@@ -41,8 +41,8 @@ public final class ProfileApi {
 		}
 	}
 
-	/** One SkyBlock profile of the player. */
-	public record Entry(String id, String name, boolean selected, JsonObject member, double bank) {}
+	/** One SkyBlock profile of the player; {@code profile} is the whole profile object (all members). */
+	public record Entry(String id, String name, boolean selected, JsonObject member, double bank, JsonObject profile) {}
 
 	public record Result(String name, UUID uuid, List<Entry> profiles) {}
 
@@ -182,7 +182,7 @@ public final class ProfileApi {
 				double bank = 0;
 				JsonObject banking = obj(p, "banking");
 				if (banking != null && banking.has("balance")) bank = banking.get("balance").getAsDouble();
-				out.add(new Entry(str(p, "profile_id"), str(p, "cute_name"), p.has("selected") && p.get("selected").getAsBoolean(), member, bank));
+				out.add(new Entry(str(p, "profile_id"), str(p, "cute_name"), p.has("selected") && p.get("selected").getAsBoolean(), member, bank, p));
 			}
 		}
 		if (out.isEmpty()) throw new ProfileException("This player has no SkyBlock profiles.");

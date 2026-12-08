@@ -43,13 +43,30 @@ public final class ItemDecoder {
 		List<ItemStack> out = new ArrayList<>();
 		if (base64 == null || base64.isEmpty()) return out;
 		try {
-			byte[] raw = Base64.getDecoder().decode(base64);
-			CompoundTag root = NbtIo.readCompressed(new ByteArrayInputStream(raw), NbtAccounter.unlimitedHeap());
-			ListTag list = root.getListOrEmpty("i");
-			for (int i = 0; i < list.size(); i++) out.add(convert(list.getCompoundOrEmpty(i)));
+			return read(Base64.getDecoder().decode(base64));
 		} catch (IOException | RuntimeException e) {
 			Kumoe.LOGGER.warn("Could not decode inventory data: {}", e.toString());
 		}
+		return out;
+	}
+
+	/**
+	 * Decodes a raw (gzipped NBT) inventory, as stored in byte array attributes of bags and backpack items. Returns
+	 * null, without logging, when the bytes are not an inventory.
+	 */
+	public static List<ItemStack> decodeRaw(byte[] gzipped) {
+		try {
+			return read(gzipped);
+		} catch (IOException | RuntimeException e) {
+			return null;
+		}
+	}
+
+	private static List<ItemStack> read(byte[] raw) throws IOException {
+		List<ItemStack> out = new ArrayList<>();
+		CompoundTag root = NbtIo.readCompressed(new ByteArrayInputStream(raw), NbtAccounter.unlimitedHeap());
+		ListTag list = root.getListOrEmpty("i");
+		for (int i = 0; i < list.size(); i++) out.add(convert(list.getCompoundOrEmpty(i)));
 		return out;
 	}
 
@@ -95,7 +112,8 @@ public final class ItemDecoder {
 		return stack;
 	}
 
-	private static void applyTexture(ItemStack stack, String texture, String id) {
+	/** Shows the given base64 skin texture on a player head stack. */
+	public static void applyTexture(ItemStack stack, String texture, String id) {
 		try {
 			UUID uuid;
 			try {
