@@ -49,6 +49,22 @@ public final class RecipesModule implements Module {
 	static final KeybindSetting USES_KEY = Settings.register(
 		new KeybindSetting("uses", "Show uses", GLFW.GLFW_KEY_U).description("Recipes that use the hovered item."));
 
+	/** Name of the item viewer layout, for the setup. */
+	public static String itemViewerLayout() {
+		return ItemListOverlay.LAYOUT.get().displayName();
+	}
+
+	/** Switches to the next item viewer layout (setup). */
+	public static void cycleItemViewerLayout() {
+		ItemListOverlay.Layout[] all = ItemListOverlay.Layout.values();
+		ItemListOverlay.LAYOUT.set(all[(ItemListOverlay.LAYOUT.get().ordinal() + 1) % all.length]);
+	}
+
+	/** True while the item viewer is drawn on {@code screen}; the vanilla effect list is hidden then (it would overlap). */
+	public static boolean itemViewerShown(AbstractContainerScreen<?> screen) {
+		return ItemListOverlay.shownOn(screen);
+	}
+
 	@Override
 	public void init() {
 		ItemListOverlay.init();
@@ -57,7 +73,7 @@ public final class RecipesModule implements Module {
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
-				if (!RECIPE_KEYS.isEnabled() || ItemListOverlay.isTyping() || dev.janisfox.qol.ItemSearch.isTyping()) return true;
+				if (!RECIPE_KEYS.isEnabled() || dev.janisfox.qol.ItemSearch.isTyping()) return true;
 				boolean recipe = RECIPE_KEY.matches(event), uses = USES_KEY.matches(event);
 				if (!recipe && !uses) return true;
 				Slot hovered = ContainerHooks.hoveredSlot(container);

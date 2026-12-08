@@ -15,6 +15,14 @@ import net.minecraft.world.item.ItemStack;
 /** Core hooks on container screens: per-slot overlay and click/drop cancellation. See {@link ContainerHooks}. */
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin {
+	/** Before a slot's item is drawn (slot backgrounds); the pose is already translated to the container origin. */
+	@Inject(method = "extractSlot", at = @At("HEAD"))
+	private void kumoe$slotBackground(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+		if (ContainerHooks.hasSlotBackgrounds()) {
+			ContainerHooks.fireSlotBackground((AbstractContainerScreen<?>) (Object) this, slot, graphics);
+		}
+	}
+
 	/** After a slot's item and decorations are drawn; the pose is already translated to the container origin. */
 	@Inject(method = "extractSlot", at = @At("TAIL"))
 	private void kumoe$slotOverlay(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {

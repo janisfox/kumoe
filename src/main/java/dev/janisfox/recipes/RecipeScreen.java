@@ -16,6 +16,7 @@ import dev.janisfox.repo.RepoConstants;
 import dev.janisfox.repo.RepoItems;
 import dev.janisfox.repo.RepoRecipes;
 import dev.janisfox.ui.Box;
+import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Panel;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.UIComponent;
@@ -23,6 +24,7 @@ import dev.janisfox.ui.UIScreen;
 import dev.janisfox.ui.widget.Button;
 import dev.janisfox.ui.widget.ItemSlot;
 import dev.janisfox.ui.widget.Label;
+import dev.janisfox.ui.widget.Spacer;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -34,7 +36,7 @@ import net.minecraft.world.item.ItemStack;
  * Back walks the history.
  */
 public final class RecipeScreen extends UIScreen {
-	private static final int W = 330;
+	private static final int W = 340;
 
 	private record Page(String label, Supplier<UIComponent<?>> view) {}
 	private record Entry(String id, boolean uses) {}
@@ -82,55 +84,87 @@ public final class RecipeScreen extends UIScreen {
 		pages = uses ? usesPages() : recipePages();
 		pageIndex = Math.clamp(pageIndex, 0, Math.max(0, pages.size() - 1));
 		Theme t = Theme.current;
+		RepoItems.Item item = RepoItems.get(id);
 
-		Box header = Box.row().gap(6);
-		header.add(new ItemSlot(RecipeItems.stack(id)).size(20, 20));
-		header.add(new Label(() -> Component.literal(RepoItems.displayName(id) + (uses ? "  (uses)" : ""))).fill());
+		// header: the item, its name in rarity color and type line, and the Recipe / Uses switch
+		Box names = Box.column().gap(2);
+		names.add(new Label(item == null ? Component.literal(RepoItems.displayName(id))
+			: dev.janisfox.profile.ItemDecoder.legacy(item.rawName())).ellipsis().fill());
+		String type = item == null ? "" : item.typeLine();
+		names.add(new Label(type.isEmpty() ? Component.literal(id) : dev.janisfox.profile.ItemDecoder.legacy(item.lore().getLast()))
+			.ellipsis().color(() -> Theme.current.textMuted()).fill());
+		Box header = Box.row().gap(8);
+		header.add(new ItemSlot(RecipeItems.stack(id)).size(26, 26));
+		header.add(names.fill());
+		header.add(segment("Recipe", !uses, () -> setUses(false)));
+		header.add(segment("Uses", uses, () -> setUses(true)));
 
+		// page bar: arrows, the page name (cut to fit, never wraps into the arrows) and a fixed counter
 		Box nav = Box.row().gap(4);
-		nav.add(new Button("Back", b -> {
-			Entry e = HISTORY.poll();
-			if (e != null) go(e.id(), e.uses());
-		}).size(40, 16).enabled(!HISTORY.isEmpty()));
-		nav.add(new Button(uses ? "Recipes" : "Uses", b -> {
-			uses = !uses;
-			pageIndex = 0;
-			dirty = true;
-		}).size(50, 16));
-		nav.add(new Button("<", b -> {
-			pageIndex = Math.max(0, pageIndex - 1);
-			dirty = true;
-		}).size(16, 16).enabled(pageIndex > 0));
-		nav.add(new Label(() -> Component.literal(pages.isEmpty() ? "No pages" : (pageIndex + 1) + "/" + pages.size() + "  " + pages.get(pageIndex).label()))
-			.color(() -> Theme.current.textMuted()).fill());
-		nav.add(new Button(">", b -> {
-			pageIndex = Math.min(pages.size() - 1, pageIndex + 1);
-			dirty = true;
-		}).size(16, 16).enabled(pageIndex < pages.size() - 1));
+		if (pages.size() > 1) {
+			nav.add(new Button("<", b -> {
+				pageIndex = Math.max(0, pageIndex - 1);
+				dirty = true;
+			}).size(16, 16).enabled(pageIndex > 0));
+		}
+		nav.add(new Label(() -> Component.literal(pages.isEmpty() ? (uses ? "No uses" : "No recipe") : pages.get(pageIndex).label()))
+			.ellipsis().color(() -> Theme.current.accent()).fill());
+		if (pages.size() > 1) {
+			String counter = (pageIndex + 1) + " / " + pages.size();
+			nav.add(new Label(counter).color(() -> Theme.current.textMuted()));
+			nav.add(new Button(">", b -> {
+				pageIndex = Math.min(pages.size() - 1, pageIndex + 1);
+				dirty = true;
+			}).size(16, 16).enabled(pageIndex < pages.size() - 1));
+		}
 
-		Box actions = Box.row().gap(4);
-		actions.add(new Button("Craft helper", b -> {
-			CraftHelper.set(id, treeAmount);
-			dev.janisfox.ui.Notify.toast("Craft helper", treeAmount + "x " + RepoItems.displayName(id));
-		}).size(80, 16).enabled(RecipeTree.recipeOf(id) != null).tooltip("Show the missing materials on the HUD."));
-		if (CraftHelper.active()) actions.add(new Button("Clear helper", b -> CraftHelper.clear()).size(80, 16));
-		actions.add(new Button("-", b -> {
-			treeAmount = Math.max(1, treeAmount - (Minecraft.getInstance().hasShiftDown() ? 10 : 1));
-			dirty = true;
-		}).size(16, 16));
-		actions.add(new Label(() -> Component.literal("x" + treeAmount)).color(() -> Theme.current.text()));
-		actions.add(new Button("+", b -> {
-			treeAmount += Minecraft.getInstance().hasShiftDown() ? 10 : 1;
-			dirty = true;
-		}).size(16, 16).tooltip("Amount for the tree and the craft helper (Shift: 10)."));
-
-		Box body = Box.column().gap(4).padding(2).size(W - 16, 190);
+		Box body = Box.column().gap(4).padding(6).size(W - 16, 176).background(Colors.withAlpha(t.background(), 0x60));
 		if (pages.isEmpty()) {
 			body.add(new Label(uses ? "Nothing uses this item." : "No recipe known for this item.").color(t.textMuted()));
 		} else {
 			body.add(pages.get(pageIndex).view().get());
 		}
-		return new Panel("Recipes").padding(8).gap(5).width(W).add(header, nav, actions, body);
+
+		// footer: history, amount and the craft helper
+		Box footer = Box.row().gap(4);
+		footer.add(new Button("< Back", b -> {
+			Entry e = HISTORY.poll();
+			if (e != null) go(e.id(), e.uses());
+		}).size(46, 16).enabled(!HISTORY.isEmpty()));
+		footer.add(new Spacer(0, 16).fill());
+		footer.add(new Label("Amount").color(() -> Theme.current.textMuted()));
+		footer.add(new Button("-", b -> {
+			treeAmount = Math.max(1, treeAmount - (Minecraft.getInstance().hasShiftDown() ? 10 : 1));
+			dirty = true;
+		}).size(14, 16));
+		footer.add(new Label(() -> Component.literal(String.valueOf(treeAmount))).centered().width(22).color(() -> Theme.current.text()));
+		footer.add(new Button("+", b -> {
+			treeAmount += Minecraft.getInstance().hasShiftDown() ? 10 : 1;
+			dirty = true;
+		}).size(14, 16).tooltip("Amount for the tree and the craft helper (Shift: 10)."));
+		if (CraftHelper.active()) footer.add(new Button("Clear", b -> {
+			CraftHelper.clear();
+			dirty = true;
+		}).size(36, 16).tooltip("Stop showing the craft helper."));
+		footer.add(new Button("Craft helper", b -> {
+			CraftHelper.set(id, treeAmount);
+			dev.janisfox.ui.Notify.toast("Craft helper", treeAmount + "x " + RepoItems.displayName(id));
+		}).accent().size(74, 16).enabled(RecipeTree.recipeOf(id) != null).tooltip("Show the missing materials on the HUD."));
+
+		return new Panel().padding(8).gap(6).width(W).add(header.fill(), Spacer.divider(), nav.fill(), body, Spacer.divider(), footer.fill());
+	}
+
+	private void setUses(boolean value) {
+		if (uses == value) return;
+		uses = value;
+		pageIndex = 0;
+		dirty = true;
+	}
+
+	/** One half of the Recipe / Uses switch: the selected half is accented. */
+	private static Button segment(String label, boolean selected, Runnable onClick) {
+		Button b = new Button(label, x -> onClick.run()).size(44, 16);
+		return selected ? b.accent() : b;
 	}
 
 	@Override
@@ -191,6 +225,11 @@ public final class RecipeScreen extends UIScreen {
 		return new ItemSlot(ItemStack.EMPTY).size(20, 20);
 	}
 
+	/** {@code Key:  value} with a muted key, cut to one line. */
+	private UIComponent<?> info(String key, String value) {
+		return new Label(Component.literal("§7" + key + ":  §r" + value)).ellipsis().fill();
+	}
+
 	private Label muted(String text) {
 		return new Label(text).color(() -> Theme.current.textMuted());
 	}
@@ -216,15 +255,19 @@ public final class RecipeScreen extends UIScreen {
 			main.add(inputs);
 		}
 		main.add(new Label("→").color(() -> Theme.current.accent()));
+		main.add(new Spacer(2, 0));
 		main.add(slot(r.output(), r.outputCount()));
 		view.add(main);
-		if (showOutputName) view.add(muted("Makes " + r.outputCount() + "x " + RepoItems.displayName(r.output())));
-		if (!r.source().isEmpty()) view.add(muted("Source: " + r.source()));
-		if (r.coins() > 0) view.add(muted("Coins: " + TextUtil.formatCoins(r.coins())));
-		if (r.seconds() > 0) view.add(muted("Time: " + TextUtil.formatAge(Duration.ofSeconds(r.seconds()))));
+		view.add(Spacer.divider());
+		if (showOutputName) view.add(info("Makes", r.outputCount() + "x " + RepoItems.displayName(r.output())));
+		if (!r.source().isEmpty()) view.add(info("Source", r.source()));
+		if (r.coins() > 0) view.add(info("Coins", "§6" + TextUtil.formatCoins(r.coins())));
+		if (r.seconds() > 0) view.add(info("Time", TextUtil.formatAge(Duration.ofSeconds(r.seconds()))));
 		if (r.type() == RepoRecipes.Type.CRAFTING || r.type() == RepoRecipes.Type.FORGE) {
 			Double cost = Recipes.craftCost(r.output());
-			if (cost != null) view.add(muted("Craft cost (cheapest route): " + TextUtil.formatCoinsShort(cost) + " each"));
+			if (cost != null) view.add(info("Craft cost", "§6" + TextUtil.formatCoinsShort(cost) + " §7each (cheapest route)"));
+			Double buy = Recipes.buyPrice(r.output());
+			if (buy != null) view.add(info("Buy price", "§6" + TextUtil.formatCoinsShort(buy)));
 		}
 		return view;
 	}

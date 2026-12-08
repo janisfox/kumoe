@@ -155,6 +155,7 @@ public final class HudDefaults {
 
 		// ---- bottom: next to the crosshair, closest to the hotbar first
 		put("hud.statusbars", BOTTOM, 0, "general");
+		put("hud.statusbars.action", BOTTOM, 5, "general");
 		put("fishing.bobber", BOTTOM, 10, "fishing");
 		put("fishing.bait", BOTTOM, 20, "fishing");
 		put("fishing.golden", BOTTOM, 30, "fishing");

@@ -8,6 +8,7 @@ import dev.janisfox.ui.Panel;
 import dev.janisfox.ui.UIComponent;
 import dev.janisfox.ui.UIScreen;
 import dev.janisfox.ui.hud.HudEditorScreen;
+import dev.janisfox.ui.widget.Brand;
 import dev.janisfox.ui.widget.Button;
 import dev.janisfox.ui.widget.Label;
 import dev.janisfox.ui.widget.Spacer;
@@ -23,8 +24,10 @@ public class MenuScreen extends UIScreen {
 
 	@Override
 	protected UIComponent<?> build() {
-		Panel panel = new Panel(Lang.tr("kumoe.menu.title", "Kumoe")).width(180).add(
-			new Label("§7/kumoe · /km").centered().fill(),
+		Panel panel = new Panel().padding(10).gap(5).width(230).add(
+			new Brand(Lang.tr("kumoe.menu.tagline", "a quiet sky over skyblock.")).fill(),
+			new Label(Lang.tr("kumoe.menu.description", "Client-side tools for Hypixel SkyBlock: HUD, prices, dungeons, events and more."))
+				.color(() -> dev.janisfox.ui.Theme.current.textMuted()).wrap(206).fill(),
 			Spacer.divider(),
 			new Button(Lang.tr("kumoe.menu.settings", "Settings"), b -> open(new SettingsScreen(this))).fill(),
 			new Button(Lang.tr("kumoe.menu.edit_hud", "Edit HUD"), b -> open(new HudEditorScreen(this))).fill(),
@@ -38,7 +41,8 @@ public class MenuScreen extends UIScreen {
 		}
 		return panel.add(
 			Spacer.divider(),
-			new Button(Lang.tr("kumoe.menu.done", "Done"), b -> onClose()).accent().fill()
+			new Button(Lang.tr("kumoe.menu.done", "Done"), b -> onClose()).accent().fill(),
+			new Label("§8Right Shift · /kumoe · /km").centered().fill()
 		);
 	}
 

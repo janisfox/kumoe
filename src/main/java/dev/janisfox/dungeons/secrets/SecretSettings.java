@@ -25,6 +25,10 @@ public final class SecretSettings {
 		new BoolSetting("dungeons.secret_waypoints.walls", Category.DUNGEONS, "Show through walls", true)
 			.description("Route lines are drawn through walls.").parent(SECRET_WAYPOINTS));
 
+	public static final BoolSetting FAIRY = Settings.register(
+		new BoolSetting("dungeons.secret_waypoints.fairy", Category.DUNGEONS, "Fairy soul waypoints", true)
+			.description("Also mark the fairy soul in fairy rooms.").parent(SECRET_WAYPOINTS));
+
 	public static final BoolSetting COMMUNITY = Settings.register(
 		new BoolSetting("dungeons.secret_waypoints.community", Category.DUNGEONS, "Community room secrets", true)
 			.description("Also shows the secrets of the room from the public Skyblocker room data, downloaded at runtime "

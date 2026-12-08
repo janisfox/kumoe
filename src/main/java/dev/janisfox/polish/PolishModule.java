@@ -56,14 +56,14 @@ public final class PolishModule implements Module {
             .description("Used while \"Custom accent color\" is on."));
 
 	public static final IntSetting BACKGROUND_OPACITY = Settings.register(
-		new IntSetting("polish.background_opacity", Category.GENERAL, "Background opacity", 100, 0, 100)
+		new IntSetting("polish.background_opacity", Category.GENERAL, "HUD background opacity", 100, 0, 100)
 			.format(v -> v + "%")
-			.description("Opacity of menu and HUD widget backgrounds."));
+			.description("Opacity of the backgrounds of every HUD overlay: widgets, scoreboard, tab list. Menus are not affected."));
 
 	public static final IntSetting STROKE_OPACITY = Settings.register(
-		new IntSetting("polish.stroke_opacity", Category.GENERAL, "Border opacity", 100, 0, 100)
+		new IntSetting("polish.stroke_opacity", Category.GENERAL, "HUD border opacity", 100, 0, 100)
 			.format(v -> v + "%")
-			.description("Opacity of the outlines and dividers of menus and HUD widgets."));
+			.description("Opacity of the outlines and dividers of every HUD overlay. Menus are not affected."));
 
 	// ---------------------------------------------------------------- updates / what's new
 

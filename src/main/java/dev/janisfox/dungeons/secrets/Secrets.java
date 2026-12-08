@@ -120,6 +120,7 @@ public final class Secrets {
 		}
 		int ax = room.anchorX(), az = room.anchorZ();
 		for (SecretStore.Spot s : e.secrets) {
+			if (!SecretSettings.FAIRY.get() && "Fairy".equalsIgnoreCase(s.type)) continue;
 			int x = ax + DungeonGrid.rotX(s.dx, s.dz, k), z = az + DungeonGrid.rotZ(s.dx, s.dz, k);
 			GROUP.add(s.name.isEmpty() ? s.type : s.type + " " + s.name, x, s.dy, z, colorOf(s.type));
 		}
@@ -133,6 +134,7 @@ public final class Secrets {
 		RoomInfo.Located loc = RoomInfo.current();
 		if (loc == null) return;
 		for (RoomData.Secret s : RoomData.secrets(loc.info())) {
+			if (!SecretSettings.FAIRY.get() && "Fairy".equals(typeOf(s.category()))) continue;
 			BlockPos p = loc.toWorld(s.x(), s.y(), s.z());
 			String label = s.name().isEmpty() ? s.category() : s.name();
 			GROUP.add(label, p.getX(), p.getY(), p.getZ(), colorOf(typeOf(s.category())));

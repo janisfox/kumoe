@@ -40,6 +40,9 @@ public class Panel extends UIContainer<Panel> {
 	@Override
 	protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
 		Theme t = theme();
+		// drop shadow for depth
+		Draw.rect(g, x + 2, y + height, width - 1, 2, 0x50000000);
+		Draw.rect(g, x + width, y + 2, 2, height, 0x50000000);
 		Draw.rect(g, x, y, width, height, t.panel());
 		if (title != null) {
 			int h = headerHeight();
@@ -48,5 +51,7 @@ public class Panel extends UIContainer<Panel> {
 			g.text(font(), title, x + 6, y + 4, t.text(), false);
 		}
 		Draw.border(g, x, y, width, height, t.border());
+		// accent line along the top edge
+		Draw.rect(g, x + 1, y, width - 2, 1, Colors.withAlpha(t.accent(), 0xB0));
 	}
 }

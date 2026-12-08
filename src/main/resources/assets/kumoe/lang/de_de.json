@@ -33,10 +33,9 @@
 	"kumoe.settings.back": "Zurück",
 	"kumoe.settings.done": "Fertig",
 	"kumoe.hud.title": "HUD-Editor",
-	"key.kumoe.toggle_all": "Alle Features pausieren / fortsetzen",
+	"key.kumoe.toggle_all": "Alle Funktionen pausieren / fortsetzen",
 	"key.kumoe.dungeon_secret_add": "Secret am Fadenkreuz aufzeichnen",
 	"key.kumoe.dungeon_route_point": "Routenpunkt aufzeichnen",
-	"key.kumoe.toggle_all": "Alle Funktionen pausieren / fortsetzen",
 	"key.kumoe.lower_sensitivity": "Mausempfindlichkeit senken (halten)",
 	"key.kumoe.menu": "Kumoe-Menü öffnen",
 	"key.category.kumoe.main": "Kumoe",
@@ -92,5 +91,8 @@
 	"kumoe.category.render.name": "Darstellung",
 	"kumoe.category.render.description": "Leistung und Darstellungs-Anpassungen.",
 	"kumoe.category.keybinds.name": "Tastenbelegung",
-	"kumoe.category.keybinds.description": "Alle Kumoe-Tasten. Taste anklicken, dann die neue drücken; Rücktaste entfernt die Belegung."
+	"kumoe.category.keybinds.description": "Alle Kumoe-Tasten. Taste anklicken, dann die neue drücken; Rücktaste entfernt die Belegung.",
+	"kumoe.menu.tagline": "ein stiller himmel über skyblock.",
+	"kumoe.menu.description": "Clientseitige Werkzeuge für Hypixel SkyBlock: HUD, Preise, Dungeons, Events und mehr.",
+	"kumoe.settings.tagline": "einstellungen · jeder schalter an einem ort."
 }

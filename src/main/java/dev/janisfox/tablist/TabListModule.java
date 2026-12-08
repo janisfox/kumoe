@@ -23,12 +23,34 @@ public final class TabListModule {
 
 	public static final Feature COMPACT = Features.register(new Feature("tablist.compact", Category.SCOREBOARD, "Compact tab list")
 		.description("Shows the SkyBlock tab list as themed cards (hold the player list key)."));
+	public enum Layout implements dev.janisfox.config.Named {
+		CARDS("Cards"),
+		PANEL("Vanilla style (cards at the top)");
+
+		private final String label;
+
+		Layout(String label) {
+			this.label = label;
+		}
+
+		@Override
+		public String displayName() {
+			return label;
+		}
+	}
+
+	public static final dev.janisfox.config.EnumSetting<Layout> LAYOUT = Settings.register(new dev.janisfox.config.EnumSetting<>(
+		"tablist.layout", Category.SCOREBOARD, "Layout", Layout.class, Layout.CARDS)
+		.description("Cards: one card per widget, in columns. Vanilla style: a compact block at the top like the vanilla tab list, "
+			+ "with the server's header and footer; every widget is its own card.").parent(COMPACT));
+	public static final BoolSetting HEADER_FOOTER = Settings.register(new BoolSetting("tablist.header_footer", Category.SCOREBOARD,
+		"Show header and footer", true).description("Vanilla style layout: the server's text above and below the widgets.").parent(COMPACT));
 	public static final BoolSetting SHOW_PLAYERS = Settings.register(new BoolSetting("tablist.players", Category.SCOREBOARD,
 		"Show player list", false).description("Keep the player list card.").parent(COMPACT));
 	public static final BoolSetting HIDE_BORING = Settings.register(new BoolSetting("tablist.hide_boring", Category.SCOREBOARD,
 		"Hide empty widgets", true).description("Hides widgets with no lines or only \"None\" / \"Not active\" style lines.").parent(COMPACT));
 	public static final BoolSetting OWN_OPACITY = Settings.register(new BoolSetting("tablist.own_opacity", Category.SCOREBOARD,
-		"Own opacity", false).description("Use the opacity below instead of General's background / border opacity.").parent(COMPACT));
+		"Own opacity", false).description("Use the opacity below instead of General's HUD background / border opacity.").parent(COMPACT));
 	public static final IntSetting BACKGROUND_OPACITY = Settings.register(new IntSetting("tablist.background_opacity", Category.SCOREBOARD,
 		"Background opacity", 100, 0, 100).format(v -> v + "%").description("Used while \"Own opacity\" is on.").parent(COMPACT));
 	public static final IntSetting BORDER_OPACITY = Settings.register(new IntSetting("tablist.border_opacity", Category.SCOREBOARD,

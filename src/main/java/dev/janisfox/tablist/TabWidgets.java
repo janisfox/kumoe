@@ -112,7 +112,11 @@ public final class TabWidgets {
 				current.title = headText.endsWith(":") ? headText.substring(0, headText.length() - 1).strip() : headText;
 				current.players = PLAYERS.matcher(current.title).matches();
 				String remainder = TextUtil.clean(rest.toString());
-				if (!remainder.isEmpty()) {
+				if (current.players) {
+					// "Players (20)": the server's player count belongs in the title, not in the list (and the
+					// repeated header of every further column would add it again)
+					if (!remainder.isEmpty() && !current.title.contains("(")) current.title = current.title + " " + remainder;
+				} else if (!remainder.isEmpty()) {
 					current.lines.add(Component.literal(remainder).withStyle(restStyle[0] == null ? Style.EMPTY : restStyle[0]));
 					current.plain.add(remainder);
 				}

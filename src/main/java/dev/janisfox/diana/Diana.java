@@ -2,6 +2,7 @@ package dev.janisfox.diana;
 
 import java.util.Set;
 
+import dev.janisfox.hudwidgets.MayorInfo;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
@@ -19,6 +20,29 @@ final class Diana {
 
 	static boolean inHub() {
 		return SkyBlock.isOn(Island.HUB);
+	}
+
+	/** A spade in the hand or a dug burrow keeps the Diana HUDs up this long, even if the mayor is unknown. */
+	private static final long RECENT_MS = 10 * 60_000L;
+	private static long lastActivity;
+
+	/**
+	 * True while the Diana event runs and the player is in the hub: the mayor or minister has the Mythological
+	 * Ritual perk, or the player held a spade / dug a burrow in the last few minutes (covers a failed election fetch).
+	 * The Diana HUDs use this so they stay hidden outside the event.
+	 */
+	static boolean eventActive() {
+		if (!inHub()) return false;
+		long now = System.currentTimeMillis();
+		if (holdingSpade()) lastActivity = now;
+		if (now - lastActivity < RECENT_MS) return true;
+		MayorInfo.ensureLoaded();
+		return MayorInfo.loaded() && MayorInfo.hasPerk("Mythological Ritual");
+	}
+
+	/** Called when a burrow was dug. */
+	static void markActive() {
+		lastActivity = System.currentTimeMillis();
 	}
 
 	static boolean holdingSpade() {

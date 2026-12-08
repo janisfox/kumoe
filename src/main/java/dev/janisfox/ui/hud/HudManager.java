@@ -27,8 +27,10 @@ import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
 import dev.janisfox.skyblock.Island;
+import dev.janisfox.ui.Theme;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 
@@ -63,25 +65,40 @@ public final class HudManager {
 		if (initialized) return;
 		initialized = true;
 		load();
-		HudElementRegistry.addLast(Kumoe.id("hud_widgets"), (g, deltaTracker) -> {
+		// Not addLast: that attaches to the subtitles layer, which vanilla defers while an in-game screen is open and
+		// draws from Screen#extractBackground, i.e. above the inventory dim instead of under it.
+		HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Kumoe.id("hud_widgets"), (g, deltaTracker) -> {
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.gui.screen() instanceof HudEditorScreen) return; // the editor draws them itself
 			float delta = deltaTracker.getGameTimeDeltaPartialTick(false);
 			FRAME.clear();
 			for (HudWidget w : WIDGETS.values()) if (w.shouldShow()) FRAME.add(w);
-			HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get());
-			long now = System.currentTimeMillis();
-			for (HudWidget w : FRAME) {
-				w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta);
-				if (w.scaledHeight() > 0) {
-					w.lastShown = now;
-					if (SEEN.add(w.getId())) dirty = true;
+			Theme prev = Theme.beginHud();
+			try {
+				HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get());
+				long now = System.currentTimeMillis();
+				for (HudWidget w : FRAME) {
+					w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta);
+					if (w.scaledHeight() > 0) {
+						w.lastShown = now;
+						if (SEEN.add(w.getId())) dirty = true;
+					}
 				}
+			} finally {
+				Theme.endHud(prev);
 			}
 		});
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> {
 			if (dirty) save();
 		});
+	}
+
+	/**
+	 * Distance from the bottom edge to where the bottom list starts, or -1 for the default (room for the vanilla
+	 * hotbar, health rows and action bar). Used by the custom status HUD, which hides the vanilla rows.
+	 */
+	public static void setBottomReserve(java.util.function.IntSupplier reserve) {
+		HudLayout.bottomOverride = reserve;
 	}
 
 	public static HudWidget register(HudWidget widget) {
@@ -135,7 +152,7 @@ public final class HudManager {
 	}
 
 	/** Groups shown at every density as long as their features are on (scoreboard, status bars, custom text). */
-	private static final Set<String> ALWAYS = Set.of("scoreboard.custom", "hud.statusbars", "hud.custom_text");
+	private static final Set<String> ALWAYS = Set.of("scoreboard.custom", "hud.statusbars", "hud.statusbars.action", "hud.custom_text");
 	/** Groups that aren't an activity: shown from {@link Density#BALANCED} up. */
 	private static final Set<String> EVERYDAY = Set.of("general", "events", "misc");
 

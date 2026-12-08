@@ -102,9 +102,26 @@ public record Theme(
 	public int roomMiniboss() { return 0xFFC4B04A; }
 	public int roomBlood() { return danger; }
 
+	/** Theme of menus and screens (always at full opacity). */
 	public static Theme current = NYXYL;
-	/** {@link #current} before the General background / border opacity was applied, for surfaces with their own. */
+	/** Same palette as {@link #current}, for surfaces that apply their own opacity. */
 	public static Theme base = NYXYL;
+	/** {@link #current} with the General HUD background / border opacity, used by HUD overlays only. */
+	public static Theme hud = NYXYL;
+
+	/**
+	 * Makes {@link #current} the {@link #hud HUD theme} while overlays are drawn, so every widget picks up the HUD
+	 * opacity without menus being affected. Returns the previous theme for {@link #endHud}.
+	 */
+	public static Theme beginHud() {
+		Theme prev = current;
+		current = hud;
+		return prev;
+	}
+
+	public static void endHud(Theme previous) {
+		current = previous;
+	}
 
 	/**
 	 * Same palette with the alpha of the backgrounds ({@code background}, {@code panel}, {@code panelHeader}) scaled by

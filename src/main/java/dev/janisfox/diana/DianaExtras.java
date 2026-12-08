@@ -41,7 +41,7 @@ final class DianaExtras {
 			.title("Diana")
 			.refreshTicks(5)
 			.at(0.02f, 0.15f)
-			.showWhen(() -> Diana.inHub() && (Burrows.chainLine() != null || Warps.line() != null
+			.showWhen(() -> Diana.eventActive() && (Burrows.chainLine() != null || Warps.line() != null
 				|| RareMobs.lootshareLine() != null || Sphinx.line() != null))
 			.register();
 

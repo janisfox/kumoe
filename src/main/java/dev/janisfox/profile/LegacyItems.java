@@ -8,8 +8,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-/** 1.8 numeric item ids (+ damage) to modern items. Unknown ids fall back to paper. */
-final class LegacyItems {
+/** 1.8 item ids (numeric or named, + damage) to modern items. Unknown ids fall back to paper. */
+public final class LegacyItems {
 	private LegacyItems() {}
 
 	private static final String[] COLORS = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
@@ -85,6 +85,97 @@ final class LegacyItems {
 			default -> NAMES.get(id);
 		};
 		if (name == null) return Items.PAPER;
+		Item item = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(name));
+		return item == null || item == Items.AIR ? Items.PAPER : item;
+	}
+
+	/**
+	 * Modern item for a 1.8 item name as written in the NEU repo ({@code minecraft:skull}, damage 3) or a modern name.
+	 * Unknown names fall back to paper.
+	 */
+	public static Item resolveNamed(String legacy, int damage) {
+		if (legacy == null || legacy.isEmpty()) return Items.PAPER;
+		String path = legacy.startsWith("minecraft:") ? legacy.substring(10) : legacy;
+		String name = switch (path) {
+			case "skull" -> SKULLS[Math.floorMod(damage, 5)];
+			case "wool" -> color(damage) + "_wool";
+			case "stained_glass" -> color(damage) + "_stained_glass";
+			case "stained_glass_pane" -> color(damage) + "_stained_glass_pane";
+			case "stained_hardened_clay" -> color(damage) + "_terracotta";
+			case "carpet" -> color(damage) + "_carpet";
+			case "banner" -> COLORS[15 - Math.floorMod(damage, 16)] + "_banner";
+			case "dye" -> DYES[Math.floorMod(damage, 16)];
+			case "planks" -> WOODS[Math.floorMod(damage, 6)] + "_planks";
+			case "log" -> WOODS[Math.floorMod(damage, 4)] + "_log";
+			case "log2" -> WOODS[4 + Math.floorMod(damage, 2)] + "_log";
+			case "leaves" -> WOODS[Math.floorMod(damage, 4)] + "_leaves";
+			case "leaves2" -> WOODS[4 + Math.floorMod(damage, 2)] + "_leaves";
+			case "sapling" -> WOODS[Math.floorMod(damage, 6)] + "_sapling";
+			case "fish" -> new String[] {"cod", "salmon", "tropical_fish", "pufferfish"}[Math.floorMod(damage, 4)];
+			case "cooked_fish" -> damage == 1 ? "cooked_salmon" : "cooked_cod";
+			case "coal" -> damage == 1 ? "charcoal" : "coal";
+			case "golden_apple" -> damage == 1 ? "enchanted_golden_apple" : "golden_apple";
+			case "red_flower" -> new String[] {"poppy", "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip",
+				"white_tulip", "pink_tulip", "oxeye_daisy"}[Math.floorMod(damage, 9)];
+			case "double_plant" -> new String[] {"sunflower", "lilac", "tall_grass", "large_fern", "rose_bush", "peony"}[Math.floorMod(damage, 6)];
+			case "stone" -> new String[] {"stone", "granite", "polished_granite", "diorite", "polished_diorite", "andesite",
+				"polished_andesite"}[Math.floorMod(damage, 7)];
+			case "sand" -> damage == 1 ? "red_sand" : "sand";
+			case "dirt" -> damage == 2 ? "podzol" : damage == 1 ? "coarse_dirt" : "dirt";
+			case "sponge" -> damage == 1 ? "wet_sponge" : "sponge";
+			case "prismarine" -> new String[] {"prismarine", "prismarine_bricks", "dark_prismarine"}[Math.floorMod(damage, 3)];
+			case "quartz_block" -> damage == 1 ? "chiseled_quartz_block" : damage == 2 ? "quartz_pillar" : "quartz_block";
+			case "stonebrick" -> new String[] {"stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks"}[Math.floorMod(damage, 4)];
+			case "sandstone" -> new String[] {"sandstone", "chiseled_sandstone", "cut_sandstone"}[Math.floorMod(damage, 3)];
+			case "tallgrass" -> damage == 2 ? "fern" : "short_grass";
+			case "monster_egg" -> "zombie_spawn_egg";
+			case "spawn_egg" -> "zombie_spawn_egg";
+			case "filled_map" -> "filled_map";
+			case "reeds" -> "sugar_cane";
+			case "speckled_melon" -> "glistering_melon_slice";
+			case "golden_rail" -> "powered_rail";
+			case "netherbrick" -> "nether_brick";
+			case "nether_brick" -> "nether_bricks";
+			case "sign" -> "oak_sign";
+			case "boat" -> "oak_boat";
+			case "wooden_door" -> "oak_door";
+			case "fence" -> "oak_fence";
+			case "fence_gate" -> "oak_fence_gate";
+			case "trapdoor" -> "oak_trapdoor";
+			case "wooden_button" -> "oak_button";
+			case "wooden_pressure_plate" -> "oak_pressure_plate";
+			case "wooden_slab" -> WOODS[Math.floorMod(damage, 6)] + "_slab";
+			case "stone_slab" -> "stone_slab";
+			case "melon_block" -> "melon";
+			case "melon" -> "melon_slice";
+			case "mob_spawner" -> "spawner";
+			case "waterlily" -> "lily_pad";
+			case "yellow_flower" -> "dandelion";
+			case "hardened_clay" -> "terracotta";
+			case "web" -> "cobweb";
+			case "snow_layer" -> "snow";
+			case "lit_pumpkin" -> "jack_o_lantern";
+			case "fireworks" -> "firework_rocket";
+			case "firework_charge" -> "firework_star";
+			case "ender_portal_frame" -> "end_portal_frame";
+			case "end_bricks" -> "end_stone_bricks";
+			case "red_mushroom_block" -> "red_mushroom_block";
+			case "silver_shulker_box" -> "light_gray_shulker_box";
+			case "redstone_lamp", "lit_redstone_lamp" -> "redstone_lamp";
+			case "noteblock" -> "note_block";
+			case "brick_block" -> "bricks";
+			case "deadbush" -> "dead_bush";
+			case "slime" -> "slime_block";
+			case "grass" -> "grass_block";
+			case "chorus_fruit_popped" -> "popped_chorus_fruit";
+			case "record_13" -> "music_disc_13";
+			case "record_cat" -> "music_disc_cat";
+			case "experience_bottle" -> "experience_bottle";
+			case "boat_oak" -> "oak_boat";
+			case "magma" -> "magma_block";
+			case "nether_wart_block" -> "nether_wart_block";
+			default -> path;
+		};
 		Item item = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(name));
 		return item == null || item == Items.AIR ? Items.PAPER : item;
 	}

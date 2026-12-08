@@ -1,55 +1,78 @@
 package dev.janisfox.scoreboard;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.skyblock.SkyBlock;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.network.chat.Component;
 
-/** Builds the custom scoreboard text every few ticks from the sidebar, the tab list and the element settings. */
+/**
+ * Builds the custom scoreboard rows every few ticks from the sidebar, the tab list and the element settings. A null
+ * entry in {@link #rows()} marks a section divider.
+ */
 final class CustomScoreboard {
 	private static final int INTERVAL = 5;
 	private static final List<ScoreboardElement> ELEMENTS = Elements.all();
 
-	private static List<Component> lines = List.of();
+	private static List<ScoreboardElement.Row> rows = List.of();
+	private static int version;
 	private static int ticks;
 
 	private CustomScoreboard() {}
 
 	static List<ScoreboardElement> elements() { return ELEMENTS; }
 
-	static List<Component> lines() { return lines; }
+	/** Rows top to bottom; null is a divider between two sections. */
+	static List<ScoreboardElement.Row> rows() { return rows; }
+
+	/** Changes whenever {@link #rows()} is rebuilt. */
+	static int version() { return version; }
 
 	static void init() {
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (++ticks < INTERVAL) return;
 			ticks = 0;
 			if (!ScoreboardModule.FEATURE.isEnabled() || !SkyBlock.inSkyBlock()) {
-				lines = List.of();
+				if (!rows.isEmpty()) {
+					rows = List.of();
+					version++;
+				}
 				return;
 			}
 			try {
-				lines = build();
+				rows = build();
+				version++;
 			} catch (RuntimeException e) {
 				Kumoe.LOGGER.warn("Custom scoreboard failed", e);
 			}
 		});
 	}
 
-	private static List<Component> build() {
-		ScoreboardContext ctx = new ScoreboardContext(SkyBlock.scoreboardLines());
+	private static List<ScoreboardElement.Row> build() {
+		ScoreboardContext ctx = new ScoreboardContext(SkyBlock.scoreboardLines(), SkyBlock.scoreboardFormatted());
 		// Every element runs so that claiming does not depend on what the player hides.
-		java.util.Map<String, List<Component>> byId = new java.util.HashMap<>();
-		for (ScoreboardElement e : ELEMENTS) byId.put(e.id(), e.lines(ctx));
+		Map<String, List<ScoreboardElement.Row>> byId = new HashMap<>();
+		Map<String, ScoreboardElement.Section> sections = new HashMap<>();
+		for (ScoreboardElement e : ELEMENTS) {
+			byId.put(e.id(), e.lines(ctx));
+			sections.put(e.id(), e.section());
+		}
 
-		List<Component> out = new ArrayList<>();
+		boolean dividers = ScoreboardModule.DIVIDERS.get();
+		List<ScoreboardElement.Row> out = new ArrayList<>();
+		ScoreboardElement.Section last = null;
 		for (String entry : ScoreboardModule.ORDER.get()) {
 			if (ElementOrderSetting.hidden(entry)) continue;
-			List<Component> part = byId.get(entry);
-			if (part != null) out.addAll(part);
+			List<ScoreboardElement.Row> part = byId.get(entry);
+			if (part == null || part.isEmpty()) continue;
+			ScoreboardElement.Section section = sections.get(entry);
+			if (dividers && last != null && section != last) out.add(null);
+			last = section;
+			out.addAll(part);
 		}
-		return List.copyOf(out);
+		return java.util.Collections.unmodifiableList(out);
 	}
 }

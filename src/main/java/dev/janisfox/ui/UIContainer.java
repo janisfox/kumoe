@@ -146,6 +146,20 @@ public abstract class UIContainer<S extends UIContainer<S>> extends UIComponent<
 		scroll.target(scrollTarget);
 	}
 
+	/** Current scroll target in pixels (0 = top). */
+	public float scrollOffset() {
+		return scrollTarget;
+	}
+
+	/**
+	 * Jumps to {@code offset} without animating, e.g. to restore the position of a rebuilt list. Unlike
+	 * {@link #scrollTo} it can be called before the first layout; the next layout clamps it to the content.
+	 */
+	public void restoreScroll(float offset) {
+		scrollTarget = Math.max(0, offset);
+		scroll.snap(scrollTarget);
+	}
+
 	// ---------------------------------------------------------------- layout
 
 	private int innerTop() {

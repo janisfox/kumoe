@@ -9,19 +9,22 @@ import java.util.Map;
 import dev.janisfox.item.Rarity;
 import dev.janisfox.price.PriceKeys;
 import dev.janisfox.profile.ItemDecoder;
+import dev.janisfox.profile.LegacyItems;
 import dev.janisfox.repo.RepoItems;
 import dev.janisfox.repo.RepoRecipes;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.TooltipDisplay;
 
 /**
  * Display stacks for repo items (name, lore and a SkyBlock id, so the price tooltip works on them), item lookup by
@@ -39,6 +42,7 @@ public final class RecipeItems {
 
 	/** A display stack (count 1) for a repo item id, or a plain paper named after the id when unknown. */
 	public static ItemStack stack(String id) {
+		checkModels();
 		ItemStack cached = CACHE.get(id);
 		if (cached != null) return cached;
 		RepoItems.Item item = RepoItems.get(id);
@@ -47,11 +51,18 @@ public final class RecipeItems {
 			stack = new ItemStack(Items.PAPER);
 			stack.set(DataComponents.CUSTOM_NAME, Component.literal(id));
 		} else {
-			stack = new ItemStack(resolve(item.legacyId()));
+			stack = new ItemStack(LegacyItems.resolveNamed(item.legacyId(), item.damage()));
 			stack.set(DataComponents.CUSTOM_NAME, ItemDecoder.legacy(item.rawName()));
 			List<Component> lore = new ArrayList<>(item.lore().size());
 			for (String line : item.lore()) lore.add(ItemDecoder.legacy(line));
 			if (!lore.isEmpty()) stack.set(DataComponents.LORE, new ItemLore(lore));
+			if (item.texture() != null) ItemDecoder.applyTexture(stack, item.texture(), "");
+			if (item.color() >= 0) stack.set(DataComponents.DYED_COLOR, new DyedItemColor(item.color()));
+			if (item.glint()) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+			stack.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT
+				.withHidden(DataComponents.ATTRIBUTE_MODIFIERS, true)
+				.withHidden(DataComponents.DYED_COLOR, true));
+			applyModel(stack, item.itemModel());
 		}
 		CompoundTag tag = new CompoundTag();
 		tag.putString("id", id);
@@ -59,6 +70,31 @@ public final class RecipeItems {
 		if (CACHE.size() > 4000) CACHE.clear();
 		CACHE.put(id, stack);
 		return stack;
+	}
+
+	private static final Identifier MISSING = Identifier.fromNamespaceAndPath("kumoe", "missing_probe");
+	private static Object modelsSeen;
+
+	/**
+	 * Uses the item model Hypixel puts on the live item ({@code hypixel_skyblock:item/...}) when a loaded resource
+	 * pack (the Hypixel pack, or the player's own) provides it, so the list looks like the items in game. Without the
+	 * model the stack keeps its base item, which also picks up vanilla-item retextures of the player's packs.
+	 */
+	private static void applyModel(ItemStack stack, String model) {
+		if (model == null || model.startsWith("minecraft:")) return;
+		Identifier id = Identifier.tryParse(model);
+		if (id == null) return;
+		ModelManager models = Minecraft.getInstance().getModelManager();
+		if (models.getItemModel(id) != models.getItemModel(MISSING)) stack.set(DataComponents.ITEM_MODEL, id);
+	}
+
+	/** Packs load and unload (the Hypixel pack only exists while on Hypixel): rebuild the stacks after a reload. */
+	private static void checkModels() {
+		Object now = Minecraft.getInstance().getModelManager().getItemModel(MISSING);
+		if (now != modelsSeen) {
+			modelsSeen = now;
+			CACHE.clear();
+		}
 	}
 
 	/** Same, with a count shown on the stack (capped to 99 for rendering). */
@@ -71,53 +107,6 @@ public final class RecipeItems {
 		ItemStack copy = stack(id).copy();
 		copy.setCount((int) Math.max(1, Math.min(99, Math.round(count))));
 		return copy;
-	}
-
-	/** Maps a legacy 1.8 item id as written in the repo ({@code minecraft:skull}) to a current item. */
-	private static Item resolve(String legacy) {
-		if (legacy == null || legacy.isEmpty()) return Items.PAPER;
-		String path = legacy.startsWith("minecraft:") ? legacy.substring(10) : legacy;
-		path = switch (path) {
-			case "skull" -> "player_head";
-			case "stained_glass" -> "white_stained_glass";
-			case "stained_glass_pane" -> "white_stained_glass_pane";
-			case "wool" -> "white_wool";
-			case "log", "log2" -> "oak_log";
-			case "planks" -> "oak_planks";
-			case "dye" -> "red_dye";
-			case "golden_rail" -> "powered_rail";
-			case "speckled_melon" -> "glistering_melon_slice";
-			case "fish" -> "cod";
-			case "cooked_fish" -> "cooked_cod";
-			case "reeds" -> "sugar_cane";
-			case "netherbrick" -> "nether_brick";
-			case "sign" -> "oak_sign";
-			case "wooden_door" -> "oak_door";
-			case "snowball" -> "snowball";
-			case "melon_block" -> "melon";
-			case "mob_spawner" -> "spawner";
-			case "monster_egg" -> "zombie_spawn_egg";
-			case "tallgrass" -> "short_grass";
-			case "yellow_flower" -> "dandelion";
-			case "red_flower" -> "poppy";
-			case "waterlily" -> "lily_pad";
-			case "carpet" -> "white_carpet";
-			case "stained_hardened_clay" -> "white_terracotta";
-			case "hardened_clay" -> "terracotta";
-			case "wooden_sword" -> "wooden_sword";
-			case "golden_sword" -> "golden_sword";
-			case "golden_pickaxe" -> "golden_pickaxe";
-			case "golden_axe" -> "golden_axe";
-			case "golden_shovel" -> "golden_shovel";
-			case "golden_hoe" -> "golden_hoe";
-			case "golden_helmet" -> "golden_helmet";
-			case "golden_chestplate" -> "golden_chestplate";
-			case "golden_leggings" -> "golden_leggings";
-			case "golden_boots" -> "golden_boots";
-			default -> path;
-		};
-		Item item = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(path));
-		return item == null || item == Items.AIR ? Items.PAPER : item;
 	}
 
 	/** NEU id of {@code stack} (pets, enchanted books resolved), or empty. */

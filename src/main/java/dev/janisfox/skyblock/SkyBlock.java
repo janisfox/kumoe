@@ -54,6 +54,7 @@ public final class SkyBlock {
 	private static String area = "";
 	private static String scoreboardTitle = "";
 	private static List<String> scoreboardLines = List.of();
+	private static List<Component> scoreboardFormatted = List.of();
 	private static List<String> tabLines = List.of();
 	private static int ticks;
 
@@ -85,6 +86,9 @@ public final class SkyBlock {
 	public static String scoreboardTitle() { return scoreboardTitle; }
 	/** Sidebar lines top to bottom, formatting and emoji removed. */
 	public static List<String> scoreboardLines() { return scoreboardLines; }
+
+	/** The sidebar lines with Hypixel's formatting, same order and size as {@link #scoreboardLines()}. */
+	public static List<Component> scoreboardFormatted() { return scoreboardFormatted; }
 	/** Tab list entries in display order, formatting removed. Empty entries are skipped. */
 	public static List<String> tabLines() { return tabLines; }
 
@@ -140,6 +144,7 @@ public final class SkyBlock {
 		area = "";
 		scoreboardTitle = "";
 		scoreboardLines = List.of();
+		scoreboardFormatted = List.of();
 		tabLines = List.of();
 		setIsland(Island.NONE, "");
 	}
@@ -183,11 +188,13 @@ public final class SkyBlock {
 		if (objective == null) {
 			scoreboardTitle = "";
 			scoreboardLines = List.of();
+			scoreboardFormatted = List.of();
 			return;
 		}
 
 		scoreboardTitle = TextUtil.clean(objective.getDisplayName().getString());
 		List<String> lines = new ArrayList<>();
+		List<Component> formatted = new ArrayList<>();
 		scoreboard.listPlayerScores(objective).stream()
 			.filter(e -> !e.isHidden())
 			.sorted(Comparator.comparing(PlayerScoreEntry::value).reversed()
@@ -196,8 +203,10 @@ public final class SkyBlock {
 			.forEach(e -> {
 				Component name = PlayerTeam.formatNameForTeam(scoreboard.getPlayersTeam(e.owner()), e.ownerName());
 				lines.add(TextUtil.clean(name.getString()));
+				formatted.add(name);
 			});
 		scoreboardLines = List.copyOf(lines);
+		scoreboardFormatted = List.copyOf(formatted);
 	}
 
 	private static void readTabList(ClientPacketListener conn) {

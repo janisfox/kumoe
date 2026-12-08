@@ -6,8 +6,8 @@ import dev.janisfox.ui.Theme;
 
 /**
  * Combines the base theme (General, Theme), the optional preset from Polish, the optional custom accent and the
- * background / border opacity into
- * {@link Theme#current}.
+ * HUD background / border opacity into
+ * {@link Theme#current} (menus) and {@link Theme#hud} (HUD overlays).
  */
 final class ThemeManager {
 	enum Preset implements Named {
@@ -42,7 +42,8 @@ final class ThemeManager {
 		lastBase = CoreSettings.THEME.get().theme;
 		if (PolishModule.CUSTOM_ACCENT.get()) base = base.withAccent(PolishModule.ACCENT.get());
 		Theme.base = base;
-		base = base.withOpacity(PolishModule.BACKGROUND_OPACITY.get() / 100f, PolishModule.STROKE_OPACITY.get() / 100f);
+		Theme hud = base.withOpacity(PolishModule.BACKGROUND_OPACITY.get() / 100f, PolishModule.STROKE_OPACITY.get() / 100f);
+		if (!Theme.hud.equals(hud)) Theme.hud = hud;
 		if (Theme.current != base && !Theme.current.equals(base)) Theme.current = base;
 	}
 

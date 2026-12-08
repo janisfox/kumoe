@@ -92,7 +92,8 @@ public final class KumoeCommands {
 				.then(literal("refresh").executes(KumoeCommands::priceRefresh)))
 			.then(literal("debug").requires(src -> CoreSettings.DEBUG_MODE.get())
 				.then(literal("location").executes(KumoeCommands::debugLocation))
-				.then(literal("item").executes(KumoeCommands::debugItem)));
+				.then(literal("item").executes(KumoeCommands::debugItem))
+				.then(literal("actionbar").executes(KumoeCommands::debugActionBar)));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
 		return root;
 	}
@@ -105,6 +106,19 @@ public final class KumoeCommands {
 		line(src, "Island", SkyBlock.island() + (SkyBlock.islandName().isEmpty() ? "" : " (\"" + SkyBlock.islandName() + "\")"));
 		line(src, "Area", SkyBlock.area().isEmpty() ? "-" : SkyBlock.area());
 		line(src, "Sidebar", SkyBlock.scoreboardTitle().isEmpty() ? "-" : SkyBlock.scoreboardTitle());
+		return Command.SINGLE_SUCCESS;
+	}
+
+	/** Recent raw action bars and what the status HUD read from them; also written to the log, click to copy. */
+	private static int debugActionBar(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource src = ctx.getSource();
+		java.util.List<String> lines = dev.janisfox.hudwidgets.StatusBars.debugDump();
+		String all = String.join("\n", lines);
+		dev.janisfox.Kumoe.LOGGER.info("Action bar debug:\n{}", all);
+		src.sendFeedback(Component.literal("§d[Kumoe] §7Action bar §8(click to copy, also in latest.log)")
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
+		for (String l : lines) src.sendFeedback(Component.literal("§7" + l.replace("§", "&"))
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
 		return Command.SINGLE_SUCCESS;
 	}
 

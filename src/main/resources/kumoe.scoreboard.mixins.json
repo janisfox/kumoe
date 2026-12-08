@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"HudMixin",
-		"PlayerTabOverlayMixin"
+		"PlayerTabOverlayMixin",
+		"PlayerTabOverlayAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

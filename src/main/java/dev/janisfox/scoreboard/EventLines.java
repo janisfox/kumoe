@@ -3,8 +3,9 @@ package dev.janisfox.scoreboard;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import net.minecraft.network.chat.Component;
 
 /**
  * Sidebar lines that belong to events and activities, each with a priority. When several events show at once the
@@ -50,15 +51,15 @@ final class EventLines {
 
 	private EventLines() {}
 
-	/** Claims every sidebar line an event rule matches and returns them, highest priority first. */
-	static List<String> claim(ScoreboardContext ctx, int limit) {
-		record Hit(int priority, String line) {}
+	/** Claims every sidebar line an event rule matches and returns them (formatted), highest priority first. */
+	static List<Component> claim(ScoreboardContext ctx, int limit) {
+		record Hit(int priority, Component line) {}
 		List<Hit> hits = new ArrayList<>();
 		for (Rule r : RULES) {
-			for (Matcher m : ctx.claimAll(r.pattern())) hits.add(new Hit(r.priority(), m.group()));
+			for (ScoreboardContext.Hit h : ctx.claimAllHits(r.pattern())) hits.add(new Hit(r.priority(), h.formatted()));
 		}
 		hits.sort(Comparator.comparingInt(Hit::priority).reversed());
-		List<String> out = new ArrayList<>();
+		List<Component> out = new ArrayList<>();
 		for (int i = 0; i < hits.size() && i < limit; i++) out.add(hits.get(i).line());
 		return out;
 	}

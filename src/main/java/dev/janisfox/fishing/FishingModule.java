@@ -107,6 +107,7 @@ public final class FishingModule implements Module {
 
 	@Override
 	public void init() {
+		FishingActivity.init();
 		FishingProfit.init();
 		Hotspots.init();
 		Bait.init();

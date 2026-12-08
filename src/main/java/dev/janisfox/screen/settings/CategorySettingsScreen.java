@@ -28,8 +28,12 @@ import net.minecraft.world.item.ItemStack;
  * feature groups in a scrollable list. Back and Esc return to the index; Done in the rail closes the settings.
  */
 public class CategorySettingsScreen extends UIScreen {
+	/** Scroll position of the category rail, kept while switching categories (each switch is a new screen). */
+	private static float railScroll;
+
 	private final Category category;
 	private final SettingsScreen index;
+	private Box railItems;
 
 	CategorySettingsScreen(Category category, SettingsScreen index) {
 		super(Component.literal("Kumoe Settings - " + category.displayName), index);
@@ -57,9 +61,13 @@ public class CategorySettingsScreen extends UIScreen {
 
 	private UIComponent<?> rail(int railW, int innerH, boolean compact) {
 		Box items = Box.column().gap(2).height(compact ? innerH : innerH - 24).scrollable();
+		items.restoreScroll(railScroll);
+		railItems = items;
 		for (Category c : SettingsUi.visibleCategories()) {
-			RailItem item = new RailItem(new ItemStack(c.icon), dev.janisfox.polish.Lang.categoryName(c), c == category,
-				() -> Minecraft.getInstance().gui.setScreen(new CategorySettingsScreen(c, index)));
+			RailItem item = new RailItem(new ItemStack(c.icon), dev.janisfox.polish.Lang.categoryName(c), c == category, () -> {
+				railScroll = items.scrollOffset();
+				Minecraft.getInstance().gui.setScreen(new CategorySettingsScreen(c, index));
+			});
 			if (compact) item.iconOnly();
 			items.add(item.fill());
 		}
@@ -109,6 +117,7 @@ public class CategorySettingsScreen extends UIScreen {
 
 	@Override
 	public void removed() {
+		if (railItems != null) railScroll = railItems.scrollOffset();
 		KumoeConfig.save();
 	}
 }

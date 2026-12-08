@@ -47,7 +47,7 @@ final class Hotspots {
 				found.add(s.position());
 			}
 		}
-		if (FishingModule.HOTSPOT_GONE.get()) {
+		if (FishingModule.HOTSPOT_GONE.get() && FishingActivity.active()) {
 			for (Vec3 old : current) {
 				if (old.distanceTo(mc.player.position()) > WATCH_RADIUS) continue;
 				boolean still = false;

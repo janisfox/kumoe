@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "dev.janisfox.mixin.recipes",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": [
+		"EffectsInInventoryMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},

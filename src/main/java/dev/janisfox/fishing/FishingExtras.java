@@ -51,7 +51,7 @@ final class FishingExtras {
 
 	static void init() {
 		ChatHooks.onChat(GOLDEN_SPOT, m -> {
-			if (FishingModule.GOLDEN.isEnabled()) {
+			if (FishingModule.GOLDEN.isEnabled() && FishingActivity.active()) {
 				goldenSpotted = true;
 				Notify.title("Golden Fish", "It surfaced!", FishingModule.ALERT_SOUND.get());
 			}

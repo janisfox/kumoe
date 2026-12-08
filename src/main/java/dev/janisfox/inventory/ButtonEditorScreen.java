@@ -33,12 +33,19 @@ public final class ButtonEditorScreen extends UIScreen {
 			.color(() -> Theme.current.textMuted());
 		Button add = new Button("Add button", b -> {
 			Btn n = new Btn();
-			n.x = 22 * InventoryButtons.buttons().size();
+			n.x = 0;
+			n.y = -20;
 			InventoryButtons.buttons().add(n);
 			InventoryButtons.changed();
 			fill();
 		}).accent().size(90, 18);
-		return new Panel("Inventory buttons").padding(8).gap(5).add(hint, rows, add);
+		Button reset = new Button("Reset to default row", b -> {
+			InventoryButtons.buttons().clear();
+			InventoryButtons.buttons().addAll(InventoryButtons.defaults());
+			InventoryButtons.changed();
+			fill();
+		}).size(120, 18).tooltip("Ender chest, storage, Bazaar, Auction House, pets, wardrobe, skills, collections and crafting below the inventory.");
+		return new Panel("Inventory buttons").padding(8).gap(5).add(hint, rows, Box.row().gap(6).add(add, reset));
 	}
 
 	private void fill() {

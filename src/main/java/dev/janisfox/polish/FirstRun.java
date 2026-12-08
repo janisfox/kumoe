@@ -104,8 +104,10 @@ final class FirstRun {
 		PolishState.save();
 	}
 
-	static void apply(Preset preset) {
+	/** Applies the preset to every feature except {@code chosen} (set by hand in the setup's essentials step). */
+	static void apply(Preset preset, Set<Feature> chosen) {
 		for (Feature f : Features.all()) {
+			if (chosen.contains(f)) continue;
 			boolean keep = switch (preset) {
 				case DEFAULT -> true;
 				case INFO -> INFO_KEEP.contains(f.category());

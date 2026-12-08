@@ -36,6 +36,7 @@ import net.minecraft.client.Minecraft;
 final class DiscordRpc {
 	private static final int OP_HANDSHAKE = 0;
 	private static final int OP_FRAME = 1;
+	private static final int OP_CLOSE = 2;
 	private static final long RETRY_MS = 30_000;
 	private static final long UPDATE_TICKS = 100;
 
@@ -53,6 +54,7 @@ final class DiscordRpc {
 	private static long nextTry;
 	private static String sentDetails;
 	private static String sentState;
+	private static boolean hintShown;
 
 	// Client thread.
 	private static long tickCounter;
@@ -106,6 +108,7 @@ final class DiscordRpc {
 				connection = open(clientId);
 				if (connection == null) {
 					nextTry = System.currentTimeMillis() + RETRY_MS;
+					noDiscordHint();
 					return;
 				}
 				connectedId = clientId;
@@ -138,7 +141,48 @@ final class DiscordRpc {
 		cmd.add("args", args);
 		cmd.addProperty("nonce", UUID.randomUUID().toString());
 		connection.write(OP_FRAME, cmd.toString());
-		connection.read();
+		Frame reply = connection.read();
+		if (reply.opcode() == OP_CLOSE) throw new IOException("Discord closed the connection: " + reply.json());
+		if (reply.json().contains("\"evt\":\"ERROR\"")) Kumoe.LOGGER.warn("Discord rejected the activity: {}", reply.json());
+	}
+
+	/**
+	 * Once per session: no Discord socket was found while running inside a Flatpak sandbox. Flatpak launchers (e.g.
+	 * Prism) only see the socket of Flatpak Discord; native Discord / Vesktop put theirs in {@code $XDG_RUNTIME_DIR},
+	 * which the sandbox hides unless the player grants access.
+	 */
+	private static void noDiscordHint() {
+		if (hintShown) return;
+		hintShown = true;
+		String flatpak = flatpakId();
+		if (flatpak == null) {
+			Kumoe.LOGGER.info("Discord RPC: no Discord IPC socket found (is the Discord app running?)");
+			return;
+		}
+		String cmd = "flatpak override --user --filesystem=xdg-run/discord-ipc-0 " + flatpak;
+		Kumoe.LOGGER.warn("Discord RPC: no Discord socket visible inside the Flatpak sandbox. If Discord is not the Flatpak "
+			+ "version, run `{}` and restart the launcher.", cmd);
+		Minecraft.getInstance().execute(() -> dev.janisfox.ui.Notify.chat(net.minecraft.network.chat.Component.literal(
+			"§7Discord Rich Presence can't find Discord. Your launcher runs as a Flatpak, which only sees the Flatpak "
+				+ "version of Discord. For any other Discord (or Vesktop), run §f" + cmd + " §7(click to copy) and "
+				+ "restart the launcher.")
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(cmd)))));
+	}
+
+	/** The Flatpak app id when running inside a Flatpak sandbox, else null. */
+	private static String flatpakId() {
+		String id = System.getenv("FLATPAK_ID");
+		if (id != null && !id.isBlank()) return id;
+		Path info = Path.of("/.flatpak-info");
+		if (!Files.exists(info)) return null;
+		try {
+			for (String line : Files.readAllLines(info)) {
+				if (line.startsWith("name=")) return line.substring(5).strip();
+			}
+		} catch (IOException | RuntimeException ignored) {
+			// fall through
+		}
+		return "<launcher app id>";
 	}
 
 	private static void disconnect() {
@@ -173,7 +217,13 @@ final class DiscordRpc {
 				hello.addProperty("v", 1);
 				hello.addProperty("client_id", clientId);
 				c.write(OP_HANDSHAKE, hello.toString());
-				c.read();
+				Frame reply = c.read();
+				if (reply.opcode() == OP_CLOSE || reply.json().contains("\"evt\":\"ERROR\"")) {
+					// e.g. {"code":4000,"message":"Invalid Client ID"}: retrying another socket will not help
+					Kumoe.LOGGER.warn("Discord refused the Rich Presence handshake: {}", reply.json());
+					c.close();
+					return null;
+				}
 				return c;
 			} catch (IOException | RuntimeException e) {
 				if (c != null) c.close();
@@ -237,13 +287,19 @@ final class DiscordRpc {
 			Path p = Path.of(v);
 			dirs.add(p);
 			if (var.equals("XDG_RUNTIME_DIR")) {
-				dirs.add(p.resolve("app/com.discordapp.Discord"));
-				dirs.add(p.resolve("snap.discord"));
+				// Flatpak / Snap Discord and clients (Vesktop, Canary) keep their socket in their own folder
+				for (String sub : new String[] {"app/com.discordapp.Discord", "app/com.discordapp.DiscordCanary",
+					"app/dev.vencord.Vesktop", ".flatpak/dev.vencord.Vesktop/xdg-run", ".flatpak/com.discordapp.Discord/xdg-run",
+					"snap.discord", "snap.discord-canary"}) {
+					dirs.add(p.resolve(sub));
+				}
 			}
 		}
 		dirs.add(Path.of("/tmp"));
 		return dirs;
 	}
+
+	private record Frame(int opcode, String json) {}
 
 	private static final class Connection implements Closeable {
 		private final DataInputStream in;
@@ -264,17 +320,17 @@ final class DiscordRpc {
 			out.flush();
 		}
 
-		/** Reads and returns one frame's JSON text (the reply to the last command). */
-		String read() throws IOException {
+		/** Reads one frame (the reply to the last command). */
+		Frame read() throws IOException {
 			byte[] header = new byte[8];
 			in.readFully(header);
 			ByteBuffer h = ByteBuffer.wrap(header).order(ByteOrder.LITTLE_ENDIAN);
-			h.getInt(); // opcode
+			int opcode = h.getInt();
 			int length = h.getInt();
 			if (length < 0 || length > 1 << 20) throw new IOException("bad frame length " + length);
 			byte[] body = new byte[length];
 			in.readFully(body);
-			return new String(body, StandardCharsets.UTF_8);
+			return new Frame(opcode, new String(body, StandardCharsets.UTF_8));
 		}
 
 		@Override

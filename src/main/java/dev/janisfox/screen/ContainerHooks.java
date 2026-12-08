@@ -83,6 +83,7 @@ public final class ContainerHooks {
 
 	private static RenderHook[] renderHooks = new RenderHook[0];
 	private static SlotOverlay[] overlays = new SlotOverlay[0];
+	private static SlotOverlay[] backgrounds = new SlotOverlay[0];
 	private static SlotClickHook[] clickHooks = new SlotClickHook[0];
 	private static DropHook[] dropHooks = new DropHook[0];
 	private static long lastErrorLog;
@@ -106,6 +107,11 @@ public final class ContainerHooks {
 
 	public static void slotOverlay(SlotOverlay overlay) {
 		overlays = append(overlays, overlay);
+	}
+
+	/** Like {@link #slotOverlay} but drawn before the slot's item, so the item stays on top (slot backgrounds). */
+	public static void slotBackground(SlotOverlay background) {
+		backgrounds = append(backgrounds, background);
 	}
 
 	public static void onSlotClick(SlotClickHook hook) {
@@ -182,6 +188,10 @@ public final class ContainerHooks {
 		return overlays.length > 0;
 	}
 
+	public static boolean hasSlotBackgrounds() {
+		return backgrounds.length > 0;
+	}
+
 	public static boolean hasClickHooks() {
 		return clickHooks.length > 0;
 	}
@@ -206,6 +216,16 @@ public final class ContainerHooks {
 				overlay.render(screen, slot, g);
 			} catch (RuntimeException e) {
 				logError("slot overlay", e);
+			}
+		}
+	}
+
+	public static void fireSlotBackground(AbstractContainerScreen<?> screen, Slot slot, GuiGraphicsExtractor g) {
+		for (SlotOverlay background : backgrounds) {
+			try {
+				background.render(screen, slot, g);
+			} catch (RuntimeException e) {
+				logError("slot background", e);
 			}
 		}
 	}

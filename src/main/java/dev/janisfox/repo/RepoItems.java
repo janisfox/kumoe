@@ -30,9 +30,12 @@ public final class RepoItems {
 	 * @param wikiUrl   wiki page, or null
 	 * @param rarity    parsed from the last lore line
 	 * @param texture   base64 skin texture of skull items (pets, talismans), or null
+	 * @param itemModel Hypixel item model id ({@code hypixel_skyblock:item/...}) from the {@code ItemModel} tag, or null
+	 * @param color     leather dye color, or -1
+	 * @param glint     true if the item is enchanted (glint)
 	 */
 	public record Item(String id, String rawName, String name, List<String> lore, String legacyId, int damage,
-		String wikiUrl, Rarity rarity, String texture) {
+		String wikiUrl, Rarity rarity, String texture, String itemModel, int color, boolean glint) {
 		/** Last lore line without formatting, e.g. {@code LEGENDARY DUNGEON SWORD}; empty if none. */
 		public String typeLine() {
 			return lore.isEmpty() ? "" : TextUtil.strip(lore.getLast());
@@ -108,12 +111,36 @@ public final class RepoItems {
 			String legacy = string(o, "itemid");
 			int damage = o.has("damage") && o.get("damage").isJsonPrimitive() ? o.get("damage").getAsInt() : 0;
 			Item item = new Item(id, raw, TextUtil.strip(raw).strip(), List.copyOf(lore), legacy == null ? "" : legacy,
-				damage, wiki(o), rarity, texture(o));
+				damage, wiki(o), rarity, texture(o), nbtString(o, ITEM_MODEL), nbtColor(o), nbtGlint(o));
 			items.put(id, item);
 			byName.putIfAbsent(item.name().toLowerCase(Locale.ROOT), item);
 		}
 
 		private static final java.util.regex.Pattern TEXTURE = java.util.regex.Pattern.compile("Value:\\\\?\"([A-Za-z0-9+/=]{20,})\\\\?\"");
+
+		private static final java.util.regex.Pattern ITEM_MODEL = java.util.regex.Pattern.compile("ItemModel:\\\\?\"([a-z0-9_.:/-]+)\\\\?\"");
+		private static final java.util.regex.Pattern COLOR = java.util.regex.Pattern.compile("\\bcolor:(\\d+)");
+
+		private static String nbtString(JsonObject o, java.util.regex.Pattern p) {
+			String nbt = string(o, "nbttag");
+			if (nbt == null) return null;
+			java.util.regex.Matcher m = p.matcher(nbt);
+			return m.find() ? m.group(1) : null;
+		}
+
+		private static int nbtColor(JsonObject o) {
+			String c = nbtString(o, COLOR);
+			try {
+				return c == null ? -1 : Integer.parseInt(c);
+			} catch (NumberFormatException e) {
+				return -1;
+			}
+		}
+
+		private static boolean nbtGlint(JsonObject o) {
+			String nbt = string(o, "nbttag");
+			return nbt != null && (nbt.contains("ench:[") || nbt.contains("ench:{"));
+		}
 
 		/** Skin texture from the SNBT {@code nbttag} of skull items. */
 		private static String texture(JsonObject o) {

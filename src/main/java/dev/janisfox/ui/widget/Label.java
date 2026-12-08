@@ -19,6 +19,7 @@ public class Label extends UIComponent<Label> {
 	private boolean shadow = true;
 	private boolean centered;
 	private int wrapWidth;
+	private boolean ellipsis;
 	private List<FormattedCharSequence> lines = List.of();
 	private int[] lineWidths = new int[0];
 	private Component cachedText;
@@ -63,6 +64,12 @@ public class Label extends UIComponent<Label> {
 		return this;
 	}
 
+	/** Keep to one line; text wider than the label is cut with "..." (useful with {@code fill()}). */
+	public Label ellipsis() {
+		this.ellipsis = true;
+		return this;
+	}
+
 	/** Wrap into multiple lines no wider than {@code maxWidth}. */
 	public Label wrap(int maxWidth) {
 		this.wrapWidth = maxWidth;
@@ -78,7 +85,9 @@ public class Label extends UIComponent<Label> {
 		if (max != cachedMax || cachedText == null || (c != cachedText && !c.equals(cachedText))) {
 			cachedText = c;
 			cachedMax = max;
-			lines = max == Integer.MAX_VALUE ? List.of(c.getVisualOrderText()) : font().split(c, max);
+			if (max == Integer.MAX_VALUE) lines = List.of(c.getVisualOrderText());
+			else if (ellipsis) lines = List.of(truncate(c, max));
+			else lines = font().split(c, max);
 			lineWidths = new int[lines.size()];
 			for (int i = 0; i < lineWidths.length; i++) lineWidths[i] = font().width(lines.get(i));
 		}
@@ -88,6 +97,14 @@ public class Label extends UIComponent<Label> {
 			width = w;
 		}
 		height = Math.max(1, lines.size()) * (font().lineHeight + 1) - 1;
+	}
+
+	private FormattedCharSequence truncate(Component c, int max) {
+		if (font().width(c) <= max) return c.getVisualOrderText();
+		String dots = "...";
+		var cut = font().substrByWidth(c, Math.max(0, max - font().width(dots)));
+		return net.minecraft.locale.Language.getInstance().getVisualOrder(
+			net.minecraft.network.chat.FormattedText.composite(cut, net.minecraft.network.chat.FormattedText.of(dots)));
 	}
 
 	@Override

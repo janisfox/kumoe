@@ -404,7 +404,12 @@ public class HudEditorScreen extends UIScreen {
 		g.pose().scale(w.scale);
 		w.layout();
 		w.getContent().setPosition(0, 0);
-		w.getContent().render(g, Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta);
+		Theme prev = Theme.beginHud();
+		try {
+			w.getContent().render(g, Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta);
+		} finally {
+			Theme.endHud(prev);
+		}
 		g.pose().popMatrix();
 		int ww = w.scaledWidth(), wh = w.scaledHeight();
 		if (!w.enabled) Draw.rect(g, x, y, ww, wh, 0xB0000000);

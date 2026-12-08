@@ -78,6 +78,11 @@ public class Button extends UIComponent<Button> {
 
 		Draw.roundedRect(g, x, y, width, height, border);
 		Draw.roundedRect(g, x + 1, y + 1, width - 2, height - 2, fill);
+		if (enabled && height > 6) {
+			// pixel bevel: a lighter top edge and a darker bottom edge give the flat fill some depth
+			Draw.rect(g, x + 2, y + 1, width - 4, 1, Colors.withAlpha(0xFFFFFF, accent ? 0x30 : 0x14));
+			Draw.rect(g, x + 2, y + height - 2, width - 4, 1, Colors.withAlpha(0x000000, 0x30));
+		}
 
 		Component label = text.get();
 		int color = enabled ? t.text() : t.textDisabled();

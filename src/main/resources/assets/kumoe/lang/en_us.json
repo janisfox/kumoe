@@ -46,11 +46,6 @@
 	"kumoe.settings.back": "Back",
 	"kumoe.settings.done": "Done",
 	"kumoe.hud.title": "HUD editor",
-	"key.kumoe.toggle_all": "Pause / resume all features",
-	"key.kumoe.share_vanquisher": "Share Vanquisher",
-	"key.kumoe.diana_warp": "Diana: warp to nearest",
-	"key.kumoe.diana_share": "Diana: share rare mob",
-	"key.kumoe.reindrake_warp": "Reindrake warp",
 	"kumoe.category.general.name": "General",
 	"kumoe.category.general.description": "Look and feel of Kumoe, sounds and global options.",
 	"kumoe.category.prices.name": "Prices",
@@ -100,5 +95,8 @@
 	"kumoe.category.render.name": "Rendering",
 	"kumoe.category.render.description": "Performance and rendering tweaks.",
 	"kumoe.category.keybinds.name": "Keybinds",
-	"kumoe.category.keybinds.description": "Every Kumoe key. Click a key, then press the new one; Backspace unbinds."
+	"kumoe.category.keybinds.description": "Every Kumoe key. Click a key, then press the new one; Backspace unbinds.",
+	"kumoe.menu.tagline": "a quiet sky over skyblock.",
+	"kumoe.menu.description": "Client-side tools for Hypixel SkyBlock: HUD, prices, dungeons, events and more.",
+	"kumoe.settings.tagline": "settings · every switch, in one place."
 }

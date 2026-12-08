@@ -58,12 +58,12 @@ final class DianaTrackers {
 	private DianaTrackers() {}
 
 	static void init() {
-		TrackerHud.register(TRACKER, () -> DianaModule.TRACKER.isEnabled() && Diana.inHub());
+		TrackerHud.register(TRACKER, () -> DianaModule.TRACKER.isEnabled() && Diana.eventActive());
 		TextHud.of("diana.stats", "Diana stats", DianaTrackers::statsLines)
 			.title("Diana")
 			.refreshTicks(10)
 			.at(0.02f, 0.25f)
-			.showWhen(() -> DianaModule.STATS.isEnabled() && Diana.inHub())
+			.showWhen(() -> DianaModule.STATS.isEnabled() && Diana.eventActive())
 			.register();
 
 		ChatHooks.onChat(COINS, m -> {
@@ -83,6 +83,7 @@ final class DianaTrackers {
 	}
 
 	static void onBurrowDug() {
+		Diana.markActive();
 		Stats s = STATS.get();
 		s.burrows++;
 		year().burrows++;

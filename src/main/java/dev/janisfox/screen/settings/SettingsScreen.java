@@ -17,6 +17,7 @@ import dev.janisfox.ui.Box;
 import dev.janisfox.ui.Panel;
 import dev.janisfox.ui.UIComponent;
 import dev.janisfox.ui.UIScreen;
+import dev.janisfox.ui.widget.Brand;
 import dev.janisfox.ui.widget.Button;
 import dev.janisfox.ui.widget.Card;
 import dev.janisfox.ui.widget.Gate;
@@ -40,6 +41,8 @@ public class SettingsScreen extends UIScreen {
 	static @Nullable Category lastCategory;
 
 	private String query = "";
+	/** Scroll of the category grid, restored when coming back from a category or after a resize. */
+	private float gridScroll;
 	private TextField search;
 	private Box list;
 
@@ -51,7 +54,7 @@ public class SettingsScreen extends UIScreen {
 	protected UIComponent<?> build() {
 		int panelW = Math.clamp(width - 16, Math.min(200, width), 380);
 		// Panel chrome (title, search, divider, button, padding, gaps) is roughly 100px.
-		int listHeight = Math.clamp(height - 104, 30, 280);
+		int listHeight = Math.clamp(height - 120, 30, 280);
 
 		search = new TextField()
 			.placeholder(Lang.tr("kumoe.settings.search", "Search settings..."))
@@ -59,13 +62,16 @@ public class SettingsScreen extends UIScreen {
 			.onChange(q -> {
 				query = q;
 				rebuildList(panelW);
+				list.scrollTo(0);
 			})
 			.fill();
 
 		list = Box.column().gap(4).height(listHeight).scrollable();
 		rebuildList(panelW);
+		if (query.isBlank()) list.restoreScroll(gridScroll);
 
-		return new Panel(Lang.tr("kumoe.settings.title", "Settings")).width(panelW).add(
+		return new Panel().padding(8).width(panelW).add(
+			new Brand(Lang.tr("kumoe.settings.tagline", "settings · every switch, in one place.")).compact().fill(),
 			search,
 			list.fill(),
 			Spacer.divider(),
@@ -81,7 +87,6 @@ public class SettingsScreen extends UIScreen {
 
 	private void rebuildList(int panelW) {
 		list.clear();
-		list.scrollTo(0);
 		String q = query.trim().toLowerCase(Locale.ROOT);
 		if (q.isEmpty()) buildGrid(panelW);
 		else buildResults(q);
@@ -123,6 +128,7 @@ public class SettingsScreen extends UIScreen {
 	}
 
 	private void openCategory(Category category) {
+		if (query.isBlank()) gridScroll = list.scrollOffset();
 		Minecraft.getInstance().gui.setScreen(new CategorySettingsScreen(category, this));
 	}
 

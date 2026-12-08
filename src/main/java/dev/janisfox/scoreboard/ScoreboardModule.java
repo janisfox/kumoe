@@ -9,7 +9,8 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.module.Module;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tablist.TabListModule;
-import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.ui.hud.HudManager;
+import dev.janisfox.ui.hud.HudWidget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
 
@@ -20,25 +21,46 @@ import net.minecraft.client.gui.screens.ChatScreen;
  */
 public final class ScoreboardModule implements Module {
 	public static final Feature FEATURE = Features.register(new Feature("scoreboard.custom", Category.SCOREBOARD, "Custom scoreboard")
-		.description("Replaces the sidebar with a themed panel. Move it in the HUD editor.").defaultEnabled(false));
+		.description("Replaces the sidebar with a themed, sorted board: time and place, coins, buffs, activity and party in "
+			+ "sections, values in their SkyBlock colors. Move it in the HUD editor.").defaultEnabled(false));
 	public static final ElementOrderSetting ORDER = Settings.register(new ElementOrderSetting("scoreboard.order",
 		Category.SCOREBOARD, "Elements", CustomScoreboard.elements())
 		.description("Order and visibility of the scoreboard elements.").parent(FEATURE));
 	public static final IntSetting EVENT_LIMIT = Settings.register(new IntSetting("scoreboard.event_limit",
 		Category.SCOREBOARD, "Event lines", 3, 1, 8).description("Most event lines shown at once, highest priority first.")
 		.parent(FEATURE));
+	public enum Align implements dev.janisfox.config.Named {
+		TABLE("Table (values on the right)"),
+		INLINE("Inline (Label: value)");
+
+		private final String label;
+
+		Align(String label) {
+			this.label = label;
+		}
+
+		@Override
+		public String displayName() {
+			return label;
+		}
+	}
+
+	public static final dev.janisfox.config.EnumSetting<Align> ALIGN = Settings.register(new dev.janisfox.config.EnumSetting<>(
+		"scoreboard.align", Category.SCOREBOARD, "Layout", Align.class, Align.TABLE)
+		.description("Table: muted labels on the left, colored values lined up on the right. Inline: one \"Label: value\" per line.")
+		.parent(FEATURE));
+	public static final BoolSetting HEADER = Settings.register(new BoolSetting("scoreboard.header", Category.SCOREBOARD,
+		"Show the title", true).description("SKYBLOCK title bar with the profile type (co-op, ironman, ...).").parent(FEATURE));
+	public static final BoolSetting DIVIDERS = Settings.register(new BoolSetting("scoreboard.dividers", Category.SCOREBOARD,
+		"Section dividers", true).description("A thin line between time and place, coins, buffs, activity and party.").parent(FEATURE));
 	public static final BoolSetting HIDE_OVERLAYS = Settings.register(new BoolSetting("scoreboard.hide_overlays",
 		Category.SCOREBOARD, "Hide while chat, F3 or tab list is open", true).parent(FEATURE));
 
 	@Override
 	public void init() {
 		CustomScoreboard.init();
-		TextHud.of("scoreboard.custom", "Custom scoreboard", CustomScoreboard::lines)
-			.refreshTicks(5)
-			.at(0.99f, 0.4f)
-			.minWidth(90)
-			.showWhen(ScoreboardModule::visible)
-			.register();
+		HudManager.register(new HudWidget("scoreboard.custom", "Custom scoreboard", new ScoreboardBody(), 0.99f, 0.4f)
+			.showWhen(ScoreboardModule::visible));
 		TabListModule.init();
 	}
 

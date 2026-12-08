@@ -32,7 +32,15 @@ final class HudLayout {
 	/** Vertical span the right list must not cover, or null. */
 	record Zone(int top, int bottom) {}
 
+	/** Replaces {@link #BOTTOM_RESERVE} while it returns 0 or more (the custom status HUD hides the vanilla rows). */
+	static java.util.function.IntSupplier bottomOverride = () -> -1;
+
 	private HudLayout() {}
+
+	private static int bottomReserve() {
+		int r = bottomOverride.getAsInt();
+		return r >= 0 ? r : BOTTOM_RESERVE;
+	}
 
 	/**
 	 * Computes {@link HudWidget#layoutX}/{@code layoutY} of every list widget in {@code widgets} (which must already be
@@ -55,7 +63,7 @@ final class HudLayout {
 				case LEFT -> columns(list, MARGIN, sh - CHAT_RESERVE, sw, false, null, equalWidths);
 				case RIGHT -> columns(list, topOfRight(), sh - MARGIN, sw, true, sidebarZone(sh), equalWidths);
 				case TOP -> centered(list, topOfTop(), sw, false, equalWidths);
-				case BOTTOM -> centered(list, sh - BOTTOM_RESERVE, sw, true, equalWidths);
+				case BOTTOM -> centered(list, sh - bottomReserve(), sw, true, equalWidths);
 				default -> {}
 			}
 		}

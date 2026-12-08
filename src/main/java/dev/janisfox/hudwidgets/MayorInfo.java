@@ -50,6 +50,26 @@ public final class MayorInfo {
 	public static boolean electionOpen() { return electionOpen; }
 	public static boolean loaded() { return loaded; }
 
+	/** True if the mayor or the minister has a perk with this name (case-insensitive). False until loaded. */
+	public static boolean hasPerk(String name) {
+		for (Perk p : mayorPerks) if (p.name().equalsIgnoreCase(name)) return true;
+		Perk m = ministerPerk;
+		return m != null && m.name().equalsIgnoreCase(name);
+	}
+
+	/** True if any mayor / minister perk name or description contains {@code text} (case-insensitive). */
+	public static boolean perkMentions(String text) {
+		String t = text.toLowerCase(java.util.Locale.ROOT);
+		for (Perk p : mayorPerks) if (mentions(p, t)) return true;
+		Perk m = ministerPerk;
+		return m != null && mentions(m, t);
+	}
+
+	private static boolean mentions(Perk p, String lower) {
+		return p.name().toLowerCase(java.util.Locale.ROOT).contains(lower)
+			|| p.description().toLowerCase(java.util.Locale.ROOT).contains(lower);
+	}
+
 	/** Starts a fetch if there is no data yet and none is running. Call from the client thread, cheap when idle. */
 	public static void ensureLoaded() {
 		if (loaded || loading || System.currentTimeMillis() < nextTry) return;

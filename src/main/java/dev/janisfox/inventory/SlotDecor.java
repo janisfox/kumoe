@@ -53,13 +53,16 @@ public final class SlotDecor {
 	private SlotDecor() {}
 
 	public static void init() {
-		ContainerHooks.slotOverlay((screen, slot, g) -> {
-			if (!slot.hasItem() || !SkyBlock.inSkyBlock()) return;
-			if (!RARITY.isEnabled() && !TEXT.isEnabled()) return;
+		// The tint goes behind the item (before it is drawn) so the item itself keeps its colors.
+		ContainerHooks.slotBackground((screen, slot, g) -> {
+			if (!RARITY.isEnabled() || !slot.hasItem() || !SkyBlock.inSkyBlock()) return;
 			Deco d = decoOf(slot.getItem(), ContainerHooks.title(screen));
-			if (d == NONE) return;
-			if (d.background != 0 && RARITY.isEnabled()) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, d.background & 0x40FFFFFF | 0x40000000);
-			if (d.text != null && TEXT.isEnabled()) drawText(g, d.text, slot.x, slot.y);
+			if (d.background != 0) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, d.background & 0x60FFFFFF | 0x60000000);
+		});
+		ContainerHooks.slotOverlay((screen, slot, g) -> {
+			if (!TEXT.isEnabled() || !slot.hasItem() || !SkyBlock.inSkyBlock()) return;
+			Deco d = decoOf(slot.getItem(), ContainerHooks.title(screen));
+			if (d.text != null) drawText(g, d.text, slot.x, slot.y);
 		});
 	}
 

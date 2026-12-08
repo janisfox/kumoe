@@ -56,7 +56,7 @@ final class Seasonal {
 		});
 		TextHud.of("events.stonks", "Stonks Auction", Seasonal::stonksLines)
 			.title("Stonks Auction").refreshTicks(10).minWidth(110).at(0.01f, 0.9f)
-			.showWhen(() -> EventsModule.STONKS.isEnabled() && SkyBlock.inSkyBlock()).register();
+			.showWhen(() -> EventsModule.STONKS.isEnabled() && SkyBlock.inSkyBlock() && stonksRunning()).register();
 		ClientTickEvents.END_CLIENT_TICK.register(Seasonal::tick);
 		TextHud.of("events.spooky", "Spooky candy", Seasonal::spookyLines)
 			.title("Spooky Festival").refreshTicks(10).minWidth(110).at(0.01f, 0.6f)
@@ -66,7 +66,7 @@ final class Seasonal {
 			.showWhen(() -> EventsModule.CARNIVAL.isEnabled() && SkyBlock.inSkyBlock() && !CARNIVAL_LINES.isEmpty()).register();
 		TextHud.of("events.auction", "Dark Auction", Seasonal::auctionLines)
 			.title("Dark Auction").refreshTicks(10).minWidth(100).at(0.01f, 0.8f)
-			.showWhen(() -> EventsModule.AUCTION.isEnabled() && SkyBlock.inSkyBlock()).register();
+			.showWhen(() -> EventsModule.AUCTION.isEnabled() && SkyBlock.inSkyBlock() && auctionSoon()).register();
 	}
 
 	private static void tick(Minecraft mc) {
@@ -129,6 +129,22 @@ final class Seasonal {
 		var d = SkyBlockCalendar.at(now);
 		return SkyBlockCalendar.startOf(d.year(), d.month(), 1) + SkyBlockCalendar.MONTH_MS;
 	}
+
+	/** The Stonks Auction only exists while a mayor / minister perk runs it; a bid this round also counts. */
+	private static boolean stonksRunning() {
+		if (bidRoundEnd == stonksRoundEnd()) return true;
+		dev.janisfox.hudwidgets.MayorInfo.ensureLoaded();
+		return dev.janisfox.hudwidgets.MayorInfo.perkMentions("Stonks");
+	}
+
+	/** The Dark Auction widget is only useful shortly before and while the auction is open. */
+	private static boolean auctionSoon() {
+		long now = System.currentTimeMillis();
+		var e = SkyBlockCalendar.darkAuction(now);
+		return e.active(now) || e.millisUntilStart(now) <= AUCTION_LEAD_MS;
+	}
+
+	private static final long AUCTION_LEAD_MS = 5 * 60_000L;
 
 	private static List<Component> stonksLines() {
 		long end = stonksRoundEnd();

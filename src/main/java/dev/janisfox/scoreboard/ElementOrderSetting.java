@@ -39,6 +39,11 @@ public final class ElementOrderSetting extends AbstractSetting<List<String>, Ele
 		return entry.startsWith("!") ? entry.substring(1) : entry;
 	}
 
+	private static int indexOf(List<String> list, String id) {
+		for (int i = 0; i < list.size(); i++) if (bare(list.get(i)).equals(id)) return i;
+		return -1;
+	}
+
 	public static boolean hidden(String entry) {
 		return entry.startsWith("!");
 	}
@@ -54,7 +59,20 @@ public final class ElementOrderSetting extends AbstractSetting<List<String>, Ele
 			if (!seen.add(id) || elements.stream().noneMatch(e -> e.id().equals(id))) continue;
 			out.add(s.strip());
 		}
-		for (ScoreboardElement e : elements) if (seen.add(e.id())) out.add(e.id());
+		// new elements go right after the element that precedes them in the default order (not after "other")
+		for (int i = 0; i < elements.size(); i++) {
+			String id = elements.get(i).id();
+			if (!seen.add(id)) continue;
+			int at = 0;
+			for (int j = i - 1; j >= 0; j--) {
+				int pos = indexOf(out, elements.get(j).id());
+				if (pos >= 0) {
+					at = pos + 1;
+					break;
+				}
+			}
+			out.add(at, id);
+		}
 		return List.copyOf(out);
 	}
 

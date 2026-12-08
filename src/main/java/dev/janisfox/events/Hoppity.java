@@ -113,7 +113,7 @@ final class Hoppity {
 			.refreshTicks(10)
 			.minWidth(120)
 			.at(0.01f, 0.45f)
-			.showWhen(() -> EventsModule.HOPPITY.isEnabled() && SkyBlock.inSkyBlock())
+			.showWhen(() -> EventsModule.HOPPITY.isEnabled() && SkyBlock.inSkyBlock() && huntRunning())
 			.register();
 
 		WorldRender.onRender(Hoppity::render);
@@ -148,6 +148,14 @@ final class Hoppity {
 		long best = Long.MAX_VALUE;
 		for (int i = 0; i < 3; i++) best = Math.min(best, nextSpawn(i, now));
 		return best;
+	}
+
+	/** Hoppity's Hunt runs through the three spring months of every SkyBlock year. */
+	private static boolean huntRunning() {
+		return switch (dev.janisfox.skyblock.SkyBlockCalendar.now().month()) {
+			case EARLY_SPRING, SPRING, LATE_SPRING -> true;
+			default -> false;
+		};
 	}
 
 	private static List<Component> lines() {
