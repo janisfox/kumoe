@@ -9,7 +9,9 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | Command | Opens |
 | --- | --- |
 | `/kumoe` | Main menu |
+| `/kumoe help` | Every command with its arguments (click one to type it) |
 | `/kumoe config` / `/kumoe settings` | Settings |
+| `/kumoe config export [file]` / `/kumoe config import [file <name>]` | Copy your settings to the clipboard (or a file) and back |
 | `/kumoe hud` | HUD editor |
 | `/kumoe pv [player]` | Profile viewer (3D model, gear, wardrobe preview, skills) |
 | `/kumoe pets [player]` | Profile viewer on the pets tab (stats and abilities at the pet's level) |
@@ -20,6 +22,7 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe session` | Every profit tracker side by side for this session |
 | `/kumoe watch above\|below <price> <item>` | Price alert; `/kumoe watch` lists, `/kumoe watch remove <n>` removes |
 | `/kumoe price [item]` | Price history of the held or named item |
+| `/kumoe export [player] [profile]` | Writes a whole SkyBlock profile to a JSON file |
 | `/kumoe showcase` | UI widget showcase |
 | `/kumoe debug location` | Prints detected Hypixel / SkyBlock island / area |
 | `/kumoe debug item` | Prints SkyBlock data of the held item |

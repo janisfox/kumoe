@@ -10,6 +10,8 @@ import java.util.function.Supplier;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.tree.CommandNode;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.KumoeClient;
@@ -27,13 +29,16 @@ import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * {@code /kumoe} (alias {@code /km}):
  * <ul>
  *   <li>{@code /kumoe} – main menu</li>
+ *   <li>{@code /kumoe help} – every subcommand with its arguments, click one to put it in the chat box</li>
  *   <li>{@code /kumoe config} / {@code settings} – settings</li>
  *   <li>{@code /kumoe hud} – HUD editor</li>
  *   <li>{@code /kumoe showcase} – UI widget showcase (Debug mode only)</li>
@@ -86,6 +91,7 @@ public final class KumoeCommands {
 			.then(literal("config").executes(open(() -> new SettingsScreen(null))))
 			.then(literal("settings").executes(open(() -> new SettingsScreen(null))))
 			.then(literal("hud").executes(open(() -> new HudEditorScreen(null))))
+			.then(literal("help").executes(KumoeCommands::help))
 			.then(literal("showcase").requires(src -> CoreSettings.DEBUG_MODE.get()).executes(open(() -> new ShowcaseScreen(null))))
 			.then(literal("prices")
 				.executes(KumoeCommands::priceStatus)
@@ -96,6 +102,48 @@ public final class KumoeCommands {
 				.then(literal("actionbar").executes(KumoeCommands::debugActionBar)));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
 		return root;
+	}
+
+	/** Lists the subcommands the player can use (debug ones only in debug mode), each clickable to fill the chat box. */
+	private static int help(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource src = ctx.getSource();
+		String alias = ctx.getNodes().getFirst().getNode().getName();
+		CommandNode<FabricClientCommandSource> root = ctx.getRootNode().getChild(alias);
+		if (root == null) return 0;
+		List<String> usages = new ArrayList<>();
+		for (CommandNode<FabricClientCommandSource> child : root.getChildren()) {
+			if (!child.canUse(src) || child.getName().equals("help")) continue;
+			String args = usage(child, src, 2);
+			String usage = args.isEmpty() ? child.getName() : child.getName() + " " + args;
+			usages.add(usage);
+		}
+		usages.sort(String.CASE_INSENSITIVE_ORDER);
+		src.sendFeedback(Component.literal("§d[Kumoe] §7Commands §8(/" + alias + " opens the menu, click a line to use it)"));
+		for (String usage : usages) {
+			String command = "/" + alias + " " + usage.split(" ", 2)[0] + " ";
+			src.sendFeedback(Component.literal("§8 • §f/" + alias + " " + usage)
+				.withStyle(st -> st.withClickEvent(new ClickEvent.SuggestCommand(command))
+					.withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to type " + command.trim())))));
+		}
+		return Command.SINGLE_SUCCESS;
+	}
+
+	/**
+	 * Arguments below {@code node}, e.g. {@code [craft|forge|npc]} or {@code above|below <price> <item>}: optional
+	 * parts (the node runs on its own) in brackets, alternatives split by {@code |}, {@code ...} past {@code depth}.
+	 */
+	static <S> String usage(CommandNode<S> node, S src, int depth) {
+		List<String> parts = new ArrayList<>();
+		for (CommandNode<S> child : node.getChildren()) {
+			if (!child.canUse(src)) continue;
+			String token = child instanceof LiteralCommandNode<S> ? child.getName() : "<" + child.getName() + ">";
+			String rest = child.getChildren().isEmpty() ? "" : depth <= 1 ? "..." : usage(child, src, depth - 1);
+			parts.add(rest.isEmpty() ? token : token + " " + rest);
+		}
+		if (parts.isEmpty()) return "";
+		String inner = String.join("|", parts);
+		if (node.getCommand() != null) return "[" + inner + "]";
+		return parts.size() > 1 && parts.stream().anyMatch(p -> p.contains(" ")) ? "(" + inner + ")" : inner;
 	}
 
 	private static int debugLocation(CommandContext<FabricClientCommandSource> ctx) {
