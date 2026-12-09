@@ -2,6 +2,8 @@ package dev.janisfox.screen.settings;
 
 import dev.janisfox.polish.Lang;
 import dev.janisfox.polish.WhatsNew;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -134,32 +136,67 @@ public class SettingsScreen extends UIScreen {
 
 	// ---------------------------------------------------------------- search results
 
+	/** Most search results built at once; a one-letter query would otherwise build a row for every setting. */
+	private static final int MAX_RESULTS = 60;
+
+	private record Hit(int rank, Category category, Feature feature, Setting<?> setting) {}
+
 	private void buildResults(String q) {
-		int shown = 0;
+		// rank: name contains the query, then name contains every word, then name + description + category do
+		String[] words = q.split("\\s+");
+		List<Hit> hits = new ArrayList<>();
 		for (Category category : Category.values()) {
 			for (Feature f : Features.in(category)) {
-				if (!f.matches(q)) continue;
+				int rank = rank(q, words, f.name(), f.description(), category);
+				if (rank >= 0) hits.add(new Hit(rank, category, f, null));
+			}
+			for (Setting<?> s : Settings.in(category)) {
+				if (!s.isVisible()) continue;
+				int rank = rank(q, words, s.name(), s.description(), category);
+				if (rank >= 0) hits.add(new Hit(rank, category, null, s));
+			}
+		}
+		hits.sort(Comparator.comparingInt(Hit::rank)); // stable: keeps category order within a rank
+		for (Hit hit : hits.subList(0, Math.min(hits.size(), MAX_RESULTS))) {
+			Category category = hit.category();
+			if (hit.feature() != null) {
+				Feature f = hit.feature();
 				Group g = new Group(f::isEnabled).add(withTag(category, SettingsUi.toggle(f).fill()));
 				if (!f.description().isEmpty()) g.add(SettingsUi.muted(f.description()).fill());
 				list.add(g.fill());
-				shown++;
+				continue;
 			}
-			for (Setting<?> s : Settings.in(category)) {
-				if (!s.isVisible() || !s.matches(q)) continue;
-				UIComponent<?> row = SettingsUi.settingRow(s).fill();
-				Group g = new Group();
-				if (s.parent() != null) {
-					Gate gate = new Gate(s::isActive);
-					gate.add(row);
-					g.add(withTag(category, gate.fill()));
-				} else {
-					g.add(withTag(category, row));
-				}
-				list.add(g.fill());
-				shown++;
+			Setting<?> s = hit.setting();
+			UIComponent<?> row = SettingsUi.settingRow(s).fill();
+			Group g = new Group();
+			if (s.parent() != null) {
+				Gate gate = new Gate(s::isActive);
+				gate.add(row);
+				g.add(withTag(category, gate.fill()));
+			} else {
+				g.add(withTag(category, row));
 			}
+			list.add(g.fill());
 		}
-		if (shown == 0) list.add(SettingsUi.muted(String.format(Lang.tr("kumoe.settings.no_match", "No settings match \"%s\"."), query.trim())).fill());
+		if (hits.size() > MAX_RESULTS) {
+			list.add(SettingsUi.muted("... and " + (hits.size() - MAX_RESULTS) + " more. Keep typing to narrow it down.").fill());
+		}
+		if (hits.isEmpty()) list.add(SettingsUi.muted(String.format(Lang.tr("kumoe.settings.no_match", "No settings match \"%s\"."), query.trim())).fill());
+	}
+
+	/** 0, 1 or 2 (see {@link #buildResults}), or -1 when some word of the query is nowhere in the entry. */
+	private static int rank(String q, String[] words, String name, String description, Category category) {
+		String n = name.toLowerCase(Locale.ROOT);
+		if (n.contains(q)) return 0;
+		if (containsAll(n, words)) return 1;
+		String all = n + " " + description.toLowerCase(Locale.ROOT) + " " + category.displayName.toLowerCase(Locale.ROOT)
+			+ " " + Lang.categoryName(category).toLowerCase(Locale.ROOT);
+		return containsAll(all, words) ? 2 : -1;
+	}
+
+	private static boolean containsAll(String text, String[] words) {
+		for (String w : words) if (!text.contains(w)) return false;
+		return true;
 	}
 
 	private UIComponent<?> withTag(Category category, UIComponent<?> content) {
