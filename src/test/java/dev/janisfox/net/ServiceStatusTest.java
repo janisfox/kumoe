@@ -114,4 +114,14 @@ class ServiceStatusTest {
 		assertEquals("sky.coflnet.com", ServiceStatus.serviceName("https://sky.coflnet.com/api/prices/neu"));
 		assertEquals("not a url", ServiceStatus.serviceName("not a url"));
 	}
+
+	@Test
+	void optionalServicesDoNotRaiseTheBanner() {
+		ServiceStatus.failure("https://moulberry.codes/auction_averages/3day.json", new Http.HttpException("x", 525));
+		assertFalse(ServiceStatus.anyDown());
+		assertEquals(1, ServiceStatus.outages().size());
+		assertTrue(ServiceStatus.isOptional(ServiceStatus.outages().getFirst().service()));
+		ServiceStatus.failure(BAZAAR, new ConnectException());
+		assertTrue(ServiceStatus.anyDown());
+	}
 }

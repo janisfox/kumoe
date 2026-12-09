@@ -19,6 +19,9 @@ import java.util.function.LongSupplier;
  * {@linkplain Outage down} while the latest attempt of any of its URLs failed; it recovers as soon as that URL
  * succeeds again. A failure nobody retried for {@link #FORGET_AFTER} (a one-off profile lookup, say) is dropped.
  * Client errors (4xx other than 408 / 429) count as reachable: the server answered, the request was the problem.
+ *
+ * <p>Some services are {@linkplain #isOptional optional}: Kumoe falls back to other data without them, so their
+ * outages are listed in {@link #outages()} (price status, bug reports) but not in {@link #anyDown()} (the banner).
  */
 public final class ServiceStatus {
 	/**
@@ -44,6 +47,9 @@ public final class ServiceStatus {
 		"api.modrinth.com", "Modrinth",
 		"sessionserver.mojang.com", "Mojang",
 		"api.mojang.com", "Mojang");
+
+	/** Hosts whose data has a fallback; Moulberry's auction averages fall back to lowest BIN. */
+	private static final java.util.Set<String> OPTIONAL_HOSTS = java.util.Set.of("moulberry.codes");
 
 	static final Duration FORGET_AFTER = Duration.ofMinutes(15);
 
@@ -90,9 +96,18 @@ public final class ServiceStatus {
 		return out;
 	}
 
+	/** Whether a service Kumoe has no fallback for is failing; optional ones are ignored. */
 	public static boolean anyDown() {
 		long now = clock.getAsLong();
-		for (State s : STATES.values()) if (active(s, now)) return true;
+		for (Map.Entry<String, State> e : STATES.entrySet()) {
+			if (active(e.getValue(), now) && !OPTIONAL_HOSTS.contains(host(e.getKey()))) return true;
+		}
+		return false;
+	}
+
+	/** Whether {@code service} (a {@link #serviceName} result) is one Kumoe can do without. */
+	public static boolean isOptional(String service) {
+		for (String h : OPTIONAL_HOSTS) if (NAMES.getOrDefault(h, h).equals(service)) return true;
 		return false;
 	}
 
@@ -115,15 +130,18 @@ public final class ServiceStatus {
 
 	/** Friendly service name for {@code url}'s host. */
 	public static String serviceName(String url) {
-		String host;
+		String host = host(url);
+		return host == null ? url : NAMES.getOrDefault(host, host);
+	}
+
+	/** Lower-case host of {@code url}, or null if it has none. */
+	private static String host(String url) {
 		try {
-			host = URI.create(url).getHost();
+			String host = URI.create(url).getHost();
+			return host == null ? null : host.toLowerCase(Locale.ROOT);
 		} catch (IllegalArgumentException e) {
-			host = null;
+			return null;
 		}
-		if (host == null) return url;
-		host = host.toLowerCase(Locale.ROOT);
-		return NAMES.getOrDefault(host, host);
 	}
 
 	/** Short human reason for a failed request. */

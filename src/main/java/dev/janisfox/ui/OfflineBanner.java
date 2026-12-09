@@ -27,9 +27,12 @@ public final class OfflineBanner {
 		HudElementRegistry.addLast(Kumoe.id("offline_banner"), (g, delta) -> render(g));
 	}
 
-	/** {@code "Hypixel API unreachable (timed out) · data 12m old"}; null when everything is reachable. */
+	/**
+	 * {@code "Hypixel API unreachable (timed out) · data 12m old"}; null when everything Kumoe needs is reachable.
+	 * Optional services (with a fallback) are left out.
+	 */
 	public static String text() {
-		List<ServiceStatus.Outage> outages = ServiceStatus.outages();
+		List<ServiceStatus.Outage> outages = ServiceStatus.outages().stream().filter(o -> !ServiceStatus.isOptional(o.service())).toList();
 		if (outages.isEmpty()) return null;
 		ServiceStatus.Outage o = outages.getFirst();
 		String age = o.dataAge() == null ? "no data yet" : "data " + TextUtil.formatAge(o.dataAge()) + " old";
