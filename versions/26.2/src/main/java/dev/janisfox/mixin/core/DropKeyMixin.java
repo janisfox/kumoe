@@ -10,7 +10,7 @@ import net.minecraft.client.player.LocalPlayer;
 
 /** Drop hook for the Q key in the world. See {@link ContainerHooks#onDropItem}. */
 @Mixin(LocalPlayer.class)
-public abstract class LocalPlayerMixin {
+public abstract class DropKeyMixin {
 	@Inject(method = "drop", at = @At("HEAD"), cancellable = true)
 	private void kumoe$drop(boolean all, CallbackInfoReturnable<Boolean> cir) {
 		if (!ContainerHooks.hasDropHooks()) return;

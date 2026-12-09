@@ -4,7 +4,7 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.ActionSetting;
 import dev.janisfox.config.Settings;
@@ -46,7 +46,7 @@ public final class CommandKeys {
 	public static void init() {
 		for (int i = 0; i < SLOTS; i++) {
 			int n = i + 1;
-			KEY[i] = Settings.register(new KeybindSetting("command_" + n, "Command key " + n, GLFW.GLFW_KEY_UNKNOWN)
+			KEY[i] = Settings.register(new KeybindSetting("command_" + n, "Command key " + n, InputConstants.UNKNOWN.getValue())
 				.description("Runs the command of slot " + n + " from the Inventory settings."));
 			COMMAND[i] = Settings.register(new StringSetting("inventory.command_keys." + n + ".command", Category.INVENTORY, "Command " + n, "")
 				.allowEmpty().placeholder("/warp hub").maxLength(128).parent(KEYS));

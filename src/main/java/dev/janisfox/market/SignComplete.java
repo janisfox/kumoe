@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
@@ -48,7 +48,7 @@ public final class SignComplete {
 			suggestions = List.of();
 			SignEditScreenAccessor acc = (SignEditScreenAccessor) sign;
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
-				if (event.key() != GLFW.GLFW_KEY_TAB || suggestions.isEmpty() || acc.kumoe$line() != 0) return true;
+				if (event.key() != InputConstants.KEY_TAB || suggestions.isEmpty() || acc.kumoe$line() != 0) return true;
 				acc.kumoe$messages()[0] = suggestions.get(0);
 				acc.kumoe$signField().setCursorToEnd();
 				lastBuilt = null;

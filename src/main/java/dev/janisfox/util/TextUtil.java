@@ -20,12 +20,33 @@ public final class TextUtil {
 	 * unique (anything outside the Basic Multilingual Plane, plus ⚽). Result is trimmed.
 	 */
 	public static String clean(String s) {
-		String stripped = strip(s);
-		StringBuilder sb = new StringBuilder(stripped.length());
-		stripped.codePoints()
-			.filter(cp -> Character.isBmpCodePoint(cp) && cp != '⚽')
-			.forEach(sb::appendCodePoint);
+		if (s == null) return "";
+		StringBuilder sb = new StringBuilder(s.length());
+		for (int i = 0; i < s.length(); ) {
+			int cp = s.codePointAt(i);
+			i += Character.charCount(cp);
+			if (cp == '§') {
+				// any code, valid or not; also when the next character is an emoji (surrogate pair)
+				if (i < s.length()) i += Character.charCount(s.codePointAt(i));
+				continue;
+			}
+			if (filler(cp)) continue;
+			sb.appendCodePoint(cp);
+		}
 		return sb.toString().trim();
+	}
+
+	/**
+	 * Characters Hypixel uses to keep sidebar lines unique (the team's player name sits between the line's prefix and
+	 * suffix, often in the middle of a number): emoji, stray surrogates, invisible format / control / private use
+	 * characters and ⚽.
+	 */
+	public static boolean filler(int cp) {
+		if (!Character.isBmpCodePoint(cp) || cp == '⚽') return true;
+		return switch (Character.getType(cp)) {
+			case Character.SURROGATE, Character.FORMAT, Character.CONTROL, Character.PRIVATE_USE, Character.UNASSIGNED -> true;
+			default -> false;
+		};
 	}
 
 	/** {@code 0.5}, {@code 7.3}, {@code 1,234}, {@code 515,000,000}: one decimal below 100, whole coins above. */

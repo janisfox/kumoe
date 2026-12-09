@@ -5,6 +5,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import dev.janisfox.compat.Compat;
 import dev.janisfox.config.Settings;
 import dev.janisfox.config.StringListSetting;
 import dev.janisfox.config.StringSetting;
@@ -28,7 +29,6 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Smaller container helpers: hiding filler panes in SkyBlock menus, the middle-click fix, keeping the cursor where it
@@ -101,7 +101,7 @@ public final class MenuTweaks {
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
 			if (KEEP_CURSOR.isEnabled() && savedAt != 0 && System.currentTimeMillis() - savedAt < CURSOR_WINDOW_MS) {
-				GLFW.glfwSetCursorPos(client.getWindow().handle(), savedX, savedY);
+				Compat.setCursorPos(client.getWindow(), savedX, savedY);
 			}
 			savedAt = 0;
 			ScreenEvents.remove(screen).register(s -> {

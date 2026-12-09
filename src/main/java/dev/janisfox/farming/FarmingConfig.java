@@ -2,6 +2,8 @@ package dev.janisfox.farming;
 
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import dev.janisfox.config.ActionSetting;
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.EnumSetting;
@@ -11,7 +13,6 @@ import dev.janisfox.config.Settings;
 import dev.janisfox.config.DoubleSetting;
 import dev.janisfox.config.StringListSetting;
 import dev.janisfox.input.KeybindSetting;
-import org.lwjgl.glfw.GLFW;
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
@@ -96,7 +97,7 @@ public final class FarmingConfig {
 		new DoubleSetting("farming.sens.factor", Category.FARMING, "Lowered sensitivity", 0.25, 0.05, 1.0, 0.05)
 			.format(v -> Math.round(v * 100) + "% of normal"));
 	public static final KeybindSetting SENS_KEY = Settings.register(
-		new KeybindSetting("lower_sensitivity", "Lower mouse sensitivity (hold)", GLFW.GLFW_KEY_UNKNOWN)
+		new KeybindSetting("lower_sensitivity", "Lower mouse sensitivity (hold)", InputConstants.UNKNOWN.getValue())
 			.description("While held, mouse sensitivity is multiplied by the lowered value. Nothing else changes."));
 	public static final Feature PLOT_BORDERS = Features.register(new Feature("farming.plot_borders", Category.FARMING, "Plot borders")
 		.defaultEnabled(false).description("Outline of the Garden plot you stand in."));

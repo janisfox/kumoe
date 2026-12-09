@@ -2,7 +2,7 @@ package dev.janisfox.inventory;
 
 import java.util.regex.Pattern;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.config.Settings;
@@ -47,7 +47,7 @@ public final class MenuKeys {
 	private static final int[] PET_SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20};
 
 	private static final KeybindSetting LAST_KEY = Settings.register(
-		new KeybindSetting("last_storage", "Open last storage", GLFW.GLFW_KEY_UNKNOWN).description("Opens the last ender chest page or backpack."));
+		new KeybindSetting("last_storage", "Open last storage", InputConstants.UNKNOWN.getValue()).description("Opens the last ender chest page or backpack."));
 
 	private static final Identifier LATE = dev.janisfox.Kumoe.id("menu_keys_late");
 
@@ -75,7 +75,7 @@ public final class MenuKeys {
 			event0.register(LATE, (s, event) -> {
 				if (container.getFocused() instanceof EditBox || dev.janisfox.qol.ItemSearch.isTyping()) return true;
 				if (!NUMBER_KEYS.isEnabled() || !SkyBlock.inSkyBlock()) return true;
-				int n = event.key() - GLFW.GLFW_KEY_1;
+				int n = event.key() - InputConstants.KEY_1;
 				if (n < 0 || n > 8 || event.modifiers() != 0) return true;
 				if (keyHeld) return false;
 				String title = ContainerHooks.title(container);

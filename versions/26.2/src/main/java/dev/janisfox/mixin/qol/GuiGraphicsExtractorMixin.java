@@ -20,6 +20,6 @@ public abstract class GuiGraphicsExtractorMixin {
 	@Inject(method = "tooltip", at = @At("HEAD"), cancellable = true)
 	private void kumoe$tooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner,
 			Identifier style, CallbackInfo ci) {
-		if (TooltipTweaks.render((GuiGraphicsExtractor) (Object) this, font, lines, xo, yo, positioner, style)) ci.cancel();
+		if (TooltipTweaks.render((GuiGraphicsExtractor) (Object) this, font, lines, xo, yo, positioner, style, true)) ci.cancel();
 	}
 }

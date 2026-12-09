@@ -113,7 +113,7 @@ public final class ScoreboardContext {
 		List<Object[]> parts = new ArrayList<>();
 		c.visit((style, text) -> {
 			StringBuilder sb = new StringBuilder(text.length());
-			text.codePoints().filter(cp -> Character.isBmpCodePoint(cp) && cp != '⚽').forEach(sb::appendCodePoint);
+			text.codePoints().filter(cp -> !dev.janisfox.util.TextUtil.filler(cp)).forEach(sb::appendCodePoint);
 			if (!sb.isEmpty()) parts.add(new Object[] {style, sb.toString()});
 			return Optional.empty();
 		}, Style.EMPTY);

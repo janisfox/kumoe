@@ -2,13 +2,14 @@ package dev.janisfox.economy;
 
 import java.util.function.Predicate;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.EnumSetting;
 import dev.janisfox.config.IntSetting;
 import dev.janisfox.config.Named;
 import dev.janisfox.input.KeybindSetting;
 import dev.janisfox.skyblock.ProfileState;
-import org.lwjgl.glfw.GLFW;
 import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
@@ -71,7 +72,7 @@ public final class ValueSettings {
 			.parent(ITEM_VALUE));
 
 	public static final KeybindSetting VALUE_KEY = Settings.register(
-		new KeybindSetting("item_value", "Open item value breakdown", GLFW.GLFW_KEY_UNKNOWN)
+		new KeybindSetting("item_value", "Open item value breakdown", InputConstants.UNKNOWN.getValue())
 			.description("Hover an item in a container and press this key for the full value breakdown."));
 
 	public static final Feature SACK_VALUE = Features.register(new Feature("economy.sack_value", Category.PRICES, "Sack value")

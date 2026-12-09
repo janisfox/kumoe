@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.BooleanSupplier;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
@@ -158,7 +158,7 @@ public final class ItemSearch {
 			});
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
 				if (!isTyping()) return true;
-				if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+				if (event.key() == InputConstants.KEY_ESCAPE) {
 					field.focus(false);
 					return false;
 				}

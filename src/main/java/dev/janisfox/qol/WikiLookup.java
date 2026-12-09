@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import dev.janisfox.compat.Compat;
 import dev.janisfox.config.EnumSetting;
 import dev.janisfox.config.Named;
 import dev.janisfox.config.Settings;
@@ -21,7 +22,6 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -101,6 +101,6 @@ public final class WikiLookup {
 		String url = SITE.get().base + URLEncoder.encode(name.replace(' ', '_'), StandardCharsets.UTF_8);
 		Minecraft mc = Minecraft.getInstance();
 		Notify.toast("Wiki", name);
-		ConfirmLinkScreen.confirmLinkNow(mc.gui.screen(), url, true);
+		Compat.confirmLink(mc.gui.screen(), url, true);
 	}
 }

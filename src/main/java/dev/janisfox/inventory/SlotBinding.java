@@ -3,7 +3,7 @@ package dev.janisfox.inventory;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
@@ -34,7 +34,7 @@ public final class SlotBinding {
 		.description("Bind a hotbar slot to an inventory slot with the bind key, then shift-click either to swap them."));
 
 	private static final KeybindSetting BIND = Settings.register(
-		new KeybindSetting("slot_bind", "Bind slot", GLFW.GLFW_KEY_UNKNOWN).description("Press over a slot, then over its partner."));
+		new KeybindSetting("slot_bind", "Bind slot", InputConstants.UNKNOWN.getValue()).description("Press over a slot, then over its partner."));
 
 	public static final class Binds {
 		/** Hotbar index (0 to 8) to main inventory index (9 to 35). */

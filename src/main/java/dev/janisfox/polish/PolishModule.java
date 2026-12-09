@@ -6,8 +6,7 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import org.lwjgl.glfw.GLFW;
-
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -102,7 +101,7 @@ public final class PolishModule implements Module {
 	// ---------------------------------------------------------------- actions / keys
 
 	public static final KeybindSetting TOGGLE_ALL = Settings.register(
-		new KeybindSetting("toggle_all", "Pause / resume all features", GLFW.GLFW_KEY_UNKNOWN)
+		new KeybindSetting("toggle_all", "Pause / resume all features", InputConstants.UNKNOWN.getValue())
 			.description("Switches every Kumoe feature off and back on. Your settings are not touched."));
 
 	static {

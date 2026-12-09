@@ -1,7 +1,6 @@
 package dev.janisfox.recipes;
 
-import org.lwjgl.glfw.GLFW;
-
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 
@@ -45,9 +44,9 @@ public final class RecipesModule implements Module {
 		.description("Lists the materials you are missing for the item chosen with /kumoe craft or on the recipe screen (inventory and remembered sacks)."));
 
 	static final KeybindSetting RECIPE_KEY = Settings.register(
-		new KeybindSetting("recipe", "Show recipe", GLFW.GLFW_KEY_R).description("Recipe of the hovered item."));
+		new KeybindSetting("recipe", "Show recipe", InputConstants.KEY_R).description("Recipe of the hovered item."));
 	static final KeybindSetting USES_KEY = Settings.register(
-		new KeybindSetting("uses", "Show uses", GLFW.GLFW_KEY_U).description("Recipes that use the hovered item."));
+		new KeybindSetting("uses", "Show uses", InputConstants.KEY_U).description("Recipes that use the hovered item."));
 
 	/** Name of the item viewer layout, for the setup. */
 	public static String itemViewerLayout() {

@@ -59,7 +59,8 @@ final class CompactTabList {
 		int screenHeight = g.guiHeight();
 		boolean players = TabListModule.SHOW_PLAYERS.get();
 		boolean boring = TabListModule.HIDE_BORING.get();
-		boolean extras = TabListModule.HEADER_FOOTER.get();
+		boolean untitled = TabListModule.HIDE_UNTITLED.get();
+		boolean extras = !untitled;
 		List<String> hidden = TabListModule.HIDDEN.get();
 		TabListModule.Layout layout = TabListModule.LAYOUT.get();
 		PlayerTabOverlayAccessor tab = (PlayerTabOverlayAccessor) Minecraft.getInstance().gui.hud.getTabList();
@@ -80,9 +81,9 @@ final class CompactTabList {
 			builtFooter = footer;
 			List<TabWidget> visible = new ArrayList<>();
 			for (TabWidget w : all) if (shown(w, players, boring, hidden)) visible.add(w);
+			// the panel's top-aligned block only keeps titled widgets; untitled text shows as its header / footer
+			if (untitled || layout == TabListModule.Layout.PANEL) visible.removeIf(w -> w.title().isEmpty() && !w.players());
 			if (layout == TabListModule.Layout.PANEL) {
-				// the top-aligned block only keeps titled widgets
-				visible.removeIf(w -> w.title().isEmpty());
 				layoutPanel(visible, header, footer, screenWidth, screenHeight);
 			} else {
 				frame = null;

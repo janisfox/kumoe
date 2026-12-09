@@ -1,6 +1,6 @@
 package dev.janisfox.chatplus;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.IntSetting;
 import dev.janisfox.config.Settings;
@@ -13,7 +13,7 @@ import dev.janisfox.input.KeybindSetting;
 public final class ChatPeek {
 	public static final Feature PEEK = Features.register(new Feature("chat.peek", Category.CHAT, "Chat peek")
 		.description("Hold the peek key to show the whole chat without opening it. The key is unbound by default (see Keybinds)."));
-	public static final KeybindSetting PEEK_KEY = Settings.register(new KeybindSetting("chat_peek", "Peek at chat", GLFW.GLFW_KEY_UNKNOWN)
+	public static final KeybindSetting PEEK_KEY = Settings.register(new KeybindSetting("chat_peek", "Peek at chat", InputConstants.UNKNOWN.getValue())
 		.description("Hold to show the chat while it is closed."));
 
 	public static final Feature HISTORY = Features.register(new Feature("chat.history", Category.CHAT, "Longer chat history")

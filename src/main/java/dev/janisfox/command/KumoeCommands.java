@@ -44,6 +44,8 @@ import net.minecraft.world.item.ItemStack;
  *   <li>{@code /kumoe showcase} – UI widget showcase (Debug mode only)</li>
  *   <li>{@code /kumoe debug location} – detected Hypixel / SkyBlock location</li>
  *   <li>{@code /kumoe debug item} – SkyBlock data of the held item</li>
+ *   <li>{@code /kumoe debug slayer} – parsed slayer quest, tracker state and recent slayer events</li>
+ *   <li>{@code /kumoe debug boss} – "Spawned by" tags nearby and which entity was picked as the boss</li>
  *   <li>{@code /kumoe <module command>} – subcommands added with {@link #sub}</li>
  *   <li>{@code /kumoe prices} – price data status; {@code /kumoe prices refresh} fetches now</li>
  * </ul>
@@ -99,7 +101,10 @@ public final class KumoeCommands {
 			.then(literal("debug").requires(src -> CoreSettings.DEBUG_MODE.get())
 				.then(literal("location").executes(KumoeCommands::debugLocation))
 				.then(literal("item").executes(KumoeCommands::debugItem))
-				.then(literal("actionbar").executes(KumoeCommands::debugActionBar)));
+				.then(literal("actionbar").executes(KumoeCommands::debugActionBar))
+				.then(literal("sidebar").executes(KumoeCommands::debugSidebar))
+				.then(literal("slayer").executes(KumoeCommands::debugSlayer))
+				.then(literal("boss").executes(ctx -> dump(ctx, "Slayer boss", dev.janisfox.slayer.OwnBoss.debugDump()))));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
 		return root;
 	}
@@ -157,6 +162,53 @@ public final class KumoeCommands {
 		return Command.SINGLE_SUCCESS;
 	}
 
+	/**
+	 * Every sidebar line as Kumoe reads it, then its raw parts (team prefix | player name | team suffix) with odd
+	 * characters escaped. Also written to the log; click to copy.
+	 */
+	private static int debugSidebar(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource src = ctx.getSource();
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (mc.level == null) return 0;
+		net.minecraft.world.scores.Scoreboard sb = mc.level.getScoreboard();
+		net.minecraft.world.scores.Objective obj = sb.getDisplayObjective(net.minecraft.world.scores.DisplaySlot.SIDEBAR);
+		if (obj == null) {
+			src.sendError(Component.literal("[Kumoe] No sidebar shown."));
+			return 0;
+		}
+		java.util.List<String> lines = new java.util.ArrayList<>();
+		sb.listPlayerScores(obj).stream().filter(e -> !e.isHidden())
+			.sorted(java.util.Comparator.comparing(net.minecraft.world.scores.PlayerScoreEntry::value).reversed())
+			.limit(15)
+			.forEach(e -> {
+				net.minecraft.world.scores.PlayerTeam team = sb.getPlayersTeam(e.owner());
+				String prefix = team == null ? "" : team.getPlayerPrefix().getString();
+				String suffix = team == null ? "" : team.getPlayerSuffix().getString();
+				String full = net.minecraft.world.scores.PlayerTeam.formatNameForTeam(team, e.ownerName()).getString();
+				lines.add(dev.janisfox.util.TextUtil.clean(full) + "   <=   " + escape(prefix) + " | " + escape(e.ownerName().getString())
+					+ " | " + escape(suffix));
+			});
+		String all = String.join("\n", lines);
+		dev.janisfox.Kumoe.LOGGER.info("Sidebar debug:\n{}", all);
+		src.sendFeedback(Component.literal("§d[Kumoe] §7Sidebar §8(read   <=   prefix | name | suffix; click to copy, also in latest.log)")
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
+		for (String l : lines) src.sendFeedback(Component.literal("§7" + l.replace("§", "&"))
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
+		return Command.SINGLE_SUCCESS;
+	}
+
+	/** {@code §} as {@code &}, everything outside printable ASCII as {@code \\uXXXX}. */
+	private static String escape(String s) {
+		StringBuilder out = new StringBuilder(s.length() + 16);
+		for (int i = 0; i < s.length(); i++) {
+			char c = s.charAt(i);
+			if (c == '§') out.append('&');
+			else if (c >= 32 && c < 127) out.append(c);
+			else out.append(String.format(java.util.Locale.ROOT, "\\u%04X", (int) c));
+		}
+		return out.toString();
+	}
+
 	/** Recent raw action bars and what the status HUD read from them; also written to the log, click to copy. */
 	private static int debugActionBar(CommandContext<FabricClientCommandSource> ctx) {
 		FabricClientCommandSource src = ctx.getSource();
@@ -164,6 +216,23 @@ public final class KumoeCommands {
 		String all = String.join("\n", lines);
 		dev.janisfox.Kumoe.LOGGER.info("Action bar debug:\n{}", all);
 		src.sendFeedback(Component.literal("§d[Kumoe] §7Action bar §8(click to copy, also in latest.log)")
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
+		for (String l : lines) src.sendFeedback(Component.literal("§7" + l.replace("§", "&"))
+			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
+		return Command.SINGLE_SUCCESS;
+	}
+
+	/** Slayer quest parse result, internal state and recent slayer events; also written to the log, click to copy. */
+	private static int debugSlayer(CommandContext<FabricClientCommandSource> ctx) {
+		return dump(ctx, "Slayer quest", dev.janisfox.slayer.SlayerQuest.debugDump());
+	}
+
+	/** Prints debug lines to chat (click to copy) and the log. */
+	private static int dump(CommandContext<FabricClientCommandSource> ctx, String title, java.util.List<String> lines) {
+		FabricClientCommandSource src = ctx.getSource();
+		String all = String.join("\n", lines);
+		dev.janisfox.Kumoe.LOGGER.info("{} debug:\n{}", title, all);
+		src.sendFeedback(Component.literal("§d[Kumoe] §7" + title + " §8(click to copy, also in latest.log)")
 			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));
 		for (String l : lines) src.sendFeedback(Component.literal("§7" + l.replace("§", "&"))
 			.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.CopyToClipboard(all))));

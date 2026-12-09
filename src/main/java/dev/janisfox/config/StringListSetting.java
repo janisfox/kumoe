@@ -2,6 +2,7 @@ package dev.janisfox.config;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -28,6 +29,7 @@ import dev.janisfox.ui.widget.TextField;
  */
 public final class StringListSetting extends AbstractSetting<List<String>, StringListSetting> {
 	private String placeholder = "Add entry...";
+	private Supplier<List<String>> suggestions;
 
 	public StringListSetting(String id, Category category, String name, List<String> defaultValue) {
 		super(id, category, name, List.copyOf(defaultValue));
@@ -35,6 +37,15 @@ public final class StringListSetting extends AbstractSetting<List<String>, Strin
 
 	public StringListSetting placeholder(String placeholder) {
 		this.placeholder = placeholder;
+		return this;
+	}
+
+	/**
+	 * Entries offered with an "Add" button under the list (those not already in it), so players can pick one instead
+	 * of typing it. Read whenever the list is rebuilt.
+	 */
+	public StringListSetting suggestions(Supplier<List<String>> suggestions) {
+		this.suggestions = suggestions;
 		return this;
 	}
 
@@ -82,6 +93,7 @@ public final class StringListSetting extends AbstractSetting<List<String>, Strin
 		Box col = Box.column().gap(2);
 		Box rows = Box.column().gap(2);
 		TextField field = new TextField().placeholder(placeholder).maxLength(200);
+		Box offered = Box.column().gap(2);
 		Runnable[] rebuild = new Runnable[1];
 		Runnable addFromField = () -> {
 			String text = field.getText().strip();
@@ -102,11 +114,24 @@ public final class StringListSetting extends AbstractSetting<List<String>, Strin
 					}).width(16).height(14)
 				).fill());
 			}
+			offered.clear();
+			if (suggestions == null) return;
+			List<String> current = get();
+			for (String s : suggestions.get()) {
+				if (s == null || s.isBlank() || current.stream().anyMatch(e -> e.equalsIgnoreCase(s.strip()))) continue;
+				offered.add(Box.row().gap(4).add(
+					new Label(s).color(() -> dev.janisfox.ui.Theme.current.textMuted()).fill(),
+					new Button("+", b -> {
+						add(s);
+						rebuild[0].run();
+					}).width(16).height(14)
+				).fill());
+			}
 		};
 		rebuild[0].run();
 
 		col.add(new Label(name()).fill(), rows.fill(),
-			Box.row().gap(4).add(field.fill(), new Button("Add", b -> addFromField.run()).width(34)).fill());
+			Box.row().gap(4).add(field.fill(), new Button("Add", b -> addFromField.run()).width(34)).fill(), offered.fill());
 		if (!description().isEmpty()) col.tooltip(description());
 		return col;
 	}

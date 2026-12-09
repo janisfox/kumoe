@@ -1,6 +1,6 @@
 package dev.janisfox.events;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.ColorSetting;
@@ -79,7 +79,7 @@ public final class EventsModule implements Module {
 		new StringSetting("events.reindrake.warp", Category.EVENTS, "Warp command", "/warp jerry")
 			.description("Sent once when you press the key below.").maxLength(48).parent(REINDRAKE));
 	public static final KeyMapping REINDRAKE_KEY = Settings.register(
-		new KeybindSetting("reindrake_warp", "Reindrake warp", GLFW.GLFW_KEY_UNKNOWN)).mapping();
+		new KeybindSetting("reindrake_warp", "Reindrake warp", InputConstants.UNKNOWN.getValue())).mapping();
 
 	// ---------------------------------------------------------------- seasonal
 	public static final Feature SPOOKY = Features.register(new Feature("events.spooky", Category.EVENTS, "Spooky Festival helper")

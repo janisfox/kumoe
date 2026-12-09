@@ -50,14 +50,17 @@ public final class TooltipTweaks {
 			}));
 	}
 
-	/** @return true if the tooltip was drawn here and vanilla must skip it. */
+	/**
+	 * @param titleGap whether the first line is set apart from the rest by a small gap, like vanilla does
+	 * @return true if the tooltip was drawn here and vanilla must skip it.
+	 */
 	public static boolean render(GuiGraphicsExtractor g, Font font, List<ClientTooltipComponent> lines, int xo, int yo,
-			ClientTooltipPositioner positioner, Identifier style) {
+			ClientTooltipPositioner positioner, Identifier style, boolean titleGap) {
 		float scale = SCALE.isEnabled() ? SCALE_VALUE.get().floatValue() : 1f;
 		boolean scrollOn = SCROLL.isEnabled();
 		if (Math.abs(scale - 1f) < 0.005f && !scrollOn) return false;
 
-		int w = 0, h = lines.size() == 1 ? -2 : 0;
+		int w = 0, h = titleGap && lines.size() == 1 ? -2 : 0;
 		long sig = lines.size();
 		for (int i = 0; i < lines.size(); i++) {
 			ClientTooltipComponent line = lines.get(i);
@@ -97,13 +100,13 @@ public final class TooltipTweaks {
 		for (int i = 0; i < lines.size(); i++) {
 			ClientTooltipComponent line = lines.get(i);
 			line.extractText(g, font, x, localY);
-			localY += line.getHeight(font) + (i == 0 ? 2 : 0);
+			localY += line.getHeight(font) + (titleGap && i == 0 ? 2 : 0);
 		}
 		localY = y;
 		for (int i = 0; i < lines.size(); i++) {
 			ClientTooltipComponent line = lines.get(i);
 			line.extractImage(font, x, localY, w, h, g);
-			localY += line.getHeight(font) + (i == 0 ? 2 : 0);
+			localY += line.getHeight(font) + (titleGap && i == 0 ? 2 : 0);
 		}
 		g.pose().popMatrix();
 		return true;

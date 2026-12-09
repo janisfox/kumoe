@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
+import dev.janisfox.compat.ParticlePackets;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.util.Safe;
@@ -107,7 +108,7 @@ final class Burrows {
 		if (kind == null) return;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) return;
-		BlockPos pos = groundUnder(mc, p.getX(), p.getY(), p.getZ());
+		BlockPos pos = groundUnder(mc, ParticlePackets.x(p), ParticlePackets.y(p), ParticlePackets.z(p));
 		long key = pos.asLong();
 		long now = System.currentTimeMillis();
 		Seen seen = SEEN.get(key);
@@ -131,10 +132,10 @@ final class Burrows {
 	}
 
 	private static Kind kindOf(ClientboundLevelParticlesPacket p) {
-		var type = p.getParticle().getType();
-		int count = p.getCount();
-		float speed = p.getMaxSpeed();
-		float dx = p.getXDist(), dy = p.getYDist(), dz = p.getZDist();
+		var type = ParticlePackets.particle(p).getType();
+		int count = ParticlePackets.count(p);
+		float speed = ParticlePackets.maxSpeed(p);
+		float dx = ParticlePackets.xDist(p), dy = ParticlePackets.yDist(p), dz = ParticlePackets.zDist(p);
 		if (type == ParticleTypes.ENCHANT && count == 5 && near(speed, 0.05f) && near(dx, 0.5f) && near(dy, 0.4f) && near(dz, 0.5f)) return Kind.START;
 		if (type == ParticleTypes.ENCHANTED_HIT && count == 4 && near(speed, 0.01f) && near(dx, 0.5f) && near(dy, 0.1f) && near(dz, 0.5f)) return Kind.EMPTY;
 		if (type == ParticleTypes.CRIT && count == 3 && near(speed, 0.01f) && near(dx, 0.5f) && near(dy, 0.1f) && near(dz, 0.5f)) return Kind.MOB;

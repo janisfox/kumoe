@@ -32,7 +32,9 @@ public abstract class AbstractContainerScreenMixin {
 	}
 
 	/** Every slot interaction (click, shift-click, swap, Q-throw, ...) goes through here before the packet is sent. */
-	@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+	// Descriptor pinned: newer versions add a private slotClicked(Slot, int, MouseButtonEvent, ContainerInput) that calls this one.
+	@Inject(method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V",
+		at = @At("HEAD"), cancellable = true)
 	private void kumoe$slotClicked(Slot slot, int slotId, int buttonNum, ContainerInput input, CallbackInfo ci) {
 		boolean clicks = ContainerHooks.hasClickHooks();
 		boolean drops = ContainerHooks.hasDropHooks();

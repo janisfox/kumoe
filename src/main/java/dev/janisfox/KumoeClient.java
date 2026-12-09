@@ -1,6 +1,6 @@
 package dev.janisfox;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.command.KumoeCommands;
@@ -57,7 +57,7 @@ public class KumoeClient implements ClientModInitializer {
 		Modules.init();
 		KumoeCommands.register();
 
-		openMenu = Settings.register(new KeybindSetting("menu", "Open the Kumoe menu", GLFW.GLFW_KEY_RIGHT_SHIFT)).mapping();
+		openMenu = Settings.register(new KeybindSetting("menu", "Open the Kumoe menu", InputConstants.KEY_RSHIFT)).mapping();
 
 		Safe.endTick(mc -> {
 			if (pendingScreen != null) {

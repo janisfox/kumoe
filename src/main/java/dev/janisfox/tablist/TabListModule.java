@@ -42,9 +42,10 @@ public final class TabListModule {
 	public static final dev.janisfox.config.EnumSetting<Layout> LAYOUT = Settings.register(new dev.janisfox.config.EnumSetting<>(
 		"tablist.layout", Category.SCOREBOARD, "Layout", Layout.class, Layout.CARDS)
 		.description("Cards: one card per widget, in columns. Vanilla style: a compact block at the top like the vanilla tab list, "
-			+ "with the server's header and footer; every widget is its own card.").parent(COMPACT));
-	public static final BoolSetting HEADER_FOOTER = Settings.register(new BoolSetting("tablist.header_footer", Category.SCOREBOARD,
-		"Show header and footer", true).description("Vanilla style layout: the server's text above and below the widgets.").parent(COMPACT));
+			+ "with the server's header and footer (unless untitled widgets are hidden); every widget is its own card.").parent(COMPACT));
+	public static final BoolSetting HIDE_UNTITLED = Settings.register(new BoolSetting("tablist.hide_untitled", Category.SCOREBOARD,
+		"Hide untitled widgets", true).description("Hides blocks without a title of their own, like the server's header "
+		+ "(\"You are playing on...\") and footer (\"Active Effects\", store link).").parent(COMPACT));
 	public static final BoolSetting SHOW_PLAYERS = Settings.register(new BoolSetting("tablist.players", Category.SCOREBOARD,
 		"Show player list", false).description("Keep the player list card.").parent(COMPACT));
 	public static final BoolSetting HIDE_BORING = Settings.register(new BoolSetting("tablist.hide_boring", Category.SCOREBOARD,
@@ -56,8 +57,9 @@ public final class TabListModule {
 	public static final IntSetting BORDER_OPACITY = Settings.register(new IntSetting("tablist.border_opacity", Category.SCOREBOARD,
 		"Border opacity", 100, 0, 100).format(v -> v + "%").description("Used while \"Own opacity\" is on.").parent(COMPACT));
 	public static final StringListSetting HIDDEN = Settings.register(new StringListSetting("tablist.hidden", Category.SCOREBOARD,
-		"Hidden widgets", List.of()).placeholder("widget title...")
-		.description("Tab widgets (by title, case-insensitive prefix) that are never shown.").parent(COMPACT));
+		"Hidden widgets", List.of()).placeholder("widget title...").suggestions(TabListModule::widgetTitles)
+		.description("Tab widgets (by title, case-insensitive prefix) that are never shown. Click a current widget below "
+			+ "to hide it, or type a title.").parent(COMPACT));
 
 	public static final Feature PINS = Features.register(new Feature("tablist.pins", Category.SCOREBOARD, "Pinned tab widgets")
 		.description("Show chosen tab widgets as movable HUD elements. Enter the widget title in a slot."));
@@ -96,6 +98,15 @@ public final class TabListModule {
 		List<Component> out = new ArrayList<>(w.lines().size() + 1);
 		out.add(Component.literal(w.title()).withStyle(s -> s.withBold(true)));
 		out.addAll(w.lines());
+		return out;
+	}
+
+	/** Titles of the widgets the server shows right now (no player list, no untitled blocks). */
+	private static List<String> widgetTitles() {
+		List<String> out = new ArrayList<>();
+		for (TabWidget w : TabWidgets.all()) {
+			if (!w.players() && !w.title().isEmpty() && !out.contains(w.title())) out.add(w.title());
+		}
 		return out;
 	}
 

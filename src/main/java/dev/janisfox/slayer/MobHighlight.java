@@ -2,7 +2,6 @@ package dev.janisfox.slayer;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.UUID;
 
 import dev.janisfox.render.Glow;
 import dev.janisfox.skyblock.SkyBlock;
@@ -61,15 +60,13 @@ public final class MobHighlight {
 		}
 		boolean starred = SlayerSettings.HL_STARRED.get(), named = SlayerSettings.HL_NAMED.get(), boss = SlayerSettings.HL_BOSS.get();
 		List<String> names = named ? SlayerSettings.HL_NAMES.get() : List.of();
-		String spawnedBy = "Spawned by: " + mc.player.getGameProfile().name();
 
 		Int2IntOpenHashMap next = new Int2IntOpenHashMap();
 		for (Entity e : mc.level.entitiesForRendering()) {
 			if (!(e instanceof ArmorStand stand) || !stand.hasCustomName()) continue;
-			String s = TextUtil.strip(stand.getCustomName().getString());
+			String s = SlayerEntities.text(stand);
 			int color = 0;
-			if (boss && s.contains(spawnedBy)) color = BossHelpers.tint(SlayerSettings.HL_BOSS_COLOR.get());
-			else if (starred && s.indexOf('✯') >= 0 && !s.contains("Magic Find")) color = SlayerSettings.HL_STARRED_COLOR.get();
+			if (starred && s.indexOf('✯') >= 0 && !s.contains("Magic Find")) color = SlayerSettings.HL_STARRED_COLOR.get();
 			else if (named) {
 				String lower = s.toLowerCase(Locale.ROOT);
 				for (String n : names) {
@@ -83,6 +80,10 @@ public final class MobHighlight {
 			Entity target = nearestBelow(mc, stand);
 			if (target != null) next.put(target.getId(), color & 0xFFFFFF);
 		}
+		// Found by OwnBoss, which also reads text displays and mob custom names and has fallbacks for the own boss.
+		if (named) for (Entity e : OwnBoss.minibosses()) next.put(e.getId(), SlayerSettings.HL_NAMED_COLOR.get() & 0xFFFFFF);
+		Entity own = OwnBoss.entity();
+		if (boss && own != null) next.put(own.getId(), BossHelpers.tint(SlayerSettings.HL_BOSS_COLOR.get()) & 0xFFFFFF);
 		marked = next.isEmpty() ? EMPTY : next;
 	}
 
@@ -92,7 +93,7 @@ public final class MobHighlight {
 		double bestDist = Double.MAX_VALUE;
 		for (LivingEntity c : mc.level.getEntitiesOfClass(LivingEntity.class, box, x -> true)) {
 			if (c instanceof ArmorStand || c == mc.player) continue;
-			if (c instanceof Player p && isRealPlayer(mc, p.getUUID())) continue;
+			if (c instanceof Player p && SlayerEntities.isRealPlayer(mc, p)) continue;
 			double dx = c.getX() - stand.getX(), dz = c.getZ() - stand.getZ();
 			double d = dx * dx + dz * dz;
 			if (d < bestDist) {
@@ -101,10 +102,5 @@ public final class MobHighlight {
 			}
 		}
 		return best;
-	}
-
-	/** Dungeon mobs with player models are NPC entities without tab list entry; real players have one. */
-	private static boolean isRealPlayer(Minecraft mc, UUID id) {
-		return mc.getConnection() != null && mc.getConnection().getPlayerInfo(id) != null;
 	}
 }

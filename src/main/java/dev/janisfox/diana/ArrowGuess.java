@@ -3,6 +3,7 @@ package dev.janisfox.diana;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.janisfox.compat.ParticlePackets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -49,9 +50,9 @@ final class ArrowGuess {
 			PARTICLES.clear();
 			return;
 		}
-		if (p.getParticle().getType() != ParticleTypes.DUST) return;
+		if (ParticlePackets.particle(p).getType() != ParticleTypes.DUST) return;
 		Vec3 start = new Vec3(origin.getX() + 0.5, origin.getY() + 2.0, origin.getZ() + 0.5);
-		Vec3 q = new Vec3(p.getX(), p.getY(), p.getZ());
+		Vec3 q = new Vec3(ParticlePackets.x(p), ParticlePackets.y(p), ParticlePackets.z(p));
 		if (q.distanceTo(start) > SHAFT_LENGTH + TOLERANCE) return;
 		PARTICLES.add(q);
 		if (PARTICLES.size() < SHAFT_PARTICLES) return;

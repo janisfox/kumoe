@@ -3,6 +3,7 @@ package dev.janisfox.polish;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.janisfox.compat.Compat;
 import dev.janisfox.polish.TexturePacks.Need;
 import dev.janisfox.polish.TexturePacks.Pack;
 import dev.janisfox.polish.TexturePacks.Release;
@@ -15,7 +16,6 @@ import dev.janisfox.ui.widget.Card;
 import dev.janisfox.ui.widget.Label;
 import dev.janisfox.ui.widget.Spacer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -103,7 +103,7 @@ public final class TexturePackScreen extends UIScreen {
 			case FAILED -> TexturePacks.refresh();
 			case READY -> {
 				Need need = pack.missing();
-				if (need != null) ConfirmLinkScreen.confirmLinkNow(screen, need.url(), true);
+				if (need != null) Compat.confirmLink(screen, need.url(), true);
 				else TexturePacks.install(pack);
 			}
 			case INSTALLED -> TexturePacks.enable(pack);

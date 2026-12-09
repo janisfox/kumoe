@@ -2,8 +2,6 @@ package dev.janisfox.input;
 
 import java.util.Locale;
 
-import org.lwjgl.glfw.GLFW;
-
 import com.google.gson.JsonElement;
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -34,7 +32,7 @@ import net.minecraft.network.chat.Component;
  * presses a key (Backspace or right click unbinds it). A key can be left unbound; an unbound key never fires.
  *
  * <pre>{@code
- * static final KeybindSetting WARP = Settings.register(new KeybindSetting("warp_hub", "Warp to hub", GLFW.GLFW_KEY_UNKNOWN)
+ * static final KeybindSetting WARP = Settings.register(new KeybindSetting("warp_hub", "Warp to hub", InputConstants.UNKNOWN.getValue())
  *     .description("Sends /warp hub."));
  *
  * WARP.onPress(() -> CommandSender.send("/warp hub"));          // in-game key press, runs as a player trigger
@@ -54,7 +52,8 @@ public final class KeybindSetting extends AbstractSetting<Void, KeybindSetting> 
 	 * @param key        short name, lower-case letters, digits and {@code _}; the key mapping is {@code key.kumoe.<key>}
 	 *                   (add that translation key to the lang file for a nice name in the Controls screen)
 	 * @param name       label on the Keybinds page
-	 * @param defaultKey GLFW key code, or {@link GLFW#GLFW_KEY_UNKNOWN} for unbound by default
+	 * @param defaultKey key code ({@code InputConstants.KEY_*}), or {@code InputConstants.UNKNOWN.getValue()} for unbound
+	 *                   by default
 	 */
 	public KeybindSetting(String key, String name, int defaultKey) {
 		super("keybind." + key.toLowerCase(Locale.ROOT), Category.KEYBINDS, name, null);
@@ -156,7 +155,7 @@ public final class KeybindSetting extends AbstractSetting<Void, KeybindSetting> 
 		@Override
 		public boolean keyPressed(KeyEvent event) {
 			if (!focused) return false;
-			if (event.key() == GLFW.GLFW_KEY_BACKSPACE || event.key() == GLFW.GLFW_KEY_DELETE) setting.unbind();
+			if (event.key() == InputConstants.KEY_BACKSPACE || event.key() == InputConstants.KEY_DELETE) setting.unbind();
 			else setting.bind(InputConstants.getKey(event));
 			if (Minecraft.getInstance().gui.screen() instanceof UIScreen screen) screen.setFocus(null);
 			return true;

@@ -1,5 +1,6 @@
 package dev.janisfox.inventory;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.arguments.StringArgumentType;
 
 import dev.janisfox.command.KumoeCommands;
@@ -12,7 +13,6 @@ import dev.janisfox.input.KeybindSetting;
 import dev.janisfox.module.Module;
 import dev.janisfox.util.CommandSender;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Entry point of the Inventory (W13) workstream: slot text and rarity backgrounds, storage overlay and global item
@@ -24,7 +24,7 @@ public final class InventoryModule implements Module {
 		.description("One screen with every remembered backpack, ender chest page, sack, wardrobe, accessory bag, pets menu, vault and museum page, with search. /kumoe storage [text]."));
 
 	private static final KeybindSetting STORAGE_KEY = Settings.register(
-		new KeybindSetting("storage_screen", "Open storage overlay", GLFW.GLFW_KEY_UNKNOWN));
+		new KeybindSetting("storage_screen", "Open storage overlay", InputConstants.UNKNOWN.getValue()));
 
 	@Override
 	public void init() {

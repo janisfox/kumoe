@@ -9,6 +9,11 @@ on: [pull_request, push]
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # one jar per supported Minecraft version, see versions/
+        mc: ['26.2', '26.3']
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -22,9 +27,9 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: ./gradlew build -Pmc=${{ matrix.mc }}
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
+          name: kumoe-${{ matrix.mc }}
           path: build/libs/

@@ -3,7 +3,7 @@ package dev.janisfox.qol;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.Settings;
@@ -66,7 +66,7 @@ public final class ItemLocks {
 
 	public static void init() {
 		store = DataStore.of("item_locks", Locks.class, Locks::new);
-		lockKey = Keys.register("key.kumoe.item_lock", GLFW.GLFW_KEY_L);
+		lockKey = Keys.register("key.kumoe.item_lock", InputConstants.KEY_L);
 
 		ContainerHooks.onSlotClick((screen, slot, button, input) -> PROTECTION.isEnabled() && blockClick(screen, slot, button, input));
 		ContainerHooks.onDropItem((stack, all) -> PROTECTION.isEnabled() && BLOCK_DROP.get() && blockDrop(stack));

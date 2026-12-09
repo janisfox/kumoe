@@ -1,6 +1,6 @@
 # Kumoe
 
-Client-side Hypixel SkyBlock mod for Fabric.
+Client-side Hypixel SkyBlock mod for Fabric, for Minecraft 26.2 and 26.3 (one jar per version).
 
 ## Usage
 
@@ -45,6 +45,7 @@ dev.janisfox
 ├── KumoeClient        client entrypoint (keybind, commands, HUD, config)
 ├── chat/              ChatHooks: regex hooks for chat / action bar lines
 ├── command/           client commands
+├── compat/            Compat, ParticlePackets, FileSound: API that differs per Minecraft version (versions/<mc>/)
 ├── config/            KumoeConfig → config/kumoe/config.json
 ├── feature/           Feature toggles + Category, shown in the settings screen
 ├── item/              SkyBlockItem: ID, reforge, enchants, stars, recomb from item data
@@ -56,6 +57,24 @@ dev.janisfox
 ├── ui/                reusable UI library (components, widgets, HUD system)
 └── util/              text helpers (strip formatting, parse "1.2M")
 ```
+
+## Building
+
+Each build targets one Minecraft version, 26.2 by default:
+
+```
+./gradlew build              # build/libs/kumoe-<version>+26.2.jar
+./gradlew build -Pmc=26.3    # build/libs/kumoe-<version>+26.3.jar
+./gradlew runClient -Pmc=26.3
+```
+
+Almost all code in `src/main` is shared. `versions/<mc>/version.properties` holds the Minecraft and Fabric API
+versions, and `versions/<mc>/src/main/java` holds the classes whose code differs between versions: the `compat`
+package and a few mixins whose target methods changed. Every version folder has the same set of classes. Use
+`InputConstants.KEY_*` for key codes, never GLFW: 26.3 moved to SDL and its key codes have different values.
+
+To add a version, copy a `versions/<mc>` folder, update its `version.properties`, add it to the CI matrix in
+`.github/workflows/build.yml`, and fix whatever fails to compile or to apply with `-Pmc=<new version>`.
 
 ## License
 

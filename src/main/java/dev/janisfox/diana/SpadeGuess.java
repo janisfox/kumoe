@@ -3,6 +3,7 @@ package dev.janisfox.diana;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.janisfox.compat.ParticlePackets;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.Minecraft;
@@ -63,10 +64,11 @@ final class SpadeGuess {
 
 	static void onParticle(ClientboundLevelParticlesPacket p) {
 		if (!DianaModule.SPADE_GUESS.isEnabled() || usedAt == 0) return;
-		if (p.getParticle().getType() != ParticleTypes.DRIPPING_LAVA || p.getCount() != 2 || Math.abs(p.getMaxSpeed() - TRAIL_SPEED) > 0.01) return;
+		if (ParticlePackets.particle(p).getType() != ParticleTypes.DRIPPING_LAVA || ParticlePackets.count(p) != 2
+			|| Math.abs(ParticlePackets.maxSpeed(p) - TRAIL_SPEED) > 0.01) return;
 		long now = System.currentTimeMillis();
 		if (now - usedAt > WINDOW_MS) return;
-		Vec3 q = new Vec3(p.getX(), p.getY(), p.getZ());
+		Vec3 q = new Vec3(ParticlePackets.x(p), ParticlePackets.y(p), ParticlePackets.z(p));
 		if (!POINTS.isEmpty()) {
 			double d = POINTS.get(POINTS.size() - 1).distanceTo(q);
 			if (d == 0 || d > MAX_STEP_DIST || now - lastPointAt > POINT_GAP_MS) return;

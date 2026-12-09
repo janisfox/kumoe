@@ -4,7 +4,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"EntityRenderDispatcherMixin",
-		"EntityRendererMixin"
+		"EntityRendererMixin",
+		"EntityFlagInvoker",
+		"TextDisplayInvoker"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -11,7 +11,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.IslandGroup;
@@ -692,30 +692,30 @@ public class HudEditorScreen extends UIScreen {
 		checkpoint();
 		if (getFocus() == null) {
 			int key = event.key();
-			if (key == GLFW.GLFW_KEY_Z && event.hasControlDownWithQuirk()) {
+			if (key == InputConstants.KEY_Z && event.hasControlDownWithQuirk()) {
 				undo();
 				return true;
 			}
 			HudWidget target = hoveredWidget != null ? hoveredWidget : selected;
-			if (key == GLFW.GLFW_KEY_TAB) {
+			if (key == InputConstants.KEY_TAB) {
 				sidebarOpen = !sidebarOpen;
 				refresh();
 				return true;
 			}
-			if (key == GLFW.GLFW_KEY_R && target != null) {
+			if (key == InputConstants.KEY_R && target != null) {
 				target.reset();
 				refresh();
 				return true;
 			}
-			if ((key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_H) && target != null) {
+			if ((key == InputConstants.KEY_DELETE || key == InputConstants.KEY_H) && target != null) {
 				target.enabled = !target.enabled;
 				refresh();
 				return true;
 			}
 			if (selected != null && !selected.anchor.isList()) {
 				int step = event.hasShiftDown() ? 10 : 1;
-				int dx = key == GLFW.GLFW_KEY_LEFT ? -step : key == GLFW.GLFW_KEY_RIGHT ? step : 0;
-				int dy = key == GLFW.GLFW_KEY_UP ? -step : key == GLFW.GLFW_KEY_DOWN ? step : 0;
+				int dx = key == InputConstants.KEY_LEFT ? -step : key == InputConstants.KEY_RIGHT ? step : 0;
+				int dy = key == InputConstants.KEY_UP ? -step : key == InputConstants.KEY_DOWN ? step : 0;
 				if (dx != 0 || dy != 0) {
 					selected.moveTo(selected.screenX(width) + dx, selected.screenY(height) + dy, width, height);
 					return true;

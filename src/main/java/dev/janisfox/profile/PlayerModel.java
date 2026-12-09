@@ -11,7 +11,6 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.yggdrasil.ProfileResult;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.net.Http;
@@ -84,7 +83,7 @@ public class PlayerModel extends UIComponent<PlayerModel> {
 		}
 		SKINS.computeIfAbsent(uuid, id -> CompletableFuture
 			.supplyAsync(() -> {
-				ProfileResult r = mc.services().sessionService().fetchProfile(id, false);
+				var r = mc.services().sessionService().fetchProfile(id, false);
 				return r == null ? null : r.profile();
 			}, Util.nonCriticalIoPool())
 			.thenApplyAsync(profile -> profile == null ? null : mc.getSkinManager().createLookup(profile, false), Http.CLIENT_THREAD)

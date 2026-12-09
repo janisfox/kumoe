@@ -3,6 +3,21 @@ plugins {
 	id 'maven-publish'
 }
 
+// Minecraft version this build targets (-Pmc=26.3); see versions/<mc>/.
+def mc = project.property("mc") as String
+def versionDir = file("versions/$mc")
+if (!versionDir.isDirectory()) throw new GradleException("Unsupported Minecraft version '$mc': no versions/$mc folder")
+def mcProps = new Properties()
+file("versions/$mc/version.properties").withInputStream { mcProps.load(it) }
+
+version = "${project.version}+$mc"
+
+sourceSets {
+	main {
+		java.srcDir("versions/$mc/src/main/java")
+	}
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -13,19 +28,22 @@ repositories {
 
 dependencies {
 	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${mcProps.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${mcProps.fabric_api_version}"
+
 }
 
 processResources {
 	def version = project.version
+	def minecraftDependency = mcProps.minecraft_dependency
 	inputs.property "version", version
+	inputs.property "minecraftDependency", minecraftDependency
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "minecraft_dependency": minecraftDependency
 	}
 }
 

@@ -39,16 +39,20 @@ public final class SlayerQuest {
 		}
 	}
 
+	// "Slayer Quest" (sometimes with stray decoration around it)
+	private static final Pattern HEADER_LINE = Pattern.compile("^(?i)\\W*slayer quest\\W*$");
 	// "Revenant Horror IV"
-	private static final Pattern BOSS_LINE = Pattern.compile("^(.+?) (I{1,3}|IV|V)$");
-	// "(123/1,500) Combat XP", "(1.2k/1.5k) Combat XP", "(3/10) Kills"
-	private static final Pattern PROGRESS_LINE = Pattern.compile("^\\(([\\d,.]+[kKmM]?)/([\\d,.]+[kKmM]?)\\) (.+)$");
+	private static final Pattern BOSS_LINE = Pattern.compile("^(.+?)\\s+(I{1,3}|IV|V)\\s*$");
+	// "(123/1,500) Combat XP", "(1.2k/1.5k) Combat XP", "(3/10) Kills", also without the parentheses
+	private static final Pattern PROGRESS_LINE = Pattern.compile("^\\(?\\s*([\\d,.]+[kKmM]?)\\s*/\\s*([\\d,.]+[kKmM]?)\\s*\\)?\\s*(.*)$");
 	// "SLAYER QUEST STARTED!"
-	private static final Pattern CHAT_STARTED = Pattern.compile("^\\s*SLAYER QUEST STARTED!\\s*$");
+	private static final Pattern CHAT_STARTED = Pattern.compile("^\\s*SLAYER QUEST STARTED!?\\s*$");
 	// "SLAYER QUEST COMPLETE!"
-	private static final Pattern CHAT_COMPLETE = Pattern.compile("^\\s*SLAYER QUEST COMPLETE!\\s*$");
+	private static final Pattern CHAT_COMPLETE = Pattern.compile("^\\s*SLAYER QUEST COMPLETED?!?\\s*$");
 	// "SLAYER QUEST FAILED!"
-	private static final Pattern CHAT_FAILED = Pattern.compile("^\\s*SLAYER QUEST FAILED!\\s*$");
+	private static final Pattern CHAT_FAILED = Pattern.compile("^\\s*SLAYER QUEST FAILED!?\\s*$");
+	/** Any chat line mentioning slayer, recorded for {@code /kumoe debug slayer} so wording changes are visible. */
+	private static final Pattern CHAT_ANY_SLAYER = Pattern.compile("^(?i)(.*slayer.*)$");
 	// "SLAYER BOSS SPAWNED!", "Your Slayer boss has spawned"
 	private static final Pattern CHAT_SPAWNED = Pattern.compile("^(?i).*(?:slayer boss spawned|slayer boss has spawned).*$");
 
@@ -60,7 +64,13 @@ public final class SlayerQuest {
 	private static long startedAt;
 	private static boolean alerted;
 	private static boolean completedCounted;
+	/** Start cost already charged for the current quest. */
+	private static boolean startCounted;
 	private static int ticks;
+	private static int updates;
+
+	private static final int LOG_SIZE = 20;
+	private static final java.util.ArrayDeque<String> LOG = new java.util.ArrayDeque<>();
 
 	private SlayerQuest() {}
 
@@ -74,18 +84,29 @@ public final class SlayerQuest {
 			ticks = 0;
 			update();
 		});
-		ChatHooks.onChat(CHAT_STARTED, m -> startedAt = System.currentTimeMillis());
+		ChatHooks.onChat(CHAT_STARTED, m -> {
+			log("chat: quest started");
+			// A new quest, even when it is the same boss and tier as the last one (the sidebar alone can't tell).
+			startedAt = System.currentTimeMillis();
+			startCounted = false;
+			completedCounted = false;
+			alerted = false;
+		});
 		ChatHooks.onChat(CHAT_COMPLETE, m -> {
-			if (lastBoss == null || completedCounted) return;
-			completedCounted = true;
-			SlayerProfit.onComplete(lastBoss);
+			log("chat: quest complete (boss " + lastBoss + ", already counted " + completedCounted + ")");
+			countComplete();
 		});
 		ChatHooks.onChat(CHAT_FAILED, m -> {
-			if (lastBoss == null) return;
+			log("chat: quest failed (boss " + lastBoss + ", already counted " + completedCounted + ")");
+			if (lastBoss == null || completedCounted) return;
 			completedCounted = true;
 			SlayerProfit.onFailed(lastBoss);
 		});
-		ChatHooks.onChat(CHAT_SPAWNED, m -> alertSpawn(lastBoss == null ? "Slayer boss" : lastBoss));
+		ChatHooks.onChat(CHAT_SPAWNED, m -> {
+			log("chat: boss spawned");
+			alertSpawn(lastBoss == null ? "Slayer boss" : lastBoss);
+		});
+		ChatHooks.onChat(CHAT_ANY_SLAYER, m -> log("chat seen: \"" + m.group(1).strip() + "\""));
 
 		TextHud.of("slayer.quest", "Slayer quest", SlayerQuest::hudLines)
 			.title("Slayer")
@@ -103,28 +124,86 @@ public final class SlayerQuest {
 			current = null;
 			return;
 		}
+		updates++;
 		Quest q = parse(SkyBlock.scoreboardLines());
 		Quest old = current;
 		current = q;
+		if (!sameShape(old, q)) log("sidebar: " + describe(old) + " -> " + describe(q));
 		if (q == null) return;
 		lastBoss = q.boss();
 		lastTier = q.tierNum();
 
-		boolean isNew = old == null || !old.boss().equals(q.boss()) || old.tierNum() != q.tierNum();
-		if (isNew) {
+		boolean otherQuest = old == null || !old.boss().equals(q.boss()) || old.tierNum() != q.tierNum();
+		// Same boss and tier again (e.g. auto-restarted quest): the sidebar goes from slain / failed back to progress.
+		boolean restarted = old != null && !otherQuest && q.state() == State.PROGRESS
+			&& (old.state() == State.SLAIN || old.state() == State.FAILED);
+		if (otherQuest || restarted) {
 			alerted = false;
 			completedCounted = false;
-			if (System.currentTimeMillis() - startedAt < START_WINDOW_MS) {
-				startedAt = 0;
-				SlayerProfit.onStart(q.boss(), q.tierNum());
-			}
+		}
+		if (!startCounted && startedAt > 0 && System.currentTimeMillis() - startedAt < START_WINDOW_MS) {
+			startedAt = 0;
+			startCounted = true;
+			log("start cost charged: " + q.boss() + " " + q.tier());
+			SlayerProfit.onStart(q.boss(), q.tierNum());
 		}
 		if (q.state() == State.BOSS) {
 			if (old == null || old.state() != State.BOSS) alertSpawn(q.boss() + " " + q.tier());
 		} else {
 			alerted = false;
 		}
-		if (q.state() == State.SLAIN && (old == null || old.state() != State.SLAIN)) SlayerProfit.noteSlain();
+		if (q.state() == State.SLAIN && old != null && old.state() == State.BOSS) {
+			SlayerProfit.noteSlain();
+			// Fallback in case the completion chat line is missed or worded differently; the chat hook dedups.
+			countComplete();
+		}
+	}
+
+	private static void countComplete() {
+		if (lastBoss == null || completedCounted) return;
+		completedCounted = true;
+		log("boss counted: " + lastBoss);
+		SlayerProfit.onComplete(lastBoss);
+	}
+
+	// ---------------------------------------------------------------- debug
+
+	private static void log(String msg) {
+		String time = java.time.LocalTime.now().withNano(0).toString();
+		LOG.addLast(time + " " + msg);
+		while (LOG.size() > LOG_SIZE) LOG.removeFirst();
+		if (dev.janisfox.config.CoreSettings.DEBUG_MODE.get()) dev.janisfox.Kumoe.LOGGER.info("[slayer] {}", msg);
+	}
+
+	private static boolean sameShape(Quest a, Quest b) {
+		if (a == null || b == null) return a == b;
+		return a.boss().equals(b.boss()) && a.tierNum() == b.tierNum() && a.state() == b.state();
+	}
+
+	private static String describe(Quest q) {
+		return q == null ? "none" : q.boss() + " " + q.tier() + " " + q.state();
+	}
+
+	/** State, parse result, the sidebar lines around the quest and recent slayer events, for {@code /kumoe debug slayer}. */
+	public static List<String> debugDump() {
+		List<String> out = new ArrayList<>();
+		out.add("in SkyBlock: " + SkyBlock.inSkyBlock() + ", updates: " + updates + ", quest HUD on: " + SlayerSettings.QUEST_HUD.isEnabled()
+			+ ", profit on: " + SlayerSettings.PROFIT.isEnabled());
+		Quest q = current;
+		out.add("parsed: " + (q == null ? "none" : describe(q) + " " + q.current() + "/" + q.max() + " " + q.unit()));
+		out.add("last boss: " + lastBoss + " " + lastTier + ", start counted: " + startCounted + ", complete counted: " + completedCounted
+			+ ", alerted: " + alerted + ", started chat: " + (startedAt == 0 ? "-" : (System.currentTimeMillis() - startedAt) + " ms ago"));
+		List<String> lines = SkyBlock.scoreboardLines();
+		int header = -1;
+		for (int i = 0; i < lines.size(); i++) if (lines.get(i).toLowerCase(Locale.ROOT).contains("slayer")) { header = i; break; }
+		if (header < 0) {
+			out.add("sidebar: no line containing \"slayer\" (" + lines.size() + " lines)");
+		} else {
+			for (int i = header; i < Math.min(lines.size(), header + 3); i++) out.add("sidebar[" + i + "]: \"" + lines.get(i) + "\"");
+		}
+		if (LOG.isEmpty()) out.add("no slayer events yet");
+		else out.addAll(LOG);
+		return out;
 	}
 
 	private static void alertSpawn(String boss) {
@@ -135,24 +214,27 @@ public final class SlayerQuest {
 
 	static Quest parse(List<String> lines) {
 		for (int i = 0; i < lines.size(); i++) {
-			if (!lines.get(i).equals("Slayer Quest")) continue;
+			if (!HEADER_LINE.matcher(lines.get(i).trim()).matches()) continue;
 			if (i + 1 >= lines.size()) return null;
-			Matcher b = BOSS_LINE.matcher(lines.get(i + 1));
+			Matcher b = BOSS_LINE.matcher(lines.get(i + 1).trim());
 			if (!b.matches()) return null;
 			String tier = b.group(2);
-			String third = i + 2 < lines.size() ? lines.get(i + 2) : "";
+			String third = i + 2 < lines.size() ? lines.get(i + 2).trim() : "";
 			State state = State.PROGRESS;
 			double cur = 0, max = 0;
 			String unit = "";
-			if (third.equalsIgnoreCase("Slay the boss!")) state = State.BOSS;
-			else if (third.equalsIgnoreCase("Boss slain!")) state = State.SLAIN;
-			else if (third.equalsIgnoreCase("Quest failed!")) state = State.FAILED;
+			String lower = third.toLowerCase(Locale.ROOT);
+			if (lower.contains("slay the boss")) state = State.BOSS;
+			else if (lower.contains("boss slain")) state = State.SLAIN;
+			else if (lower.contains("failed")) state = State.FAILED;
 			else {
 				Matcher p = PROGRESS_LINE.matcher(third);
 				if (p.matches()) {
 					cur = TextUtil.parseNumber(p.group(1));
 					max = TextUtil.parseNumber(p.group(2));
-					unit = p.group(3);
+					if (Double.isNaN(cur)) cur = 0;
+					if (Double.isNaN(max)) max = 0;
+					unit = p.group(3).trim();
 				}
 			}
 			return new Quest(b.group(1), tier, roman(tier), state, cur, max, unit);

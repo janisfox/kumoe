@@ -2,7 +2,7 @@ package dev.janisfox.diana;
 
 import java.util.List;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.ColorSetting;
@@ -48,7 +48,7 @@ public final class DianaModule implements Module {
 	public static final IntSetting WARP_MIN_SAVING = Settings.register(
 		new IntSetting("diana.warp.saving", Category.DIANA, "Minimum saving (blocks)", 40, 10, 300).parent(WARP));
 	public static final KeybindSetting WARP_KEY = Settings.register(
-		new KeybindSetting("diana_warp", "Diana: warp to nearest", GLFW.GLFW_KEY_UNKNOWN));
+		new KeybindSetting("diana_warp", "Diana: warp to nearest", InputConstants.UNKNOWN.getValue()));
 
 	public static final Feature TRACKER = Features.register(new Feature("diana.tracker", Category.DIANA, "Diana loot tracker")
 		.description("Drops, coins and mobs from burrows with their value, per hour and total."));
@@ -60,7 +60,7 @@ public final class DianaModule implements Module {
 	public static final ColorSetting COLOR_RARE = Settings.register(
 		new ColorSetting("diana.color.rare", Category.DIANA, "Rare mob color", 0xFFFF55FF).parent(RARE_MOBS));
 	public static final KeybindSetting SHARE_KEY = Settings.register(
-		new KeybindSetting("diana_share", "Diana: share rare mob", GLFW.GLFW_KEY_UNKNOWN));
+		new KeybindSetting("diana_share", "Diana: share rare mob", InputConstants.UNKNOWN.getValue()));
 	public static final BoolSetting ANNOUNCE = Settings.register(
 		new BoolSetting("diana.announce", Category.DIANA, "Announce rare mobs in party chat", false)
 			.description("Sends your party the coordinates when a rare mob spawns, without you pressing a key.").parent(RARE_MOBS));

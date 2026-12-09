@@ -1,6 +1,6 @@
 package dev.janisfox.dungeons.secrets;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.IntSetting;
@@ -39,10 +39,10 @@ public final class SecretSettings {
 			+ "Only displayed, nothing moves or aims for you."));
 
 	public static final KeybindSetting KEY_ADD = Settings.register(
-		new KeybindSetting("dungeon_secret_add", "Record secret at crosshair", GLFW.GLFW_KEY_UNKNOWN)
+		new KeybindSetting("dungeon_secret_add", "Record secret at crosshair", InputConstants.UNKNOWN.getValue())
 			.description("Adds a secret of the last used type where you look (or where you stand) to the current room."));
 	public static final KeybindSetting KEY_POINT = Settings.register(
-		new KeybindSetting("dungeon_route_point", "Record route point", GLFW.GLFW_KEY_UNKNOWN)
+		new KeybindSetting("dungeon_route_point", "Record route point", InputConstants.UNKNOWN.getValue())
 			.description("Adds the block you stand on to the route being recorded."));
 
 	private SecretSettings() {}

@@ -1,7 +1,6 @@
 package dev.janisfox.chatplus;
 
-import org.lwjgl.glfw.GLFW;
-
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 
@@ -39,7 +38,7 @@ final class ChatCommands {
 	static final EnumSetting<Channel> COORD_CHANNEL = Settings.register(
 		new EnumSetting<>("chat.sendcoords.channel", Category.CHAT, "Share coordinates in", Channel.class, Channel.PARTY)
 			.description("Chat that /kumoe sendcoords and its key post to."));
-	static final KeybindSetting COORD_KEY = Settings.register(new KeybindSetting("send_coords", "Share coordinates", GLFW.GLFW_KEY_UNKNOWN)
+	static final KeybindSetting COORD_KEY = Settings.register(new KeybindSetting("send_coords", "Share coordinates", InputConstants.UNKNOWN.getValue())
 		.description("Posts your coordinates to the chat chosen in the Chat settings (one message per press)."));
 
 	private ChatCommands() {}

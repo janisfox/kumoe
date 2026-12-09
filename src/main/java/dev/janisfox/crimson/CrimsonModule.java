@@ -1,6 +1,6 @@
 package dev.janisfox.crimson;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.BoolSetting;
 import dev.janisfox.config.ColorSetting;
@@ -79,7 +79,7 @@ public final class CrimsonModule implements Module {
 	public static final Feature VANQUISHER = Features.register(new Feature("crimson.vanquisher", Category.CRIMSON, "Vanquisher alert")
 		.description("Title when a Vanquisher spawns near you, and a waypoint for Vanquishers your party shares."));
 	public static final KeybindSetting SHARE_KEY = Settings.register(
-		new KeybindSetting("share_vanquisher", "Share Vanquisher", GLFW.GLFW_KEY_UNKNOWN)
+		new KeybindSetting("share_vanquisher", "Share Vanquisher", InputConstants.UNKNOWN.getValue())
 			.description("Sends your Vanquisher's coordinates to party chat. One key press sends one message."));
 	public static final BoolSetting AUTO_SHARE = Settings.register(
 		new BoolSetting("crimson.vanquisher.auto_share", Category.CRIMSON, "Share automatically", false)

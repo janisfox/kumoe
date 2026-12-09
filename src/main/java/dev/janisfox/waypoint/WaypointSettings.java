@@ -1,6 +1,6 @@
 package dev.janisfox.waypoint;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.config.ActionSetting;
 import dev.janisfox.config.BoolSetting;
@@ -60,11 +60,11 @@ final class WaypointSettings {
 		.format(v -> v == 0 ? "none" : String.valueOf(v)).parent(ROUTES).description("Draw a thin path through this many points after the current one."));
 	static final BoolSetting ROUTE_LINE = Settings.register(new BoolSetting("waypoints.route_line", Category.WAYPOINTS, "Line to next point", true)
 		.parent(ROUTES).description("Draw a line from your crosshair to the current route point."));
-	static final KeybindSetting ROUTE_NEXT_KEY = Settings.register(new KeybindSetting("route_next", "Route: next point", GLFW.GLFW_KEY_UNKNOWN)
+	static final KeybindSetting ROUTE_NEXT_KEY = Settings.register(new KeybindSetting("route_next", "Route: next point", InputConstants.UNKNOWN.getValue())
 		.description("Skip to the next point of the followed route."));
-	static final KeybindSetting ROUTE_PREV_KEY = Settings.register(new KeybindSetting("route_prev", "Route: previous point", GLFW.GLFW_KEY_UNKNOWN)
+	static final KeybindSetting ROUTE_PREV_KEY = Settings.register(new KeybindSetting("route_prev", "Route: previous point", InputConstants.UNKNOWN.getValue())
 		.description("Go back to the previous point of the followed route."));
-	static final KeybindSetting ROUTE_RECORD_KEY = Settings.register(new KeybindSetting("route_record", "Route: add recording point", GLFW.GLFW_KEY_UNKNOWN)
+	static final KeybindSetting ROUTE_RECORD_KEY = Settings.register(new KeybindSetting("route_record", "Route: add recording point", InputConstants.UNKNOWN.getValue())
 		.description("While recording a route, adds the block you stand on."));
 
 	static final Feature ETHERWARP = Features.register(new Feature("waypoints.etherwarp", Category.WAYPOINTS, "Etherwarp preview")

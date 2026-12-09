@@ -3,7 +3,7 @@ package dev.janisfox.ui.widget;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
@@ -186,13 +186,13 @@ public class TextField extends UIComponent<TextField> {
 			return true;
 		}
 		switch (e.key()) {
-			case GLFW.GLFW_KEY_BACKSPACE -> deleteTo(ctrl ? wordBoundary(cursor, -1) : cursor - 1);
-			case GLFW.GLFW_KEY_DELETE -> deleteTo(ctrl ? wordBoundary(cursor, 1) : cursor + 1);
-			case GLFW.GLFW_KEY_LEFT -> moveTo(!shift && hasSelection() ? Math.min(cursor, selection) : ctrl ? wordBoundary(cursor, -1) : cursor - 1, shift);
-			case GLFW.GLFW_KEY_RIGHT -> moveTo(!shift && hasSelection() ? Math.max(cursor, selection) : ctrl ? wordBoundary(cursor, 1) : cursor + 1, shift);
-			case GLFW.GLFW_KEY_HOME -> moveTo(0, shift);
-			case GLFW.GLFW_KEY_END -> moveTo(text.length(), shift);
-			case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> {
+			case InputConstants.KEY_BACKSPACE -> deleteTo(ctrl ? wordBoundary(cursor, -1) : cursor - 1);
+			case InputConstants.KEY_DELETE -> deleteTo(ctrl ? wordBoundary(cursor, 1) : cursor + 1);
+			case InputConstants.KEY_LEFT -> moveTo(!shift && hasSelection() ? Math.min(cursor, selection) : ctrl ? wordBoundary(cursor, -1) : cursor - 1, shift);
+			case InputConstants.KEY_RIGHT -> moveTo(!shift && hasSelection() ? Math.max(cursor, selection) : ctrl ? wordBoundary(cursor, 1) : cursor + 1, shift);
+			case InputConstants.KEY_HOME -> moveTo(0, shift);
+			case InputConstants.KEY_END -> moveTo(text.length(), shift);
+			case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> {
 				if (onSubmit != null) onSubmit.accept(text);
 			}
 			default -> {

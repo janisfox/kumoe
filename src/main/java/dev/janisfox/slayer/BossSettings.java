@@ -28,9 +28,14 @@ public final class BossSettings {
 
 	public static final Feature OWN_LINE = Features.register(
 		new Feature("slayer.own_line", Category.SLAYER, "Line to own boss")
-			.description("Draws a line from your crosshair to your own slayer boss.").defaultEnabled(false));
+			.description("Draws a line from your crosshair to your own slayer boss (and slayer minibosses).").defaultEnabled(false));
 	public static final ColorSetting OWN_LINE_COLOR = Settings.register(
 		new ColorSetting("slayer.own_line.color", Category.SLAYER, "Line color", 0xF87171).parent(OWN_LINE));
+	public static final BoolSetting LINE_MINIBOSSES = Settings.register(
+		new BoolSetting("slayer.own_line.minibosses", Category.SLAYER, "Also to minibosses", true)
+			.description("Slayer minibosses nearby (names from the mob highlighting list).").parent(OWN_LINE));
+	public static final ColorSetting LINE_MINIBOSS_COLOR = Settings.register(
+		new ColorSetting("slayer.own_line.miniboss_color", Category.SLAYER, "Miniboss line color", 0xE5C07B).parent(OWN_LINE));
 
 	public static final Feature HIDE_OTHERS = Features.register(
 		new Feature("slayer.hide_others", Category.SLAYER, "Hide other players' bosses")
