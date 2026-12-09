@@ -123,6 +123,7 @@ public final class MiningModule implements Module {
 		PrecisionMining.init();
 		CrystalHollowsExtras.init();
 		ColdOverlay.init();
+		SkyMall.init();
 		KumoeCommands.sub(() -> ClientCommands.literal("powder")
 			.then(ClientCommands.literal("reset").executes(ctx -> {
 				Powder.reset();

@@ -21,5 +21,6 @@ public final class FarmingModule implements Module {
 		GardenShops.init();
 		Composter.init();
 		EliteWeight.init();
+		Repellent.init();
 	}
 }
