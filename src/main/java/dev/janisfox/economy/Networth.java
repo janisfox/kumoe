@@ -43,6 +43,12 @@ public final class Networth {
 	/** Last computed total in coins (0 before the first computation). */
 	public static double total() { return total; }
 
+	/** Recomputes the total if it is older than a few seconds or prices changed, and returns it. Client thread. */
+	public static double refresh() {
+		lines();
+		return total;
+	}
+
 	private static List<Component> lines() {
 		long now = System.currentTimeMillis();
 		if (now - lastCompute >= REFRESH_MS || Prices.stamp() != lastStamp) {

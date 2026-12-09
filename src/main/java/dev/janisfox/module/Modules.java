@@ -27,6 +27,7 @@ import dev.janisfox.rift.RiftModule;
 import dev.janisfox.events.EventsModule;
 import dev.janisfox.misc.MiscModule;
 import dev.janisfox.renderqol.RenderModule;
+import dev.janisfox.history.HistoryModule;
 import dev.janisfox.slayer.SlayerModule;
 import dev.janisfox.waypoint.WaypointModule;
 
@@ -45,6 +46,7 @@ public final class Modules {
 		new DungeonsModule(),
 		new ProfileModule(),
 		new ProgressionModule(),
+		new HistoryModule(),
 		new PolishModule(),
 		new ScoreboardModule(),
 		new InventoryModule(),
