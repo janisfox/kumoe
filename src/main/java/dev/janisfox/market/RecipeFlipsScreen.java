@@ -41,8 +41,9 @@ public final class RecipeFlipsScreen extends UIScreen {
 	public RecipeFlipsScreen(Mode mode, Screen parent) {
 		super(Component.literal("Recipe flips"), parent);
 		this.mode = mode;
-		if (mode == Mode.FORGE) sort = Sort.PER_HOUR;
-		minVolume.setText(String.valueOf(MarketSettings.MIN_VOLUME.get()));
+		if (mode == Mode.FORGE || mode == Mode.KAT) sort = Sort.PER_HOUR;
+		if (mode == Mode.AUCTION) Prices.wantAverages();
+		minVolume.setText(defaultVolume(mode));
 		BazaarData.refresh(false);
 		Prices.refresh(false);
 		Repo.refresh(false);
@@ -50,11 +51,19 @@ public final class RecipeFlipsScreen extends UIScreen {
 
 	private Button modeButton(Mode m) {
 		return new Button(m.label, b -> {
+			Mode previous = mode;
 			mode = m;
-			if (m == Mode.FORGE) sort = Sort.PER_HOUR;
+			if ((previous == Mode.AUCTION) != (m == Mode.AUCTION)) minVolume.setText(defaultVolume(m));
+			if (m == Mode.AUCTION) Prices.wantAverages();
+			if (m == Mode.FORGE || m == Mode.KAT) sort = Sort.PER_HOUR;
 			else if (sort == Sort.PER_HOUR) sort = Sort.PROFIT;
 			builtKey = "";
-		}).text(() -> Component.literal(mode == m ? "§l" + m.label : m.label)).size(70, 18);
+		}).text(() -> Component.literal(mode == m ? "§l" + m.label : m.label)).size(58, 18);
+	}
+
+	/** Weekly Bazaar volume from the settings, or a few sales per day for auction flips. */
+	private static String defaultVolume(Mode m) {
+		return m == Mode.AUCTION ? "3" : String.valueOf(MarketSettings.MIN_VOLUME.get());
 	}
 
 	private Button sortButton(Sort s) {
@@ -68,7 +77,7 @@ public final class RecipeFlipsScreen extends UIScreen {
 	protected UIComponent<?> build() {
 		builtKey = "";
 		Box modes = Box.row().gap(4).add(new Label("Type").color(() -> dev.janisfox.ui.Theme.current.textMuted()),
-			modeButton(Mode.CRAFT), modeButton(Mode.FORGE), modeButton(Mode.NPC));
+			modeButton(Mode.CRAFT), modeButton(Mode.FORGE), modeButton(Mode.NPC), modeButton(Mode.KAT), modeButton(Mode.AUCTION));
 		Box sorts = Box.row().gap(4).add(new Label("Sort").color(() -> dev.janisfox.ui.Theme.current.textMuted()),
 			sortButton(Sort.PROFIT), sortButton(Sort.MARGIN), sortButton(Sort.PER_HOUR), sortButton(Sort.VOLUME));
 		Box filters = Box.row().gap(4).add(minVolume, maxCost);
@@ -87,6 +96,10 @@ public final class RecipeFlipsScreen extends UIScreen {
 			case CRAFT -> base + "output at sell offer. Volume filter applies to Bazaar outputs.";
 			case FORGE -> base + "output at sell offer / auction price. Times ignore Quick Forge.";
 			case NPC -> base + "output at instant sell. Click a row for its price history.";
+			case KAT -> "Pet and items at their current price, upgraded pet at its auction price. Times ignore Kat flowers.";
+			case AUCTION -> Prices.lowestBins().isEmpty()
+				? "Loading auction prices and averages..."
+				: "Lowest BIN vs. 3-day average after listing and claim tax. Volume = sales per day. Prices move: check before buying.";
 		};
 	}
 
@@ -123,8 +136,10 @@ public final class RecipeFlipsScreen extends UIScreen {
 		@Override
 		protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
 			int c = theme().textMuted();
-			String[] titles = {"Item", "Cost", "Sells for", "Profit", "%", mode == Mode.FORGE ? "Time" : "Vol/wk",
-				mode == Mode.FORGE ? "Profit/h" : mode == Mode.NPC ? "NPC" : ""};
+			boolean timed = mode == Mode.FORGE || mode == Mode.KAT;
+			String[] titles = {"Item", mode == Mode.AUCTION ? "Lowest BIN" : "Cost", mode == Mode.AUCTION ? "Avg (taxed)" : "Sells for",
+				"Profit", "%", timed ? "Time" : mode == Mode.AUCTION ? "Sales/day" : "Vol/wk",
+				timed ? "Profit/h" : mode == Mode.NPC ? "NPC" : ""};
 			for (int i = 0; i < titles.length; i++) g.text(font(), titles[i], x + 4 + COLS[i], y + 1, c, false);
 		}
 	}
@@ -138,10 +153,11 @@ public final class RecipeFlipsScreen extends UIScreen {
 			this.width = W - 10;
 			this.height = ROW_H;
 			String name = e.count() > 1 ? e.count() + "x " + e.name() : e.name();
+			boolean timed = mode == Mode.FORGE || mode == Mode.KAT;
 			String last = switch (mode) {
-				case FORGE -> TextUtil.formatCoinsShort(e.perHour());
+				case FORGE, KAT -> TextUtil.formatCoinsShort(e.perHour());
 				case NPC -> e.source();
-				case CRAFT -> "";
+				case CRAFT, AUCTION -> "";
 			};
 			this.vals = new String[] {
 				name,
@@ -149,7 +165,7 @@ public final class RecipeFlipsScreen extends UIScreen {
 				TextUtil.formatCoinsShort(e.revenue()),
 				TextUtil.formatCoinsShort(e.profit()),
 				String.format("%.0f", e.marginPct()),
-				mode == Mode.FORGE ? duration(e.seconds()) : TextUtil.formatCoinsShort(e.volume()),
+				timed ? duration(e.seconds()) : TextUtil.formatCoinsShort(e.volume()),
 				last};
 		}
 

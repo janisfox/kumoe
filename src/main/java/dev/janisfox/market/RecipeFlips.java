@@ -13,13 +13,14 @@ import dev.janisfox.repo.RepoItems;
 import dev.janisfox.repo.RepoRecipes;
 
 /**
- * Money makers from recipes: crafts, Forge recipes and NPC shop offers whose result sells for more than its inputs.
+ * Money makers: crafts, Forge recipes, NPC shop offers and Kat pet upgrades whose result sells for more than its
+ * inputs, and auction items listed below their recent average price ({@link Mode#AUCTION}).
  *
  * <pre>
  * cost      = sum(ingredient instant buy price * amount) + coin fee     (per craft / forge / purchase)
  * revenue   = output sell price * output amount * (1 - tax)
  * profit    = revenue - cost
- * profit/h  = profit / forge duration                                    (Forge only)
+ * profit/h  = profit / duration                                          (Forge and Kat)
  * </pre>
  *
  * Ingredients are priced at the Bazaar instant buy price, else lowest BIN, else the NPC shop price. The output is
@@ -30,7 +31,7 @@ import dev.janisfox.repo.RepoRecipes;
 public final class RecipeFlips {
 	/** Which kind of recipe to evaluate. */
 	public enum Mode {
-		CRAFT("Craft"), FORGE("Forge"), NPC("NPC shop");
+		CRAFT("Craft"), FORGE("Forge"), NPC("NPC shop"), KAT("Kat"), AUCTION("AH");
 
 		public final String label;
 
@@ -97,11 +98,15 @@ public final class RecipeFlips {
 		return CACHE.computeIfAbsent(mode, RecipeFlips::compute);
 	}
 
-	/** Top entries of {@code mode}; {@code minVolume} filters Bazaar outputs only, {@code maxCost <= 0} means no limit. */
+	/**
+	 * Top entries of {@code mode}. {@code minVolume} is weekly Bazaar volume (sales per day for {@link Mode#AUCTION})
+	 * and only filters entries that have a volume; {@code maxCost <= 0} means no limit.
+	 */
 	public static List<Entry> top(Mode mode, Sort sort, long minVolume, double maxCost, int limit) {
 		List<Entry> out = new ArrayList<>();
 		for (Entry e : all(mode)) {
-			if (minVolume > 0 && e.volume() < minVolume) continue;
+			// Auction outputs of crafts and the Forge, and Kat pets, have no volume figure: only filter known volumes.
+			if (minVolume > 0 && (e.volume() > 0 || mode == Mode.AUCTION) && e.volume() < minVolume) continue;
 			if (maxCost > 0 && e.cost() > maxCost) continue;
 			out.add(e);
 		}
@@ -110,11 +115,14 @@ public final class RecipeFlips {
 	}
 
 	private static List<Entry> compute(Mode mode) {
+		if (mode == Mode.AUCTION) return auctions();
 		double tax = MarketSettings.TAX.get() / 100.0;
 		RepoRecipes.Type type = switch (mode) {
 			case CRAFT -> RepoRecipes.Type.CRAFTING;
 			case FORGE -> RepoRecipes.Type.FORGE;
 			case NPC -> RepoRecipes.Type.NPC_SHOP;
+			case KAT -> RepoRecipes.Type.KAT;
+			case AUCTION -> throw new IllegalStateException();
 		};
 		List<Entry> out = new ArrayList<>();
 		for (Map.Entry<String, List<RepoRecipes.Recipe>> e : RepoRecipes.all().entrySet()) {
@@ -157,6 +165,28 @@ public final class RecipeFlips {
 		double revenue = sellUnit * r.outputCount() * (1 - tax);
 		String name = p != null ? BazaarData.displayName(r.output()) : RepoItems.displayName(r.output());
 		return new Entry(r.output(), name, r.outputCount(), cost, revenue, r.seconds(), volume, r.source());
+	}
+
+	/**
+	 * Auction flips: items whose lowest BIN is below their 3-day average sale price. Revenue is the average after the
+	 * BIN listing fee (1% under 10M, 2% to 100M, 2.5% above) and the 1% claim tax over 1M. Volume is sales per day.
+	 */
+	private static List<Entry> auctions() {
+		Prices.wantAverages();
+		List<Entry> out = new ArrayList<>();
+		for (Map.Entry<String, Double> e : Prices.lowestBins().entrySet()) {
+			double bin = e.getValue() == null ? 0 : e.getValue();
+			if (bin <= 0) continue;
+			Prices.Average avg = Prices.average(e.getKey(), 3);
+			if (avg == null || avg.price() <= bin) continue;
+			double sell = avg.price();
+			double fee = (sell < 10_000_000 ? 0.01 : sell < 100_000_000 ? 0.02 : 0.025) + (sell > 1_000_000 ? 0.01 : 0);
+			double revenue = sell * (1 - fee);
+			if (revenue <= bin) continue;
+			long perDay = Math.round(avg.volume() / 3);
+			out.add(new Entry(e.getKey(), RepoItems.displayName(e.getKey()), 1, bin, revenue, 0, perDay, ""));
+		}
+		return List.copyOf(out);
 	}
 
 	/** Instant buy price of one unit: Bazaar, else lowest BIN / NPC shop through {@link Recipes#buyPrice}. */

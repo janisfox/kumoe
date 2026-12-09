@@ -49,7 +49,9 @@ public final class MarketModule implements Module {
 			}))
 			.then(literal("craft").executes(ctx -> recipeFlips(RecipeFlips.Mode.CRAFT)))
 			.then(literal("forge").executes(ctx -> recipeFlips(RecipeFlips.Mode.FORGE)))
-			.then(literal("npc").executes(ctx -> recipeFlips(RecipeFlips.Mode.NPC))));
+			.then(literal("npc").executes(ctx -> recipeFlips(RecipeFlips.Mode.NPC)))
+			.then(literal("kat").executes(ctx -> recipeFlips(RecipeFlips.Mode.KAT)))
+			.then(literal("ah").executes(ctx -> recipeFlips(RecipeFlips.Mode.AUCTION))));
 		KumoeCommands.sub(() -> literal("price")
 			.executes(MarketModule::priceHeld)
 			.then(argument("item", StringArgumentType.greedyString())

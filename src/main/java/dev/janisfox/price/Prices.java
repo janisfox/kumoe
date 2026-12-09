@@ -59,6 +59,7 @@ public final class Prices {
 	private static volatile Map<String, BazaarPrice> bazaar = Map.of();
 	private static volatile Map<String, Double> lowestBin = Map.of();
 	private static volatile Map<String, Double> npc = Map.of();
+	private static volatile long averagesWanted;
 	/** Gemstone slot unlock costs per item id and slot key ({@code "JASPER_0"}), from the items endpoint. */
 	private static volatile Map<String, Map<String, List<SlotCost>>> gemSlots = Map.of();
 
@@ -101,6 +102,16 @@ public final class Prices {
 
 	public static Double lowestBin(String key) {
 		return key == null ? null : lowestBin.get(key);
+	}
+
+	/** Every lowest BIN price by auction key (read-only). */
+	public static Map<String, Double> lowestBins() {
+		return lowestBin;
+	}
+
+	/** Asks for the 3 / 7-day averages to be downloaded for the next ten minutes even if no value feature needs them. */
+	public static void wantAverages() {
+		averagesWanted = System.currentTimeMillis();
 	}
 
 	public static Double npcSell(String id) {
@@ -181,7 +192,7 @@ public final class Prices {
 		BAZAAR.fetch(BAZAAR_URL, interval, force, Prices::parseBazaar, m -> bazaar = m);
 		BIN.fetch(binUrl, interval, force, Prices::parseLowestBin, m -> lowestBin = m);
 		NPC.fetch(ITEMS_URL, Duration.ofHours(NPC_REFRESH_HOURS), force, Prices::parseNpc, m -> npc = m);
-		if (ValueSettings.needsAverages()) {
+		if (ValueSettings.needsAverages() || System.currentTimeMillis() - averagesWanted < 600_000) {
 			Duration avgInterval = interval.compareTo(Duration.ofMinutes(30)) > 0 ? interval : Duration.ofMinutes(30);
 			AVG3.fetch(AVG3_URL, avgInterval, force, Prices::parseAverages, m -> avg3 = m);
 			AVG7.fetch(AVG7_URL, avgInterval.multipliedBy(2), force, Prices::parseAverages, m -> avg7 = m);
