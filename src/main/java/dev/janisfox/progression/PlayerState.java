@@ -21,6 +21,16 @@ public final class PlayerState {
 	public Map<String, String> items = new HashMap<>();
 	public List<Pet> pets = new ArrayList<>();
 
+	/**
+	 * Index into {@link ProgressionData#PET_TIERS} for a pet's rarity name; a held Tier Boost counts as one rarity up.
+	 * Unknown names count as common.
+	 */
+	public static int petTier(String tier, String heldItem) {
+		int t = Math.max(0, ProgressionData.PET_TIERS.indexOf(tier.toUpperCase(Locale.ROOT)));
+		if ("PET_ITEM_TIER_BOOST".equals(heldItem)) t = Math.min(t + 1, ProgressionData.PET_TIERS.size() - 1);
+		return t;
+	}
+
 	/** Fragged dungeon items ({@code STARRED_X}) count as {@code X}. */
 	public static String normalize(String id) {
 		String up = id.toUpperCase(Locale.ROOT);

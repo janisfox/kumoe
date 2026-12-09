@@ -124,6 +124,11 @@ public final class DataStore<T> {
 		}
 	}
 
+	/** {@code <uuid>/<profile>} the per-profile stores belong to right now, or null while the profile is unknown. */
+	public static String profileKey() {
+		return profileKey;
+	}
+
 	/** Writes every store that has unsaved changes. */
 	public static void saveAll() {
 		for (DataStore<?> s : STORES) {

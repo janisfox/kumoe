@@ -1,5 +1,5 @@
 {
-  "_comment": "Kumoe progression paths. Format: see dev.janisfox.progression.ProgressionData. Item ids are NEU repo ids (pets: TYPE;tierIndex for icons, goals use pet + tier). A newer copy can come from the Kumoe data repo; the copy with the higher revision wins.",
+  "_comment": "Kumoe progression paths. Format: see dev.janisfox.progression.ProgressionData. Item ids are NEU repo ids (pets: TYPE;tierIndex for icons, goals use pet + tier). A newer copy can come from the Kumoe data repo; the copy with the higher revision wins. Ticks are saved per goal key (path:stage:goal). The goal part is its 'id' or else what it checks (stat@min, first item, pet:TYPE:TIER, manual label): changing those, or a stage id, drops players' ticks for that goal unless it has a fixed 'id'. Adding and reordering goals is safe. Warps must be plain words ([a-z0-9_]).",
   "revision": 1,
   "updated": "2026-12-09",
   "paths": [

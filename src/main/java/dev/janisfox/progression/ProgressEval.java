@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.ToDoubleFunction;
 
 import dev.janisfox.progression.ProgressionData.Goal;
 import dev.janisfox.progression.ProgressionData.Path;
@@ -44,7 +45,10 @@ public final class ProgressEval {
 		public boolean complete() { return done >= goals.size(); }
 	}
 
-	/** @param current index of the first incomplete stage (the last stage if all are complete) */
+	/**
+	 * @param current the stage to work on: the first with a goal that is known to be missing (unknown goals, e.g. levels
+	 *                without any level data, do not hold it back); else the first incomplete one; else the last
+	 */
 	public record PathResult(Path path, List<StageResult> stages, int current, int done, int total) {}
 
 	private ProgressEval() {}
@@ -56,16 +60,16 @@ public final class ProgressEval {
 			for (Goal g : s.goals()) list.add(check(g, state, ticked));
 			raw.add(list);
 		}
-		// outgrown: a later stage already has a done goal for the same slot
+		// outgrown: a later stage already has a done (or ticked) goal for the same slot
 		Map<String, Integer> lastDoneStage = new HashMap<>();
 		for (int si = 0; si < raw.size(); si++) {
 			for (GoalResult r : raw.get(si)) {
 				String slot = r.goal().slot();
-				if (!slot.isEmpty() && r.status() == Status.DONE) lastDoneStage.put(slot, si);
+				if (!slot.isEmpty() && (r.status() == Status.DONE || r.status() == Status.TICKED)) lastDoneStage.put(slot, si);
 			}
 		}
 		List<StageResult> stages = new ArrayList<>();
-		int done = 0, total = 0, current = -1;
+		int done = 0, total = 0, current = -1, firstIncomplete = -1;
 		for (int si = 0; si < raw.size(); si++) {
 			List<GoalResult> list = raw.get(si);
 			int stageDone = 0;
@@ -82,10 +86,55 @@ public final class ProgressEval {
 			stages.add(sr);
 			done += stageDone;
 			total += list.size();
-			if (current < 0 && !sr.complete()) current = si;
+			if (firstIncomplete < 0 && !sr.complete()) firstIncomplete = si;
+			if (current < 0 && sr.goals().stream().anyMatch(r -> r.status() == Status.MISSING || r.status() == Status.PARTIAL)) current = si;
 		}
-		if (current < 0) current = stages.size() - 1;
+		if (current < 0) current = firstIncomplete >= 0 ? firstIncomplete : stages.size() - 1;
 		return new PathResult(path, List.copyOf(stages), current, done, total);
+	}
+
+	/**
+	 * Coins to finish an unfinished gear or pet goal: the cheapest missing items it still needs. NaN if a needed price
+	 * is unknown, 0 for done goals and goals that are not bought.
+	 *
+	 * @param price coins for an item id (pets: {@code TYPE;tier}), NaN if unknown
+	 */
+	public static double cost(GoalResult r, ToDoubleFunction<String> price) {
+		if (r.status().done()) return 0;
+		Goal g = r.goal();
+		if (g.type() == ProgressionData.GoalType.PET) return price.applyAsDouble(g.items().getFirst() + ";" + g.tier());
+		if (g.type() != ProgressionData.GoalType.ITEMS) return 0;
+		int need = g.count() - (g.items().size() - r.missing().size());
+		if (need <= 0) return 0;
+		List<Double> prices = new ArrayList<>();
+		for (String id : r.missing()) {
+			double p = price.applyAsDouble(id);
+			if (!Double.isNaN(p)) prices.add(p);
+		}
+		if (prices.size() < need) return Double.NaN;
+		prices.sort(Double::compare);
+		double sum = 0;
+		for (int i = 0; i < need; i++) sum += prices.get(i);
+		return sum;
+	}
+
+	/**
+	 * The goal to suggest next in {@code stage}: of the unfinished goals with known state, the one closest to done;
+	 * ties go to the cheaper one. Null if nothing is left (or everything left is unknown).
+	 */
+	public static GoalResult next(StageResult stage, ToDoubleFunction<GoalResult> cost) {
+		GoalResult best = null;
+		double bestCost = 0;
+		for (GoalResult r : stage.goals()) {
+			if (r.status().done() || r.status() == Status.UNKNOWN) continue;
+			double c = cost.applyAsDouble(r);
+			if (Double.isNaN(c)) c = Double.MAX_VALUE;
+			if (best == null || r.progress() > best.progress() || r.progress() == best.progress() && c < bestCost) {
+				best = r;
+				bestCost = c;
+			}
+		}
+		return best;
 	}
 
 	static GoalResult check(Goal g, PlayerState state, Set<String> ticked) {

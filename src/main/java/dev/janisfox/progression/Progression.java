@@ -3,6 +3,7 @@ package dev.janisfox.progression;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -63,15 +64,18 @@ public final class Progression {
 		public PlayerState api;
 		public long apiTime;
 		public String apiProfile = "";
+		/** Levels read in game ({@link InGameStats}), latest reading per stat key. */
+		public Map<String, Double> seen = new HashMap<>();
 	}
 
 	/** Across profiles: the last chosen main, used while the profile (or its choice) is unknown. */
 	public static final class Global {
 		public String lastMain = "";
+		public boolean hideDone;
 	}
 
 	private static final DataStore<Store> STORE = DataStore.ofProfile("progression", Store.class, Store::new);
-	private static final DataStore<Global> GLOBAL = DataStore.of("progression", Global.class, Global::new);
+	private static final DataStore<Global> GLOBAL = DataStore.of("progression_global", Global.class, Global::new);
 
 	private static ProgressionData.Data data;
 	private static String dataSource = "";
@@ -97,6 +101,7 @@ public final class Progression {
 				Kumoe.LOGGER.warn("Remote progression paths are not usable: {}", e.toString());
 			}
 		});
+		InGameStats.init();
 		ProfileState.onProfileChange(name -> {
 			apiError = null;
 			version++;
@@ -124,6 +129,38 @@ public final class Progression {
 	public static String apiError() { return apiError; }
 	public static long apiTime() { return STORE.get().apiTime; }
 
+	/** Whether the SkyBlock profile is known, so per-profile choices (ticks, API data) can be saved. */
+	public static boolean profileKnown() {
+		return DataStore.profileKey() != null && ProfileState.known();
+	}
+
+	/** Player data changed in game (inventory, a storage menu): open screens rebuild. */
+	static void changed() {
+		version++;
+	}
+
+	/** Stores levels read in game, replacing earlier readings of the same stats. */
+	static void recordSeen(Map<String, Double> found) {
+		if (!profileKnown()) return;
+		Map<String, Double> seen = STORE.get().seen;
+		boolean diff = false;
+		for (Map.Entry<String, Double> e : found.entrySet()) {
+			if (!e.getValue().equals(seen.get(e.getKey()))) diff = true;
+		}
+		if (!diff) return;
+		STORE.edit(st -> st.seen.putAll(found));
+		version++;
+	}
+
+	public static boolean hideDone() {
+		return GLOBAL.get().hideDone;
+	}
+
+	public static void toggleHideDone() {
+		GLOBAL.edit(g -> g.hideDone = !g.hideDone);
+		version++;
+	}
+
 	public static boolean hasApiKey() {
 		String key = ProfileModule.API_KEY.get();
 		return key != null && !key.isBlank();
@@ -147,29 +184,41 @@ public final class Progression {
 		return STORE.get().ticked;
 	}
 
-	public static void toggleTick(String key) {
+	/** @return false if nothing was saved because the profile is unknown */
+	public static boolean toggleTick(String key) {
+		if (!profileKnown()) return false;
 		STORE.edit(s -> {
 			if (!s.ticked.remove(key)) s.ticked.add(key);
 		});
 		version++;
+		return true;
 	}
 
-	/** API data (last known) merged with what Kumoe has seen in game right now. Client thread. */
+	/**
+	 * API data (last known) merged with what Kumoe has seen in game. Levels take the higher of the API value and the
+	 * last in-game reading, since either can be the newer one. Client thread.
+	 */
 	public static PlayerState state() {
 		PlayerState s = new PlayerState();
 		addInGame(s);
-		s.merge(STORE.get().api);
+		Store st = STORE.get();
+		s.merge(st.api);
+		st.seen.forEach((k, v) -> s.stats.merge(k, v, Math::max));
 		return s;
 	}
 
 	// ---------------------------------------------------------------- Hypixel API
 
-	/** Loads the profile from the Hypixel API (no-op without a key or while loading). */
+	/**
+	 * Loads the profile from the Hypixel API (no-op without a key, while loading, or while the profile is unknown).
+	 * The result is dropped if the profile changes before it arrives, so it is never saved to the wrong profile.
+	 */
 	public static void refresh() {
-		if (loading || !hasApiKey()) return;
+		if (loading || !hasApiKey() || !profileKnown()) return;
 		loading = true;
 		apiError = null;
 		version++;
+		String storeKey = DataStore.profileKey();
 		String wanted = ProfileState.name();
 		ProfileApi.load(null).thenCompose(result -> {
 			ProfileApi.Entry entry = pick(result.profiles(), wanted);
@@ -182,6 +231,10 @@ public final class Progression {
 				});
 		}).whenCompleteAsync((r, e) -> {
 			loading = false;
+			if (!storeKey.equals(DataStore.profileKey())) {
+				version++;
+				return;
+			}
 			if (e != null) {
 				Throwable c = e instanceof CompletionException && e.getCause() != null ? e.getCause() : e;
 				apiError = c instanceof ProfileApi.ProfileException ? c.getMessage() : "Could not load your profile.";
@@ -198,11 +251,8 @@ public final class Progression {
 	}
 
 	private static ProfileApi.Entry pick(List<ProfileApi.Entry> profiles, String wanted) {
-		if (wanted != null && !wanted.isEmpty()) {
-			for (ProfileApi.Entry e : profiles) if (e.name().equalsIgnoreCase(wanted)) return e;
-		}
-		for (ProfileApi.Entry e : profiles) if (e.selected()) return e;
-		return profiles.getFirst();
+		for (ProfileApi.Entry e : profiles) if (e.name().equalsIgnoreCase(wanted)) return e;
+		throw new ProfileApi.ProfileException("The Hypixel API has no profile called " + wanted + " for you yet.");
 	}
 
 	/** Everything the paths can check, from one profile member object. Runs off the client thread. */
@@ -302,9 +352,7 @@ public final class Progression {
 
 	private static void addPet(PlayerState s, String type, String tier, double exp, String held) {
 		if (type.isEmpty()) return;
-		int t = ProgressionData.PET_TIERS.indexOf(tier.toUpperCase(Locale.ROOT));
-		if (t < 0) t = 0;
-		if (held.equals("PET_ITEM_TIER_BOOST")) t = Math.min(t + 1, ProgressionData.PET_TIERS.size() - 1);
+		int t = PlayerState.petTier(tier, held);
 		int level = 1 + Levels.compute(exp, Levels.PET, Levels.petOffset(tier), 99, 0).level();
 		s.pets.add(new PlayerState.Pet(type.toUpperCase(Locale.ROOT), t, level));
 	}

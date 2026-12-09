@@ -23,6 +23,7 @@ import dev.janisfox.repo.RepoItems;
 import dev.janisfox.ui.Box;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
+import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Panel;
 import dev.janisfox.ui.Sounds;
 import dev.janisfox.ui.Theme;
@@ -140,8 +141,9 @@ public final class ProgressionScreen extends UIScreen {
 		col.add(new Label("Progression helper").color(() -> Theme.current.accent()));
 		col.add(muted("Pick what you main on the left. Kumoe shows a step-by-step path for it: levels to reach, gear and pets "
 			+ "to get, where to play and tips, and checks what you already have.").wrap(w));
-		col.add(muted("Levels and clears come from the Hypixel API (set a key in Kumoe settings > Profile). Items also come from "
-			+ "your inventory and every storage menu you open in game.").wrap(w));
+		col.add(muted("Levels come from the tab list and your Skills menu, or from the Hypixel API if you set a key in Kumoe "
+			+ "settings > Profile (needed for clears and slayers). Items come from the API and from your inventory and every "
+			+ "storage menu you open in game.").wrap(w));
 		return col;
 	}
 
@@ -162,13 +164,28 @@ public final class ProgressionScreen extends UIScreen {
 				+ " · " + result.done() + " / " + result.total() + " goals";
 		float overall = result.total() == 0 ? 0 : result.done() / (float) result.total();
 		col.add(new ProgressBar(() -> overall).text(() -> Component.literal(barText)).fill());
+		if (!allDone) {
+			GoalResult next = ProgressEval.next(cur, ProgressionScreen::cost);
+			if (next != null) {
+				double c = cost(next);
+				String text = "Next: " + label(next.goal())
+					+ (next.status() == Status.UNKNOWN || next.detail().isEmpty() ? "" : " (" + next.detail() + ")")
+					+ (c > 0 && !Double.isNaN(c) ? " · ~" + TextUtil.formatCoinsShort(c) : "");
+				col.add(new Label(text).color(() -> Theme.current.text()).wrap(w).fill());
+			}
+		}
 
 		Button refresh = new Button("Refresh", b -> Progression.refresh()).size(52, 14)
 			.tooltip("Load your profile from the Hypixel API again.");
-		refresh.enabled(Progression.hasApiKey() && !Progression.loading());
-		Label source = new Label(sourceText()).color(sourceColor()).wrap(w - 58);
-		source.tooltip("Paths: " + Progression.dataSource(), "Items: Hypixel API plus your inventory and every storage menu you opened.");
-		col.add(Box.row().gap(6).add(source, refresh));
+		refresh.enabled(Progression.hasApiKey() && Progression.profileKnown() && !Progression.loading());
+		boolean hide = Progression.hideDone();
+		Button hideDone = new Button(hide ? "Show done" : "Hide done", b -> Progression.toggleHideDone()).size(58, 14)
+			.tooltip(hide ? "Show finished goals again." : "Hide goals you already finished.");
+		Label source = new Label(sourceText()).color(sourceColor()).wrap(w - 58 - 64);
+		source.tooltip("Paths: " + Progression.dataSource(),
+			"Levels: Hypixel API, the tab list and your Skills menu. Magical power: also your accessory bag.",
+			"Items: Hypixel API plus your inventory and every storage menu you opened.");
+		col.add(Box.row().gap(6).add(source, hideDone, refresh));
 
 		List<String> labels = new ArrayList<>();
 		for (int i = 0; i < result.stages().size(); i++) {
@@ -196,7 +213,13 @@ public final class ProgressionScreen extends UIScreen {
 		String headline = "Goals · " + stage.done() + " / " + stage.total() + " done";
 		if (left > 0) headline += " · about " + TextUtil.formatCoinsShort(left) + (unknownCost ? "+" : "") + " left to buy";
 		b.add(heading(headline).fill());
-		for (GoalResult r : stage.goals()) b.add(new GoalRow(r, cost(r)).fill());
+		boolean hide = Progression.hideDone();
+		for (GoalResult r : stage.goals()) {
+			if (!hide || !r.status().done()) b.add(new GoalRow(r, cost(r)).fill());
+		}
+		if (hide && stage.done() > 0) {
+			b.add(muted(stage.done() + (stage.done() == 1 ? " finished goal" : " finished goals") + " hidden.").wrap(w).fill());
+		}
 
 		if (!stage.stage().areas().isEmpty()) {
 			b.add(new Spacer(1, 4));
@@ -213,8 +236,12 @@ public final class ProgressionScreen extends UIScreen {
 	}
 
 	private static String sourceText() {
+		if (!Progression.profileKnown()) {
+			return "Join SkyBlock to load your profile. Until then nothing you tick off here is saved.";
+		}
 		if (!Progression.hasApiKey()) {
-			return "No Hypixel API key: levels and clears are unknown (Kumoe settings > Profile). Items come from your inventory and opened menus.";
+			return "No Hypixel API key (Kumoe settings > Profile): levels come from the tab list and your Skills menu, "
+				+ "items from your inventory and opened menus. Clears and slayers stay unknown.";
 		}
 		if (Progression.loading()) return "Loading your profile from the Hypixel API...";
 		if (Progression.apiError() != null) return Progression.apiError();
@@ -225,7 +252,7 @@ public final class ProgressionScreen extends UIScreen {
 	}
 
 	private static java.util.function.IntSupplier sourceColor() {
-		if (!Progression.hasApiKey()) return () -> Theme.current.warning();
+		if (!Progression.profileKnown() || !Progression.hasApiKey()) return () -> Theme.current.warning();
 		if (Progression.apiError() != null) return () -> Theme.current.danger();
 		return () -> Theme.current.textMuted();
 	}
@@ -277,23 +304,9 @@ public final class ProgressionScreen extends UIScreen {
 		return g.key();
 	}
 
-	/** Coins to finish an unfinished gear or pet goal (cheapest missing items), NaN if unknown, 0 for other goals. */
+	/** Coins to finish a goal at current prices, see {@link ProgressEval#cost}. */
 	static double cost(GoalResult r) {
-		if (r.status().done()) return 0;
-		Goal g = r.goal();
-		if (g.type() == GoalType.PET) return price(g.items().getFirst() + ";" + g.tier());
-		if (g.type() != GoalType.ITEMS) return 0;
-		int need = g.count() - (g.items().size() - r.missing().size());
-		List<Double> prices = new ArrayList<>();
-		for (String id : r.missing()) {
-			double p = price(id);
-			if (!Double.isNaN(p)) prices.add(p);
-		}
-		if (prices.size() < need) return Double.NaN;
-		prices.sort(Double::compare);
-		double sum = 0;
-		for (int i = 0; i < need; i++) sum += prices.get(i);
-		return sum;
+		return ProgressEval.cost(r, ProgressionScreen::price);
 	}
 
 	private static double price(String id) {
@@ -382,7 +395,7 @@ public final class ProgressionScreen extends UIScreen {
 				case TICKED -> "Ticked off by hand";
 				case PARTIAL -> "In progress (" + detail + ")";
 				case MISSING -> "Missing (" + detail + ")";
-				case UNKNOWN -> "Unknown: needs a Hypixel API key, or tick it off by hand";
+				case UNKNOWN -> "Unknown: open your Skills menu, set a Hypixel API key, or tick it off by hand";
 			};
 		}
 
@@ -390,8 +403,8 @@ public final class ProgressionScreen extends UIScreen {
 		protected boolean onClick(double mx, double my, int button) {
 			Goal g = result.goal();
 			if (button == 1) {
-				Sounds.click();
-				Progression.toggleTick(g.key());
+				if (Progression.toggleTick(g.key())) Sounds.click();
+				else Notify.chat("§cJoin SkyBlock first: ticks are saved per profile.");
 				return true;
 			}
 			if (button != 0) return false;

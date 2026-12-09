@@ -2,10 +2,12 @@ package dev.janisfox.progression;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 import com.google.gson.JsonArray;
@@ -26,18 +28,25 @@ import com.google.gson.JsonObject;
  *       {"items": ["A", "B"], "count": 1, "slot": "weapon", "label": "..."},    // own count distinct ids of the list
  *       {"pet": "SHEEP", "tier": "LEGENDARY", "level": 1, "slot": "pet"},      // a pet of at least that rarity/level
  *       {"manual": true, "label": "..."}                                        // ticked off by the player
- *     ],                                                                        // every goal: optional "why", "where"
- *     "areas": [{"name": "...", "warp": "hub", "why": "..."}],
+ *     ],                                                                        // every goal: optional "why", "where", "id"
+ *     "areas": [{"name": "...", "warp": "hub", "why": "..."}],                // warp: [a-z0-9_] only
  *     "tips": ["..."]}]}]}
  * }</pre>
  *
  * Item goals with a {@code slot} count as outgrown once a later stage's goal with the same slot is done. Stat keys:
  * see {@link #STAT_KEY}.
+ *
+ * <p>Ticked-off goals are saved by key: {@code <path>:<stage>:<id>}, where the id is the goal's {@code "id"} or,
+ * without one, what the goal checks (see {@link #goalId}). Goals can be added and reordered freely, but changing a
+ * goal's stat, min, first item, pet or manual label (or its stage id) drops its tick unless it has a fixed {@code "id"}.
  */
 public final class ProgressionData {
 	public enum GoalType { STAT, ITEMS, PET, MANUAL }
 
 	/** {@code skill.<name>}, {@code class.<name>}, {@code slayer.<type>}, {@code floor.<0-7>}, {@code master.<1-7>}, {@code kuudra.<tier>} or a plain key. */
+	/** Warp names: {@code /warp <name>} is sent as is, so nothing but a plain word. */
+	static final Pattern WARP = Pattern.compile("[a-z0-9_]*");
+
 	public static final Pattern STAT_KEY = Pattern.compile(
 		"skill\\.(farming|mining|combat|foraging|fishing|enchanting|alchemy|taming|carpentry|runecrafting|social)"
 			+ "|class\\.(healer|mage|berserk|archer|tank)"
@@ -152,14 +161,39 @@ public final class ProgressionData {
 
 	private static void collect(String owner, JsonObject s, List<Goal> goals, List<Area> areas, List<String> tips) {
 		String sid = str(s, "id");
-		int i = 0;
-		for (JsonElement e : arr(s, "goals")) goals.add(goal(owner + ":" + sid + ":" + i++, e.getAsJsonObject()));
+		Set<String> keys = new HashSet<>();
+		for (JsonElement e : arr(s, "goals")) {
+			JsonObject g = e.getAsJsonObject();
+			String key = owner + ":" + sid + ":" + goalId(g);
+			if (!keys.add(key)) throw new FormatException(key + ": duplicate goal, give one of them an \"id\"");
+			goals.add(goal(key, g));
+		}
 		for (JsonElement e : arr(s, "areas")) {
 			JsonObject a = e.getAsJsonObject();
 			if (str(a, "name").isEmpty()) throw new FormatException(owner + ":" + sid + ": area without name");
+			if (!WARP.matcher(str(a, "warp")).matches()) throw new FormatException(owner + ":" + sid + ": bad warp " + str(a, "warp"));
 			areas.add(new Area(str(a, "name"), str(a, "warp"), str(a, "why")));
 		}
 		for (JsonElement e : arr(s, "tips")) if (e.isJsonPrimitive()) tips.add(e.getAsString());
+	}
+
+	/**
+	 * Stable part of a goal's key, so ticks survive goals being added or reordered: the goal's {@code id} if set,
+	 * otherwise what it checks ({@code skill.mining}, the first item id, the pet type and tier, or the manual label).
+	 */
+	static String goalId(JsonObject g) {
+		String id = str(g, "id");
+		if (!id.isEmpty()) return id;
+		if (g.has("stat")) return str(g, "stat") + "@" + (g.has("min") ? number(g.get("min").getAsDouble()) : "1");
+		if (g.has("items") && g.get("items").isJsonArray() && !g.getAsJsonArray("items").isEmpty()) {
+			return g.getAsJsonArray("items").get(0).getAsString().toUpperCase(Locale.ROOT);
+		}
+		if (g.has("pet")) return "pet:" + str(g, "pet").toUpperCase(Locale.ROOT) + ":" + str(g, "tier").toUpperCase(Locale.ROOT);
+		return "manual:" + str(g, "label").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
+	}
+
+	private static String number(double v) {
+		return v == Math.rint(v) ? Long.toString((long) v) : Double.toString(v);
 	}
 
 	private static Goal goal(String key, JsonObject g) {
