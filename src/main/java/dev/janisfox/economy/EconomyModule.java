@@ -48,6 +48,10 @@ public final class EconomyModule implements Module {
 			dev.janisfox.KumoeClient.openScreen(new AccessoryScreen(null));
 			return Command.SINGLE_SUCCESS;
 		}));
+		KumoeCommands.sub(() -> literal("museum").executes(ctx -> {
+			dev.janisfox.KumoeClient.openScreen(new MuseumScreen(null));
+			return Command.SINGLE_SUCCESS;
+		}));
 		KumoeCommands.sub(() -> literal("purse")
 			.then(literal("reset").executes(ctx -> {
 				PurseTracker.reset();
