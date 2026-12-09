@@ -117,6 +117,26 @@ public final class ValueSettings {
 			.description("How many of the most valuable items to list.")
 			.parent(CONTAINER_VALUE));
 
+	public static final Feature NPC_SELL = Features.register(new Feature("economy.npc_sell", Category.PRICES, "NPC sell helper")
+		.description("While an NPC shop is open, outlines items in your inventory that sell for clearly more on the Bazaar or Auction House than to the NPC. Display only; off on Ironman / Stranded."));
+
+	public static final IntSetting NPC_SELL_PERCENT = Settings.register(
+		new IntSetting("economy.npc_sell.percent", Category.PRICES, "Market must pay more by", 25, 0, 200)
+			.step(5)
+			.format(v -> v + "%")
+			.description("An item is marked when the market price beats the NPC price by at least this much (covers taxes and the effort of listing).")
+			.parent(NPC_SELL));
+
+	public static final BoolSetting NPC_SELL_MARK_NPC = Settings.register(
+		new BoolSetting("economy.npc_sell.mark_npc", Category.PRICES, "Also mark NPC-safe items", false)
+			.description("Outline items where the NPC pays as much as the market, so they are safe to sell here.")
+			.parent(NPC_SELL));
+
+	public static final BoolSetting NPC_SELL_TOOLTIP = Settings.register(
+		new BoolSetting("economy.npc_sell.tooltip", Category.PRICES, "NPC vs market tooltip line", true)
+			.description("In NPC shops, a tooltip line comparing the NPC price of the stack with its market price.")
+			.parent(NPC_SELL));
+
 	private ValueSettings() {}
 
 	private static BoolSetting component(String id, String name, String description) {
@@ -131,7 +151,8 @@ public final class ValueSettings {
 
 	/** Whether prices must be fetched for the value features. */
 	public static boolean needsPrices() {
-		return ITEM_VALUE.isEnabled() || CONTAINER_VALUE.isEnabled() || SACK_VALUE.isEnabled() || NETWORTH.isEnabled();
+		return ITEM_VALUE.isEnabled() || CONTAINER_VALUE.isEnabled() || SACK_VALUE.isEnabled() || NETWORTH.isEnabled()
+			|| NPC_SELL.isEnabled();
 	}
 
 	/** Whether the average sales data must be downloaded. */

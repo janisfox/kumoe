@@ -47,6 +47,9 @@ public final class BossSettings {
 	public static final BoolSetting ATTUNE_COLOR = Settings.register(
 		new BoolSetting("slayer.helpers.attune_color", Category.SLAYER, "Tint boss by attunement", true)
 			.description("Needs the own boss highlight.").parent(HELPERS));
+	public static final BoolSetting DAGGER = Settings.register(
+		new BoolSetting("slayer.helpers.dagger", Category.SLAYER, "Inferno dagger helper", true)
+			.description("Inferno Demonlord: shows which dagger and attunement the boss needs and whether your held dagger matches, with a title when you need to switch.").parent(HELPERS));
 
 	private BossSettings() {}
 

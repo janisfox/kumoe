@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,6 +16,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.item.SkyBlockItem;
+import dev.janisfox.repo.RepoItems;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Theme;
@@ -25,11 +27,12 @@ import net.minecraft.network.chat.Component;
 
 /**
  * Extra tooltip lines read from item data: museum donation status, dungeon item quality and floor, dye color, prehistoric
- * egg progress. Every line is separately switchable; none of them needs a network request.
+ * egg progress, Midas bid and compactor / deletor contents. Every line is separately switchable; none of them needs a
+ * network request.
  */
 public final class ExtraTooltips {
 	public static final Feature EXTRA = Features.register(new Feature("inventory.extra_tooltips", Category.INVENTORY, "Extra tooltip lines")
-		.description("Adds lines from hidden item data: museum status, dungeon quality, dye color, prehistoric egg blocks walked."));
+		.description("Adds lines from hidden item data: museum status, dungeon quality, dye color, prehistoric egg blocks walked, Midas bid, compactor contents."));
 	public static final BoolSetting MUSEUM = Settings.register(
 		new BoolSetting("inventory.extra_tooltips.museum", Category.INVENTORY, "Museum donated", true)
 			.description("Says whether an item of this type is in your remembered museum (open the museum menus once).").parent(EXTRA));
@@ -43,6 +46,14 @@ public final class ExtraTooltips {
 	public static final BoolSetting MIDAS = Settings.register(
 		new BoolSetting("inventory.extra_tooltips.midas", Category.INVENTORY, "Midas bid", true)
 			.description("Midas' Sword / Staff: coins paid so far (winning bid plus added coins) and what is left to the maximum.").parent(EXTRA));
+
+	public static final BoolSetting COMPACTOR = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.compactor", Category.INVENTORY, "Compactor / deletor contents", true)
+			.description("Personal Compactor and Personal Deletor: the items each slot is set to, read from the item data.").parent(EXTRA));
+
+	/** Item data keys of compactor / deletor slots: {@code personal_compact_0}, {@code personal_deletor_3}. */
+	private static final Pattern PERSONAL_SLOT = Pattern.compile("^personal_(?:compact|compactor|deletor)_(\\d+)$");
+	private static final int MAX_LISTED = 12;
 
 	// Example: "255:0:128" (the `color` attribute of dyed leather armor, r:g:b)
 	private static final Pattern COLOR = Pattern.compile("^(\\d{1,3}):(\\d{1,3}):(\\d{1,3})$");
@@ -92,10 +103,37 @@ public final class ExtraTooltips {
 			String text = "Midas bid: " + TextUtil.formatCoinsShort(paid) + " / " + TextUtil.formatCoinsShort(max);
 			out.add(Component.literal(text).withColor(paid >= max ? t.success() : t.textMuted()));
 		}
+		if (COMPACTOR.get() && (sb.id().startsWith("PERSONAL_COMPACTOR") || sb.id().startsWith("PERSONAL_DELETOR"))) {
+			personalSlots(d, out, t);
+		}
 		if (MUSEUM.get() && museumIds().contains(sb.id())) {
 			out.add(Component.literal("In your museum").withColor(t.success()));
 		}
 		return out;
+	}
+
+	/** Lists the configured items of a Personal Compactor / Deletor in slot order, one line each. */
+	private static void personalSlots(CompoundTag d, List<Component> out, Theme t) {
+		TreeMap<Integer, String> slots = new TreeMap<>();
+		for (String key : d.keySet()) {
+			Matcher m = PERSONAL_SLOT.matcher(key);
+			if (!m.matches()) continue;
+			String id = d.getStringOr(key, "");
+			if (!id.isEmpty()) slots.put(Integer.parseInt(m.group(1)), id);
+		}
+		if (slots.isEmpty()) {
+			out.add(Component.literal("No items set").withColor(t.textMuted()));
+			return;
+		}
+		out.add(Component.literal("Set to:").withColor(t.textMuted()));
+		int shown = 0;
+		for (String id : slots.values()) {
+			if (shown++ == MAX_LISTED) {
+				out.add(Component.literal(" ... and " + (slots.size() - MAX_LISTED) + " more").withColor(t.textMuted()));
+				break;
+			}
+			out.add(Component.literal(" " + RepoItems.displayName(id)).withColor(t.text()));
+		}
 	}
 
 	private static int clamp(String s) {

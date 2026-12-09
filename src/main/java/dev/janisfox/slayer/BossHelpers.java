@@ -24,8 +24,9 @@ import net.minecraft.world.phys.AABB;
 
 /**
  * Per-slayer helpers, read from the name stands around the own boss and from the world: Voidgloom hit count, beacons
- * and Nukekubi heads, Blaze attunement and fire pillars, Vampire phase alerts, Tarantula egg sacs and cocoons. All of
- * it is highlight and alert only. The wording of the stands is from memory; fix the patterns in game if needed.
+ * and Nukekubi heads, Blaze attunement with dagger advice ({@link DaggerHelper}) and fire pillars, Vampire phase alerts,
+ * Tarantula egg sacs and cocoons. All of it is highlight and alert only. The wording of the stands is from memory; fix
+ * the patterns in game if needed.
  */
 public final class BossHelpers {
 	// "☠ Voidgloom Seraph IV 5 Hits", "5 Hits"
@@ -50,6 +51,7 @@ public final class BossHelpers {
 
 	private static volatile String phase;
 	private static volatile int attuneColor = -1;
+	private static String lastAttune;
 	private static final Map<String, Long> ALERTED = new HashMap<>();
 	private static volatile List<AABB> nukekubi = List.of();
 	private static volatile List<AABB> eggSacs = List.of();
@@ -111,6 +113,7 @@ public final class BossHelpers {
 					default -> 0xFFAA00;
 				};
 				found = "Attunement: " + capitalize(att);
+				if (BossSettings.DAGGER.get()) found = dagger(mc, att, found, alerts);
 			}
 			Matcher p = PILLAR.matcher(text);
 			if (p.find()) {
@@ -125,6 +128,7 @@ public final class BossHelpers {
 				}
 			}
 		}
+		if (color < 0) lastAttune = null;
 		phase = OwnBoss.entity() == null ? null : found;
 		attuneColor = color;
 
@@ -173,6 +177,18 @@ public final class BossHelpers {
 		}
 		if (!out.isEmpty() && alerts) alert("beacon", "BEACON", "Voidgloom beacon nearby");
 		return out;
+	}
+
+	/** Appends the dagger advice to the phase text and alerts once per attunement change when the dagger is wrong. */
+	private static String dagger(Minecraft mc, String att, String found, boolean alerts) {
+		boolean[] ok = new boolean[1];
+		String advice = DaggerHelper.advice(att, mc.player.getMainHandItem(), ok);
+		if (advice == null) return found;
+		if (!att.equals(lastAttune)) {
+			lastAttune = att;
+			if (alerts && !ok[0] && advice.endsWith(")")) Notify.title(capitalize(att).toUpperCase(Locale.ROOT), advice, false);
+		}
+		return found + " · " + advice;
 	}
 
 	// ---------------------------------------------------------------- alert + render

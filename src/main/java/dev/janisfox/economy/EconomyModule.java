@@ -28,6 +28,7 @@ public final class EconomyModule implements Module {
 		PurseTracker.init();
 		SackValue.init();
 		Networth.init();
+		NpcSellHelper.init();
 		ProfileState.onProfileChange(name -> ItemValue.invalidate());
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;

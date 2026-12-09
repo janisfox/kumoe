@@ -1,0 +1,9 @@
+-d
+/tmp/claude-0/s/578828986843/scratchpad/jc
+-proc:none
+dev/janisfox/economy/NpcSellHelper.java
+dev/janisfox/slayer/DaggerHelper.java
+dev/janisfox/inventory/ExtraTooltips.java
+dev/janisfox/slayer/BossHelpers.java
+dev/janisfox/slayer/BossSettings.java
+dev/janisfox/economy/ValueSettings.java

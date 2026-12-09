@@ -88,7 +88,7 @@ Shared plumbing that most features below depend on.
 - [x] Slot binding: bind a hotbar slot to an inventory slot, shift-click swaps them
 - [ ] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text (island, dungeon class and held-item contexts done)
 - [x] Hide non-clickable items in SkyBlock menus (glass panes, locked items)
-- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents (Midas bid done; pet XP, skill progress and compactor contents missing)
+- [ ] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress, Midas bid, prehistoric egg blocks walked, compactor / deletor contents (Midas bid, pet XP and compactor / deletor contents done; skill progress missing)
 - [x] Consumable protection: confirm before using rare consumables (e.g. Kismet, Recombobulator) on the wrong item
 - [x] Middle-click fix for SkyBlock menus, no cursor reset when switching menus
 - [x] Tab completion: `/warp`, `/gfs` sack items, `/viewrecipe`, player names, `/joininstance`
@@ -96,7 +96,7 @@ Shared plumbing that most features below depend on.
 - [x] `/kumoe sendcoords` and a keybind to share your coordinates in chat
 - [x] Open last storage page command / keybind
 - [x] Anvil combine helper and reforge helper (highlight the reforge you want)
-- [ ] Shift-click NPC sell and equipment helpers (not started)
+- [ ] Shift-click NPC sell and equipment helpers (NPC sell helper done: outlines items worth more on the market in NPC shops; equipment helper missing)
 
 ## Chat
 - [x] Chat rules: user rules (regex → hide, replace, sound, title, toast), limited to islands, with an editor screen
@@ -202,7 +202,7 @@ Shared plumbing that most features below depend on.
 - [x] RNG meter display, boss spawn soon alert, kill time message, remaining kills to spawn
 - [x] Line to your own boss, highlight own boss, hide other players' bosses and irrelevant mobs
 - [x] Voidgloom: beacon / Nukekubi / glyph alerts, hits phase
-- [ ] Inferno Demonlord: attunement colors, fire pillar timer, dagger helper (dagger helper missing)
+- [x] Inferno Demonlord: attunement colors, fire pillar timer, dagger helper
 - [x] Riftstalker Bloodfiend: twinclaws, ichor, killer spring and steak stake alerts
 - [x] Tarantula: egg sac highlight, cocoon warning
 - [x] Deployables display (flares, orbs) with remaining time
