@@ -37,13 +37,16 @@ public class MenuScreen extends UIScreen {
 			new Button(Lang.tr("kumoe.menu.setup", "Setup wizard"), b -> open(new dev.janisfox.polish.FirstRunScreen(this)))
 				.tooltip("Pick what you play and let Kumoe arrange the HUD again.").fill(),
 			Box.row().gap(4).add(
-				new Button(Lang.tr("kumoe.menu.flips", "Flips"), b -> open(new dev.janisfox.market.FlipsScreen(this)))
-					.tooltip("Bazaar flips. /kumoe flips craft|forge|npc for recipe flips.").size(68, 20),
-				new Button(Lang.tr("kumoe.menu.recipe_flips", "Crafts"), b -> open(new dev.janisfox.market.RecipeFlipsScreen(
+				new Button(Lang.tr("kumoe.menu.flips", "Bazaar flips"), b -> open(new dev.janisfox.market.FlipsScreen(this)))
+					.tooltip("Best Bazaar flips by profit per hour.").size(103, 20),
+				new Button(Lang.tr("kumoe.menu.recipe_flips", "Money makers"), b -> open(new dev.janisfox.market.RecipeFlipsScreen(
 					dev.janisfox.market.RecipeFlips.Mode.CRAFT, this)))
-					.tooltip("Craft, Forge and NPC shop flips.").size(68, 20),
+					.tooltip("Craft, Forge, NPC shop, Kat and auction flips.").size(103, 20)),
+			Box.row().gap(4).add(
 				new Button(Lang.tr("kumoe.menu.accessories", "Accessories"), b -> open(new dev.janisfox.economy.AccessoryScreen(this)))
-					.tooltip("Missing accessories, cheapest magical power first.").size(66, 20))
+					.tooltip("Missing accessories, cheapest magical power first.").size(103, 20),
+				new Button(Lang.tr("kumoe.menu.session", "Session profit"), b -> open(new dev.janisfox.tracker.SessionScreen(this)))
+					.tooltip("Every profit tracker side by side.").size(103, 20))
 		);
 		if (CoreSettings.DEBUG_MODE.get()) {
 			panel.add(new Button(Lang.tr("kumoe.menu.showcase", "UI Showcase"), b -> open(new ShowcaseScreen(this))).fill());

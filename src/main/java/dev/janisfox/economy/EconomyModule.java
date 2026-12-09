@@ -40,6 +40,10 @@ public final class EconomyModule implements Module {
 				return false;
 			});
 		});
+		KumoeCommands.sub(() -> literal("session").executes(ctx -> {
+			dev.janisfox.KumoeClient.openScreen(new dev.janisfox.tracker.SessionScreen(null));
+			return Command.SINGLE_SUCCESS;
+		}));
 		KumoeCommands.sub(() -> literal("accessories").executes(ctx -> {
 			dev.janisfox.KumoeClient.openScreen(new AccessoryScreen(null));
 			return Command.SINGLE_SUCCESS;

@@ -100,6 +100,12 @@ public final class ProfitTracker {
 	public record Line(String key, String label, long amount, double value, boolean item, boolean priced) {}
 
 	private static final Duration AFK_AFTER = Duration.ofSeconds(90);
+	private static final List<ProfitTracker> ALL = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	/** Every tracker created so far, in creation order. */
+	public static List<ProfitTracker> all() {
+		return java.util.Collections.unmodifiableList(ALL);
+	}
 
 	private final String id;
 	private final String name;
@@ -134,6 +140,7 @@ public final class ProfitTracker {
 			.description("Lines (item id, item name, or counter name) that are not shown. Their value still counts.")
 			.placeholder("item id or name..."));
 		Settings.register(new ActionSetting("tracker." + id + ".reset", category, name + ": reset", "Reset session", this::resetSession));
+		ALL.add(this);
 	}
 
 	public String id() { return id; }
