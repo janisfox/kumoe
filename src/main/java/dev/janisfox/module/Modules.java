@@ -12,6 +12,7 @@ import dev.janisfox.market.MarketModule;
 import dev.janisfox.mining.MiningModule;
 import dev.janisfox.polish.PolishModule;
 import dev.janisfox.profile.ProfileModule;
+import dev.janisfox.progression.ProgressionModule;
 import dev.janisfox.qol.QolModule;
 import dev.janisfox.scoreboard.ScoreboardModule;
 import dev.janisfox.inventory.InventoryModule;
@@ -43,6 +44,7 @@ public final class Modules {
 		new SlayerModule(),
 		new DungeonsModule(),
 		new ProfileModule(),
+		new ProgressionModule(),
 		new PolishModule(),
 		new ScoreboardModule(),
 		new InventoryModule(),

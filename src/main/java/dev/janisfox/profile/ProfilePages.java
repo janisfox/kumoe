@@ -32,8 +32,6 @@ public final class ProfilePages {
 
 	// Example key: "graveyard_zombie_30" or "zombie_1"; the trailing number is the mob tier/level and is dropped.
 	private static final Pattern TRAILING_NUMBER = Pattern.compile("_\\d+$");
-	/** HOTM XP needed per level, starting at level 1 (Heart of the Mountain level = computed level + 1). */
-	private static final long[] HOTM = {3_000, 9_000, 25_000, 60_000, 100_000, 150_000};
 	private static final String[] DUNGEON_FLOORS = {"Entrance", "F1", "F2", "F3", "F4", "F5", "F6", "F7"};
 	private static final String[] KUUDRA_TIERS = {"none", "hot", "burning", "fiery", "infernal"};
 	private static final String[] KUUDRA_NAMES = {"Basic", "Hot", "Burning", "Fiery", "Infernal"};
@@ -91,11 +89,19 @@ public final class ProfilePages {
 		List<Group> out = new ArrayList<>();
 		JsonObject core = obj(m, "mining_core");
 		if (core == null) return out;
-		Levels.Level lv = Levels.compute(num(core, "experience"), HOTM, HOTM.length);
+		// HOTM moved into the shared skill tree: XP in skill_tree.experience.mining, tokens spent in
+		// skill_tree.tokens_spent.mountain, and mining_core.tokens then holds the unspent tokens. Older profiles keep
+		// XP and tokens_spent in mining_core, with tokens as the total earned.
+		JsonObject tree = obj(m, "skill_tree");
+		JsonObject treeXp = obj(tree, "experience"), treeSpent = obj(tree, "tokens_spent");
+		boolean newFormat = treeXp != null && treeXp.has("mining");
+		double xp = newFormat ? num(treeXp, "mining") : num(core, "experience");
+		Levels.Level lv = Levels.compute(xp, Levels.HOTM, Levels.HOTM.length);
 		Group hotm = group("Heart of the Mountain");
-		hotm.rows.add(new Row("HOTM level " + (lv.level() + 1), TextUtil.formatCoinsShort(num(core, "experience")) + " XP", (float) lv.progress()));
-		double tokens = num(core, "tokens"), spent = num(core, "tokens_spent");
-		row(hotm, "Tokens of the Mountain", String.format(Locale.ROOT, "%,.0f available / %,.0f spent", Math.max(0, tokens - spent), spent));
+		hotm.rows.add(new Row("HOTM level " + (lv.level() + 1), TextUtil.formatCoinsShort(xp) + " XP", (float) lv.progress()));
+		double spent = treeSpent != null && treeSpent.has("mountain") ? num(treeSpent, "mountain") : num(core, "tokens_spent");
+		double available = newFormat ? num(core, "tokens") : Math.max(0, num(core, "tokens") - spent);
+		row(hotm, "Tokens of the Mountain", String.format(Locale.ROOT, "%,.0f available / %,.0f spent", available, spent));
 		out.add(hotm);
 		Group powder = group("Powder");
 		row(powder, "Mithril", num(core, "powder_mithril") + num(core, "powder_spent_mithril"));
@@ -238,7 +244,7 @@ public final class ProfilePages {
 	}
 
 	/** Garden level from the per-level XP steps of the repo's garden constants (level 0 when unknown). */
-	static int gardenLevel(double xp) {
+	public static int gardenLevel(double xp) {
 		com.google.gson.JsonElement steps = dev.janisfox.repo.RepoConstants.garden().get("garden_exp");
 		if (!(steps instanceof JsonArray arr)) return 0;
 		double sum = 0;

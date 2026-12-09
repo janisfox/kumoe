@@ -1,0 +1,782 @@
+{
+  "_comment": "Kumoe progression paths. Format: see dev.janisfox.progression.ProgressionData. Item ids are NEU repo ids (pets: TYPE;tierIndex for icons, goals use pet + tier). A newer copy can come from the Kumoe data repo; the copy with the higher revision wins. Ticks are saved per goal key (path:stage:goal). The goal part is its 'id' or else what it checks (stat@min, first item, pet:TYPE:TIER, manual label): changing those, or a stage id, drops players' ticks for that goal unless it has a fixed 'id'. Adding and reordering goals is safe. Warps must be plain words ([a-z0-9_]).",
+  "revision": 1,
+  "updated": "2026-12-09",
+  "paths": [
+    {
+      "id": "dungeons",
+      "template": true,
+      "stages": [
+        {
+          "id": "early",
+          "goals": [
+            {"stat": "catacombs", "min": 10, "why": "Higher floors and better gear are gated behind Catacombs levels."},
+            {"stat": "floor.3", "min": 1, "label": "Clear Floor III", "why": "Unlocks Adaptive armor and the jump to Floor IV."},
+            {"stat": "skill.combat", "min": 20, "why": "More Crit Chance and the requirement for a lot of mid-game gear."},
+            {"items": ["ADAPTIVE_HELMET", "ADAPTIVE_CHESTPLATE", "ADAPTIVE_LEGGINGS", "ADAPTIVE_BOOTS"], "count": 4, "slot": "armor", "label": "Adaptive armor", "why": "Its stats follow your class, so it works for every class while you learn.", "where": "Floor III chests, or the Auction House."}
+          ],
+          "areas": [
+            {"name": "Dungeon Hub", "warp": "dh", "why": "Party Finder, Mort and the Catacombs entrance."},
+            {"name": "Catacombs Floors I-III", "why": "Learn rooms and secrets; cheap chests and steady XP."}
+          ],
+          "tips": [
+            "Use Party Finder with a 'carry-free' note: you learn faster by playing your class.",
+            "Collect secrets: secret count gates many parties and gives score.",
+            "Open the free Wood and Gold chests every run, use Kismet only on good floors."
+          ]
+        },
+        {
+          "id": "mid",
+          "goals": [
+            {"stat": "catacombs", "min": 20},
+            {"stat": "floor.5", "min": 1, "label": "Clear Floor V", "why": "Livid drops Shadow Assassin gear and Livid Daggers."},
+            {"stat": "floor.6", "min": 1, "label": "Clear Floor VI", "why": "Unlocks Giant's Sword, Necromancer Lord armor and Spirit Sceptre upgrades."},
+            {"stat": "magical_power", "min": 300, "why": "Accessories are the cheapest stats per coin. See /kumoe accessories."}
+          ],
+          "areas": [
+            {"name": "Catacombs Floors IV-VI", "warp": "dh", "why": "Thorn, Livid and Sadan: the main mid-game gear sources."}
+          ],
+          "tips": [
+            "Spend coins on accessories before expensive weapons: /kumoe accessories lists the cheapest magical power.",
+            "Learn Spirit Leap and the boss phases of the floor you farm."
+          ]
+        },
+        {
+          "id": "late",
+          "goals": [
+            {"stat": "catacombs", "min": 30},
+            {"stat": "floor.7", "min": 1, "label": "Clear Floor VII", "why": "Wither armor, Wither blades and Master Mode."},
+            {"stat": "magical_power", "min": 600},
+            {"stat": "skill.combat", "min": 40}
+          ],
+          "areas": [
+            {"name": "Catacombs Floor VII", "warp": "dh", "why": "The Wither Lords: Wither armor and blade parts."}
+          ],
+          "tips": [
+            "Learn terminals and devices before queueing Floor VII with strangers.",
+            "Recombobulate and Hot Potato your armor before buying the next set."
+          ]
+        },
+        {
+          "id": "endgame",
+          "goals": [
+            {"stat": "catacombs", "min": 40},
+            {"stat": "master.5", "min": 1, "label": "Clear Master Mode Floor V"},
+            {"stat": "master.7", "min": 1, "label": "Clear Master Mode Floor VII"},
+            {"stat": "magical_power", "min": 1000},
+            {"pet": "GOLDEN_DRAGON", "tier": "LEGENDARY", "slot": "pet", "why": "Strong all-round damage pet for Master Mode."}
+          ],
+          "areas": [
+            {"name": "Master Mode Floors", "warp": "dh", "why": "Master stars, Dark Claymore, Shadow Warp and Necron's Handle drops."}
+          ],
+          "tips": [
+            "Master stars (5 extra stars) and Wither Essence upgrades are the endgame stat sinks.",
+            "Track your runs with Kumoe's dungeon score and split HUDs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "group": "Dungeons",
+      "icon": "BAT_WAND",
+      "base": "dungeons",
+      "blurb": "Ability damage from Intelligence. Clears rooms fast and deals big boss damage.",
+      "stages": [
+        {
+          "id": "early",
+          "name": "Starting out",
+          "summary": "Floors I-III. Get Combat and Catacombs up and a first mana set.",
+          "goals": [
+            {"stat": "class.mage", "min": 10},
+            {"items": ["BONZO_STAFF"], "slot": "weapon", "why": "Cheap early mage weapon from Floor I.", "where": "Floor I chests or Auction House."},
+            {"items": ["WISE_DRAGON_HELMET", "WISE_DRAGON_CHESTPLATE", "WISE_DRAGON_LEGGINGS", "WISE_DRAGON_BOOTS"], "count": 4, "slot": "mage_armor", "label": "Wise Dragon armor", "why": "Intelligence and cheaper abilities.", "where": "Dragon fights in the End, or the Auction House."}
+          ]
+        },
+        {
+          "id": "mid",
+          "name": "Mid game",
+          "summary": "Floors IV-VI. Spirit Sceptre and a Legendary Sheep.",
+          "goals": [
+            {"stat": "class.mage", "min": 20},
+            {"items": ["BAT_WAND"], "slot": "weapon", "why": "The classic mid-game mage weapon.", "where": "Floor IV (Thorn) or the Auction House."},
+            {"pet": "SHEEP", "tier": "LEGENDARY", "slot": "pet", "why": "Lower mana costs and more ability damage."},
+            {"items": ["NECROMANCER_LORD_HELMET", "NECROMANCER_LORD_CHESTPLATE", "NECROMANCER_LORD_LEGGINGS", "NECROMANCER_LORD_BOOTS"], "count": 4, "slot": "mage_armor", "label": "Necromancer Lord armor", "where": "Floor VI chests."}
+          ]
+        },
+        {
+          "id": "late",
+          "name": "Floor VII",
+          "summary": "Storm's armor and a Hyperion.",
+          "goals": [
+            {"stat": "class.mage", "min": 30},
+            {"items": ["WISE_WITHER_HELMET", "WISE_WITHER_CHESTPLATE", "WISE_WITHER_LEGGINGS", "WISE_WITHER_BOOTS"], "count": 4, "slot": "mage_armor", "label": "Storm's armor", "where": "Floor VII chests, Wither Catalysts and Essence."},
+            {"items": ["HYPERION"], "slot": "weapon", "why": "Best mage weapon; add Implosion, Shadow Warp and Wither Shield scrolls.", "where": "Craft from Necron's Handle (Floor VII) or buy."},
+            {"manual": true, "label": "Apply all three Wither scrolls", "why": "Wither Impact (teleport + AoE + shield) is what makes the Hyperion."}
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Master Mode",
+          "summary": "Max out Mage and gear for Master Mode.",
+          "goals": [
+            {"stat": "class.mage", "min": 45},
+            {"items": ["ICE_SPRAY_WAND"], "slot": "mage_utility", "why": "Freezes bosses and mobs for your team."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "berserk",
+      "name": "Berserk",
+      "group": "Dungeons",
+      "icon": "LIVID_DAGGER",
+      "base": "dungeons",
+      "blurb": "Melee damage dealer. Strength and Crit Damage, fast mob clearing.",
+      "stages": [
+        {
+          "id": "early",
+          "name": "Starting out",
+          "summary": "Floors I-III with a solid melee weapon.",
+          "goals": [
+            {"stat": "class.berserk", "min": 10},
+            {"items": ["ASPECT_OF_THE_DRAGON"], "slot": "weapon", "why": "Strong, cheap melee weapon with an AoE ability.", "where": "Craft from Dragon Horns or buy."}
+          ]
+        },
+        {
+          "id": "mid",
+          "name": "Mid game",
+          "summary": "Floors IV-VI. Shadow Assassin and a Livid Dagger.",
+          "goals": [
+            {"stat": "class.berserk", "min": 20},
+            {"items": ["SHADOW_ASSASSIN_HELMET", "SHADOW_ASSASSIN_CHESTPLATE", "SHADOW_ASSASSIN_LEGGINGS", "SHADOW_ASSASSIN_BOOTS"], "count": 4, "slot": "armor", "label": "Shadow Assassin armor", "why": "Gains Strength from every kill in the run.", "where": "Floor V chests."},
+            {"items": ["LIVID_DAGGER", "FLOWER_OF_TRUTH", "SHADOW_FURY"], "slot": "weapon", "label": "Livid Dagger, Flower of Truth or Shadow Fury", "where": "Floors V and VI chests."},
+            {"pet": "ENDER_DRAGON", "tier": "EPIC", "slot": "pet", "why": "Strength and damage against end mobs; a great early dungeon pet."}
+          ]
+        },
+        {
+          "id": "late",
+          "name": "Floor VII",
+          "summary": "Necron's armor and a big sword.",
+          "goals": [
+            {"stat": "class.berserk", "min": 30},
+            {"items": ["POWER_WITHER_HELMET", "POWER_WITHER_CHESTPLATE", "POWER_WITHER_LEGGINGS", "POWER_WITHER_BOOTS"], "count": 4, "slot": "armor", "label": "Necron's armor", "where": "Floor VII chests, Wither Catalysts and Essence."},
+            {"items": ["VALKYRIE", "HYPERION", "GIANTS_SWORD"], "slot": "weapon", "label": "Valkyrie, Hyperion or Giant's Sword", "where": "Floor VI and VII."}
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Master Mode",
+          "summary": "Dark Claymore and maxed Berserk.",
+          "goals": [
+            {"stat": "class.berserk", "min": 45},
+            {"items": ["DARK_CLAYMORE"], "slot": "weapon", "why": "Huge melee damage and reach.", "where": "Master Mode Floor VII."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archer",
+      "name": "Archer",
+      "group": "Dungeons",
+      "icon": "BONE_BOOMERANG",
+      "base": "dungeons",
+      "blurb": "Ranged damage dealer. Shortbows, boss damage and Enderman slayer for the Terminator.",
+      "stages": [
+        {
+          "id": "early",
+          "name": "Starting out",
+          "summary": "Floors I-III with a multi-arrow bow.",
+          "goals": [
+            {"stat": "class.archer", "min": 10},
+            {"items": ["RUNAANS_BOW", "HURRICANE_BOW"], "slot": "weapon", "label": "Runaan's Bow or Hurricane Bow", "why": "Several arrows per shot clear rooms quickly."}
+          ]
+        },
+        {
+          "id": "mid",
+          "name": "Mid game",
+          "summary": "Floors IV-VI. A shortbow and Enderman slayer.",
+          "goals": [
+            {"stat": "class.archer", "min": 20},
+            {"stat": "slayer.enderman", "min": 5, "why": "Needed for the Juju Shortbow."},
+            {"items": ["JUJU_SHORTBOW", "LAST_BREATH", "BONE_BOOMERANG"], "slot": "weapon", "label": "Juju Shortbow, Last Breath or Bonemerang"},
+            {"pet": "ENDER_DRAGON", "tier": "EPIC", "slot": "pet"}
+          ]
+        },
+        {
+          "id": "late",
+          "name": "Floor VII",
+          "summary": "Necron's armor and Enderman slayer 7.",
+          "goals": [
+            {"stat": "class.archer", "min": 30},
+            {"stat": "slayer.enderman", "min": 7, "why": "Needed for the Terminator."},
+            {"items": ["POWER_WITHER_HELMET", "POWER_WITHER_CHESTPLATE", "POWER_WITHER_LEGGINGS", "POWER_WITHER_BOOTS"], "count": 4, "slot": "armor", "label": "Necron's armor", "where": "Floor VII chests."}
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Master Mode",
+          "summary": "Terminator.",
+          "goals": [
+            {"stat": "class.archer", "min": 45},
+            {"items": ["TERMINATOR"], "slot": "weapon", "why": "The best bow: four arrows, no charge time.", "where": "Crafted from Judgement Cores (Voidgloom Seraph)."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "Tank",
+      "group": "Dungeons",
+      "icon": "SUPER_HEAVY_CHESTPLATE",
+      "base": "dungeons",
+      "blurb": "Takes the hits for the party. Defense and Health; holds bosses and terminals.",
+      "stages": [
+        {
+          "id": "early",
+          "name": "Starting out",
+          "summary": "Floors I-III, learn to hold aggro.",
+          "goals": [
+            {"stat": "class.tank", "min": 10}
+          ]
+        },
+        {
+          "id": "mid",
+          "name": "Mid game",
+          "summary": "Floors IV-VI in heavy armor.",
+          "goals": [
+            {"stat": "class.tank", "min": 20},
+            {"items": ["SUPER_HEAVY_HELMET", "SUPER_HEAVY_CHESTPLATE", "SUPER_HEAVY_LEGGINGS", "SUPER_HEAVY_BOOTS"], "count": 4, "slot": "armor", "label": "Super Heavy armor", "why": "Very high Defense for its price.", "where": "Dungeon mob drops or the Auction House."}
+          ]
+        },
+        {
+          "id": "late",
+          "name": "Floor VII",
+          "summary": "Goldor's armor.",
+          "goals": [
+            {"stat": "class.tank", "min": 30},
+            {"items": ["TANK_WITHER_HELMET", "TANK_WITHER_CHESTPLATE", "TANK_WITHER_LEGGINGS", "TANK_WITHER_BOOTS"], "count": 4, "slot": "armor", "label": "Goldor's armor", "where": "Floor VII chests."},
+            {"items": ["WITHER_CLOAK"], "slot": "tank_utility", "why": "Creeper Veil makes you immune to damage for a short time."}
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Master Mode",
+          "summary": "Max Tank and stack Defense.",
+          "goals": [
+            {"stat": "class.tank", "min": 45}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healer",
+      "name": "Healer",
+      "group": "Dungeons",
+      "icon": "MENDER_CROWN",
+      "base": "dungeons",
+      "blurb": "Keeps the party alive and still clears; most healers also play like a mage.",
+      "stages": [
+        {
+          "id": "early",
+          "name": "Starting out",
+          "summary": "Floors I-III, learn healing circles.",
+          "goals": [
+            {"stat": "class.healer", "min": 10},
+            {"items": ["MENDER_FEDORA", "MENDER_CROWN"], "slot": "helmet", "label": "Mender Fedora", "why": "Boosts your healing.", "where": "Floor III chests."}
+          ]
+        },
+        {
+          "id": "mid",
+          "name": "Mid game",
+          "summary": "Floors IV-VI.",
+          "goals": [
+            {"stat": "class.healer", "min": 20},
+            {"items": ["MENDER_CROWN"], "slot": "helmet", "where": "Floor VI chests."},
+            {"items": ["BAT_WAND"], "slot": "weapon", "label": "Spirit Sceptre", "why": "Healers clear like mages; Spirit Sceptre is the mid-game pick."}
+          ]
+        },
+        {
+          "id": "late",
+          "name": "Floor VII",
+          "summary": "Wither armor and a Hyperion.",
+          "goals": [
+            {"stat": "class.healer", "min": 30},
+            {"items": ["WISE_WITHER_HELMET", "WISE_WITHER_CHESTPLATE", "WISE_WITHER_LEGGINGS", "WISE_WITHER_BOOTS", "POWER_WITHER_HELMET", "POWER_WITHER_CHESTPLATE", "POWER_WITHER_LEGGINGS", "POWER_WITHER_BOOTS"], "count": 4, "slot": "armor", "label": "Storm's or Necron's armor", "where": "Floor VII chests."},
+            {"items": ["HYPERION"], "slot": "weapon"}
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Master Mode",
+          "summary": "Max Healer.",
+          "goals": [
+            {"stat": "class.healer", "min": 45}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slayer",
+      "name": "Slayer",
+      "group": "Combat",
+      "icon": "AXE_OF_THE_SHREDDED",
+      "blurb": "Boss fights for slayer XP, rare drops and the gear the rest of the game builds on.",
+      "stages": [
+        {
+          "id": "revenant",
+          "name": "Revenant Horror",
+          "summary": "Zombie slayer in the Hub crypts: the easiest first slayer.",
+          "goals": [
+            {"stat": "skill.combat", "min": 15},
+            {"stat": "slayer.zombie", "min": 3},
+            {"items": ["REVENANT_SWORD"], "slot": "weapon", "why": "Bonus damage against zombies.", "where": "Craft with Revenant Flesh (Zombie Slayer 3)."},
+            {"items": ["REVENANT_CHESTPLATE", "REVENANT_LEGGINGS", "REVENANT_BOOTS"], "count": 3, "slot": "armor", "label": "Revenant armor", "where": "Craft with Revenant Viscera (Zombie Slayer 4)."},
+            {"stat": "slayer.zombie", "min": 5}
+          ],
+          "areas": [
+            {"name": "Hub Graveyard and crypts", "warp": "crypt", "why": "Zombies for the Revenant quest."},
+            {"name": "Maddox the Slayer", "warp": "hub", "why": "Start quests at Maddox in the Hub tavern (or with a Maddox Batphone)."}
+          ],
+          "tips": [
+            "Do Tier III quests until you can survive Tier IV; most XP per coin is at the highest tier you clear fast.",
+            "Kumoe's slayer HUD shows quest progress, boss HP and the RNG meter."
+          ]
+        },
+        {
+          "id": "tarantula_sven",
+          "name": "Tarantula and Sven",
+          "summary": "Spider's Den and Howling Cave. Their drops feed Juju Shortbow, Mosquito Shortbow and more.",
+          "goals": [
+            {"stat": "slayer.spider", "min": 5},
+            {"stat": "slayer.wolf", "min": 5},
+            {"items": ["MASTIFF_HELMET", "MASTIFF_CHESTPLATE", "MASTIFF_LEGGINGS", "MASTIFF_BOOTS"], "count": 4, "slot": "wolf_armor", "label": "Mastiff armor", "why": "Crit Damage turns into Health: great for Sven.", "where": "Wolf Slayer 5 crafts."},
+            {"items": ["SHAMAN_SWORD", "POOCH_SWORD"], "slot": "wolf_weapon", "label": "Shaman Sword or Pooch Sword", "why": "Damage against wolves."},
+            {"stat": "skill.combat", "min": 24}
+          ],
+          "areas": [
+            {"name": "Spider's Den", "warp": "spider", "why": "Tarantula quests."},
+            {"name": "Howling Cave (The Park)", "warp": "howl", "why": "Wolves for Sven quests."}
+          ],
+          "tips": [
+            "Wolf slayer XP also unlocks pet XP bonuses; Spider slayer unlocks the Mosquito Shortbow at level 7."
+          ]
+        },
+        {
+          "id": "voidgloom",
+          "name": "Voidgloom Seraph",
+          "summary": "Enderman slayer in The End: Final Destination armor and Terminator parts.",
+          "goals": [
+            {"stat": "slayer.zombie", "min": 7, "why": "Reaper armor and Reaper Falchion."},
+            {"stat": "slayer.enderman", "min": 3},
+            {"items": ["FINAL_DESTINATION_HELMET", "FINAL_DESTINATION_CHESTPLATE", "FINAL_DESTINATION_LEGGINGS", "FINAL_DESTINATION_BOOTS"], "count": 4, "slot": "armor", "label": "Final Destination armor", "why": "Grows stronger against endermen with every kill.", "where": "Enderman Slayer 3 crafts."},
+            {"items": ["ATOMSPLIT_KATANA", "VORPAL_KATANA", "VOIDEDGE_KATANA", "VOIDWALKER_KATANA"], "slot": "weapon", "label": "A katana", "why": "Katanas deal bonus damage to endermen."},
+            {"stat": "slayer.enderman", "min": 6}
+          ],
+          "areas": [
+            {"name": "The End (Void Sepulture)", "warp": "end", "why": "Endermen for Voidgloom quests."}
+          ],
+          "tips": [
+            "Bring a healing source; Voidgloom Tier III+ hits hard and throws beacons you must break."
+          ]
+        },
+        {
+          "id": "inferno",
+          "name": "Inferno Demonlord",
+          "summary": "Blaze slayer on the Crimson Isle, then Riftstalker in The Rift.",
+          "goals": [
+            {"stat": "slayer.blaze", "min": 4},
+            {"items": ["FIREDUST_DAGGER", "BURSTFIRE_DAGGER", "BURSTMAW_DAGGER", "HEARTFIRE_DAGGER", "HEARTMAW_DAGGER"], "slot": "blaze_weapon", "label": "A blaze dagger pair", "why": "You need both attunements to damage the Demonlord.", "where": "Blaze Slayer crafts."},
+            {"stat": "slayer.blaze", "min": 6},
+            {"stat": "slayer.vampire", "min": 3},
+            {"items": ["AXE_OF_THE_SHREDDED"], "slot": "weapon", "why": "Late-game melee weapon with lifesteal.", "where": "Zombie Slayer 8 craft."}
+          ],
+          "areas": [
+            {"name": "Crimson Isle (Smoldering Tomb, Burning Desert)", "warp": "isle", "why": "Blazes for Inferno quests."},
+            {"name": "The Rift (Stillgore Chateau)", "why": "Riftstalker Bloodfiend quests."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kuudra",
+      "name": "Kuudra",
+      "group": "Combat",
+      "icon": "INFERNAL_CRIMSON_CHESTPLATE",
+      "blurb": "Crimson Isle boss in five tiers. Attribute armor and some of the best profit in the game.",
+      "stages": [
+        {
+          "id": "basic",
+          "name": "Crimson Isle and Basic",
+          "summary": "Pick a faction, build reputation and clear Basic Kuudra.",
+          "goals": [
+            {"stat": "skill.combat", "min": 22, "why": "Needed for Crimson, Aurora, Terror, Fervor and Hollow armor."},
+            {"stat": "reputation", "min": 1000, "label": "1,000 faction reputation", "why": "Unlocks Hot Kuudra."},
+            {"stat": "kuudra.none", "min": 1, "label": "Clear Basic Kuudra"},
+            {"items": ["CRIMSON_HELMET", "CRIMSON_CHESTPLATE", "CRIMSON_LEGGINGS", "CRIMSON_BOOTS", "AURORA_HELMET", "AURORA_CHESTPLATE", "AURORA_LEGGINGS", "AURORA_BOOTS", "TERROR_HELMET", "TERROR_CHESTPLATE", "TERROR_LEGGINGS", "TERROR_BOOTS"], "count": 4, "slot": "armor", "label": "Crimson, Aurora or Terror armor", "why": "Crimson for melee, Aurora for mage, Terror for archer.", "where": "Kuudra chests or the Auction House."}
+          ],
+          "areas": [
+            {"name": "Crimson Isle", "warp": "isle", "why": "Daily faction quests give reputation."},
+            {"name": "Kuudra's Hollow", "warp": "kuudra", "why": "Party up with Elle; keys are crafted from reputation items."}
+          ],
+          "tips": [
+            "Do the five daily faction quests every day; Kumoe's reputation helper lists them with locations.",
+            "Crimson Isle minibosses and Dojo also give reputation."
+          ]
+        },
+        {
+          "id": "hot_burning",
+          "name": "Hot and Burning",
+          "summary": "Upgrade your armor tier and learn supply runs.",
+          "goals": [
+            {"stat": "kuudra.hot", "min": 1, "label": "Clear Hot Kuudra"},
+            {"stat": "reputation", "min": 3000, "label": "3,000 faction reputation", "why": "Unlocks Burning Kuudra."},
+            {"stat": "skill.combat", "min": 30},
+            {"items": ["HOT_CRIMSON_CHESTPLATE", "HOT_AURORA_CHESTPLATE", "HOT_TERROR_CHESTPLATE", "BURNING_CRIMSON_CHESTPLATE", "BURNING_AURORA_CHESTPLATE", "BURNING_TERROR_CHESTPLATE"], "slot": "armor_tier", "label": "A Hot or Burning chestplate", "why": "Kuudra armor is upgraded tier by tier with Heavy Pearls and essence."},
+            {"stat": "kuudra.burning", "min": 1, "label": "Clear Burning Kuudra"}
+          ],
+          "areas": [
+            {"name": "Kuudra's Hollow", "warp": "kuudra"}
+          ]
+        },
+        {
+          "id": "fiery",
+          "name": "Fiery",
+          "summary": "Fiery Kuudra is where the good money starts.",
+          "goals": [
+            {"stat": "reputation", "min": 7000, "label": "7,000 faction reputation", "why": "Unlocks Fiery Kuudra."},
+            {"stat": "skill.combat", "min": 37},
+            {"items": ["FIERY_CRIMSON_CHESTPLATE", "FIERY_AURORA_CHESTPLATE", "FIERY_TERROR_CHESTPLATE"], "slot": "armor_tier", "label": "A Fiery chestplate"},
+            {"items": ["TERMINATOR", "HYPERION", "RAGNAROCK_AXE"], "slot": "weapon", "label": "Terminator, Hyperion or Ragnarock", "why": "Common Kuudra weapons for damage and Strength buffs."},
+            {"stat": "kuudra.fiery", "min": 1, "label": "Clear Fiery Kuudra"}
+          ],
+          "areas": [
+            {"name": "Kuudra's Hollow", "warp": "kuudra"}
+          ]
+        },
+        {
+          "id": "infernal",
+          "name": "Infernal",
+          "summary": "Top tier: Infernal armor and the best attribute rolls.",
+          "goals": [
+            {"stat": "reputation", "min": 12000, "label": "12,000 faction reputation", "why": "Unlocks Infernal Kuudra."},
+            {"stat": "skill.combat", "min": 42},
+            {"items": ["INFERNAL_CRIMSON_CHESTPLATE", "INFERNAL_AURORA_CHESTPLATE", "INFERNAL_TERROR_CHESTPLATE"], "slot": "armor_tier", "label": "An Infernal chestplate"},
+            {"stat": "kuudra.infernal", "min": 1, "label": "Clear Infernal Kuudra"},
+            {"pet": "GOLDEN_DRAGON", "tier": "LEGENDARY", "slot": "pet"}
+          ],
+          "areas": [
+            {"name": "Kuudra's Hollow", "warp": "kuudra"}
+          ],
+          "tips": [
+            "Kumoe's Kuudra profit tracker shows profit per run and per hour including key cost."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mining",
+      "name": "Mining",
+      "group": "Gathering",
+      "icon": "DIVAN_DRILL",
+      "blurb": "Dwarven Mines, Crystal Hollows and Glacite Tunnels: powder, gemstones and the Heart of the Mountain.",
+      "stages": [
+        {
+          "id": "start",
+          "name": "First pickaxe",
+          "summary": "Gold Mine and Deep Caverns until you reach the Dwarven Mines.",
+          "goals": [
+            {"stat": "skill.mining", "min": 12, "why": "Opens the Dwarven Mines."},
+            {"items": ["MITHRIL_PICKAXE", "BANDAGED_MITHRIL_PICKAXE", "REFINED_MITHRIL_PICKAXE"], "slot": "tool", "label": "A Mithril Pickaxe", "where": "Dwarven Mines forge and shops."},
+            {"items": ["MINERAL_HELMET", "MINERAL_CHESTPLATE", "MINERAL_LEGGINGS", "MINERAL_BOOTS"], "count": 4, "slot": "armor", "label": "Mineral armor", "why": "Mining Speed and Fortune at a low price."},
+            {"pet": "SILVERFISH", "tier": "RARE", "slot": "pet", "why": "Cheap Mining Wisdom pet."}
+          ],
+          "areas": [
+            {"name": "Gold Mine", "warp": "gold", "why": "Gold and Iron for early collections."},
+            {"name": "Deep Caverns", "warp": "deep", "why": "Lapis, Redstone, Emerald, Diamond and Obsidian layers."},
+            {"name": "Dwarven Mines", "warp": "mines", "why": "Commissions give Heart of the Mountain XP and Mithril Powder."}
+          ],
+          "tips": [
+            "Do commissions: they are the fastest HOTM XP. Kumoe's commission HUD tracks them.",
+            "Spend HOTM tokens on Mining Speed and Mining Fortune first."
+          ]
+        },
+        {
+          "id": "dwarven",
+          "name": "Dwarven Mines",
+          "summary": "Drills, Mithril and HOTM 4 for the Crystal Hollows.",
+          "goals": [
+            {"stat": "hotm", "min": 4},
+            {"stat": "skill.mining", "min": 24},
+            {"items": ["MITHRIL_DRILL_1", "MITHRIL_DRILL_2", "TITANIUM_DRILL_1"], "slot": "tool", "label": "A Mithril or Titanium drill", "where": "Forge in the Dwarven Mines."},
+            {"items": ["GLACITE_HELMET", "GLACITE_CHESTPLATE", "GLACITE_LEGGINGS", "GLACITE_BOOTS"], "count": 4, "slot": "armor", "label": "Glacite armor"},
+            {"pet": "MITHRIL_GOLEM", "tier": "EPIC", "slot": "pet", "why": "More Mithril Powder."}
+          ],
+          "areas": [
+            {"name": "Dwarven Mines", "warp": "mines", "why": "Mithril and Titanium, commissions, the Forge."},
+            {"name": "The Forge", "warp": "forge", "why": "Drills, refined metals and HOTM-gated crafts."}
+          ],
+          "tips": [
+            "Keep the Forge busy: Refined Mithril and drill parts sell well.",
+            "Kumoe shows powder per hour and forge timers."
+          ]
+        },
+        {
+          "id": "hollows",
+          "name": "Crystal Hollows",
+          "summary": "Gemstones, Gemstone Powder and the Divan path.",
+          "goals": [
+            {"stat": "hotm", "min": 6},
+            {"stat": "skill.mining", "min": 35},
+            {"items": ["GEMSTONE_DRILL_3", "GEMSTONE_DRILL_4", "TITANIUM_DRILL_3", "TITANIUM_DRILL_4"], "slot": "tool", "label": "Topaz, Jasper or late Titanium drill"},
+            {"items": ["SORROW_HELMET", "SORROW_CHESTPLATE", "SORROW_LEGGINGS", "SORROW_BOOTS", "DIVAN_HELMET", "DIVAN_CHESTPLATE", "DIVAN_LEGGINGS", "DIVAN_BOOTS"], "count": 4, "slot": "armor", "label": "Sorrow or Divan armor"},
+            {"pet": "SCATHA", "tier": "RARE", "slot": "pet", "why": "Gemstone Powder and Scatha worms; Bal for the Magma Fields."}
+          ],
+          "areas": [
+            {"name": "Crystal Hollows", "why": "Gemstones, Mines of Divan, Goblin Holdout, Jungle Temple; reach it from the Dwarven Mines."}
+          ],
+          "tips": [
+            "Use Kumoe's metal detector and wishing compass solvers in the Mines of Divan.",
+            "Do Nucleus runs for crystals and Divan parts."
+          ]
+        },
+        {
+          "id": "glacite",
+          "name": "Glacite and Divan",
+          "summary": "Glacite Tunnels, mineshafts and Divan's Drill.",
+          "goals": [
+            {"stat": "hotm", "min": 9},
+            {"stat": "skill.mining", "min": 50},
+            {"items": ["DIVAN_DRILL"], "slot": "tool", "why": "Best mining tool.", "where": "Forge with Divan's Alloy."},
+            {"items": ["DIVAN_HELMET", "DIVAN_CHESTPLATE", "DIVAN_LEGGINGS", "DIVAN_BOOTS"], "count": 4, "slot": "armor", "label": "Armor of Divan"},
+            {"pet": "GLACITE_GOLEM", "tier": "EPIC", "slot": "pet", "why": "Glacite Powder and mineshaft bonuses."}
+          ],
+          "areas": [
+            {"name": "Glacite Tunnels and Mineshafts", "why": "Glacite Powder, corpses and fossils; enter from the Dwarven Base Camp."}
+          ],
+          "tips": [
+            "Kumoe's mineshaft features show corpse waypoints and your pity counter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farming",
+      "name": "Farming",
+      "group": "Gathering",
+      "icon": "THEORETICAL_HOE_CANE_3",
+      "blurb": "The Garden: crops, visitors, Jacob's contests and pests.",
+      "stages": [
+        {
+          "id": "start",
+          "name": "Starting the Garden",
+          "summary": "Unlock plots and get your first Mathematical tool.",
+          "goals": [
+            {"stat": "skill.farming", "min": 10, "why": "Mathematical hoes need Farming 10."},
+            {"stat": "garden", "min": 5, "why": "Garden levels unlock crops, tools and visitors."},
+            {"items": ["THEORETICAL_HOE_CANE_1", "THEORETICAL_HOE_WHEAT_1", "THEORETICAL_HOE_CARROT_1", "THEORETICAL_HOE_POTATO_1", "THEORETICAL_HOE_WARTS_1"], "slot": "tool", "label": "A Mathematical hoe", "why": "Gains Farming Fortune as you use it.", "where": "Craft from a Mathematical Hoe Blueprint."},
+            {"items": ["FARM_ARMOR_HELMET", "FARM_ARMOR_CHESTPLATE", "FARM_ARMOR_LEGGINGS", "FARM_ARMOR_BOOTS", "FARM_SUIT_HELMET", "FARM_SUIT_CHESTPLATE", "FARM_SUIT_LEGGINGS", "FARM_SUIT_BOOTS"], "count": 4, "slot": "armor", "label": "Haymaker or Farmhand armor"}
+          ],
+          "areas": [
+            {"name": "The Garden", "warp": "garden", "why": "Your own farm: crops, visitors, composter."},
+            {"name": "The Barn", "warp": "barn", "why": "Early crops before your Garden plots are ready."}
+          ],
+          "tips": [
+            "Serve every visitor that gives Copper or rare rewards; Kumoe's visitor helper shows their cost.",
+            "Pick one crop to focus on and build a farm for it."
+          ]
+        },
+        {
+          "id": "contests",
+          "name": "Jacob's contests",
+          "summary": "Medals, Rancher's Boots and crop-specific armor.",
+          "goals": [
+            {"stat": "skill.farming", "min": 30},
+            {"stat": "garden", "min": 10},
+            {"items": ["RANCHERS_BOOTS"], "slot": "boots", "why": "Set your exact speed for each farm.", "where": "Anita's shop (Jacob medals)."},
+            {"items": ["CROPIE_HELMET", "CROPIE_CHESTPLATE", "CROPIE_LEGGINGS", "CROPIE_BOOTS", "MELON_HELMET", "MELON_CHESTPLATE", "MELON_LEGGINGS", "MELON_BOOTS"], "count": 4, "slot": "armor", "label": "Cropie or Tater armor"},
+            {"pet": "ELEPHANT", "tier": "LEGENDARY", "slot": "pet", "why": "Farming Fortune pet for most crops (Mooshroom Cow for mushrooms)."}
+          ],
+          "areas": [
+            {"name": "The Garden", "warp": "garden", "why": "Jacob's contests every three SkyBlock days."}
+          ],
+          "tips": [
+            "Kumoe shows the Farming Fortune you need for each medal and your contest standing."
+          ]
+        },
+        {
+          "id": "fortune",
+          "name": "Farming Fortune",
+          "summary": "Squash and Fermento armor, Mk. III tools and pest control.",
+          "goals": [
+            {"stat": "skill.farming", "min": 40},
+            {"stat": "garden", "min": 13},
+            {"items": ["THEORETICAL_HOE_CANE_3", "THEORETICAL_HOE_WHEAT_3", "THEORETICAL_HOE_CARROT_3", "THEORETICAL_HOE_POTATO_3", "THEORETICAL_HOE_WARTS_3", "MELON_DICER_3", "PUMPKIN_DICER_3", "CACTUS_KNIFE_3", "COCO_CHOPPER_3", "FUNGI_CUTTER_3"], "slot": "tool", "label": "A Mk. III farming tool"},
+            {"items": ["SQUASH_HELMET", "SQUASH_CHESTPLATE", "SQUASH_LEGGINGS", "SQUASH_BOOTS", "FERMENTO_HELMET", "FERMENTO_CHESTPLATE", "FERMENTO_LEGGINGS", "FERMENTO_BOOTS"], "count": 4, "slot": "armor", "label": "Squash or Fermento armor"},
+            {"items": ["PESTHUNTERS_BELT", "PESTHUNTERS_CLOAK", "PESTHUNTERS_GLOVES", "PESTHUNTERS_NECKLACE", "LOTUS_BELT", "LOTUS_CLOAK", "LOTUS_BRACELET", "LOTUS_NECKLACE", "BLOSSOM_BELT", "BLOSSOM_CLOAK", "BLOSSOM_BRACELET", "BLOSSOM_NECKLACE"], "count": 4, "slot": "equipment", "label": "Farming equipment"}
+          ],
+          "areas": [
+            {"name": "The Garden", "warp": "garden"}
+          ],
+          "tips": [
+            "Kill pests as they spawn; Kumoe's pest tracker marks infested plots."
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Endgame farming",
+          "summary": "Helianthus armor and max Farming.",
+          "goals": [
+            {"stat": "skill.farming", "min": 50},
+            {"stat": "garden", "min": 15},
+            {"items": ["HELIANTHUS_HELMET", "HELIANTHUS_CHESTPLATE", "HELIANTHUS_LEGGINGS", "HELIANTHUS_BOOTS"], "count": 4, "slot": "armor", "label": "Helianthus armor"},
+            {"stat": "skill.farming", "min": 60}
+          ],
+          "areas": [
+            {"name": "The Garden", "warp": "garden"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "group": "Gathering",
+      "icon": "ROD_OF_THE_SEA",
+      "blurb": "Sea creatures, trophy fish and lava fishing on the Crimson Isle.",
+      "stages": [
+        {
+          "id": "start",
+          "name": "First rods",
+          "summary": "Water fishing anywhere, Backwater Bayou for gear.",
+          "goals": [
+            {"stat": "skill.fishing", "min": 15},
+            {"items": ["CHAMP_ROD", "LEGEND_ROD", "FARMER_ROD", "SPEEDSTER_ROD"], "slot": "rod", "label": "A better rod", "why": "Rod of Champions at Fishing 15 is the usual first upgrade."},
+            {"items": ["BACKWATER_HELMET", "BACKWATER_CHESTPLATE", "BACKWATER_LEGGINGS", "BACKWATER_BOOTS", "ANGLER_HELMET", "ANGLER_CHESTPLATE", "ANGLER_LEGGINGS", "ANGLER_BOOTS"], "count": 4, "slot": "armor", "label": "Backwater or Angler armor"},
+            {"pet": "SQUID", "tier": "RARE", "slot": "pet", "why": "Cheap fishing pet."}
+          ],
+          "areas": [
+            {"name": "Backwater Bayou", "why": "Fishing hub with its own creatures and gear."},
+            {"name": "Hub ponds", "warp": "hub", "why": "Easy first sea creatures."}
+          ],
+          "tips": [
+            "Kumoe's bobber timer and catch alert make the timing easier."
+          ]
+        },
+        {
+          "id": "mid",
+          "name": "Sea creatures",
+          "summary": "Shredder, Rod of the Sea and Shark Scale.",
+          "goals": [
+            {"stat": "skill.fishing", "min": 24},
+            {"items": ["ROD_OF_THE_SEA", "THE_SHREDDER", "AUGER_ROD", "GIANT_FISHING_ROD"], "slot": "rod", "label": "Rod of the Sea, Shredder or Auger Rod"},
+            {"items": ["SHARK_SCALE_HELMET", "SHARK_SCALE_CHESTPLATE", "SHARK_SCALE_LEGGINGS", "SHARK_SCALE_BOOTS", "DIVER_HELMET", "DIVER_CHESTPLATE", "DIVER_LEGGINGS", "DIVER_BOOTS", "SPONGE_HELMET", "SPONGE_CHESTPLATE", "SPONGE_LEGGINGS", "SPONGE_BOOTS"], "count": 4, "slot": "armor", "label": "Sponge, Diver's or Shark Scale armor"},
+            {"pet": "FLYING_FISH", "tier": "EPIC", "slot": "pet"}
+          ],
+          "areas": [
+            {"name": "Crystal Hollows lava (Precursor Remnants)", "why": "Flaming Worms and lava creatures."},
+            {"name": "Spooky Festival / Fishing Festival", "why": "Event creatures with valuable drops when Marina is mayor."}
+          ]
+        },
+        {
+          "id": "lava",
+          "name": "Lava fishing",
+          "summary": "Crimson Isle: Thunder, Lord Jawbus and trophy fish.",
+          "goals": [
+            {"stat": "skill.fishing", "min": 35},
+            {"items": ["MAGMA_ROD", "INFERNO_ROD", "HELLFIRE_ROD"], "slot": "lava_rod", "label": "Magma, Inferno or Hellfire Rod"},
+            {"items": ["THUNDER_HELMET", "THUNDER_CHESTPLATE", "THUNDER_LEGGINGS", "THUNDER_BOOTS"], "count": 4, "slot": "armor", "label": "Thunder armor"},
+            {"pet": "FLYING_FISH", "tier": "LEGENDARY", "slot": "pet"}
+          ],
+          "areas": [
+            {"name": "Crimson Isle lava", "warp": "isle", "why": "Thunder, Lord Jawbus and trophy fish."}
+          ],
+          "tips": [
+            "Kumoe's trophy fish tracker shows what you still need for Odger's rewards."
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Endgame fishing",
+          "summary": "Magma Lord armor and Hellfire Rod.",
+          "goals": [
+            {"stat": "skill.fishing", "min": 45},
+            {"items": ["HELLFIRE_ROD"], "slot": "lava_rod"},
+            {"items": ["MAGMA_LORD_HELMET", "MAGMA_LORD_CHESTPLATE", "MAGMA_LORD_LEGGINGS", "MAGMA_LORD_BOOTS"], "count": 4, "slot": "armor", "label": "Magma Lord armor"},
+            {"stat": "skill.fishing", "min": 50}
+          ],
+          "areas": [
+            {"name": "Crimson Isle lava", "warp": "isle"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foraging",
+      "name": "Foraging",
+      "group": "Gathering",
+      "icon": "TREECAPITATOR_AXE",
+      "blurb": "Trees on the Park and Galatea, Heart of the Forest and hunting.",
+      "stages": [
+        {
+          "id": "start",
+          "name": "First axe",
+          "summary": "The Park and a Treecapitator.",
+          "goals": [
+            {"stat": "skill.foraging", "min": 12},
+            {"items": ["TREECAPITATOR_AXE", "JUNGLE_AXE", "EFFICIENT_AXE", "SWEET_AXE"], "slot": "tool", "label": "A better axe", "why": "Treecapitator breaks whole trees."},
+            {"pet": "MONKEY", "tier": "RARE", "slot": "pet"}
+          ],
+          "areas": [
+            {"name": "The Park", "warp": "park", "why": "Every vanilla log type for collections."}
+          ]
+        },
+        {
+          "id": "galatea",
+          "name": "Galatea",
+          "summary": "Fig and Mangrove trees, Galatea gear.",
+          "goals": [
+            {"stat": "skill.foraging", "min": 15},
+            {"items": ["FIG_AXE", "FIGSTONE_AXE"], "slot": "tool", "label": "Fig Hew or Figstone Splitter"},
+            {"items": ["FIG_HELMET", "FIG_CHESTPLATE", "FIG_LEGGINGS", "FIG_BOOTS", "CANOPY_HELMET", "CANOPY_CHESTPLATE", "CANOPY_LEGGINGS", "CANOPY_BOOTS"], "count": 4, "slot": "armor", "label": "Fig or Canopy armor"},
+            {"items": ["MANGROVE_GRIPPERS", "MANGROVE_LOCKET", "MANGROVE_VINE"], "count": 3, "slot": "equipment", "label": "Mangrove equipment"}
+          ],
+          "areas": [
+            {"name": "Galatea", "why": "Fig and Mangrove trees, Moonglade and hunting."}
+          ],
+          "tips": [
+            "Kumoe's tree progress HUD and HOTF helper track whispers and tree progress."
+          ]
+        },
+        {
+          "id": "helix",
+          "name": "Helix",
+          "summary": "Helix armor and the Helix Chopper.",
+          "goals": [
+            {"stat": "skill.foraging", "min": 25},
+            {"items": ["HELIX_CHOPPER"], "slot": "tool"},
+            {"items": ["HELIX_ARMOR_HELMET", "HELIX_ARMOR_CHESTPLATE", "HELIX_ARMOR_LEGGINGS", "HELIX_ARMOR_BOOTS"], "count": 4, "slot": "armor", "label": "Helix armor"},
+            {"items": ["TORRHUS_BELT"], "slot": "belt"}
+          ],
+          "areas": [
+            {"name": "Galatea", "why": "Late Galatea trees."}
+          ]
+        },
+        {
+          "id": "endgame",
+          "name": "Endgame foraging",
+          "summary": "Max Foraging and late Galatea equipment.",
+          "goals": [
+            {"stat": "skill.foraging", "min": 40},
+            {"items": ["HONEYCOMB_NECKLACE", "VEILSHROOM_BRACELET"], "count": 2, "slot": "equipment2", "label": "Honeycomb Necklace and Veilshroom Bracelet"},
+            {"stat": "skill.foraging", "min": 50}
+          ],
+          "areas": [
+            {"name": "Galatea", "why": "Highest-tier trees."}
+          ]
+        }
+      ]
+    }
+  ]
+}
