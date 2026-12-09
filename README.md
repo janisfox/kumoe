@@ -14,6 +14,12 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe pv [player]` | Profile viewer (3D model, gear, wardrobe preview, skills) |
 | `/kumoe pets [player]` | Profile viewer on the pets tab (stats and abilities at the pet's level) |
 | `/kumoe setup` | Setup wizard: pick what you play, the HUD arranges itself |
+| `/kumoe flips` | Bazaar flips by profit per hour |
+| `/kumoe flips craft\|forge\|npc\|kat\|ah` | Money makers: craft, Forge, NPC shop, Kat upgrade and auction flips |
+| `/kumoe accessories` | Missing accessories, cheapest magical power first (open your accessory bag once) |
+| `/kumoe session` | Every profit tracker side by side for this session |
+| `/kumoe watch above\|below <price> <item>` | Price alert; `/kumoe watch` lists, `/kumoe watch remove <n>` removes |
+| `/kumoe price [item]` | Price history of the held or named item |
 | `/kumoe showcase` | UI widget showcase |
 | `/kumoe debug location` | Prints detected Hypixel / SkyBlock island / area |
 | `/kumoe debug item` | Prints SkyBlock data of the held item |
