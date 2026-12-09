@@ -34,6 +34,8 @@ public class MenuScreen extends UIScreen {
 			new Button(Lang.tr("kumoe.menu.edit_hud", "Edit HUD"), b -> open(new HudEditorScreen(this))).fill(),
 			new Button(Lang.tr("kumoe.menu.profile", "My profile"), b -> dev.janisfox.profile.ProfileModule.open(null, dev.janisfox.profile.ProfileScreen.Tab.OVERVIEW))
 				.tooltip("Your SkyBlock profile: gear, pets with stats, skills. Needs a Hypixel API key.").fill(),
+			new Button(Lang.tr("kumoe.menu.progression", "Progression helper"), b -> open(new dev.janisfox.progression.ProgressionScreen(this)))
+				.tooltip("Pick what you main: levels, gear, pets and areas for each step, checked against your profile.").fill(),
 			new Button(Lang.tr("kumoe.menu.setup", "Setup wizard"), b -> open(new dev.janisfox.polish.FirstRunScreen(this)))
 				.tooltip("Pick what you play and let Kumoe arrange the HUD again.").fill(),
 			Box.row().gap(4).add(

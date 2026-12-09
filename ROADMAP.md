@@ -293,6 +293,11 @@ Shared plumbing that most features below depend on.
 - [x] Profile switcher, player model render, `/kumoe pv party`
 - [x] Click a name in chat or party finder to open their profile
 
+## Progression helper
+- [x] Pick what you main (Mage, Berserk, Archer, Tank, Healer, Slayer, Kuudra, Mining, Farming, Fishing, Foraging) and get a staged path: levels, gear, pets, areas and tips (`/kumoe progress`)
+- [x] Goals checked against the Hypixel API and the in-game caches, cost to finish a stage, tick goals off by hand
+- [ ] Kumoe data repo for the paths (the client already asks it for a newer `progression/paths.json`; the repo does not exist yet)
+
 ## Rendering & performance
 - [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island) (all done except lesser orbs, which is unclear)
 - [x] Block overlay and glowing dropped items (rarity color)

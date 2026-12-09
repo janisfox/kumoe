@@ -16,6 +16,7 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe bugreport` | Report a bug: copy report data, then open a GitHub issue (also in the settings) |
 | `/kumoe pv [player]` | Profile viewer (3D model, gear, wardrobe preview, skills) |
 | `/kumoe pets [player]` | Profile viewer on the pets tab (stats and abilities at the pet's level) |
+| `/kumoe progress [main]` | Progression helper: pick what you main (a dungeon class, slayer, Kuudra, mining, farming, fishing, foraging) and get levels, gear, pets, areas and tips per stage, checked against your profile |
 | `/kumoe setup` | Setup wizard: pick what you play, the HUD arranges itself |
 | `/kumoe flips` | Bazaar flips by profit per hour |
 | `/kumoe flips craft\|forge\|npc\|kat\|ah` | Money makers: craft, Forge, NPC shop, Kat upgrade and auction flips |

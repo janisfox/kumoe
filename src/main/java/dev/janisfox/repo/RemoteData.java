@@ -28,6 +28,7 @@ import net.fabricmc.loader.api.FabricLoader;
  * <ul>
  * <li>{@link Source#SKYBLOCKER}: https://github.com/SkyblockerMod/Skyblocker, branch {@code main}, LGPL-3.0</li>
  * <li>{@link Source#ODIN}: https://github.com/odtheking/Odin, branch {@code main}, BSD 3-Clause</li>
+ * <li>{@link Source#KUMOE}: Kumoe's own data repo (progression paths). Features using it also ship a bundled copy.</li>
  * </ul>
  *
  * <p>Behaviour: the cached copy (if any) is delivered first, then GitHub is asked for a newer one, at most once per
@@ -45,7 +46,9 @@ import net.fabricmc.loader.api.FabricLoader;
 public final class RemoteData {
 	public enum Source {
 		SKYBLOCKER("skyblocker", "SkyblockerMod/Skyblocker", "main"),
-		ODIN("odin", "odtheking/Odin", "main");
+		ODIN("odin", "odtheking/Odin", "main"),
+		/** Kumoe's own data. The repo does not exist yet; until it does, downloads fail and the bundled copies are used. */
+		KUMOE("kumoe", "janisfox/kumoe-data", "main");
 
 		final String dir, repo, branch;
 
@@ -61,10 +64,11 @@ public final class RemoteData {
 	}
 
 	public static final BoolSetting ENABLED = Settings.register(
-		new BoolSetting("general.remote_data", Category.GENERAL, "Download community data (Skyblocker, Odin)", true)
-			.description("Downloads waypoint lists and similar data files from the public Skyblocker and Odin GitHub repos "
-				+ "when a feature needs them (at most once a day), and keeps a copy in config/kumoe/remote/. "
-				+ "Nothing is bundled with Kumoe. Off means features using this data stay empty unless already cached."));
+		new BoolSetting("general.remote_data", Category.GENERAL, "Download community data (Skyblocker, Odin, Kumoe)", true)
+			.description("Downloads waypoint lists and similar data files from the public Skyblocker, Odin and Kumoe data GitHub "
+				+ "repos when a feature needs them (at most once a day), and keeps a copy in config/kumoe/remote/. "
+				+ "Off means features using this data stay empty unless already cached (Kumoe's progression paths fall back "
+				+ "to the copy bundled with the mod)."));
 
 	private static final int REFRESH_HOURS = 24;
 	private static final List<Entry> ENTRIES = new CopyOnWriteArrayList<>();
