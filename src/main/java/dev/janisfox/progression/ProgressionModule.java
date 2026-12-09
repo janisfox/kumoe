@@ -25,6 +25,10 @@ public final class ProgressionModule implements Module {
 	@Override
 	public void init() {
 		Progression.init();
+		KumoeCommands.sub(() -> literal("sblevel").executes(ctx -> {
+			KumoeClient.openScreen(new SbLevelScreen(null));
+			return Command.SINGLE_SUCCESS;
+		}));
 		KumoeCommands.sub(() -> literal("progress")
 			.executes(ctx -> {
 				KumoeClient.openScreen(new ProgressionScreen(null));

@@ -115,7 +115,8 @@ public final class MuseumScreen extends UIScreen {
 		}
 	}
 
-	static String name(MuseumData.Donation d) {
+	/** Display name of a donation: the item name, or the set name with its piece count. */
+	public static String name(MuseumData.Donation d) {
 		if (d.type().equals("ARMOR_SETS")) return BazaarData.prettify(d.key()) + " §8(" + d.pieces().size() + " pieces)";
 		return RepoItems.displayName(d.key());
 	}

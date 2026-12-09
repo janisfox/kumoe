@@ -303,7 +303,10 @@ public final class Progression {
 		JsonObject bag = obj(m, "accessory_bag_storage");
 		if (bag != null) st.put("magical_power", num(bag, "highest_magical_power"));
 		JsonObject leveling = obj(m, "leveling");
-		if (leveling != null) st.put("sb_level", Math.floor(num(leveling, "experience") / 100.0));
+		if (leveling != null) {
+			st.put("sb_level", Math.floor(num(leveling, "experience") / 100.0));
+			st.put("sb_xp", num(leveling, "experience"));
+		}
 
 		JsonObject nether = obj(m, "nether_island_player_data");
 		if (nether != null) {
