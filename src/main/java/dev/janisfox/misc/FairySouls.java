@@ -1,8 +1,11 @@
 package dev.janisfox.misc;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -137,7 +140,10 @@ final class FairySouls {
 			if (!found.contains(k)) open.add(new int[] {x, y, z});
 		}
 		if (open.isEmpty()) return;
-		Map<String, String> moves = new HashMap<>();
+		// every (stale found key, open soul) pair in range, closest first, so a soul goes to the nearest old key
+		record Pair(String oldKey, int[] soul, long d) {}
+		List<Pair> pairs = new ArrayList<>();
+		long max = (long) MOVED_RADIUS * MOVED_RADIUS;
 		for (String k : found) {
 			if (!k.startsWith(prefix) || current.contains(k)) continue;
 			String[] c = k.substring(prefix.length()).split(",");
@@ -150,20 +156,18 @@ final class FairySouls {
 			} catch (NumberFormatException e) {
 				continue;
 			}
-			int[] best = null;
-			long bestD = (long) MOVED_RADIUS * MOVED_RADIUS;
 			for (int[] s : open) {
 				long dx = s[0] - ox, dy = s[1] - oy, dz = s[2] - oz;
 				long d = dx * dx + dy * dy + dz * dz;
-				if (d <= bestD) {
-					bestD = d;
-					best = s;
-				}
+				if (d <= max) pairs.add(new Pair(k, s, d));
 			}
-			if (best == null) continue;
-			open.remove(best); // one old soul claims one new soul
-			moves.put(k, key(island, best[0], best[1], best[2]));
-			if (open.isEmpty()) break;
+		}
+		pairs.sort(Comparator.comparingLong(Pair::d));
+		Map<String, String> moves = new HashMap<>();
+		Set<int[]> taken = Collections.newSetFromMap(new IdentityHashMap<>());
+		for (Pair p : pairs) {
+			if (moves.containsKey(p.oldKey()) || !taken.add(p.soul())) continue; // one old soul claims one new soul
+			moves.put(p.oldKey(), key(island, p.soul()[0], p.soul()[1], p.soul()[2]));
 		}
 		if (moves.isEmpty()) return;
 		STORE.edit(d -> {

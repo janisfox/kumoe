@@ -4,12 +4,14 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.qol.Reminders;
+import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
@@ -23,7 +25,8 @@ import net.minecraft.network.chat.Component;
 final class CenturyCakes {
 	// Example: "Yum! You gain +2❁ Strength for 48 hours!", "Big Yum! You refresh +5☘ Farming Fortune for 48 hours!"
 	private static final Pattern EAT = Pattern.compile("^(?:Big )?Yum! You (?:gain|refresh) (.+?) for (\\d+) hours?!$");
-	private static final String REMINDER_ID = "kumoe:century_cake";
+	/** Reminder id prefix; one reminder per profile ({@code kumoe:century_cake:<profile>}). */
+	private static final String REMINDER_PREFIX = "kumoe:century_cake:";
 	/** Buffs ending within this window of each other are shown as one line. */
 	private static final long SAME_BATCH_MS = 10 * 60_000L;
 	/** Expired buffs stay on the HUD this long, then they are dropped. */
@@ -44,6 +47,9 @@ final class CenturyCakes {
 			.title("Century Cakes").refreshTicks(20).minWidth(110).at(0.99f, 0.5f)
 			.showWhen(() -> EventsModule.CENTURY_CAKE.isEnabled() && SkyBlock.inSkyBlock() && !STORE.get().ends.isEmpty())
 			.register();
+		// set here, not at registration, so loading the config does not fire them before a profile is known
+		EventsModule.CENTURY_CAKE.onChange(on -> reschedule());
+		EventsModule.CENTURY_CAKE_REMIND.onChange(on -> reschedule());
 	}
 
 	private static void eaten(Matcher m) {
@@ -55,16 +61,28 @@ final class CenturyCakes {
 		reschedule();
 	}
 
-	/** Points the reminder at the first active buff to run out (or cancels it). */
+	/**
+	 * Points this profile's reminder at its first active buff to run out (or cancels it). Turning the feature or the
+	 * reminder off cancels the reminders of every profile.
+	 */
 	private static void reschedule() {
+		if (!EventsModule.CENTURY_CAKE.isEnabled() || !EventsModule.CENTURY_CAKE_REMIND.get()) {
+			for (Reminders.Entry e : Reminders.list()) {
+				if (e.id.startsWith(REMINDER_PREFIX)) Reminders.cancel(e.id);
+			}
+			return;
+		}
+		if (!ProfileState.known()) return; // the store is not this profile's yet
+		String id = REMINDER_PREFIX + ProfileState.name().toLowerCase(Locale.ROOT);
 		long now = System.currentTimeMillis();
 		long first = Long.MAX_VALUE;
 		for (long end : STORE.get().ends.values()) if (end > now) first = Math.min(first, end);
-		if (first == Long.MAX_VALUE || !EventsModule.CENTURY_CAKE_REMIND.get()) {
-			Reminders.cancel(REMINDER_ID);
+		if (first == Long.MAX_VALUE) {
+			Reminders.cancel(id);
 			return;
 		}
-		Reminders.schedule(REMINDER_ID, Instant.ofEpochMilli(first), "Your Century Cake buffs are running out. Time for new cakes!");
+		Reminders.schedule(id, Instant.ofEpochMilli(first),
+			"Your Century Cake buffs on " + ProfileState.name() + " are running out. Time for new cakes!");
 	}
 
 	private static List<Component> lines() {
