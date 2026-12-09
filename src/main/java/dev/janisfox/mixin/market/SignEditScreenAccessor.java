@@ -5,8 +5,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
 
-/** Exposes the typed text of the sign editor to the search autocomplete. */
+/** Exposes the sign editor's text to the search autocomplete and the text box that replaces it. */
 @Mixin(AbstractSignEditScreen.class)
 public interface SignEditScreenAccessor {
 	@Accessor("messages")
@@ -14,6 +15,9 @@ public interface SignEditScreenAccessor {
 
 	@Accessor("line")
 	int kumoe$line();
+
+	@Accessor("sign")
+	SignBlockEntity kumoe$sign();
 
 	@Accessor("signField")
 	TextFieldHelper kumoe$signField();

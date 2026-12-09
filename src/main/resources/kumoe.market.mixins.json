@@ -3,7 +3,8 @@
 	"package": "dev.janisfox.mixin.market",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"SignEditScreenAccessor"
+		"SignEditScreenAccessor",
+		"SignEditScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

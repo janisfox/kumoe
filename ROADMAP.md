@@ -128,6 +128,7 @@ Shared plumbing that most features below depend on.
 - [x] Misclick guard: block buying a BIN far above lowest BIN and listing far below it (thresholds, Shift to confirm)
 - [x] Auction price card HUD in the BIN view (price, market price, verdict, coin difference)
 - [x] AH / Bazaar search autocomplete in the sign editor
+- [x] Text box instead of the sign editor for Hypixel menu input (Bazaar/AH search, amounts, party finder)
 - [x] Bazaar: best sell method (instant vs. offer), daily sell limit tracker, copy cancelled order amount, order tooltips (sell limit is a self-set threshold, not Hypixel's real limit)
 - [x] AH: outbid warning, copy underbid price, open item on a price website
 - [x] Trade window value: both sides' value and a warning when it's lopsided

@@ -34,7 +34,7 @@ public final class MarketModule implements Module {
 		TradeValue.init();
 		BazaarExtras.init();
 		AhExtras.init();
-		SignComplete.init();
+		SignInput.init();
 		NpcShop.init();
 		PriceWatch.init();
 		CurrencyShops.init();
