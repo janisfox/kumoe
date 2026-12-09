@@ -1,7 +1,9 @@
 package dev.janisfox.price;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -57,6 +59,15 @@ public final class Prices {
 	private static volatile Map<String, BazaarPrice> bazaar = Map.of();
 	private static volatile Map<String, Double> lowestBin = Map.of();
 	private static volatile Map<String, Double> npc = Map.of();
+	/** Gemstone slot unlock costs per item id and slot key ({@code "JASPER_0"}), from the items endpoint. */
+	private static volatile Map<String, Map<String, List<SlotCost>>> gemSlots = Map.of();
+
+	/**
+	 * One part of a gemstone slot unlock cost: {@code coins} coins, or {@code amount} of item {@code itemId}.
+	 *
+	 * @param itemId null for a coin cost
+	 */
+	public record SlotCost(String itemId, double amount, double coins) {}
 	private static volatile Map<String, Average> avg3 = Map.of();
 	private static volatile Map<String, Average> avg7 = Map.of();
 
@@ -94,6 +105,13 @@ public final class Prices {
 
 	public static Double npcSell(String id) {
 		return id == null ? null : npc.get(id);
+	}
+
+	/** Unlock cost of gemstone slot {@code slotKey} (e.g. {@code "COMBAT_0"}) of item {@code id}; empty if free or unknown. */
+	public static List<SlotCost> gemSlotCost(String id, String slotKey) {
+		if (id == null || slotKey == null) return List.of();
+		Map<String, List<SlotCost>> slots = gemSlots.get(id);
+		return slots == null ? List.of() : slots.getOrDefault(slotKey, List.of());
 	}
 
 	/** Average sale price of an auction item over 3 or 7 days, or null when unknown or not downloaded. */
@@ -271,11 +289,47 @@ public final class Prices {
 		JsonObject root = json.getAsJsonObject();
 		if (!root.has("success") || !root.get("success").getAsBoolean()) throw new IllegalStateException("success=false");
 		Map<String, Double> out = new HashMap<>();
+		Map<String, Map<String, List<SlotCost>>> gems = new HashMap<>();
 		for (JsonElement el : root.getAsJsonArray("items")) {
 			JsonObject item = el.getAsJsonObject();
 			if (item.has("id") && item.has("npc_sell_price")) {
 				out.put(item.get("id").getAsString(), item.get("npc_sell_price").getAsDouble());
 			}
+			if (item.has("id") && item.has("gemstone_slots") && item.get("gemstone_slots").isJsonArray()) {
+				Map<String, List<SlotCost>> slots = parseGemSlots(item.getAsJsonArray("gemstone_slots"));
+				if (!slots.isEmpty()) gems.put(item.get("id").getAsString(), slots);
+			}
+		}
+		gemSlots = Map.copyOf(gems);
+		return out;
+	}
+
+	/**
+	 * {@code [{"slot_type": "JASPER", "costs": [{"type": "COINS", "coins": 250000},
+	 * {"type": "ITEM", "item_id": "FINE_JASPER_GEM", "amount": 20}]}, ...]}: slots are keyed {@code TYPE_n}, n counting
+	 * per type. Slots without costs are unlocked from the start and left out.
+	 */
+	private static Map<String, List<SlotCost>> parseGemSlots(JsonArray array) {
+		Map<String, List<SlotCost>> out = new HashMap<>();
+		Map<String, Integer> index = new HashMap<>();
+		for (JsonElement el : array) {
+			if (!el.isJsonObject()) continue;
+			JsonObject slot = el.getAsJsonObject();
+			if (!slot.has("slot_type")) continue;
+			String type = slot.get("slot_type").getAsString();
+			int n = index.merge(type, 1, Integer::sum) - 1;
+			if (!slot.has("costs") || !slot.get("costs").isJsonArray()) continue;
+			List<SlotCost> costs = new ArrayList<>();
+			for (JsonElement c : slot.getAsJsonArray("costs")) {
+				if (!c.isJsonObject()) continue;
+				JsonObject o = c.getAsJsonObject();
+				String kind = o.has("type") ? o.get("type").getAsString() : "";
+				if (kind.equals("COINS") && o.has("coins")) costs.add(new SlotCost(null, 0, o.get("coins").getAsDouble()));
+				else if (kind.equals("ITEM") && o.has("item_id")) {
+					costs.add(new SlotCost(o.get("item_id").getAsString(), o.has("amount") ? o.get("amount").getAsDouble() : 1, 0));
+				}
+			}
+			if (!costs.isEmpty()) out.put(type + "_" + n, List.copyOf(costs));
 		}
 		return out;
 	}
