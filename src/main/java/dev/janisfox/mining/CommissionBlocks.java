@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Theme;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
@@ -33,7 +33,7 @@ final class CommissionBlocks {
 	private CommissionBlocks() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			if (!MiningModule.COMMISSION_BLOCKS.isEnabled() || !MiningModule.inMiningArea() || mc.level == null || mc.player == null) {

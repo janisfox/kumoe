@@ -9,7 +9,7 @@ import dev.janisfox.hudwidgets.MayorInfo;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.skyblock.SkyBlockCalendar;
 import dev.janisfox.ui.Notify;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /**
  * Toasts a few minutes before calendar events start. Start times come from {@link SkyBlockCalendar} (and, for Jacob's
@@ -54,7 +54,7 @@ final class EventToasts {
 	private EventToasts() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 20) return;
 			ticks = 0;
 			if (!EventsModule.TOASTS.isEnabled() || !SkyBlock.inSkyBlock()) return;

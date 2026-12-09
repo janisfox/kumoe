@@ -13,8 +13,8 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -63,7 +63,7 @@ final class Mineshaft {
 				store.markDirty();
 			}
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 20) return;
 			ticks = 0;
 			if (!MiningModule.MINESHAFT.isEnabled() || !SkyBlock.inSkyBlock()) return;

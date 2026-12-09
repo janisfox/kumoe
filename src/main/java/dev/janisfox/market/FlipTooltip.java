@@ -6,8 +6,8 @@ import dev.janisfox.market.BazaarData.Product;
 import dev.janisfox.market.Flips.Flip;
 import dev.janisfox.price.PriceKeys;
 import dev.janisfox.screen.ContainerHooks;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -27,7 +27,7 @@ public final class FlipTooltip {
 	private FlipTooltip() {}
 
 	public static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!MarketSettings.FLIPS.isEnabled() || !BazaarData.isLoaded()) return;
 			if (!MarketSettings.TOOLTIP_ALL.get() && !inBazaarMenu()) return;
 			PriceKeys keys = PriceKeys.of(stack);

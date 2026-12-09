@@ -7,7 +7,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
@@ -37,7 +37,7 @@ final class Minibosses {
 
 	static void init() {
 		for (int i = 0; i < STATES.length; i++) STATES[i] = new State();
-		ClientTickEvents.END_CLIENT_TICK.register(Minibosses::tick);
+		Safe.endTick(Minibosses::tick);
 		TextHud.of("crimson.minibosses", "Miniboss timers", () -> lines)
 			.title("Minibosses")
 			.refreshTicks(10)

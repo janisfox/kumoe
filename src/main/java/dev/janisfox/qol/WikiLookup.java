@@ -15,8 +15,8 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.KeyMapping;
@@ -64,7 +64,7 @@ public final class WikiLookup {
 
 	public static void init() {
 		wikiKey = Keys.register("key.kumoe.wiki", InputConstants.UNKNOWN.getValue());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			while (wikiKey.consumeClick()) {
 				if (mc.gui.screen() == null && mc.player != null && WIKI.isEnabled()) open(mc.player.getMainHandItem());
 			}

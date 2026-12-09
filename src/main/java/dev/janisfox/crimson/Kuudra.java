@@ -10,6 +10,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.repo.RemoteData;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.WaypointGroup;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -18,7 +19,6 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -96,7 +96,7 @@ final class Kuudra {
 		});
 		RemoteData.json(RemoteData.Source.SKYBLOCKER,
 			"src/main/resources/assets/skyblocker/crimson/kuudra/pearl_waypoints.json", Kuudra::readPearls);
-		ClientTickEvents.END_CLIENT_TICK.register(Kuudra::tick);
+		Safe.endTick(Kuudra::tick);
 		WorldRender.onRender(Kuudra::render);
 		TextHud.of("crimson.kuudra", "Kuudra", Kuudra::lines)
 			.title("Kuudra")

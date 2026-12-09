@@ -11,7 +11,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -49,7 +49,7 @@ final class Warnings {
 			lastRestart = now;
 			Notify.title("SERVER RESTART", m.group(1), true);
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			checkFull(mc);

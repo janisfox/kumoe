@@ -18,11 +18,10 @@ import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
@@ -76,13 +75,13 @@ final class PestExtras {
 			.at(0.02f, 0.85f)
 			.showWhen(() -> FarmingConfig.PEST_SPRAY.isEnabled() && SkyBlock.isOn(Island.GARDEN) && !sprayLines.isEmpty())
 			.register();
-		ClientTickEvents.END_CLIENT_TICK.register(PestExtras::tick);
+		Safe.endTick(PestExtras::tick);
 		SkyBlock.onIslandChange(i -> {
 			GROUP.clear();
 			shownPlots = Set.of();
 			warned = false;
 		});
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!FarmingConfig.PEST_BAIT.isEnabled() || !SkyBlock.isOn(Island.GARDEN)) return;
 			String id = dev.janisfox.item.SkyBlockItem.idOf(stack);
 			if (id == null || !id.contains("BAIT")) return;

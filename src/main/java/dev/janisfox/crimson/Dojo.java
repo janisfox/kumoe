@@ -11,8 +11,8 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -47,7 +47,7 @@ final class Dojo {
 
 	static void init() {
 		ChatHooks.onChat(RESULT, m -> lastResult = m.group(1).toUpperCase(Locale.ROOT));
-		ClientTickEvents.END_CLIENT_TICK.register(Dojo::tick);
+		Safe.endTick(Dojo::tick);
 		TextHud.of("crimson.dojo", "Dojo score", () -> dojoLines)
 			.title("Dojo")
 			.refreshTicks(5)

@@ -13,7 +13,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /**
  * Player chat formatting: profile type icons (learned from other players' chat prefix and the tab list, added where
@@ -47,7 +47,7 @@ public final class PlayerFormat {
 	private PlayerFormat() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 40) return;
 			ticks = 0;
 			if (!FEATURE.isEnabled() || !SkyBlock.inSkyBlock()) return;

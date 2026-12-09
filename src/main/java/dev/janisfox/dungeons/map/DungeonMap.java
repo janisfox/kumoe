@@ -8,7 +8,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.HudManager;
 import dev.janisfox.ui.hud.HudWidget;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
@@ -65,7 +65,7 @@ public final class DungeonMap {
 			roomTotal = Integer.parseInt(m.group(2));
 			roomSecretsAt = System.currentTimeMillis();
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(DungeonMap::tick);
+		Safe.endTick(DungeonMap::tick);
 	}
 
 	static boolean active() {

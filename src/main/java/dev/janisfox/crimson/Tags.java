@@ -3,8 +3,8 @@ package dev.janisfox.crimson;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -27,7 +27,7 @@ final class Tags {
 	private Tags() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(Tags::tick);
+		Safe.endTick(Tags::tick);
 	}
 
 	/** Tags of the last scan (never null). */

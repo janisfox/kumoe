@@ -11,7 +11,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +42,7 @@ final class MiningProfit {
 	static void init() {
 		TrackerHud.register(TRACKER, () -> MiningModule.PROFIT.isEnabled() && MiningModule.inMiningArea(), 0.01f, 0.5f);
 		SkyBlock.onIslandChange(i -> last.clear());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (MiningModule.PROFIT.isEnabled() && MiningModule.inMiningArea() && ++ticks >= 10) {
 				ticks = 0;
 				countItems(mc);

@@ -8,8 +8,8 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.RateTracker;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.CompoundTag;
@@ -74,7 +74,7 @@ public final class CropTracker {
 	static double best(Crops c) { return BEST.get().perHour.getOrDefault(c.name(), 0.0); }
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(CropTracker::tick);
+		Safe.endTick(CropTracker::tick);
 		TextHud.of("farming.crops", "Crops per hour", () -> lines)
 			.title("Farming")
 			.refreshTicks(5)

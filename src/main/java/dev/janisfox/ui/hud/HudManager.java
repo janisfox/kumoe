@@ -28,6 +28,7 @@ import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -74,14 +75,23 @@ public final class HudManager {
 			if (mc.gui.screen() instanceof HudEditorScreen) return; // the editor draws them itself
 			float delta = deltaTracker.getGameTimeDeltaPartialTick(false);
 			FRAME.clear();
-			for (HudWidget w : WIDGETS.values()) if (w.shouldShow()) FRAME.add(w);
+			// A widget that throws (an unexpected scoreboard or tab line, ...) is skipped this frame instead of
+			// crashing the game; Safe logs it once.
+			for (HudWidget w : WIDGETS.values()) {
+				Safe.run("HUD widget " + w.getId(), () -> {
+					if (!w.shouldShow()) return;
+					w.layout();
+					FRAME.add(w);
+				});
+			}
 			Theme prev = Theme.beginHud();
 			try {
-				HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get());
+				if (!Safe.run("HUD layout", () -> HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get()))) return;
 				long now = System.currentTimeMillis();
 				for (HudWidget w : FRAME) {
-					w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta);
-					if (w.scaledHeight() > 0) {
+					boolean ok = Safe.run("HUD widget " + w.getId(),
+						() -> w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta));
+					if (ok && w.scaledHeight() > 0) {
 						w.lastShown = now;
 						if (SEEN.add(w.getId())) dirty = true;
 					}

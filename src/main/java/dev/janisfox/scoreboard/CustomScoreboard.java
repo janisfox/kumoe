@@ -7,7 +7,7 @@ import java.util.Map;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /**
  * Builds the custom scoreboard rows every few ticks from the sidebar, the tab list and the element settings. A null
@@ -32,7 +32,7 @@ final class CustomScoreboard {
 	static int version() { return version; }
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < INTERVAL) return;
 			ticks = 0;
 			if (!ScoreboardModule.FEATURE.isEnabled() || !SkyBlock.inSkyBlock()) {

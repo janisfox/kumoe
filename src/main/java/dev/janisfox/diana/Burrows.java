@@ -8,9 +8,9 @@ import java.util.regex.Pattern;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.Minecraft;
@@ -89,7 +89,7 @@ final class Burrows {
 			if (level.isClientSide()) click(pos);
 			return InteractionResult.PASS;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(Burrows::tick);
+		Safe.endTick(Burrows::tick);
 		SkyBlock.onIslandChange(island -> clear());
 	}
 

@@ -13,8 +13,8 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -51,7 +51,7 @@ final class DpsMeter {
 	private DpsMeter() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(DpsMeter::tick);
+		Safe.endTick(DpsMeter::tick);
 		TextHud.of("slayer.dps", "DPS meter", () -> lines)
 			.title("DPS")
 			.refreshTicks(5)

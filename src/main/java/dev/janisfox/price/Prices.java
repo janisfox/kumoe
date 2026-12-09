@@ -18,7 +18,7 @@ import dev.janisfox.economy.ValueSettings;
 import dev.janisfox.feature.Features;
 import dev.janisfox.net.Http;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /**
  * Market prices, refreshed in the background while on Hypixel:
@@ -87,7 +87,7 @@ public final class Prices {
 	private Prices() {}
 
 	public static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < CHECK_INTERVAL_TICKS) return;
 			ticks = 0;
 			if (SkyBlock.onHypixel() && PriceTooltip.anyEnabled()) refresh(false);

@@ -76,7 +76,7 @@ final class Hunting {
 			if (!ForagingModule.BOX_VALUE.isEnabled() || !ContainerHooks.title(screen).equals(BOX) || boxValue.isEmpty()) return;
 			g.text(Minecraft.getInstance().font, boxValue, ContainerHooks.left(screen), ContainerHooks.top(screen) - 11, Theme.current.textMuted(), true);
 		});
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(Hunting::tick);
+		dev.janisfox.util.Safe.endTick(Hunting::tick);
 
 		Glow.register(Hunting::highlighted, () -> ForagingModule.HIGHLIGHT_COLOR.argb());
 		TextHud.of("foraging.lasso", "Lasso", () -> lassoLines)

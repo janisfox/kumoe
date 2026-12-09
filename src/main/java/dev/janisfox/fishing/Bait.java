@@ -7,8 +7,8 @@ import java.util.regex.Pattern;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -36,7 +36,7 @@ final class Bait {
 	private Bait() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(Bait::tick);
+		Safe.endTick(Bait::tick);
 		TextHud.of("fishing.bait", "Bait", Bait::lines)
 			.refreshTicks(10)
 			.minWidth(70)

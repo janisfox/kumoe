@@ -8,7 +8,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -26,7 +26,7 @@ public final class SpidersDen {
 	private SpidersDen() {}
 
 	public static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			update();

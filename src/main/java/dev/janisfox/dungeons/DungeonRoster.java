@@ -8,7 +8,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /** The five (or fewer) players of the current run, read from the tab list twice a second. */
 final class DungeonRoster {
@@ -29,7 +29,7 @@ final class DungeonRoster {
 		if (hooked) return;
 		hooked = true;
 		int[] counter = {0};
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++counter[0] < 10) return;
 			counter[0] = 0;
 			update();

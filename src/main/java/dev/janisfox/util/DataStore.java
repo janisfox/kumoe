@@ -17,7 +17,6 @@ import com.google.gson.GsonBuilder;
 
 import dev.janisfox.Kumoe;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
@@ -70,7 +69,7 @@ public final class DataStore<T> {
 	public static void init() {
 		if (initialized) return;
 		initialized = true;
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (STORES.isEmpty()) return;
 			long now = System.currentTimeMillis();
 			for (DataStore<?> s : STORES) {

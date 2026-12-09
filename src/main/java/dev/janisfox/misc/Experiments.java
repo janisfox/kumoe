@@ -15,9 +15,9 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
@@ -98,7 +98,7 @@ final class Experiments {
 			.at(0.01f, 0.5f)
 			.showWhen(() -> MiscModule.DRY_STREAK.isEnabled() && SkyBlock.inSkyBlock())
 			.register();
-		ClientTickEvents.END_CLIENT_TICK.register(Experiments::tick);
+		Safe.endTick(Experiments::tick);
 		ContainerHooks.slotOverlay(Experiments::overlay);
 		ContainerHooks.onSlotClick((screen, slot, button, input) -> {
 			if (slot != null && phase == Phase.REPLAY && ContainerHooks.isContainerSlot(slot) && slot.hasItem()) {

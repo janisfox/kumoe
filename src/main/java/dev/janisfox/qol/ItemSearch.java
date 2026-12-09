@@ -12,8 +12,8 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
@@ -179,7 +179,7 @@ public final class ItemSearch {
 			});
 		});
 
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (screenOf != null && mc.gui.screen() == screenOf) rebuild();
 		});
 	}

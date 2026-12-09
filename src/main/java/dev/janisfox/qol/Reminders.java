@@ -15,7 +15,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.DataStore;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -143,7 +143,7 @@ public final class Reminders {
 
 	static void init() {
 		store();
-		ClientTickEvents.END_CLIENT_TICK.register(Reminders::tick);
+		Safe.endTick(Reminders::tick);
 	}
 
 	private static int tickCount;

@@ -20,7 +20,7 @@ import dev.janisfox.ui.UIComponent;
 import dev.janisfox.ui.UIScreen;
 import dev.janisfox.ui.widget.Label;
 import dev.janisfox.util.CommandSender;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -79,7 +79,7 @@ public final class KeybindSetting extends AbstractSetting<Void, KeybindSetting> 
 	 * trigger: {@code CommandSender.send} is allowed inside it. Use {@link #matches} for keys pressed inside screens.
 	 */
 	public KeybindSetting onPress(Runnable action) {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			while (mapping.consumeClick()) {
 				if (mc.gui.screen() == null && mc.player != null) CommandSender.trigger(action);
 			}

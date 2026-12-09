@@ -12,9 +12,9 @@ import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.network.chat.Component;
 
 /** The Diana info HUD (chain, warp, loot share, Sphinx), the Griffin pet warning and the clear command. */
@@ -48,7 +48,7 @@ final class DianaExtras {
 		ChatHooks.onChat(SUMMONED, m -> setPet(m.group(1)));
 		ChatHooks.onChat(AUTOPET, m -> setPet(m.group(1)));
 		ChatHooks.onChat(DESPAWNED, m -> setPet(""));
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.player == null || !Diana.inHub()) return;
 			if (++ticks % 20 == 0) scanTabPet();
 			Warps.update();

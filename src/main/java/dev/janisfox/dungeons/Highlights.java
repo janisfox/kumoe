@@ -11,8 +11,8 @@ import dev.janisfox.render.Glow;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -55,7 +55,7 @@ final class Highlights {
 				&& e instanceof Player p && DungeonRoster.classOf(p.getGameProfile().name()) != null && !DungeonRoster.classOf(p.getGameProfile().name()).isEmpty(),
 			e -> DungeonRoster.color(DungeonRoster.classOf(((Player) e).getGameProfile().name())));
 
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.level == null || mc.player == null) return;
 			if (DungeonState.runId != seenRun) {
 				seenRun = DungeonState.runId;

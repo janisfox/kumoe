@@ -10,8 +10,8 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.util.RateTracker;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -60,7 +60,7 @@ final class Hotf {
 			if (!ForagingModule.HOTF.isEnabled() || !isHotf(screen) || summary.isEmpty()) return;
 			g.text(Minecraft.getInstance().font, summary, ContainerHooks.left(screen), ContainerHooks.top(screen) - 11, Theme.current.textMuted(), true);
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			if (!ForagingModule.HOTF.isEnabled()) return;

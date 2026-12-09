@@ -43,7 +43,7 @@ final class CrystalHollowsExtras {
 
 	static void init() {
 		TrackerHud.register(NUCLEUS, () -> MiningModule.NUCLEUS_RUNS.isEnabled() && SkyBlock.isOn(Island.CRYSTAL_HOLLOWS), 0.01f, 0.62f);
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		dev.janisfox.util.Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			lastArea = SkyBlock.area() == null ? "" : SkyBlock.area();
@@ -58,7 +58,7 @@ final class CrystalHollowsExtras {
 			}
 			inNucleus = now;
 		});
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		dev.janisfox.util.Safe.endTick(mc -> {
 			if (++wallTicks < 5) return;
 			wallTicks = 0;
 			if (!MiningModule.HOLLOWS_WALLS.isEnabled() || !SkyBlock.isOn(Island.CRYSTAL_HOLLOWS) || mc.player == null) {

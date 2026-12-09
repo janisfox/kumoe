@@ -8,7 +8,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.network.chat.Component;
 
 /** Cold in the Glacite Tunnels: a small HUD and a title when cold reaches the configured value. */
@@ -27,7 +27,7 @@ final class ColdWarning {
 	}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			if (!MiningModule.COLD.isEnabled() || !MiningModule.inMiningArea()) return;

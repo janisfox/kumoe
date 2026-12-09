@@ -8,9 +8,9 @@ import java.util.regex.Pattern;
 import dev.janisfox.entity.MobDetector;
 import dev.janisfox.entity.SkyBlockMob;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,7 +44,7 @@ public final class OwnBoss {
 	private OwnBoss() {}
 
 	public static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < SCAN_TICKS) return;
 			ticks = 0;
 			scan(mc);

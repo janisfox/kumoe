@@ -19,7 +19,7 @@ import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.CommandSender;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -115,7 +115,7 @@ final class RunEvents {
 		});
 		MobDetector.onMobDespawn(RunEvents::mobGone);
 
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.player == null || mc.level == null) return;
 			if (DungeonState.runId != seenRun) {
 				seenRun = DungeonState.runId;

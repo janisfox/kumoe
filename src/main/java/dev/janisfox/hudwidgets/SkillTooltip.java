@@ -8,8 +8,8 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -30,7 +30,7 @@ final class SkillTooltip {
 	private SkillTooltip() {}
 
 	static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!FEATURE.isEnabled() || !SkyBlock.inSkyBlock()) return;
 			Matcher name = NAME.matcher(TextUtil.strip(stack.getHoverName().getString()).trim());
 			if (!name.matches()) return;

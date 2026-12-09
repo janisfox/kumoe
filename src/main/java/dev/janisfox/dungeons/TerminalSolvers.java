@@ -11,7 +11,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -50,7 +50,7 @@ final class TerminalSolvers {
 	private TerminalSolvers() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> plan(mc));
+		Safe.endTick(mc -> plan(mc));
 		ContainerHooks.slotOverlay(TerminalSolvers::slot);
 	}
 

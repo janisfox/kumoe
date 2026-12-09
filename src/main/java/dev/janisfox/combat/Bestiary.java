@@ -16,8 +16,8 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -51,7 +51,7 @@ public final class Bestiary {
 	public static void init() {
 		store = DataStore.ofProfile("bestiary", Data.class, Data::new);
 		MobDetector.onMobDespawn(Bestiary::onDespawn);
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 20) return;
 			ticks = 0;
 			if (CombatSettings.BESTIARY.isEnabled() && mc.gui.screen() instanceof AbstractContainerScreen<?> screen

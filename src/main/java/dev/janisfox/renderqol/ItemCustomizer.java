@@ -12,8 +12,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
@@ -58,7 +58,7 @@ public final class ItemCustomizer {
 	private ItemCustomizer() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> refresh());
+		Safe.endTick(mc -> refresh());
 		KumoeCommands.sub(() -> ClientCommands.literal("customize")
 			.then(ClientCommands.literal("name").then(ClientCommands.argument("text", StringArgumentType.greedyString())
 				.executes(ctx -> edit(e -> e.name = StringArgumentType.getString(ctx, "text").replace('&', '§')))))

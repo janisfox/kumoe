@@ -13,8 +13,8 @@ import dev.janisfox.economy.ValueSettings;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -53,7 +53,7 @@ public final class AuctionHelper {
 	private AuctionHelper() {}
 
 	public static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!MarketSettings.AH.isEnabled() || !MarketSettings.AH_TOOLTIP.get() || !inAuctionMenu()) return;
 			Deal deal = deal(stack);
 			if (deal == NONE) return;

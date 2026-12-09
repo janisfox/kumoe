@@ -29,8 +29,8 @@ import dev.janisfox.input.KeybindSetting;
 import dev.janisfox.module.Module;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.SharedSuggestionProvider;
 
@@ -134,7 +134,7 @@ public final class PolishModule implements Module {
 			KillSwitch.restore();
 			WhatsNew.scan();
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(PolishModule::tick);
+		Safe.endTick(PolishModule::tick);
 		KumoeCommands.sub(() -> literal("whatsnew").executes(open(() -> new WhatsNewScreen(null))));
 		KumoeCommands.sub(() -> literal("setup").executes(open(() -> new FirstRunScreen(null))));
 		KumoeCommands.sub(() -> literal("packs").executes(open(() -> new TexturePackScreen(null))));

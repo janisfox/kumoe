@@ -6,8 +6,8 @@ import java.util.regex.Pattern;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -30,7 +30,7 @@ final class Pets {
 			if (MiscModule.AUTOPET.isEnabled()) Notify.toast("Autopet", m.group(2) + " (Lvl " + m.group(1) + ")");
 		});
 		ContainerHooks.slotOverlay(Pets::overlay);
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!MiscModule.PET_XP.isEnabled()) return;
 			boolean seen = false;
 			for (Component line : lines) {

@@ -18,8 +18,8 @@ import dev.janisfox.price.PriceKeys;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -61,7 +61,7 @@ public final class BazaarExtras {
 
 	static void init() {
 		store = DataStore.of("market_bazaar_daily", Daily.class, Daily::new);
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> s)) return;
 			String title = ContainerHooks.title(s).toLowerCase(Locale.ROOT);
 			if (!title.contains("bazaar") && !title.contains("orders")) return;

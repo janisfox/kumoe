@@ -16,8 +16,8 @@ import dev.janisfox.repo.RepoItems;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -57,7 +57,7 @@ public final class CurrencyShops {
 	private CurrencyShops() {}
 
 	static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!FEATURE.isEnabled() || !SkyBlock.inSkyBlock()) return;
 			if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?>)) return;
 			Offer o = offer(stack);

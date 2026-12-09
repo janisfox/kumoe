@@ -17,8 +17,8 @@ import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -52,7 +52,7 @@ public final class PestTracker {
 
 	static void init() {
 		ChatHooks.onChat(CHAT_SPAWN, PestTracker::onSpawn);
-		ClientTickEvents.END_CLIENT_TICK.register(PestTracker::tick);
+		Safe.endTick(PestTracker::tick);
 		SkyBlock.onIslandChange(i -> {
 			CHAT_PLOTS.clear();
 			TAB_PLOT_SET.clear();

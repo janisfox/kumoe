@@ -15,9 +15,9 @@ import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -48,7 +48,7 @@ final class FairySouls {
 
 	static void init() {
 		SkyBlock.onIslandChange(i -> built = false);
-		ClientTickEvents.END_CLIENT_TICK.register(FairySouls::tick);
+		Safe.endTick(FairySouls::tick);
 		ChatHooks.onChat(FOUND, m -> markNearest());
 		ChatHooks.onChat(ALREADY, m -> {
 			if (MiscModule.FAIRY_RESET_ON_ALREADY.enabled()) markNearest();

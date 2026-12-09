@@ -6,9 +6,9 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.render.Glow;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,7 +52,7 @@ final class Trevor {
 		ChatHooks.onChat(HEIGHT, m -> hint = "Target ~" + m.group(1) + " blocks " + m.group(2) + " you, " + m.group(3) + "\u00b0 angle");
 		ChatHooks.onChat(EXACT, m -> hint = "Target is at your height");
 		Glow.register(e -> glowing.contains(e.getId()), e -> MiscModule.TREVOR_GLOW_COLOR.get() & 0xFFFFFF);
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++scanTicks < 10) return;
 			scanTicks = 0;
 			scan(mc);

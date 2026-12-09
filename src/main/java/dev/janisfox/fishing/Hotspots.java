@@ -6,8 +6,8 @@ import java.util.List;
 
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -29,7 +29,7 @@ final class Hotspots {
 	private Hotspots() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(Hotspots::tick);
+		Safe.endTick(Hotspots::tick);
 		WorldRender.onRender(Hotspots::render);
 	}
 

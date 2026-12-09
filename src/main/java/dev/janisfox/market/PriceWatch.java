@@ -24,9 +24,9 @@ import dev.janisfox.price.Prices;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -60,7 +60,7 @@ public final class PriceWatch {
 
 	static void init() {
 		BazaarData.onRefresh(PriceWatch::check);
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < CHECK_TICKS) return;
 			ticks = 0;
 			if (!active() || !SkyBlock.onHypixel()) return;

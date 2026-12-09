@@ -11,7 +11,7 @@ import dev.janisfox.net.Http;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -43,7 +43,7 @@ final class EliteWeight {
 			.at(0.02f, 0.55f)
 			.showWhen(() -> FarmingConfig.ELITE.isEnabled() && SkyBlock.isOn(Island.GARDEN) && !lines.isEmpty())
 			.register();
-		ClientTickEvents.END_CLIENT_TICK.register(EliteWeight::tick);
+		Safe.endTick(EliteWeight::tick);
 	}
 
 	private static void tick(Minecraft mc) {

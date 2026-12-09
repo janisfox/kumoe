@@ -209,7 +209,10 @@ public class HudWidget {
 		g.pose().pushMatrix();
 		g.pose().translate(px, py);
 		g.pose().scale(scale);
-		content.render(g, mouseX, mouseY, delta);
-		g.pose().popMatrix();
+		try {
+			content.render(g, mouseX, mouseY, delta);
+		} finally {
+			g.pose().popMatrix();
+		}
 	}
 }
