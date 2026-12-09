@@ -1,6 +1,7 @@
 package dev.janisfox.misc;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -23,7 +24,8 @@ import net.minecraft.network.chat.Component;
 
 /**
  * Fairy souls: waypoints to every soul of the current island that the player has not found yet (positions from the
- * repo constants). Souls count as found when the chat says so; the found set is stored per profile.
+ * repo constants). Souls count as found when the chat says so; the found set is stored per profile. When an update
+ * moves a soul, a found soul within 10 blocks of the new position carries over.
  */
 final class FairySouls {
 	/** Chat: {@code "SOUL! You found a Fairy Soul!"}. */
@@ -36,6 +38,8 @@ final class FairySouls {
 		public Set<String> found = new HashSet<>();
 	}
 
+	/** A found soul whose saved position is at most this many blocks from a moved soul counts as that soul. */
+	private static final int MOVED_RADIUS = 10;
 	private static final DataStore<Data> STORE = DataStore.ofProfile("fairy_souls", Data.class, Data::new);
 	private static final WaypointGroup GROUP = WaypointGroup.of("misc.fairy_souls", "Fairy souls");
 	private static boolean built;
@@ -105,6 +109,7 @@ final class FairySouls {
 		built = true;
 		builtFor = profile;
 		total = souls.size();
+		migrateMoved(islandKey, souls);
 		Set<String> found = STORE.get().found;
 		left = 0;
 		for (RepoConstants.Pos p : souls) {
@@ -114,6 +119,57 @@ final class FairySouls {
 			GROUP.add("Fairy Soul", x, y, z, dev.janisfox.ui.Theme.current.roomFairy());
 		}
 		lines = List.of(Component.literal("§7Found: §f" + (total - left) + "/" + total));
+	}
+
+	/**
+	 * Souls moved by an update get new coordinates in the repo, so their saved key no longer matches. A found key that
+	 * matches no current soul is moved to the closest not-found soul within {@link #MOVED_RADIUS} blocks.
+	 */
+	private static void migrateMoved(String island, List<RepoConstants.Pos> souls) {
+		Set<String> found = STORE.get().found;
+		String prefix = island + ":";
+		List<int[]> open = new ArrayList<>();
+		Set<String> current = new HashSet<>();
+		for (RepoConstants.Pos p : souls) {
+			int x = (int) Math.floor(p.x()), y = (int) Math.floor(p.y()), z = (int) Math.floor(p.z());
+			String k = key(island, x, y, z);
+			current.add(k);
+			if (!found.contains(k)) open.add(new int[] {x, y, z});
+		}
+		if (open.isEmpty()) return;
+		Map<String, String> moves = new HashMap<>();
+		for (String k : found) {
+			if (!k.startsWith(prefix) || current.contains(k)) continue;
+			String[] c = k.substring(prefix.length()).split(",");
+			if (c.length != 3) continue;
+			int ox, oy, oz;
+			try {
+				ox = Integer.parseInt(c[0]);
+				oy = Integer.parseInt(c[1]);
+				oz = Integer.parseInt(c[2]);
+			} catch (NumberFormatException e) {
+				continue;
+			}
+			int[] best = null;
+			long bestD = (long) MOVED_RADIUS * MOVED_RADIUS;
+			for (int[] s : open) {
+				long dx = s[0] - ox, dy = s[1] - oy, dz = s[2] - oz;
+				long d = dx * dx + dy * dy + dz * dz;
+				if (d <= bestD) {
+					bestD = d;
+					best = s;
+				}
+			}
+			if (best == null) continue;
+			open.remove(best); // one old soul claims one new soul
+			moves.put(k, key(island, best[0], best[1], best[2]));
+			if (open.isEmpty()) break;
+		}
+		if (moves.isEmpty()) return;
+		STORE.edit(d -> {
+			d.found.removeAll(moves.keySet());
+			d.found.addAll(moves.values());
+		});
 	}
 
 	private static void markNearest() {
