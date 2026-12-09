@@ -67,5 +67,6 @@ public final class ForagingModule implements Module {
 		TreeProgress.init();
 		Starlyn.init();
 		Hunting.init();
+		FusionHelper.init();
 	}
 }

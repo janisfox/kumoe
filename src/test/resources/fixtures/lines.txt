@@ -229,3 +229,6 @@ waypoint.CoordParser.PLAIN | (12, 34, 56)
 waypoint.CoordParser.PLAIN | 12,34,56
 waypoint.CoordParser.PLAIN | 12 34 56
 waypoint.WaypointIo.OWN_LINE | Jungle Temple|-17|60|202|A78BFA
+foraging.FusionValue.SHARD_NAME | Hideonleaf Shard
+foraging.FusionValue.SHARD_NAME | 3x Birries Shard
+!foraging.FusionValue.SHARD_NAME | Fusion Confirm
