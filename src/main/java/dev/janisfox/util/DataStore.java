@@ -174,6 +174,7 @@ public final class DataStore<T> {
 				if (loaded != null) return loaded;
 			} catch (Exception e) {
 				Kumoe.LOGGER.error("Failed to load data store {}, using defaults", file, e);
+				SafeFiles.keepBroken(file);
 			}
 		}
 		return defaults.get();

@@ -2,7 +2,6 @@ package dev.janisfox.ui.hud;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -29,6 +28,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.util.Safe;
+import dev.janisfox.util.SafeFiles;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -199,6 +199,7 @@ public final class HudManager {
 			if (obj != null) saved = obj;
 		} catch (Exception e) {
 			Kumoe.LOGGER.error("Failed to load HUD layout from {}", file, e);
+			SafeFiles.keepBroken(file);
 		}
 		JsonObject meta = saved.has(META) && saved.get(META).isJsonObject() ? saved.getAsJsonObject(META) : null;
 		savedVersion = meta == null ? 1 : meta.has("version") ? meta.get("version").getAsInt() : 1;
@@ -294,11 +295,8 @@ public final class HudManager {
 		saved.add(META, meta);
 		Path file = file();
 		try {
-			Files.createDirectories(file.getParent());
-			try (Writer wr = Files.newBufferedWriter(file)) {
-				GSON.toJson(saved, wr);
-			}
-		} catch (IOException e) {
+			SafeFiles.write(file, wr -> GSON.toJson(saved, wr));
+		} catch (IOException | RuntimeException e) {
 			Kumoe.LOGGER.error("Failed to save HUD layout to {}", file, e);
 		}
 	}
