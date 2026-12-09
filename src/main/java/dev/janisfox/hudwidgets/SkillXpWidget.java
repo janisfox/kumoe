@@ -72,6 +72,12 @@ final class SkillXpWidget {
 			.register();
 	}
 
+	/** Current XP per hour of {@code skill} (e.g. {@code "Farming"}), 0 when not tracked this session. */
+	static double perHour(String skill) {
+		Skill s = SKILLS.get(skill);
+		return s == null ? 0 : s.xp.perHour();
+	}
+
 	private static void reset() {
 		SKILLS.clear();
 		last = null;

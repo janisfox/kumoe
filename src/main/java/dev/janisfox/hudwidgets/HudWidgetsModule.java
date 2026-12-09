@@ -14,6 +14,7 @@ public final class HudWidgetsModule implements Module {
 		CoordsWidget.init();
 		PerformanceWidget.init();
 		SkillXpWidget.init();
+		SkillTooltip.init();
 		AbilityWidget.init();
 		EffectsWidget.init();
 		PetWidget.init();
