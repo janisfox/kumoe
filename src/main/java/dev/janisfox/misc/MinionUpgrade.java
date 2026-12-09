@@ -35,7 +35,7 @@ final class MinionUpgrade {
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			if (!FEATURE.isEnabled()) return;
 			Matcher m = ID.matcher(SkyBlockItem.idOf(stack));
-			if (!m.matches()) return;
+			if (!m.matches() || !dev.janisfox.repo.Repo.ready()) return;
 			String base = m.group(1);
 			int tier = Integer.parseInt(m.group(2));
 			RepoRecipes.Recipe next = recipe(base, tier + 1);

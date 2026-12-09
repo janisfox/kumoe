@@ -92,7 +92,7 @@ Shared plumbing that most features below depend on.
 - [x] Inventory full warning while gathering (opt-in)
 - [x] Hotkey profiles with contexts (island, dungeon class, holding item), sharable as text
 - [x] Hide non-clickable items in SkyBlock menus (glass panes, locked items)
-- [x] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress (XP left and time at your XP/h), Midas bid, prehistoric egg blocks walked, compactor / deletor contents
+- [x] Extra tooltip lines: museum donated, dungeon quality, dye hex, pet XP to next level, skill progress (XP left and time at your XP/h), Midas bid, prehistoric egg blocks walked, compactor / deletor contents, missing enchantments, date obtained
 - [x] Consumable protection: confirm before using rare consumables (e.g. Kismet, Recombobulator) on the wrong item
 - [x] Middle-click fix for SkyBlock menus, no cursor reset when switching menus
 - [x] Tab completion: `/warp`, `/gfs` sack items, `/viewrecipe`, player names, `/joininstance`

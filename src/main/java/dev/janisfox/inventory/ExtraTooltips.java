@@ -47,6 +47,13 @@ public final class ExtraTooltips {
 		new BoolSetting("inventory.extra_tooltips.midas", Category.INVENTORY, "Midas bid", true)
 			.description("Midas' Sword / Staff: coins paid so far (winning bid plus added coins) and what is left to the maximum.").parent(EXTRA));
 
+	public static final BoolSetting MISSING_ENCHANTS = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.missing_enchants", Category.INVENTORY, "Missing enchantments", true)
+			.description("Enchantments the item could still get (from the item repo). The count is always shown, the names while Shift is held.").parent(EXTRA));
+	public static final BoolSetting OBTAINED = Settings.register(
+		new BoolSetting("inventory.extra_tooltips.obtained", Category.INVENTORY, "Date obtained", false)
+			.description("When the item was created, from its hidden timestamp.").parent(EXTRA));
+
 	public static final BoolSetting COMPACTOR = Settings.register(
 		new BoolSetting("inventory.extra_tooltips.compactor", Category.INVENTORY, "Compactor / deletor contents", true)
 			.description("Personal Compactor and Personal Deletor: the items each slot is set to, read from the item data.").parent(EXTRA));
@@ -72,6 +79,16 @@ public final class ExtraTooltips {
 			SkyBlockItem sb = SkyBlockItem.of(stack);
 			if (sb == null) return;
 			List<Component> extra = lines(sb);
+			if (MISSING_ENCHANTS.get() && !sb.enchants().isEmpty()) {
+				List<String> missing = MissingEnchants.missing(sb, stack);
+				if (!missing.isEmpty()) {
+					Theme t = Theme.current;
+					if (extra.isEmpty()) extra = new ArrayList<>(2);
+					boolean shift = net.minecraft.client.Minecraft.getInstance().hasShiftDown();
+					extra.add(Component.literal("Missing enchantments: " + missing.size() + (shift ? "" : " (Shift)")).withColor(t.textMuted()));
+					if (shift) extra.addAll(MissingEnchants.lines(missing, t.textMuted(), 42));
+				}
+			}
 			if (!extra.isEmpty()) lines.addAll(extra);
 		});
 	}
@@ -106,6 +123,10 @@ public final class ExtraTooltips {
 		if (COMPACTOR.get() && (sb.id().startsWith("PERSONAL_COMPACTOR") || sb.id().startsWith("PERSONAL_DELETOR"))) {
 			personalSlots(d, out, t);
 		}
+		if (OBTAINED.get()) {
+			String when = obtained(d);
+			if (when != null) out.add(Component.literal("Obtained: " + when).withColor(t.textMuted()));
+		}
 		if (MUSEUM.get() && museumIds().contains(sb.id())) {
 			out.add(Component.literal("In your museum").withColor(t.success()));
 		}
@@ -134,6 +155,22 @@ public final class ExtraTooltips {
 			}
 			out.add(Component.literal(" " + RepoItems.displayName(id)).withColor(t.text()));
 		}
+	}
+
+	/**
+	 * Creation date from the {@code timestamp} attribute: epoch milliseconds on newer items, a text date such as
+	 * {@code "6/14/20 3:12 PM"} on old ones (shown as is).
+	 */
+	private static String obtained(CompoundTag d) {
+		long ms = d.getLongOr("timestamp", 0);
+		if (ms > 1_000_000_000_000L) {
+			java.time.LocalDate date = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).toLocalDate();
+			long days = java.time.temporal.ChronoUnit.DAYS.between(date, java.time.LocalDate.now());
+			String ago = days >= 365 ? (days / 365) + "y " + (days % 365 / 30) + "mo ago" : days >= 30 ? (days / 30) + "mo ago" : days + "d ago";
+			return date + " (" + ago + ")";
+		}
+		String text = d.getStringOr("timestamp", "");
+		return text.isEmpty() ? null : text;
 	}
 
 	private static int clamp(String s) {
