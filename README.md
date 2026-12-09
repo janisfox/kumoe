@@ -22,12 +22,19 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe flips craft\|forge\|npc\|kat\|ah` | Money makers: craft, Forge, NPC shop, Kat upgrade and auction flips |
 | `/kumoe accessories` | Missing accessories, cheapest magical power first (open your accessory bag once) |
 | `/kumoe session` | Every profit tracker side by side for this session |
+| `/kumoe museum` | Missing museum donations, cheapest SkyBlock XP first |
+| `/kumoe sblevel` | SkyBlock level, XP to the next one and the cheapest next levels and donations |
+| `/kumoe history` | Your profile over time: networth, purse, bank and levels, one reading per day |
+| `/kumoe cakes` | Missing New Year cake years and the cheapest ones seen in the Auction House |
 | `/kumoe watch above\|below <price> <item>` | Price alert; `/kumoe watch` lists, `/kumoe watch remove <n>` removes |
 | `/kumoe price [item]` | Price history of the held or named item |
 | `/kumoe export [player] [profile]` | Writes a whole SkyBlock profile to a JSON file |
 | `/kumoe showcase` | UI widget showcase |
 | `/kumoe debug location` | Prints detected Hypixel / SkyBlock island / area |
 | `/kumoe debug item` | Prints SkyBlock data of the held item |
+| `/kumoe debug lines [save\|clear]` | Game text seen this session and the patterns that match it (debug mode) |
+| `/kumoe debug patterns` | Named patterns and which ones use a fix from `patterns.json` |
+| `/kumoe debug perf [reset]` | Time spent per tick handler, HUD widget, tooltip and chat hook (debug mode) |
 
 Every command also works with `/km`.
 
@@ -45,7 +52,7 @@ sidebar inspector. The default layout lives in `ui/hud/HudDefaults`.
 dev.janisfox
 ├── Kumoe              shared constants (MOD_ID, LOGGER, id())
 ├── KumoeClient        client entrypoint (keybind, commands, HUD, config)
-├── chat/              ChatHooks: regex hooks for chat / action bar lines
+├── chat/              ChatHooks: regex hooks for chat / action bar lines; LineRecorder (debug)
 ├── command/           client commands
 ├── compat/            Compat, ParticlePackets, FileSound: API that differs per Minecraft version (versions/<mc>/)
 ├── config/            KumoeConfig → config/kumoe/config.json

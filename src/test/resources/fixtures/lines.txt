@@ -232,3 +232,7 @@ waypoint.WaypointIo.OWN_LINE | Jungle Temple|-17|60|202|A78BFA
 foraging.FusionValue.SHARD_NAME | Hideonleaf Shard
 foraging.FusionValue.SHARD_NAME | 3x Birries Shard
 !foraging.FusionValue.SHARD_NAME | Fusion Confirm
+events.Cakes.BIN | Buy it now: 45,000 coins
+misc.GeorgeOffer.MENU | Offer Pets
+misc.GeorgeOffer.OFFER | Offer: 1,250,000 coins
+misc.GeorgeOffer.OFFER | George will pay 1,250,000 Coins

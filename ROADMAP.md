@@ -44,6 +44,7 @@ Shared plumbing that most features below depend on.
 - [x] Networth HUD for your own profile (inventory + storage cache + purse + bank)
 - [x] Accessory helper: missing accessories by coins per magical power, upgrade-line aware (`/kumoe accessories`)
 - [x] Session profit screen: every profit tracker side by side with the total (`/kumoe session`)
+- [x] Museum helper: missing donations (items and armor sets) by coins per SkyBlock XP, from the API and the museum menus (`/kumoe museum`)
 
 ## HUD widgets
 - [x] Coordinates + current area
@@ -265,14 +266,14 @@ Shared plumbing that most features below depend on.
 - [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints (present waypoints missing)
 - [ ] Spooky Festival: chest alert, candy tracker; Carnival helpers (fruit digging solver, zombie shootout, goals) (chest alert, candy and Carnival goals done; fruit digging and zombie shootout solvers missing)
 - [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers (Dark Auction countdown, Stonks timer and Year 400 countdown done; DA item display missing)
-- [ ] New Year and Century cake trackers (missing years, cheapest missing) (missing years done; cheapest missing needs per-year prices)
+- [x] New Year and Century cake trackers (missing years, cheapest missing) (cheapest missing from Auction House listings seen in game)
 - [ ] City project and fame reminders, Bingo card display and next step helper (city project reminder and Bingo done; fame reminders missing)
 
 ## Minions, pets & misc islands
 - [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (last collected time and upgrade cost done; XP and Inferno profit need data)
 - [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit (solvers and dry streak done; profit missing)
 - [x] Harp helper (highlight next note)
-- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (XP tooltip, candy, current pet and autopet done; George prices missing)
+- [x] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (George: his offer vs. lowest BIN in his menu; menu text unverified)
 - [x] Fairy souls tracker with waypoints (repo data)
 - [x] Trevor the Trapper: mob tracker and direction
 
@@ -297,7 +298,19 @@ Shared plumbing that most features below depend on.
 ## Progression helper
 - [x] Pick what you main (Mage, Berserk, Archer, Tank, Healer, Slayer, Kuudra, Mining, Farming, Fishing, Foraging) and get a staged path: levels, gear, pets, areas and tips (`/kumoe progress`)
 - [x] Goals checked against the Hypixel API and the in-game caches, cost to finish a stage, tick goals off by hand
-- [ ] Kumoe data repo for the paths (the client already asks it for a newer `progression/paths.json`; the repo does not exist yet)
+- [ ] Kumoe data repo for the paths and pattern fixes (the client already asks it for `progression/paths.json` and `patterns.json`; the repo does not exist yet)
+- [x] SkyBlock level next steps: XP to the next level, cheapest skill and Catacombs levels per SkyBlock XP, cheapest museum donations (`/kumoe sblevel`)
+
+## Reliability & tooling
+- [x] Hypixel Mod API: island and party from Hypixel's location and party packets (built in, or through the `hypixel-mod-api` mod when installed); scoreboard, tab list and chat stay as the fallback
+- [x] Named patterns: every Hypixel text regex has an id; fixes from `patterns.json` (data repo or `config/kumoe/patterns.json`) apply without a release, if the capture groups match
+- [x] Game text recorder (debug mode): distinct chat, action bar, sidebar and tab lines with the patterns that match them; `/kumoe debug lines [save|clear]`, unmatched lines in bug reports
+- [x] Pattern fixture tests: `src/test/resources/fixtures/lines.txt` runs game lines against their patterns
+- [x] Release workflow: tag `v*` builds every version, creates the GitHub release and publishes to Modrinth
+- [x] Per-source timings in debug mode: `/kumoe debug perf [reset]`
+
+## Profile history
+- [x] Daily local snapshots of networth, purse, bank and levels per profile, with graphs and 7 / 30 day changes (`/kumoe history`)
 
 ## Rendering & performance
 - [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island) (all done except lesser orbs, which is unclear)
