@@ -11,6 +11,7 @@ import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -22,10 +23,10 @@ import net.minecraft.world.inventory.Slot;
  */
 final class CityBingo {
 	// Example: "You contributed 12,345 Ender Pearls to the Community Project!" (guessed)
-	private static final Pattern CONTRIBUTED = Pattern.compile("^You contributed .+ to the .+$");
+	private static final Pattern CONTRIBUTED = Patterns.compile("events.CityBingo.CONTRIBUTED", "^You contributed .+ to the .+$");
 	private static final String BINGO_TITLE = "Bingo Card";
 	// Example lore line of a finished goal: "GOAL REACHED"
-	private static final Pattern DONE = Pattern.compile("^(?:GOAL REACHED|COMPLETED)\\b.*$");
+	private static final Pattern DONE = Patterns.compile("events.CityBingo.DONE", "^(?:GOAL REACHED|COMPLETED)\\b.*$");
 
 	static final class Data {
 		long lastContribution;

@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -22,13 +23,13 @@ import net.minecraft.network.chat.Component;
  */
 final class Dojo {
 	// Example scoreboard lines: "Challenge: Force", "Score: 540", "Rank: B"
-	private static final Pattern CHALLENGE = Pattern.compile("(?i)^challenge:?\\s*(.+)$");
-	private static final Pattern SCORE = Pattern.compile("(?i)^(?:score|points):?\\s*(-?[\\d,]+).*$");
-	private static final Pattern RANK = Pattern.compile("(?i)^rank:?\\s*([SABCDF])\\b.*$");
+	private static final Pattern CHALLENGE = Patterns.compile("crimson.Dojo.CHALLENGE", "(?i)^challenge:?\\s*(.+)$");
+	private static final Pattern SCORE = Patterns.compile("crimson.Dojo.SCORE", "(?i)^(?:score|points):?\\s*(-?[\\d,]+).*$");
+	private static final Pattern RANK = Patterns.compile("crimson.Dojo.RANK", "(?i)^rank:?\\s*([SABCDF])\\b.*$");
 	// Example chat line: "Challenge Rank: A" (end of a challenge)
-	private static final Pattern RESULT = Pattern.compile("^\\s*Challenge Rank:\\s*([SABCDF])\\b.*$");
+	private static final Pattern RESULT = Patterns.compile("crimson.Dojo.RESULT", "^\\s*Challenge Rank:\\s*([SABCDF])\\b.*$");
 	// Example tab line: "Volcano Explosivity: Low" or "Explosivity: Medium"
-	private static final Pattern EXPLOSIVITY = Pattern.compile("(?i).*explosivity:?\\s*([A-Za-z ]+?)\\s*$");
+	private static final Pattern EXPLOSIVITY = Patterns.compile("crimson.Dojo.EXPLOSIVITY", "(?i).*explosivity:?\\s*([A-Za-z ]+?)\\s*$");
 
 	/** Score needed for S, A, B, C, D. */
 	private static final int[] THRESHOLDS = {1000, 800, 600, 400, 200};

@@ -8,13 +8,14 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.network.chat.Component;
 
 /** Cold in the Glacite Tunnels: a small HUD and a title when cold reaches the configured value. */
 final class ColdWarning {
 	/** Scoreboard line: {@code "Cold: -25❄"}. */
-	private static final Pattern COLD = Pattern.compile("Cold: -?(\\d+)");
+	private static final Pattern COLD = Patterns.compile("mining.ColdWarning.COLD", "Cold: -?(\\d+)");
 
 	private static int cold;
 	private static boolean warned;

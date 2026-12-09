@@ -21,6 +21,7 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -51,27 +52,27 @@ public final class StorageCache {
 	private static final int CHECK_TICKS = 10;
 
 	// Example: "Ender Chest (3/9)"
-	private static final Pattern ENDER_CHEST = Pattern.compile("^Ender Chest \\((\\d+)/\\d+\\)$");
+	private static final Pattern ENDER_CHEST = Patterns.compile("storage.StorageCache.ENDER_CHEST", "^Ender Chest \\((\\d+)/\\d+\\)$");
 	// Example: "Jumbo Backpack (Slot #4)" / "Large Backpack (Slot #1)"
-	private static final Pattern BACKPACK = Pattern.compile("^.*Backpack \\(Slot #(\\d+)\\)$");
+	private static final Pattern BACKPACK = Patterns.compile("storage.StorageCache.BACKPACK", "^.*Backpack \\(Slot #(\\d+)\\)$");
 	// Example: "Wardrobe (2/2)"
-	private static final Pattern WARDROBE = Pattern.compile("^Wardrobe \\((\\d+)/\\d+\\)$");
+	private static final Pattern WARDROBE = Patterns.compile("storage.StorageCache.WARDROBE", "^Wardrobe \\((\\d+)/\\d+\\)$");
 	// Example: "Accessory Bag (1/3)"
-	private static final Pattern ACCESSORY_BAG = Pattern.compile("^Accessory Bag(?: \\((\\d+)/\\d+\\))?$");
+	private static final Pattern ACCESSORY_BAG = Patterns.compile("storage.StorageCache.ACCESSORY_BAG", "^Accessory Bag(?: \\((\\d+)/\\d+\\))?$");
 	// Example: "Pets (1/4)" or "Pets"
-	private static final Pattern PETS = Pattern.compile("^Pets(?: \\((\\d+)/\\d+\\))?$");
+	private static final Pattern PETS = Patterns.compile("storage.StorageCache.PETS", "^Pets(?: \\((\\d+)/\\d+\\))?$");
 	// Example: "Personal Vault"
-	private static final Pattern VAULT = Pattern.compile("^Personal Vault$");
+	private static final Pattern VAULT = Patterns.compile("storage.StorageCache.VAULT", "^Personal Vault$");
 	// Examples: "Your Museum", "Museum Weapons"
-	private static final Pattern MUSEUM = Pattern.compile("^(?:Your )?Museum(?: .*)?$");
+	private static final Pattern MUSEUM = Patterns.compile("storage.StorageCache.MUSEUM", "^(?:Your )?Museum(?: .*)?$");
 	// Example: "Forge" (the items being forged, with their lore)
-	private static final Pattern FORGE = Pattern.compile("^(?:The )?Forge$");
+	private static final Pattern FORGE = Patterns.compile("storage.StorageCache.FORGE", "^(?:The )?Forge$");
 	// Examples: "Chest", "Large Chest" (a chest you placed on your island; keyed by its position)
-	private static final Pattern ISLAND_CHEST = Pattern.compile("^(?:Large )?Chest$");
+	private static final Pattern ISLAND_CHEST = Patterns.compile("storage.StorageCache.ISLAND_CHEST", "^(?:Large )?Chest$");
 	// Examples: "Mining Sack", "Enchanted Agronomy Sack" (not "Sack of Sacks")
-	private static final Pattern SACK = Pattern.compile("^(?!Sack of Sacks).*\\bSack$");
+	private static final Pattern SACK = Patterns.compile("storage.StorageCache.SACK", "^(?!Sack of Sacks).*\\bSack$");
 	// Example (sack item lore): "Stored: 12,345/20,000" or "Stored: 1.2M/2.4M"
-	private static final Pattern STORED = Pattern.compile("^Stored: ([\\d,.]+[kKmMbB]?)(?:/.*)?$");
+	private static final Pattern STORED = Patterns.compile("storage.StorageCache.STORED", "^Stored: ([\\d,.]+[kKmMbB]?)(?:/.*)?$");
 	private static final List<String> NAV_NAMES = List.of("next page", "previous page", "go back", "close", "back", "sort", "sack of sacks");
 
 	/** One remembered item. {@code stored} is the sack amount ({@code Stored:} lore) or the stack size. */

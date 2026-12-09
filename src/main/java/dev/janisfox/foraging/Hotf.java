@@ -9,6 +9,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
@@ -27,13 +28,13 @@ final class Hotf {
 	/** Menu title (unverified): {@code "Heart of the Forest"}. */
 	private static final String TITLE = "Heart of the Forest";
 	/** Lore: {@code "Level 3/10"}. */
-	private static final Pattern LEVEL = Pattern.compile("^Level (\\d+)(?:/(\\d+))?$");
+	private static final Pattern LEVEL = Patterns.compile("foraging.Hotf.LEVEL", "^Level (\\d+)(?:/(\\d+))?$");
 	/** Lore cost line: {@code "1,234 Whispers"} or {@code "1,234 Forest Whispers"}. */
-	private static final Pattern COST = Pattern.compile("^([\\d,]+) (?:Forest )?Whispers$");
+	private static final Pattern COST = Patterns.compile("foraging.Hotf.COST", "^([\\d,]+) (?:Forest )?Whispers$");
 	/** Lore: {@code "Forest Whispers: 12,345"} (the amount you own). */
-	private static final Pattern OWNED = Pattern.compile("^(?:Forest )?Whispers: ([\\d,]+)$");
+	private static final Pattern OWNED = Patterns.compile("foraging.Hotf.OWNED", "^(?:Forest )?Whispers: ([\\d,]+)$");
 	/** Chat or action bar: {@code "+25 Forest Whispers"}. */
-	private static final Pattern GAIN = Pattern.compile("\\+([\\d,]+) (?:Forest )?Whispers");
+	private static final Pattern GAIN = Patterns.compile("foraging.Hotf.GAIN", "\\+([\\d,]+) (?:Forest )?Whispers");
 
 	private static final RateTracker RATE = new RateTracker(Duration.ofSeconds(120));
 	private static long owned = -1, cheapest = -1, nextTotal;

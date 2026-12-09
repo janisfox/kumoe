@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.Kumoe;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -48,17 +49,17 @@ public final class ProfileState {
 
 	private static final int CHECK_TICKS = 10;
 	// Example (tab list): "Profile: Apple" or "Profile: Apple ♲" (type icon after the name)
-	private static final Pattern TAB_PROFILE = Pattern.compile("^Profile: ([A-Za-z]+)(?:\\s*(\\S+))?$");
+	private static final Pattern TAB_PROFILE = Patterns.compile("skyblock.ProfileState.TAB_PROFILE", "^Profile: ([A-Za-z]+)(?:\\s*(\\S+))?$");
 	// Example (chat): "You are playing on profile: Apple" or "You are playing on profile: Apple (Co-op)"
-	private static final Pattern CHAT_PROFILE = Pattern.compile("^You are playing on profile: ([A-Za-z]+)(?: \\(Co-op\\))?$");
+	private static final Pattern CHAT_PROFILE = Patterns.compile("skyblock.ProfileState.CHAT_PROFILE", "^You are playing on profile: ([A-Za-z]+)(?: \\(Co-op\\))?$");
 	// Example (chat): "Your profile was changed to: Apple"
-	private static final Pattern CHAT_CHANGED = Pattern.compile("^Your profile was changed to: ([A-Za-z]+)$");
+	private static final Pattern CHAT_CHANGED = Patterns.compile("skyblock.ProfileState.CHAT_CHANGED", "^Your profile was changed to: ([A-Za-z]+)$");
 	// Example (sidebar): "Purse: 1,234,567", "Purse: 1,234,567 (+10)" or "Piggy: 1,234" (purse is a piggy bank in some states)
-	private static final Pattern PURSE = Pattern.compile("^(?:Purse|Piggy): ([\\d,.]+)(?: \\(\\+?[\\d,.]+\\))?$");
+	private static final Pattern PURSE = Patterns.compile("skyblock.ProfileState.PURSE", "^(?:Purse|Piggy): ([\\d,.]+)(?: \\(\\+?[\\d,.]+\\))?$");
 	// Example (sidebar): "Bits: 12,345" or "Bits: 12,345 (+250)"
-	private static final Pattern BITS = Pattern.compile("^Bits: ([\\d,.]+)(?: \\(\\+?[\\d,.]+\\))?$");
+	private static final Pattern BITS = Patterns.compile("skyblock.ProfileState.BITS", "^Bits: ([\\d,.]+)(?: \\(\\+?[\\d,.]+\\))?$");
 	// Example (sidebar, The Rift): "Motes: 5,000"
-	private static final Pattern MOTES = Pattern.compile("^Motes: ([\\d,.]+)(?: \\(\\+?[\\d,.]+\\))?$");
+	private static final Pattern MOTES = Patterns.compile("skyblock.ProfileState.MOTES", "^Motes: ([\\d,.]+)(?: \\(\\+?[\\d,.]+\\))?$");
 
 	private static final List<Consumer<String>> LISTENERS = new CopyOnWriteArrayList<>();
 

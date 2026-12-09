@@ -8,6 +8,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.ClickEvent;
@@ -18,7 +19,7 @@ import net.minecraft.network.chat.HoverEvent;
 final class ChatWaypoints {
 	// Examples: "Party > [MVP+] Steve: x: 12, y: 34, z: 56"   "Guild > Steve [Member]: 12 34 56"
 	//           "[301] [MVP+] Steve: Jungle Temple 12 34 56"   "Co-op > Steve: (12, 34, 56)"   "From [VIP] Steve: x: 1 y: 2 z: 3"
-	private static final Pattern MESSAGE = Pattern.compile("^(?:(Party|Guild|Officer|Co-op) > |From )?((?:\\[[^\\]]+\\] )*)(\\w{1,16})(?: \\[[^\\]]+\\])?: (.+)$");
+	private static final Pattern MESSAGE = Patterns.compile("waypoint.ChatWaypoints.MESSAGE", "^(?:(Party|Guild|Officer|Co-op) > |From )?((?:\\[[^\\]]+\\] )*)(\\w{1,16})(?: \\[[^\\]]+\\])?: (.+)$");
 	private static final long DEDUPE_MS = 3000;
 
 	private static String lastSignature = "";

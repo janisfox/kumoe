@@ -14,6 +14,7 @@ import dev.janisfox.skyblock.SkyBlockCalendar;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -29,15 +30,15 @@ import net.minecraft.world.phys.Vec3;
  */
 final class Hoppity {
 	// Example: "HOPPITY'S HUNT You found a Chocolate Breakfast Egg #3!" (Lunch, Dinner, ... follow the same shape)
-	private static final Pattern FOUND_EGG = Pattern.compile("^HOPPITY'S HUNT You found a Chocolate (\\S+) Egg\\b.*$");
+	private static final Pattern FOUND_EGG = Patterns.compile("events.Hoppity.FOUND_EGG", "^HOPPITY'S HUNT You found a Chocolate (\\S+) Egg\\b.*$");
 	// Example: "HOPPITY'S HUNT A Chocolate Lunch Egg has appeared!"
-	private static final Pattern EGG_SPAWNED = Pattern.compile("^HOPPITY'S HUNT A Chocolate (\\S+) Egg has appeared.*$");
+	private static final Pattern EGG_SPAWNED = Patterns.compile("events.Hoppity.EGG_SPAWNED", "^HOPPITY'S HUNT A Chocolate (\\S+) Egg has appeared.*$");
 	// Example: "HOPPITY'S HUNT You found Sir Hopsalot! (Rare)" is NOT an egg; the next line says NEW or DUPLICATE
-	private static final Pattern FOUND_RABBIT = Pattern.compile("^HOPPITY'S HUNT You found (?!a Chocolate)(.+?)!?(?: \\(\\w+\\))?$");
+	private static final Pattern FOUND_RABBIT = Patterns.compile("events.Hoppity.FOUND_RABBIT", "^HOPPITY'S HUNT You found (?!a Chocolate)(.+?)!?(?: \\(\\w+\\))?$");
 	// Example: "NEW RABBIT! +2 Chocolate and +0.002x Chocolate per second!"
-	private static final Pattern NEW_RABBIT = Pattern.compile("^NEW RABBIT!.*$");
+	private static final Pattern NEW_RABBIT = Patterns.compile("events.Hoppity.NEW_RABBIT", "^NEW RABBIT!.*$");
 	// Example: "DUPLICATE RABBIT! +4,500 Chocolate"
-	private static final Pattern DUPLICATE_RABBIT = Pattern.compile("^DUPLICATE RABBIT!(?: \\+([\\d,]+) Chocolate)?.*$");
+	private static final Pattern DUPLICATE_RABBIT = Patterns.compile("events.Hoppity.DUPLICATE_RABBIT", "^DUPLICATE RABBIT!(?: \\+([\\d,]+) Chocolate)?.*$");
 
 	static final String[] TYPES = {"Breakfast", "Lunch", "Dinner"};
 	private static final int[] SPAWN_HOURS = {7, 14, 21};

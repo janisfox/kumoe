@@ -60,7 +60,8 @@ final class CoopLookup {
 		});
 	}
 
-	private static CompletableFuture<String> nameOf(String uuid) {
+	/** Current name of a player UUID (with or without dashes) from Mojang, null on failure. Cached for 12 hours. */
+	static CompletableFuture<String> nameOf(String uuid) {
 		return Http.getJson("https://sessionserver.mojang.com/session/minecraft/profile/" + uuid.replace("-", ""), Duration.ofHours(12))
 			.handle((json, e) -> {
 				if (e != null || json == null || !json.isJsonObject()) return null;

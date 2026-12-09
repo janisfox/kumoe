@@ -9,6 +9,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.compat.ParticlePackets;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
@@ -29,9 +30,9 @@ final class Burrows {
 	static final WaypointGroup GROUP = WaypointGroup.of("diana.burrows", "Diana burrows").islands(Island.HUB);
 
 	// Example (stripped): "You dug out a Griffin Burrow! (1/4)", "You finished the Griffin burrow chain! (4/4)"
-	private static final Pattern CHAIN = Pattern.compile("^You (?:dug out a|finished the) Griffin [Bb]urrow(?: chain)?! \\((\\d+)/(\\d+)\\)$");
+	private static final Pattern CHAIN = Patterns.compile("diana.Burrows.CHAIN", "^You (?:dug out a|finished the) Griffin [Bb]urrow(?: chain)?! \\((\\d+)/(\\d+)\\)$");
 	// Example: "Wow! You dug out 123,456 coins!", "Uh oh! You dug out a Minos Hunter!", "RARE DROP! You dug out a Griffin Feather!"
-	private static final Pattern DUG = Pattern.compile("^(?:.*! )?You (?:dug (?:out|up)|finished the Griffin burrow chain).*$");
+	private static final Pattern DUG = Patterns.compile("diana.Burrows.DUG", "^(?:.*! )?You (?:dug (?:out|up)|finished the Griffin burrow chain).*$");
 
 	private static final long CLICK_WINDOW_MS = 3000;
 	/** Seconds a burrow waypoint is kept without particles when the player is not near it. */

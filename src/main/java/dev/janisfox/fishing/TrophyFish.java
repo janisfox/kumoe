@@ -15,13 +15,14 @@ import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 /** Trophy fish tracker: counts per fish and tier from the catch chat line, session and persistent. */
 final class TrophyFish {
 	/** Chat: {@code "TROPHY FISH! You caught a Sulphur Skitter BRONZE."} (also "an Obfuscated Fish 1 SILVER."). */
-	private static final Pattern CATCH = Pattern.compile("^TROPHY FISH! You caught an? (.+?) (BRONZE|SILVER|GOLD|DIAMOND)\\.?$");
+	private static final Pattern CATCH = Patterns.compile("fishing.TrophyFish.CATCH", "^TROPHY FISH! You caught an? (.+?) (BRONZE|SILVER|GOLD|DIAMOND)\\.?$");
 
 	/** Odger's menu title (unverified). */
 	private static final String ODGER_TITLE = "Trophy Fishing";

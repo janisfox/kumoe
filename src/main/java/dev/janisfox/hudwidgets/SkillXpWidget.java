@@ -18,6 +18,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -30,7 +31,7 @@ import net.minecraft.network.chat.Component;
  */
 final class SkillXpWidget {
 	/** {@code "+12.5 Farming (1,234/5,000)"} or {@code "+12.5 Farming (45.6%)"}, possibly surrounded by health/mana text. */
-	private static final Pattern GAIN = Pattern.compile(
+	private static final Pattern GAIN = Patterns.compile("hudwidgets.SkillXpWidget.GAIN", 
 		".*?\\+([\\d,.]+) ([A-Za-z]+) \\((?:([\\d,.]+[kKmMbB]?)/([\\d,.]+[kKmMbB]?)|([\\d.]+)%)\\).*");
 
 	static final Feature FEATURE = Features.register(new Feature("hud.skillxp", Category.HUD, "Skill XP tracker")

@@ -13,6 +13,7 @@ import com.google.gson.JsonObject;
 
 import dev.janisfox.repo.RepoConstants;
 import dev.janisfox.repo.RepoItems;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -30,7 +31,7 @@ import net.minecraft.world.item.component.ItemLore;
  */
 public final class PetInfo {
 	public static final String[] TIERS = {"COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"};
-	private static final Pattern PLACEHOLDER = Pattern.compile("\\{([A-Z0-9_]+)}");
+	private static final Pattern PLACEHOLDER = Patterns.compile("profile.PetInfo.PLACEHOLDER", "\\{([A-Z0-9_]+)}");
 	private static final String TIER_BOOST = "PET_ITEM_TIER_BOOST";
 
 	/**

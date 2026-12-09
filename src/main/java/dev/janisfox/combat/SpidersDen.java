@@ -8,6 +8,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.network.chat.Component;
 
@@ -17,7 +18,7 @@ import net.minecraft.network.chat.Component;
  */
 public final class SpidersDen {
 	// "Broodmother: Soon", "Broodmother: Slain", "Broodmother: Imminent"
-	private static final Pattern STATE = Pattern.compile("Broodmother:?\\s*(.+)$");
+	private static final Pattern STATE = Patterns.compile("combat.SpidersDen.STATE", "Broodmother:?\\s*(.+)$");
 
 	private static String state;
 	private static long changedAt;

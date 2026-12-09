@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import dev.janisfox.util.Patterns;
+
 /**
  * Reads levels the game shows as text into {@link PlayerState} stat keys. No Minecraft classes, so it can be tested.
  * <ul>
@@ -16,12 +18,12 @@ import java.util.regex.Pattern;
 final class StatText {
 	/** Menu whose item names are the player's own current levels. */
 	static final String SKILLS_MENU = "Your Skills";
-	static final Pattern BAG_TITLE = Pattern.compile("^Accessory Bag(?: \\(\\d+/\\d+\\))?$");
+	static final Pattern BAG_TITLE = Patterns.compile("progression.StatText.BAG_TITLE", "^Accessory Bag(?: \\(\\d+/\\d+\\))?$");
 
-	private static final Pattern LEVEL = Pattern.compile(
+	private static final Pattern LEVEL = Patterns.compile("progression.StatText.LEVEL", 
 		"^(?:Skills: )?(Farming|Mining|Combat|Foraging|Fishing|Enchanting|Alchemy|Taming|Carpentry|Runecrafting|Social|Catacombs|Dungeoneering"
 			+ "|Healer|Mage|Berserk|Archer|Tank) (\\d{1,3}|[IVXLC]{1,8})(?:: .*)?$");
-	private static final Pattern MAGICAL_POWER = Pattern.compile("^(?:Total )?Magical Power: ([\\d,]+)$");
+	private static final Pattern MAGICAL_POWER = Patterns.compile("progression.StatText.MAGICAL_POWER", "^(?:Total )?Magical Power: ([\\d,]+)$");
 
 	private StatText() {}
 

@@ -13,6 +13,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -26,9 +27,9 @@ import net.minecraft.world.item.component.ItemLore;
 /** Vermin tracker, Crux talisman progress and Living Metal suit progress. Display only. */
 final class RiftTrackers {
 	/** Chat: {@code "You vacuumed a Silverfish!"} (unverified). */
-	private static final Pattern VACUUMED = Pattern.compile("^You vacuumed an? (?:\\S+ )?(Silverfish|Spider|Fly|Mosquito)\\b.*");
+	private static final Pattern VACUUMED = Patterns.compile("rift.RiftTrackers.VACUUMED", "^You vacuumed an? (?:\\S+ )?(Silverfish|Spider|Fly|Mosquito)\\b.*");
 	/** Crux lore: {@code "3 Shy: 88/100 kills"} or {@code "4 Puff: MAXED"} (tier may be a digit, roman numeral or dash). */
-	private static final Pattern CRUX_LINE = Pattern.compile("^\\s*[IV\\d-]+\\s+(\\w+): (?:(\\d+)/(\\d+)(?: kills)?|MAXED).*");
+	private static final Pattern CRUX_LINE = Patterns.compile("rift.RiftTrackers.CRUX_LINE", "^\\s*[IV\\d-]+\\s+(\\w+): (?:(\\d+)/(\\d+)(?: kills)?|MAXED).*");
 	private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
 	private static final ProfitTracker VERMIN = new ProfitTracker("rift_vermin", "Vermin", Category.RIFT);

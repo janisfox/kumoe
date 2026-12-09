@@ -12,6 +12,7 @@ import dev.janisfox.util.DataStore;
 import dev.janisfox.repo.RepoConstants;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
@@ -23,7 +24,7 @@ import net.minecraft.client.Minecraft;
  */
 final class EnigmaSouls {
 	/** Chat: {@code "SOUL! You unlocked an Enigma Soul!"} or {@code "You have already found that Enigma Soul!"}. */
-	private static final Pattern FOUND = Pattern.compile("^(?:SOUL! You unlocked an Enigma Soul!|You have already found that Enigma Soul!)$");
+	private static final Pattern FOUND = Patterns.compile("rift.EnigmaSouls.FOUND", "^(?:SOUL! You unlocked an Enigma Soul!|You have already found that Enigma Soul!)$");
 	private static final double FOUND_RADIUS = 8;
 
 	public static final class Data {

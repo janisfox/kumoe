@@ -15,16 +15,16 @@ import java.util.regex.Pattern;
  * scrubbing personal data out of them and building the GitHub "new issue" link.
  */
 public final class ReportText {
-	private static final Pattern UUID_DASHED = Pattern.compile("(?i)\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b");
-	private static final Pattern UUID_PLAIN = Pattern.compile("(?i)\\b[0-9a-f]{32}\\b");
-	private static final Pattern IPV4 = Pattern.compile("\\b(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{1,5})?\\b");
-	private static final Pattern EMAIL = Pattern.compile("[\\w.+-]+@[\\w-]+\\.[\\w.-]+");
+	private static final Pattern UUID_DASHED = Patterns.compile("util.ReportText.UUID_DASHED", "(?i)\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b");
+	private static final Pattern UUID_PLAIN = Patterns.compile("util.ReportText.UUID_PLAIN", "(?i)\\b[0-9a-f]{32}\\b");
+	private static final Pattern IPV4 = Patterns.compile("util.ReportText.IPV4", "\\b(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{1,5})?\\b");
+	private static final Pattern EMAIL = Patterns.compile("util.ReportText.EMAIL", "[\\w.+-]+@[\\w-]+\\.[\\w.-]+");
 	/** {@code key=abc}, {@code apiKey: abc}, {@code token=abc} and the like. */
-	private static final Pattern SECRET_PARAM = Pattern.compile("(?i)\\b(key|api[_-]?key|token|access[_-]?token|secret|password)(\\s*[=:]\\s*)([^\\s&\"',;]+)");
+	private static final Pattern SECRET_PARAM = Patterns.compile("util.ReportText.SECRET_PARAM", "(?i)\\b(key|api[_-]?key|token|access[_-]?token|secret|password)(\\s*[=:]\\s*)([^\\s&\"',;]+)");
 	/** Launcher arguments: {@code --accessToken abc}, {@code --uuid abc}. */
-	private static final Pattern SECRET_ARG = Pattern.compile("(?i)(--(?:accessToken|session|uuid|xuid|clientId)\\s+)(\\S+)");
+	private static final Pattern SECRET_ARG = Patterns.compile("util.ReportText.SECRET_ARG", "(?i)(--(?:accessToken|session|uuid|xuid|clientId)\\s+)(\\S+)");
 	/** Home folder in paths: {@code /home/name/}, {@code /Users/name/}, {@code C:\Users\name\}. */
-	private static final Pattern HOME = Pattern.compile("(?i)([/\\\\](?:home|Users)[/\\\\])[^/\\\\\\s]+");
+	private static final Pattern HOME = Patterns.compile("util.ReportText.HOME", "(?i)([/\\\\](?:home|Users)[/\\\\])[^/\\\\\\s]+");
 
 	private ReportText() {}
 

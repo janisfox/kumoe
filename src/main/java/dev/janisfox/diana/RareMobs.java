@@ -15,6 +15,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.Party;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.WaypointGroup;
 import net.minecraft.client.Minecraft;
@@ -31,7 +32,7 @@ final class RareMobs {
 	private static final long SHARED_LIFETIME_MS = 120_000;
 
 	// Example (stripped): "Party > [MVP+] Name: x: -45, y: 70, z: 120 | Minos Inquisitor"
-	private static final Pattern SHARED = Pattern.compile(
+	private static final Pattern SHARED = Patterns.compile("diana.RareMobs.SHARED", 
 		"^Party > (?:\\[[^\\]]+\\] )?(\\w{1,16}): x: (-?\\d+), y: (-?\\d+), z: (-?\\d+) \\| (.+)$");
 
 	static final WaypointGroup SHARED_GROUP = WaypointGroup.of("diana.shared", "Shared Diana mobs").islands(Island.HUB);

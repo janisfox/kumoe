@@ -8,6 +8,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import dev.janisfox.util.Patterns;
+
 /**
  * Rule-based scorer for one incoming chat message. Each rule has a category label and a weight; the weights of the
  * matching rules add up, and a short per-player history window raises the score of players who keep tripping rules
@@ -33,7 +35,7 @@ final class ScamScorer {
 		rule("party bait", "\\b(?:join my party|party me|p me)\\b.{0,25}\\b(?:free|coins|rank|giveaway)\\b", 20), // "p me for free coins"
 		rule("too good", "\\b(?:selling|buying)\\b.{0,30}\\b(?:cheap|1/10|90% off|half price|for 1 ?[kmb])\\b", 15)); // "selling hyperion cheap"
 
-	private static final Pattern REPEAT_STRIP = Pattern.compile("[^a-z0-9]+");
+	private static final Pattern REPEAT_STRIP = Patterns.compile("scam.ScamScorer.REPEAT_STRIP", "[^a-z0-9]+");
 	private static final long WINDOW_MS = 10 * 60 * 1000L;
 
 	record Hit(int score, List<String> reasons) {}

@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 import dev.janisfox.price.Prices;
+import dev.janisfox.util.Patterns;
 
 /**
  * Values a drop by its display name. No name index exists, so the id is derived: strip decoration, upper-case,
@@ -19,8 +20,8 @@ final class SlayerDrops {
 		"TARANTULA_SILK", "TARANTULA_WEB",
 		"ENCHANTED_BOOK_BUNDLE_THE_ONE", "ENCHANTED_BOOK_BUNDLE_THE_ONE");
 
-	private static final Pattern ENCHANT = Pattern.compile("^(.+) (I|II|III|IV|V|VI|VII|VIII|IX|X)$");
-	private static final Pattern DECOR = Pattern.compile("^[^A-Za-z0-9\\[]+");
+	private static final Pattern ENCHANT = Patterns.compile("slayer.SlayerDrops.ENCHANT", "^(.+) (I|II|III|IV|V|VI|VII|VIII|IX|X)$");
+	private static final Pattern DECOR = Patterns.compile("slayer.SlayerDrops.DECOR", "^[^A-Za-z0-9\\[]+");
 
 	private SlayerDrops() {}
 

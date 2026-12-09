@@ -12,6 +12,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -30,11 +31,11 @@ import net.minecraft.world.phys.AABB;
  */
 public final class BossHelpers {
 	// "☠ Voidgloom Seraph IV 5 Hits", "5 Hits"
-	private static final Pattern HITS = Pattern.compile("(\\d+)\\s+Hits?\\b");
+	private static final Pattern HITS = Patterns.compile("slayer.BossHelpers.HITS", "(\\d+)\\s+Hits?\\b");
 	// "ASHEN ♨ ...", "SPIRIT", "CRYSTAL", "AURIC": attunement of the Inferno Demonlord (stand text, case-insensitive)
-	private static final Pattern ATTUNE = Pattern.compile("(?i)\\b(ASHEN|SPIRIT|CRYSTAL|AURIC)\\b");
+	private static final Pattern ATTUNE = Patterns.compile("slayer.BossHelpers.ATTUNE", "(?i)\\b(ASHEN|SPIRIT|CRYSTAL|AURIC)\\b");
 	// "Fire Pillar 5s", "FIRE PILLAR 5.0s"
-	private static final Pattern PILLAR = Pattern.compile("(?i)fire pillar\\D{0,10}(\\d+(?:\\.\\d+)?)s");
+	private static final Pattern PILLAR = Patterns.compile("slayer.BossHelpers.PILLAR", "(?i)fire pillar\\D{0,10}(\\d+(?:\\.\\d+)?)s");
 	// Vampire phase words on the boss stands.
 	private static final Map<String, String> VAMPIRE = Map.of(
 		"TWINCLAWS", "Twinclaws",
@@ -42,9 +43,9 @@ public final class BossHelpers {
 		"KILLER SPRING", "Killer Spring",
 		"STEAK STAKE", "Steak Stake");
 	// "Egg Sac"
-	private static final Pattern EGG_SAC = Pattern.compile("(?i)egg sac");
+	private static final Pattern EGG_SAC = Patterns.compile("slayer.BossHelpers.EGG_SAC", "(?i)egg sac");
 	// "You have been cocooned!", "cocooned"
-	private static final Pattern COCOON = Pattern.compile("(?i).*cocoon.*");
+	private static final Pattern COCOON = Patterns.compile("slayer.BossHelpers.COCOON", "(?i).*cocoon.*");
 
 	private static final int SCAN_TICKS = 10;
 	private static final int BEACON_RADIUS = 12;

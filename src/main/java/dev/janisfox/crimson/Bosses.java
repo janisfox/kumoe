@@ -17,6 +17,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import dev.janisfox.waypoint.Waypoint;
@@ -36,10 +37,10 @@ final class Bosses {
 	private static final long WAYPOINT_MS = 5 * 60_000L;
 
 	// Example: "A Vanquisher is spawning nearby!"
-	private static final Pattern VANQ_SPAWN = Pattern.compile("^A Vanquisher is spawning nearby!.*");
+	private static final Pattern VANQ_SPAWN = Patterns.compile("crimson.Bosses.VANQ_SPAWN", "^A Vanquisher is spawning nearby!.*");
 	// Example: "Party > [MVP+] Steve: x: 123, y: 80, z: -456 | Vanquisher"
-	private static final Pattern PARTY = Pattern.compile("^Party > (?:\\[[^\\]]+\\] )?(\\w{1,16}): (.*)$");
-	private static final Pattern COORDS = Pattern.compile("(?i)x:?\\s*(-?\\d+)\\D+?y:?\\s*(-?\\d+)\\D+?z:?\\s*(-?\\d+)");
+	private static final Pattern PARTY = Patterns.compile("crimson.Bosses.PARTY", "^Party > (?:\\[[^\\]]+\\] )?(\\w{1,16}): (.*)$");
+	private static final Pattern COORDS = Patterns.compile("crimson.Bosses.COORDS", "(?i)x:?\\s*(-?\\d+)\\D+?y:?\\s*(-?\\d+)\\D+?z:?\\s*(-?\\d+)");
 
 	private static final Map<Waypoint, Long> WAYPOINTS = new HashMap<>();
 	private static WaypointGroup group;

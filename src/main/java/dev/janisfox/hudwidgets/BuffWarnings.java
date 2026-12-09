@@ -11,6 +11,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 
 /**
@@ -27,11 +28,11 @@ final class BuffWarnings {
 		.step(15).format(v -> v == 0 ? "off" : v + "m").parent(FEATURE));
 
 	/** Tab list: {@code "You have a God Potion active! 22:10:15"}. */
-	private static final Pattern GOD_POTION = Pattern.compile("^You have a God Potion active! (\\S+)$");
+	private static final Pattern GOD_POTION = Patterns.compile("hudwidgets.BuffWarnings.GOD_POTION", "^You have a God Potion active! (\\S+)$");
 	/** Tab list: {@code "Cookie Buff"} (value on the next line) or {@code "Cookie Buff: 3d 22h"}. */
-	private static final Pattern COOKIE = Pattern.compile("^Cookie Buff:?\\s*(.*)$");
+	private static final Pattern COOKIE = Patterns.compile("hudwidgets.BuffWarnings.COOKIE", "^Cookie Buff:?\\s*(.*)$");
 	/** {@code "3d 22h"}, {@code "22h 5m"}, {@code "5m 3s"}: one unit per number. */
-	private static final Pattern UNIT = Pattern.compile("(\\d+)\\s*([dhms])");
+	private static final Pattern UNIT = Patterns.compile("hudwidgets.BuffWarnings.UNIT", "(\\d+)\\s*([dhms])");
 
 	private static boolean cookieLow, cookieOut = true, godLow, godSeen;
 	private static int ticks;

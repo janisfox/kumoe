@@ -17,6 +17,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 
 import dev.janisfox.Kumoe;
+import dev.janisfox.util.Patterns;
 
 /**
  * Text import and export of waypoints.
@@ -30,7 +31,7 @@ import dev.janisfox.Kumoe;
  */
 public final class WaypointIo {
 	// Example: "Jungle Temple|-17|60|202|A78BFA"
-	private static final Pattern OWN_LINE = Pattern.compile("^(.*?)\\|(-?\\d+(?:\\.\\d+)?)\\|(-?\\d+(?:\\.\\d+)?)\\|(-?\\d+(?:\\.\\d+)?)(?:\\|#?([0-9a-fA-F]{6,8}))?$");
+	private static final Pattern OWN_LINE = Patterns.compile("waypoint.WaypointIo.OWN_LINE", "^(.*?)\\|(-?\\d+(?:\\.\\d+)?)\\|(-?\\d+(?:\\.\\d+)?)\\|(-?\\d+(?:\\.\\d+)?)(?:\\|#?([0-9a-fA-F]{6,8}))?$");
 
 	private WaypointIo() {}
 

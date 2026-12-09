@@ -1,0 +1,231 @@
+# Game text fixtures: every line must be matched by the named pattern.
+#
+#   <pattern id> | <line>     the whole line matches (Matcher.matches)
+#   ~<pattern id> | <line>    part of the line matches (Matcher.find), for patterns used with find()
+#   !<pattern id> | <line>    the pattern must NOT match the line
+#
+# Lines are plain text without formatting codes, as Kumoe sees them after TextUtil.strip. Seeded from the example
+# comments next to each pattern; add real lines from /kumoe debug lines save (that file uses the same format).
+
+~chatplus.ChatPlusModule.COINS | You sold 1,234,567 coins worth...
+~chatplus.ChatPlusModule.COINS | Auction sold for 12,500,000 coins!
+chatplus.DropMessages.DROP | RARE DROP! Enchanted Book (+250% ✯ Magic Find)
+chatplus.DropMessages.DROP | PET DROP! Griffin (+10% ✯ Magic Find)
+chatplus.DropMessages.DROP | CRAZY RARE DROP! 2x Wither Essence
+chatplus.DropMessages.SACKS | [Sacks] +24 items. (Last 5s.)
+chatplus.DropMessages.SACKS | [Sacks] +1,200 items, -3 items. (Last 10s.)
+chatplus.DropMessages.SACK_LINE | +12 Enchanted Coal
+chatplus.DropMessages.SACK_LINE | -3 Coal (Mining Sack)
+chatplus.DropMessages.SACK_LINE | Added 12 Coal
+chatplus.PartyCommands.PARTY_CHAT | Party > [MVP+] Steve: !warp
+chatplus.PartyCommands.PARTY_CHAT | Party > Steve: !ptme
+chatplus.PlayerFormat.TAB_PLAYER | [217] ♲ [MVP+] Steve
+chatplus.PlayerFormat.TAB_PLAYER | [217] Steve ♲
+chatqol.ChatFilters.LOBBY_JOIN | [MVP+] Steve joined the lobby!
+chatqol.ChatFilters.LOBBY_JOIN | ✦ [MVP++] Steve spooked into the lobby!
+chatqol.ChatFilters.SENDING | Sending to server mini123A...
+chatqol.ChatFilters.PROFILE | You are playing on profile: Strawberry
+chatqol.ChatFilters.PROFILE | Profile ID: 0d6d2a94-0000-0000-0000-000000000000
+chatqol.ChatFilters.BANK_INTEREST | You have just received 1,000,000 coins as interest in your personal bank account!
+chatqol.ChatFilters.KILL_COMBO | +5 Kill Combo +3% Magic Find
+chatqol.ChatFilters.KILL_COMBO | Your Kill Combo has expired! You reached a 25 Kill Combo!
+chatqol.ChatFilters.ABILITY_USED | Used Instant Transmission!
+chatqol.ChatFilters.IMPLOSION | Your Implosion hit 5 enemies for 1,234,567.8 damage.
+chatqol.ChatFilters.WATCHDOG | [WATCHDOG ANNOUNCEMENT]
+chatqol.ChatFilters.WATCHDOG | Watchdog has banned 7,000 players in the last 7 days.
+chatqol.ChatFilters.WATCHDOG | Staff have banned an additional 1,000 players in the last 7 days.
+chatqol.ChatFilters.WATCHDOG | Blacklisted modifications are a bannable offense!
+chatqol.ChatFilters.GUILD_FRIEND | Guild > Steve joined.
+chatqol.ChatFilters.GUILD_FRIEND | Friend > Alex left.
+chatqol.ChatFilters.SLOW_DOWN | Whoa! Slow down there!
+chatqol.ChatFilters.UPDATE_NOTE | Latest update: SkyBlock v0.21.5 (click to read)
+crimson.Bosses.VANQ_SPAWN | A Vanquisher is spawning nearby!
+crimson.Bosses.PARTY | Party > [MVP+] Steve: x: 123, y: 80, z: -456 | Vanquisher
+crimson.Dojo.CHALLENGE | Challenge: Force
+crimson.Dojo.RESULT | Challenge Rank: A
+crimson.Dojo.EXPLOSIVITY | Volcano Explosivity: Low
+crimson.Dojo.EXPLOSIVITY | Explosivity: Medium
+crimson.Kuudra.START | [NPC] Elle: Okay adventurers, I will go and fish up Kuudra!
+crimson.Kuudra.BUILD | [NPC] Elle: It's time to build the Ballista again! Cover me!
+crimson.Kuudra.FUEL | [NPC] Elle: Phew! The Ballista is finally ready! It should be strong enough to tank Kuudra's blows now!
+crimson.Kuudra.LAIR | [NPC] Elle: POW! SURELY THAT'S IT! I don't think he has any more in him!
+crimson.Kuudra.END |                           KUUDRA DOWN!
+crimson.Kuudra.END | DEFEAT
+crimson.Kuudra.SUPPLY | Steve recovered one of Elle's supplies! (2/6)
+~crimson.Kuudra.PROGRESS | Building Progress: 45%
+~crimson.Kuudra.PROGRESS | Progress: 45%
+~crimson.Kuudra.HP | ﴾ Kuudra ﴿ 240M/240M❤
+~crimson.Kuudra.HP | Kuudra 100,000,000❤
+crimson.KuudraProfit.COST | 2,000,000 Coins
+crimson.Reputation.REP | Reward: +30 Reputation
+crimson.Reputation.REP | 30 Reputation
+crimson.Reputation.PROGRESS | Progress: 3/10
+crimson.Reputation.PROGRESS | Fetched: 12/64
+diana.Burrows.CHAIN | You dug out a Griffin Burrow! (1/4)
+diana.Burrows.CHAIN | You finished the Griffin burrow chain! (4/4)
+diana.Burrows.DUG | Wow! You dug out 123,456 coins!
+diana.Burrows.DUG | Uh oh! You dug out a Minos Hunter!
+diana.Burrows.DUG | RARE DROP! You dug out a Griffin Feather!
+diana.DianaExtras.SUMMONED | You summoned your Griffin!
+diana.DianaExtras.AUTOPET | Autopet equipped your [Lvl 100] Griffin! VIEW RULE
+diana.DianaExtras.DESPAWNED | You despawned your Griffin!
+diana.DianaTrackers.COINS | Wow! You dug out 123,456 coins!
+diana.DianaTrackers.MOB | Uh oh! You dug out a Minos Hunter!
+diana.DianaTrackers.MOB | Oi! You dug out a Minos Inquisitor!
+diana.DianaTrackers.DROP | RARE DROP! You dug out a Griffin Feather!
+diana.DianaTrackers.DROP | CRAZY RARE DROP! Daedalus Stick (+120 Magic Find)
+diana.DianaTrackers.MAGIC_FIND |  Magic Find: ✯ 312
+diana.RareMobs.SHARED | Party > [MVP+] Name: x: -45, y: 70, z: 120 | Minos Inquisitor
+diana.Sphinx.OPTION | A) Slime
+diana.Sphinx.OPTION |    B) Mushroom Desert
+entity.MobDetector.TAG | [Lv25] ✯ Zombie 1,234/2,000❤
+entity.MobDetector.TAG | ✯ Lost Adventurer 5.4M❤
+entity.MobDetector.TAG | [Lv100] Revenant Horror 12.3M/15M❤
+entity.MobDetector.TAG | [Lv30] ♨ Corrupted Zombie 100/100❤
+events.Cakes.CAKE | New Year Cake (Year 400)
+events.CenturyCakes.EAT | Yum! You gain +2❁ Strength for 48 hours!
+events.CenturyCakes.EAT | Big Yum! You refresh +5☘ Farming Fortune for 48 hours!
+events.ChocolateFactory.COST | 123,456 Chocolate
+~events.ChocolateFactory.GAIN | +2 Chocolate per second
+~events.ChocolateFactory.GAIN | +0.5 Chocolate per second
+~events.ChocolateFactory.GAIN | Total production: +1.2 Chocolate per second
+events.ChocolateFactory.HAVE | 123,456 Chocolate
+events.ChocolateFactory.CHARGES | Charges: 2/3
+events.ChocolateFactory.BARN | Your Barn: 12/20 Rabbits
+events.CityBingo.CONTRIBUTED | You contributed 12,345 Ender Pearls to the Community Project!
+events.CityBingo.DONE | GOAL REACHED
+events.Hoppity.FOUND_EGG | HOPPITY'S HUNT You found a Chocolate Breakfast Egg #3!
+events.Hoppity.EGG_SPAWNED | HOPPITY'S HUNT A Chocolate Lunch Egg has appeared!
+events.Hoppity.FOUND_RABBIT | HOPPITY'S HUNT You found Sir Hopsalot! (Rare)
+events.Hoppity.NEW_RABBIT | NEW RABBIT! +2 Chocolate and +0.002x Chocolate per second!
+events.Hoppity.DUPLICATE_RABBIT | DUPLICATE RABBIT! +4,500 Chocolate
+~events.Seasonal.CANDY | Green Candy: 12 (+36 pts)
+~events.Seasonal.CANDY | Purple Candy: 3
+events.Seasonal.TICKETS | Tickets: 124
+events.Seasonal.CARNIVAL_LINE | Fruit Digging
+events.Seasonal.CARNIVAL_LINE | Zombie Shootout
+events.Seasonal.CARNIVAL_LINE | Catch a Fish
+events.Seasonal.CARNIVAL_LINE | Fishing Time: 1:30
+events.Seasonal.CHEST | TRICK OR TREAT! A Trick or Treat chest has spawned!
+events.Workshop.TREASURE | You found a Frozen Treasure!
+events.Workshop.TREASURE | FROZEN TREASURE! You found ...
+events.Workshop.GIFT | You opened a Gift!
+events.Workshop.REINDRAKE | The Reindrake has spawned!
+events.Workshop.REINDRAKE | WINTER ISLAND The Reindrake has been summoned
+hudwidgets.MovementWidgets.TAB_SPEED | Speed: ✦400
+hudwidgets.PickupLog.SACKS | [Sacks] +25 items. (Last 5s.)
+hudwidgets.PickupLog.SACKS | [Sacks] +1,200 Gold Ingot, -64 Cobblestone. (Last 3s.)
+hudwidgets.QuiverWidget.LOW | You only have 50 arrows left in your Quiver!
+hudwidgets.QuiverWidget.EMPTY | You don't have any more arrows left in your Quiver!
+hudwidgets.QuiverWidget.ACTIVE | Active Arrow: Flint Arrow
+hudwidgets.QuiverWidget.AMOUNT | Amount: 1,234
+hudwidgets.QuiverWidget.AMOUNT | Arrows: 1,234
+hudwidgets.StatsWidget.SOULFLOW | Internalized: 12,345⸎
+hudwidgets.StatsWidget.MAGICAL_POWER | Magical Power: 1,234
+hudwidgets.StatsWidget.MAGICAL_POWER | Total Magical Power: 1,234
+hudwidgets.StatsWidget.BAG_TITLE | Accessory Bag (1/3)
+hudwidgets.StatusBars.HEALTH | ❤ 1,234/1,234
+hudwidgets.StatusBars.HEALTH | 1234/1234❤
+hudwidgets.StatusBars.MANA | ✎ 456/456 Mana
+hudwidgets.StatusBars.MANA | 456/456✎ Mana
+hudwidgets.StatusBars.OVERFLOW | ʬ 120
+hudwidgets.StatusBars.OVERFLOW | 120ʬ
+hudwidgets.StatusBars.DEFENSE | ❈ 450 Defense
+hudwidgets.StatusBars.DEFENSE | 450❈ Defense
+inventory.CommandKeys.TAB_CLASS | [320] Steve (Mage XXVI)
+inventory.CommandKeys.TAB_CLASS | [320] Steve (Berserk L)
+inventory.ExtraTooltips.COLOR | 255:0:128
+inventory.MenuKeys.WARDROBE | Wardrobe (2/2)
+inventory.MenuKeys.PETS | Pets (1/4)
+inventory.SlotDecor.PET | [Lvl 100] Golden Dragon
+inventory.SlotDecor.MINION | Cobblestone Minion XI
+inventory.SlotDecor.LEVELLED | Farming XXIV
+inventory.SlotDecor.LEVELLED | Farming 24
+inventory.SlotDecor.BOOK | Sharpness VI
+inventory.StoragePreview.ENDER | Ender Chest Page 3
+inventory.StoragePreview.BACKPACK | Backpack Slot 2
+market.AhExtras.OUTBID_CHAT | [Auction] Steve bid 1,234,567 coins on Hyperion and outbid you!
+market.BazaarExtras.SOLD | [Bazaar] Sold 1,000x Enchanted Diamond for 1,234,567 coins!
+market.BazaarExtras.CLAIMED | [Bazaar] Claimed 123,456 coins from selling 5x Enchanted Diamond at 24,000 each!
+market.BazaarExtras.CANCELLED | [Bazaar] Cancelled! Refunded 64x Enchanted Coal from cancelling Sell Offer!
+market.MarketGuard.PRICE | Cost: 1,234,567 coins
+market.MarketGuard.PRICE | Buy it now: 1,234 coins
+market.MarketGuard.PRICE | Item price: 5,000,000 coins
+market.MarketGuard.PRICE | Starting bid: 1,000 coins
+market.NpcShop.COINS | 1,500 Coins
+market.TradeValue.TITLE | You                  Steve
+market.TradeValue.COINS | Coins: 1,500,000
+market.TradeValue.COINS | 1.5M coins
+profile.ProfileModule.JOIN_LINE | Party Finder > Notch joined the dungeon group! (Archer Level 50)
+profile.ProfileModule.JOIN_LINE | [MVP+] Notch joined the party.
+~profile.ProfilePages.TRAILING_NUMBER | graveyard_zombie_30
+~profile.ProfilePages.TRAILING_NUMBER | zombie_1
+~qol.WikiLookup.PET_LEVEL | [Lvl 100] Ender Dragon
+!qol.WikiLookup.PET_LEVEL | Ender Dragon
+~qol.WikiLookup.STARS | Withered Hyperion ✪✪✪✪✪➎
+scam.ScamModule.PLAYER_CHAT | [MVP+] Steve: hello
+scam.ScamModule.PLAYER_CHAT | Party > [VIP] Steve: hi
+scam.ScamModule.PLAYER_CHAT | From [MVP] Steve: hey
+scam.ScamModule.PLAYER_CHAT | [213] [MVP+] Steve: hi
+scam.ScamModule.TRADE_REQUEST | Steve has sent you a trade request. Click here to accept!
+scam.ScamModule.PARTY_INVITE | [MVP+] Steve has invited you to join their party!
+skyblock.Party.JOINED_OTHER | You have joined Notch's party!
+skyblock.Party.JOINED_OTHER | You have joined [MVP+] Notch's party!
+skyblock.Party.MEMBER_JOINED | Notch joined the party.
+skyblock.Party.MEMBER_LEFT | Notch has left the party.
+skyblock.Party.MEMBER_REMOVED | Notch has been removed from the party.
+skyblock.Party.YOU_LEFT | You left the party.
+skyblock.Party.DISBANDED | Notch has disbanded the party!
+skyblock.Party.DISBANDED | The party was disbanded because all invites expired and the party was empty.
+skyblock.Party.KICKED | You have been kicked from the party by Notch
+skyblock.Party.TRANSFERRED | The party was transferred to Notch by Dinnerbone
+skyblock.Party.PROMOTED | Notch has promoted Dinnerbone to Party Leader
+skyblock.Party.NOT_IN_PARTY | You are not in a party right now.
+skyblock.Party.NOT_IN_PARTY | You are not currently in a party.
+skyblock.Party.LIST_LEADER | Party Leader: [MVP+] Notch ●
+skyblock.Party.LIST_MEMBERS | Party Moderators: [VIP] A ● [MVP] B ●
+skyblock.Party.LIST_MEMBERS | Party Members: Dinnerbone ● Grumm ●
+skyblock.Party.LIST_HEADER | Party Members (3)
+skyblock.Party.INVITED | Notch invited Dinnerbone to the party! They have 60 seconds to accept.
+skyblock.Party.PARTYING_WITH | You'll be partying with: Notch, Dinnerbone
+skyblock.ProfileState.TAB_PROFILE | Profile: Apple
+skyblock.ProfileState.TAB_PROFILE | Profile: Apple ♲
+skyblock.ProfileState.CHAT_PROFILE | You are playing on profile: Apple
+skyblock.ProfileState.CHAT_PROFILE | You are playing on profile: Apple (Co-op)
+skyblock.ProfileState.CHAT_CHANGED | Your profile was changed to: Apple
+skyblock.ProfileState.PURSE | Purse: 1,234,567
+skyblock.ProfileState.PURSE | Purse: 1,234,567 (+10)
+skyblock.ProfileState.PURSE | Piggy: 1,234
+skyblock.ProfileState.BITS | Bits: 12,345
+skyblock.ProfileState.BITS | Bits: 12,345 (+250)
+skyblock.ProfileState.MOTES | Motes: 5,000
+storage.StorageCache.ENDER_CHEST | Ender Chest (3/9)
+storage.StorageCache.BACKPACK | Jumbo Backpack (Slot #4)
+storage.StorageCache.BACKPACK | Large Backpack (Slot #1)
+storage.StorageCache.WARDROBE | Wardrobe (2/2)
+storage.StorageCache.ACCESSORY_BAG | Accessory Bag (1/3)
+storage.StorageCache.PETS | Pets (1/4)
+storage.StorageCache.PETS | Pets
+storage.StorageCache.VAULT | Personal Vault
+storage.StorageCache.MUSEUM | Your Museum
+storage.StorageCache.MUSEUM | Museum Weapons
+storage.StorageCache.FORGE | Forge
+storage.StorageCache.ISLAND_CHEST | Chest
+storage.StorageCache.ISLAND_CHEST | Large Chest
+storage.StorageCache.SACK | Mining Sack
+storage.StorageCache.SACK | Enchanted Agronomy Sack
+!storage.StorageCache.SACK | Sack of Sacks
+storage.StorageCache.STORED | Stored: 12,345/20,000
+storage.StorageCache.STORED | Stored: 1.2M/2.4M
+waypoint.ChatWaypoints.MESSAGE | Party > [MVP+] Steve: x: 12, y: 34, z: 56
+waypoint.ChatWaypoints.MESSAGE | Guild > Steve [Member]: 12 34 56
+waypoint.ChatWaypoints.MESSAGE | [301] [MVP+] Steve: Jungle Temple 12 34 56
+waypoint.ChatWaypoints.MESSAGE | Co-op > Steve: (12, 34, 56)
+waypoint.ChatWaypoints.MESSAGE | From [VIP] Steve: x: 1 y: 2 z: 3
+waypoint.CoordParser.LABELED | x: 12, y: 34, z: 56
+waypoint.CoordParser.LABELED | X=12 Y=34 Z=56
+waypoint.CoordParser.LABELED | x 12 y 34 z 56
+waypoint.CoordParser.PLAIN | (12, 34, 56)
+waypoint.CoordParser.PLAIN | 12,34,56
+waypoint.CoordParser.PLAIN | 12 34 56
+waypoint.WaypointIo.OWN_LINE | Jungle Temple|-17|60|202|A78BFA

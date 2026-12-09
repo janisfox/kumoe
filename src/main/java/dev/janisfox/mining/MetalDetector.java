@@ -12,6 +12,7 @@ import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.AABB;
@@ -23,9 +24,9 @@ import net.minecraft.world.phys.Vec3;
  */
 final class MetalDetector {
 	/** Action bar: {@code "TREASURE: 12.3m"} (also {@code "Treasure: 12.3m"}). */
-	private static final Pattern READING = Pattern.compile("(?i)TREASURE:\\s*([\\d.]+)m");
+	private static final Pattern READING = Patterns.compile("mining.MetalDetector.READING", "(?i)TREASURE:\\s*([\\d.]+)m");
 	/** Chat after opening the chest: {@code "You found ..."}; resets the samples. */
-	private static final Pattern FOUND = Pattern.compile("^(?:You found|You've found|You dug up) .*(?:Chest|Treasure).*$");
+	private static final Pattern FOUND = Patterns.compile("mining.MetalDetector.FOUND", "^(?:You found|You've found|You dug up) .*(?:Chest|Treasure).*$");
 
 	private record Sample(Vec3 pos, double dist) {}
 

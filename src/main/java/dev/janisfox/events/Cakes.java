@@ -13,6 +13,7 @@ import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.skyblock.SkyBlockCalendar;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 
 /**
@@ -22,7 +23,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
  */
 final class Cakes {
 	// Example item name: "New Year Cake (Year 400)"
-	private static final Pattern CAKE = Pattern.compile("New Year Cake \\(Year (\\d+)\\)");
+	private static final Pattern CAKE = Patterns.compile("events.Cakes.CAKE", "New Year Cake \\(Year (\\d+)\\)");
 
 	private Cakes() {}
 

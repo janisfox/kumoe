@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class MiningProfit {
 	/** Item ids: {@code FLAWED_RUBY_GEM}, {@code MITHRIL_ORE}, {@code ENCHANTED_TITANIUM}, {@code GLACITE_...}. */
-	private static final Pattern ITEM = Pattern.compile(
+	private static final Pattern ITEM = Patterns.compile("mining.MiningProfit.ITEM", 
 		"^(?:(?:ROUGH|FLAWED|FINE|FLAWLESS|PERFECT)_[A-Z]+_GEM|(?:ENCHANTED_)?(?:MITHRIL|TITANIUM|HARD_STONE|GOLD|IRON|DIAMOND|EMERALD|REDSTONE|COBBLESTONE|COAL|LAPIS_LAZULI|OBSIDIAN|QUARTZ)(?:_ORE)?|GLACITE_[A-Z_]+|TUNGSTEN|UMBER|ENCHANTED_TUNGSTEN|ENCHANTED_UMBER|SULPHUR_ORE|TREASURITE|YOGGIE|PLASMA|PURE_MITHRIL)$");
 	private static final int CHEST_RADIUS = 40;
 

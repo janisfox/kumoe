@@ -13,6 +13,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -35,7 +36,7 @@ final class DpsMeter {
 		.description("DPS is averaged over this many seconds.").parent(FEATURE));
 
 	// "✧12,345,678✧" (crit), "12,345", "12,345⚔" (same shapes as DamageSplash)
-	private static final Pattern DAMAGE = Pattern.compile("^(✧)?\\s*(\\d[\\d,]*)\\s*(✧|[^\\d\\s,]{0,3})?$");
+	private static final Pattern DAMAGE = Patterns.compile("slayer.DpsMeter.DAMAGE", "^(✧)?\\s*(\\d[\\d,]*)\\s*(✧|[^\\d\\s,]{0,3})?$");
 	private static final long FIGHT_GAP_MS = 4000;
 
 	private record Hit(long time, double damage) {}

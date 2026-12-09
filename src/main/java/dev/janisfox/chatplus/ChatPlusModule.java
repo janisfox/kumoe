@@ -9,6 +9,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.module.Module;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.network.chat.Component;
@@ -22,7 +23,7 @@ import net.minecraft.network.chat.Component;
  */
 public final class ChatPlusModule implements Module {
 	// Example: "You sold 1,234,567 coins worth..." / "Auction sold for 12,500,000 coins!"; numbers with at least two thousand separators.
-	private static final Pattern COINS = Pattern.compile("(?<![\\d,.])(\\d{1,3}(?:,\\d{3}){2,})(?![\\d,])( coins?)", Pattern.CASE_INSENSITIVE);
+	private static final Pattern COINS = Patterns.compile("chatplus.ChatPlusModule.COINS", "(?<![\\d,.])(\\d{1,3}(?:,\\d{3}){2,})(?![\\d,])( coins?)", Pattern.CASE_INSENSITIVE);
 
 	public static final Feature SHORT_COINS = Features.register(new Feature("chat.short_coins", Category.CHAT, "Shorten coin numbers")
 		.description("Shows 1,234,567 coins as 1.23M coins in server messages (not in player chat).")

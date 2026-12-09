@@ -16,6 +16,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
  */
 final class PickupLog {
 	// Example (chat): "[Sacks] +25 items. (Last 5s.)"  or  "[Sacks] +1,200 Gold Ingot, -64 Cobblestone. (Last 3s.)"
-	private static final Pattern SACKS = Pattern.compile("^\\[Sacks\\] (.+?)\\. \\(Last \\d+s\\.\\)$");
+	private static final Pattern SACKS = Patterns.compile("hudwidgets.PickupLog.SACKS", "^\\[Sacks\\] (.+?)\\. \\(Last \\d+s\\.\\)$");
 	private static final int SCAN_TICKS = 5;
 
 	static final Feature FEATURE = Features.register(new Feature("hud.pickup_log", Category.HUD, "Item pickup log")

@@ -40,10 +40,12 @@ public class KumoeClient implements ClientModInitializer {
 		Features.init();
 		CoreSettings.init();
 		SkyBlock.init();
+		dev.janisfox.skyblock.HypixelModApi.init();
 		ChatHooks.init();
 		HudManager.init();
 		Prices.init();
 		dev.janisfox.repo.RemoteData.init();
+		dev.janisfox.repo.PatternUpdates.init();
 		Repo.init();
 		ProfileState.init();
 		Party.init();

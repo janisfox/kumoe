@@ -10,6 +10,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -27,15 +28,15 @@ import net.minecraft.world.inventory.Slot;
 final class ChocolateFactory {
 	private static final String TITLE = "Chocolate Factory";
 	// Example lore line (after a "Cost" header): "123,456 Chocolate"
-	private static final Pattern COST = Pattern.compile("^([\\d,]+) Chocolate$");
+	private static final Pattern COST = Patterns.compile("events.ChocolateFactory.COST", "^([\\d,]+) Chocolate$");
 	// Example: "+2 Chocolate per second" / "+0.5 Chocolate per second" / "Total production: +1.2 Chocolate per second"
-	private static final Pattern GAIN = Pattern.compile("\\+([\\d,]+(?:\\.\\d+)?) Chocolate per second");
+	private static final Pattern GAIN = Patterns.compile("events.ChocolateFactory.GAIN", "\\+([\\d,]+(?:\\.\\d+)?) Chocolate per second");
 	// Example item name: "123,456 Chocolate"
-	private static final Pattern HAVE = Pattern.compile("^([\\d,]+) Chocolate$");
+	private static final Pattern HAVE = Patterns.compile("events.ChocolateFactory.HAVE", "^([\\d,]+) Chocolate$");
 	// Example: "Charges: 2/3"
-	private static final Pattern CHARGES = Pattern.compile("^Charges: (\\d+)/(\\d+)");
+	private static final Pattern CHARGES = Patterns.compile("events.ChocolateFactory.CHARGES", "^Charges: (\\d+)/(\\d+)");
 	// Example: "Your Barn: 12/20 Rabbits"
-	private static final Pattern BARN = Pattern.compile("^Your Barn: (\\d+)/(\\d+) Rabbits");
+	private static final Pattern BARN = Patterns.compile("events.ChocolateFactory.BARN", "^Your Barn: (\\d+)/(\\d+) Rabbits");
 
 	private static int bestSlot = -1;
 	private static int straySlot = -1;

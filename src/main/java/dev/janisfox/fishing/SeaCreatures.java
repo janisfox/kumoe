@@ -16,6 +16,7 @@ import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import net.minecraft.network.chat.Component;
 
@@ -41,7 +42,7 @@ final class SeaCreatures {
 	}
 
 	/** Chat: {@code "It's a Double Hook! Woot woot!"} (the next catch counts twice). */
-	private static final Pattern DOUBLE_HOOK = Pattern.compile("^It's a Double Hook!.*$");
+	private static final Pattern DOUBLE_HOOK = Patterns.compile("fishing.SeaCreatures.DOUBLE_HOOK", "^It's a Double Hook!.*$");
 
 	private static final Map<String, Creature> LINES = new HashMap<>();
 

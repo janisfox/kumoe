@@ -9,6 +9,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -22,13 +23,13 @@ import net.minecraft.world.item.ItemStack;
  */
 final class ItemMarks {
 	// Titles of menus where selling matters: "Salvage Items", "Trades", "Sell", "Dungeon Shop"
-	private static final Pattern SELL_TITLE = Pattern.compile("Salvage|Trades|Sell|Shop");
+	private static final Pattern SELL_TITLE = Patterns.compile("dungeons.ItemMarks.SELL_TITLE", "Salvage|Trades|Sell|Shop");
 	// Titles of Croesus screens: "Croesus", "The Catacombs - Floor VII", "Master Mode The Catacombs - Floor VII"
-	private static final Pattern CROESUS = Pattern.compile("Croesus|Catacombs - Floor");
+	private static final Pattern CROESUS = Patterns.compile("dungeons.ItemMarks.CROESUS", "Croesus|Catacombs - Floor");
 	// Lore of a Croesus run: "Opened Chest: Gold Chest" (verify wording)
-	private static final Pattern OPENED = Pattern.compile("^Opened Chest: .+$");
+	private static final Pattern OPENED = Patterns.compile("dungeons.ItemMarks.OPENED", "^Opened Chest: .+$");
 	// Last lore line of dungeon gear: "EPIC DUNGEON CHESTPLATE"
-	private static final Pattern DUNGEON_GEAR = Pattern.compile("DUNGEON (?:SWORD|BOW|HELMET|CHESTPLATE|LEGGINGS|BOOTS|WAND|LONGSWORD|FISHING ROD|DEPLOYABLE|ITEM)");
+	private static final Pattern DUNGEON_GEAR = Patterns.compile("dungeons.ItemMarks.DUNGEON_GEAR", "DUNGEON (?:SWORD|BOW|HELMET|CHESTPLATE|LEGGINGS|BOOTS|WAND|LONGSWORD|FISHING ROD|DEPLOYABLE|ITEM)");
 
 	private static AbstractContainerScreen<?> planScreen;
 	private static byte[] marks = new byte[0]; // 0 none, 1 sellable, 2 opened

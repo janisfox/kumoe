@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -25,7 +26,7 @@ import net.minecraft.network.chat.Style;
 public final class TabWidgets {
 	private static final int INTERVAL = 10;
 	/** {@code "Players (20)"}. */
-	private static final Pattern PLAYERS = Pattern.compile("^Players\\b.*");
+	private static final Pattern PLAYERS = Patterns.compile("tablist.TabWidgets.PLAYERS", "^Players\\b.*");
 	private static final Comparator<PlayerInfo> ORDER = Comparator.<PlayerInfo>comparingInt(p -> -p.getTabListOrder())
 		.thenComparing(p -> p.getTeam() == null ? "" : p.getTeam().getName())
 		.thenComparing(p -> p.getProfile().name(), String::compareToIgnoreCase);

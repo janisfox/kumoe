@@ -8,6 +8,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.HudManager;
 import dev.janisfox.ui.hud.HudWidget;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
@@ -22,19 +23,19 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
  */
 public final class DungeonMap {
 	// Sidebar: "Cleared: 60% (123)" (number in brackets is the game's own score estimate)
-	private static final Pattern CLEARED = Pattern.compile("^Cleared: (\\d+)%(?: \\((\\d+)\\))?$");
+	private static final Pattern CLEARED = Patterns.compile("dungeons.map.DungeonMap.CLEARED", "^Cleared: (\\d+)%(?: \\((\\d+)\\))?$");
 	// Sidebar: "The Catacombs (F7)"
-	private static final Pattern FLOOR = Pattern.compile("^The Catacombs \\(([FME]\\d?)\\)$");
+	private static final Pattern FLOOR = Patterns.compile("dungeons.map.DungeonMap.FLOOR", "^The Catacombs \\(([FME]\\d?)\\)$");
 	// Tab: "Secrets Found: 45%" or "Secrets Found: 45.5%"
-	private static final Pattern SECRETS = Pattern.compile("^Secrets Found: (\\d+(?:\\.\\d+)?)%$");
+	private static final Pattern SECRETS = Patterns.compile("dungeons.map.DungeonMap.SECRETS", "^Secrets Found: (\\d+(?:\\.\\d+)?)%$");
 	// Tab: "Crypts: 3"
-	private static final Pattern CRYPTS = Pattern.compile("^Crypts: (\\d+)$");
+	private static final Pattern CRYPTS = Patterns.compile("dungeons.map.DungeonMap.CRYPTS", "^Crypts: (\\d+)$");
 	// Tab: "Team Deaths: 1" or "Deaths: (1)"
-	private static final Pattern DEATHS = Pattern.compile("^(?:Team )?Deaths: \\(?(\\d+)\\)?$");
+	private static final Pattern DEATHS = Patterns.compile("dungeons.map.DungeonMap.DEATHS", "^(?:Team )?Deaths: \\(?(\\d+)\\)?$");
 	// Chat: "Mimic Killed!" / "Mimic Dead!"
-	private static final Pattern MIMIC = Pattern.compile("^.*Mimic (?:Killed|Dead)!?.*$");
+	private static final Pattern MIMIC = Patterns.compile("dungeons.map.DungeonMap.MIMIC", "^.*Mimic (?:Killed|Dead)!?.*$");
 	// Action bar: "... 3/7 Secrets ..."
-	private static final Pattern ACTION_SECRETS = Pattern.compile("^.*?(\\d+)/(\\d+) Secrets.*$");
+	private static final Pattern ACTION_SECRETS = Patterns.compile("dungeons.map.DungeonMap.ACTION_SECRETS", "^.*?(\\d+)/(\\d+) Secrets.*$");
 
 	static volatile MapLayout layout;
 	static String floor = "";

@@ -13,6 +13,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.WaypointGroup;
 import net.minecraft.client.Minecraft;
@@ -42,7 +43,7 @@ final class Mineshaft {
 	private static final Set<Integer> SEEN = new HashSet<>();
 	private static final int[] KEY_COUNT = new int[KEYS.length];
 	/** Tab widget row: {@code "Glacite Mineshafts: 124/2,000"} (needs the pity widget enabled in /tab). */
-	private static final Pattern PITY = Pattern.compile("^Glacite Mineshafts: ([\\d,]+)/([\\d,]+)$");
+	private static final Pattern PITY = Patterns.compile("mining.Mineshaft.PITY", "^Glacite Mineshafts: ([\\d,]+)/([\\d,]+)$");
 	private static int pity = -1, pityMax = 2000;
 	private static long lastShaft;
 	private static DataStore<Data> store;

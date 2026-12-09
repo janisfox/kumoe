@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -20,12 +21,12 @@ import net.minecraft.network.chat.Component;
  */
 final class Powder {
 	/** Tab list row under "Powders:": {@code "Mithril: 1,234,567"}. */
-	private static final Pattern TAB_ROW = Pattern.compile("^(Mithril|Gemstone|Glacite): ([\\d,]+)$");
+	private static final Pattern TAB_ROW = Patterns.compile("mining.Powder.TAB_ROW", "^(Mithril|Gemstone|Glacite): ([\\d,]+)$");
 	/** Chat: {@code "You received +1,234 Mithril Powder."} (also tolerates trailing text such as multiplier notes). */
-	private static final Pattern CHAT_GAIN = Pattern.compile("^You received \\+([\\d,]+) (Mithril|Gemstone|Glacite) Powder.*$");
+	private static final Pattern CHAT_GAIN = Patterns.compile("mining.Powder.CHAT_GAIN", "^You received \\+([\\d,]+) (Mithril|Gemstone|Glacite) Powder.*$");
 	/** Chat: {@code "2X POWDER STARTED!"} and {@code "2X POWDER ENDED!"} (sometimes with a prefix such as an event name). */
-	private static final Pattern DOUBLE_START = Pattern.compile("^.*2X POWDER STARTED.*$");
-	private static final Pattern DOUBLE_END = Pattern.compile("^.*2X POWDER (?:ENDED|ENDS).*$");
+	private static final Pattern DOUBLE_START = Patterns.compile("mining.Powder.DOUBLE_START", "^.*2X POWDER STARTED.*$");
+	private static final Pattern DOUBLE_END = Patterns.compile("mining.Powder.DOUBLE_END", "^.*2X POWDER (?:ENDED|ENDS).*$");
 
 	private static final String[] TYPES = {"Mithril", "Gemstone", "Glacite"};
 	private static final RateTracker[] RATES = new RateTracker[3];

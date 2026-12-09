@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -16,10 +17,10 @@ import net.minecraft.world.inventory.Slot;
 /** Pet extras: outline of the summoned pet in the pets menu, XP left in tooltips and an autopet toast. */
 final class Pets {
 	/** Chat: {@code "Autopet equipped your [Lvl 100] Tiger! VIEW RULE"}. */
-	private static final Pattern AUTOPET = Pattern.compile("^Autopet equipped your \\[Lvl (\\d+)] (.+?)! VIEW RULE$");
+	private static final Pattern AUTOPET = Patterns.compile("misc.Pets.AUTOPET", "^Autopet equipped your \\[Lvl (\\d+)] (.+?)! VIEW RULE$");
 	/** Lore: {@code "Progress to Level 51: 45.6%"}, followed by a bar and {@code "1,234/5,678"}. */
-	private static final Pattern PROGRESS = Pattern.compile("^Progress to Level \\d+: [\\d.]+%$");
-	private static final Pattern XP = Pattern.compile("([\\d,.]+[kKmMbB]?)/([\\d,.]+[kKmMbB]?)\\s*$");
+	private static final Pattern PROGRESS = Patterns.compile("misc.Pets.PROGRESS", "^Progress to Level \\d+: [\\d.]+%$");
+	private static final Pattern XP = Patterns.compile("misc.Pets.XP", "([\\d,.]+[kKmMbB]?)/([\\d,.]+[kKmMbB]?)\\s*$");
 	/** Lore of the summoned pet in the menu. */
 	private static final String DESPAWN = "Click to despawn";
 
@@ -49,7 +50,7 @@ final class Pets {
 		});
 	}
 
-	private static final Pattern CANDY = Pattern.compile("^\\((\\d+)/(\\d+)\\) Pet Candy Used$");
+	private static final Pattern CANDY = Patterns.compile("misc.Pets.CANDY", "^\\((\\d+)/(\\d+)\\) Pet Candy Used$");
 
 	private static void candy(AbstractContainerScreen<?> screen, Slot slot, GuiGraphicsExtractor g) {
 		if (!MiscModule.PET_CANDY.isEnabled() || !ContainerHooks.isContainerSlot(slot) || !slot.hasItem()) return;

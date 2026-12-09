@@ -21,6 +21,7 @@ import dev.janisfox.ui.hud.HudAnchor;
 import dev.janisfox.ui.hud.HudEditorScreen;
 import dev.janisfox.ui.hud.HudManager;
 import dev.janisfox.ui.hud.HudWidget;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -41,18 +42,18 @@ import net.minecraft.util.FormattedCharSequence;
  */
 public final class StatusBars {
 	// Examples: "❤ 1,234/1,234", "1234/1234❤"
-	private static final Pattern HEALTH = Pattern.compile("(?:❤\\s*([\\d,]+)/([\\d,]+)|([\\d,]+)/([\\d,]+)\\s*❤)\\s*");
+	private static final Pattern HEALTH = Patterns.compile("hudwidgets.StatusBars.HEALTH", "(?:❤\\s*([\\d,]+)/([\\d,]+)|([\\d,]+)/([\\d,]+)\\s*❤)\\s*");
 	// Examples: "✎ 456/456 Mana", "456/456✎ Mana"
-	private static final Pattern MANA = Pattern.compile("(?:✎\\s*([\\d,]+)/([\\d,]+)|([\\d,]+)/([\\d,]+)\\s*✎)(?:\\s*Mana)?\\s*");
+	private static final Pattern MANA = Patterns.compile("hudwidgets.StatusBars.MANA", "(?:✎\\s*([\\d,]+)/([\\d,]+)|([\\d,]+)/([\\d,]+)\\s*✎)(?:\\s*Mana)?\\s*");
 	// Examples: "ʬ 120", "120ʬ" (overflow mana)
-	private static final Pattern OVERFLOW = Pattern.compile("(?:ʬ\\s*([\\d,]+)|([\\d,]+)\\s*ʬ)\\s*");
+	private static final Pattern OVERFLOW = Patterns.compile("hudwidgets.StatusBars.OVERFLOW", "(?:ʬ\\s*([\\d,]+)|([\\d,]+)\\s*ʬ)\\s*");
 	// Examples: "❈ 450 Defense", "450❈ Defense"
-	private static final Pattern DEFENSE = Pattern.compile("(?:❈\\s*([\\d,]+)|([\\d,]+)\\s*❈)\\s*Defense\\s*");
+	private static final Pattern DEFENSE = Patterns.compile("hudwidgets.StatusBars.DEFENSE", "(?:❈\\s*([\\d,]+)|([\\d,]+)\\s*❈)\\s*Defense\\s*");
 	private static final Pattern[] ALL = {HEALTH, MANA, OVERFLOW, DEFENSE};
 	/** {@code current/max} anywhere, for the color fallback. */
-	private static final Pattern SLASH = Pattern.compile("([\\d,]+)/([\\d,]+)");
+	private static final Pattern SLASH = Patterns.compile("hudwidgets.StatusBars.SLASH", "([\\d,]+)/([\\d,]+)");
 	/** Runs of spaces left where a stat was cut out. */
-	private static final Pattern GAPS = Pattern.compile("\\s{4,}");
+	private static final Pattern GAPS = Patterns.compile("hudwidgets.StatusBars.GAPS", "\\s{4,}");
 	/** The vanilla action bar shows a message this long. */
 	private static final long ACTION_MS = 3_000;
 

@@ -25,6 +25,7 @@ import dev.janisfox.module.Module;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
@@ -57,12 +58,12 @@ public final class ScamModule implements Module {
 			.format(v -> v + "M coins").description("Only warn about lopsided trades when you give more than this.").parent(TRADE));
 
 	// Example: "[MVP+] Steve: hello", "Party > [VIP] Steve: hi", "From [MVP] Steve: hey", "[213] [MVP+] Steve: hi"
-	private static final Pattern PLAYER_CHAT = Pattern.compile(
+	private static final Pattern PLAYER_CHAT = Patterns.compile("scam.ScamModule.PLAYER_CHAT", 
 		"^(?:\\[\\d{1,3}\\] )?(?:(?:Party|Guild|Officer|Co-op) > |From )?(?:\\[[A-Za-z+]+\\] )?(\\w{3,16})(?: \\[[^\\]]{1,10}\\])?: (.+)$");
 	// Example: "Steve has sent you a trade request. Click here to accept!"
-	private static final Pattern TRADE_REQUEST = Pattern.compile("^(?:\\[[A-Za-z+]+\\] )?(\\w{3,16}) has sent you a trade request\\..*$");
+	private static final Pattern TRADE_REQUEST = Patterns.compile("scam.ScamModule.TRADE_REQUEST", "^(?:\\[[A-Za-z+]+\\] )?(\\w{3,16}) has sent you a trade request\\..*$");
 	// Example: "[MVP+] Steve has invited you to join their party!"
-	private static final Pattern PARTY_INVITE = Pattern.compile("^(?:\\[[A-Za-z+]+\\] )?(\\w{3,16}) has invited you to join their party!.*$");
+	private static final Pattern PARTY_INVITE = Patterns.compile("scam.ScamModule.PARTY_INVITE", "^(?:\\[[A-Za-z+]+\\] )?(\\w{3,16}) has invited you to join their party!.*$");
 
 	private final ScamScorer scorer = new ScamScorer();
 	private String warnedTradeWith = "";

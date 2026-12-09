@@ -17,6 +17,7 @@ import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -31,13 +32,13 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class PestTracker {
 	/** Tab list: {@code Alive: 3} under the Pests widget. */
-	private static final Pattern TAB_ALIVE = Pattern.compile("^\\s*Alive: (\\d+)");
+	private static final Pattern TAB_ALIVE = Patterns.compile("farming.PestTracker.TAB_ALIVE", "^\\s*Alive: (\\d+)");
 	/** Tab list: {@code Plots: 2, 5, 12} (some versions say {@code Infested Plots:}). */
-	private static final Pattern TAB_PLOTS = Pattern.compile("^\\s*(?:Infested )?Plots?: ([\\d, ]+)$");
+	private static final Pattern TAB_PLOTS = Patterns.compile("farming.PestTracker.TAB_PLOTS", "^\\s*(?:Infested )?Plots?: ([\\d, ]+)$");
 	/** Chat: {@code ൠ Pest has appeared in Plot - 4!} / {@code ൠ 3 Pests have spawned in Plot - 4!}. */
-	private static final Pattern CHAT_SPAWN = Pattern.compile("(?:(\\d+) )?Pests? (?:has|have) (?:appeared|spawned) in Plot - (\\d+)!?");
+	private static final Pattern CHAT_SPAWN = Patterns.compile("farming.PestTracker.CHAT_SPAWN", "(?:(\\d+) )?Pests? (?:has|have) (?:appeared|spawned) in Plot - (\\d+)!?");
 	/** Armor stand / mob names of pests, e.g. {@code ൠ Fly}. Unverified, so intentionally strict. */
-	private static final Pattern PEST_NAME = Pattern.compile("ൠ|(?i:\\bpest\\b)");
+	private static final Pattern PEST_NAME = Patterns.compile("farming.PestTracker.PEST_NAME", "ൠ|(?i:\\bpest\\b)");
 
 	private static int alive;
 	private static boolean tabSeen;

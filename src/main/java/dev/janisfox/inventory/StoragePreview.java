@@ -12,6 +12,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -25,9 +26,9 @@ public final class StoragePreview {
 		.description("Hover an ender chest page or backpack in the storage menu to see what is inside, from the last time you opened it."));
 
 	// Example: "Ender Chest Page 3"
-	private static final Pattern ENDER = Pattern.compile("^Ender Chest Page (\\d+)$");
+	private static final Pattern ENDER = Patterns.compile("inventory.StoragePreview.ENDER", "^Ender Chest Page (\\d+)$");
 	// Example: "Backpack Slot 2" (the button name, with a rank prefix in some cases)
-	private static final Pattern BACKPACK = Pattern.compile("^.*Backpack Slot (\\d+)$");
+	private static final Pattern BACKPACK = Patterns.compile("inventory.StoragePreview.BACKPACK", "^.*Backpack Slot (\\d+)$");
 	private static final int MAX_LINES = 8;
 
 	private StoragePreview() {}

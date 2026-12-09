@@ -12,6 +12,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -23,12 +24,12 @@ import net.minecraft.network.chat.Component;
  */
 final class MiningEvents {
 	/** Chat: {@code "PASSIVE EVENT RAFFLE RUNNING FOR 5:00!"} / {@code "ACTIVE EVENT GOBLIN RAID RUNNING FOR 0:20!"}. */
-	private static final Pattern CHAT = Pattern.compile("^(?:PASSIVE|ACTIVE) EVENT (.+?) RUNNING FOR (\\d+):(\\d+)!?$");
+	private static final Pattern CHAT = Patterns.compile("mining.MiningEvents.CHAT", "^(?:PASSIVE|ACTIVE) EVENT (.+?) RUNNING FOR (\\d+):(\\d+)!?$");
 	/** Chat: {@code "2X POWDER STARTED!"}, {@code "MITHRIL GOURMAND ENDED!"} style lines (no duration). */
-	private static final Pattern ENDED = Pattern.compile("^(?:PASSIVE|ACTIVE) EVENT (.+?) (?:ENDED|OVER)!?$");
+	private static final Pattern ENDED = Patterns.compile("mining.MiningEvents.ENDED", "^(?:PASSIVE|ACTIVE) EVENT (.+?) (?:ENDED|OVER)!?$");
 	/** Tab row: {@code "Event: Gone with the Wind"} (sometimes followed by {@code "Ends in: 12m"} on the next row). */
-	private static final Pattern TAB_EVENT = Pattern.compile("^Event: (.+)$");
-	private static final Pattern TAB_ENDS = Pattern.compile("^Ends in: (?:(\\d+)m)?\\s*(?:(\\d+)s)?$");
+	private static final Pattern TAB_EVENT = Patterns.compile("mining.MiningEvents.TAB_EVENT", "^Event: (.+)$");
+	private static final Pattern TAB_ENDS = Patterns.compile("mining.MiningEvents.TAB_ENDS", "^Ends in: (?:(\\d+)m)?\\s*(?:(\\d+)s)?$");
 
 	/** Event name to end time (epoch millis, 0 = unknown). */
 	private static final Map<String, Long> ACTIVE = new LinkedHashMap<>();

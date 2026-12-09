@@ -15,6 +15,7 @@ import dev.janisfox.item.Rarity;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -37,13 +38,13 @@ public final class SlotDecor {
 		.description("Shows numbers on items: pet level, enchanted book level, minion tier, potion level, skill and collection level."));
 
 	// Example: "[Lvl 100] Golden Dragon"
-	private static final Pattern PET = Pattern.compile("^\\[Lvl (\\d+)] .+$");
+	private static final Pattern PET = Patterns.compile("inventory.SlotDecor.PET", "^\\[Lvl (\\d+)] .+$");
 	// Example: "Cobblestone Minion XI"
-	private static final Pattern MINION = Pattern.compile("^.+ Minion ([IVXL]+)$");
+	private static final Pattern MINION = Patterns.compile("inventory.SlotDecor.MINION", "^.+ Minion ([IVXL]+)$");
 	// Example: "Farming XXIV" or "Farming 24" in the skill / collection menus
-	private static final Pattern LEVELLED = Pattern.compile("^[A-Z][A-Za-z' ]+ ([IVXLC]+|\\d{1,2})$");
+	private static final Pattern LEVELLED = Patterns.compile("inventory.SlotDecor.LEVELLED", "^[A-Z][A-Za-z' ]+ ([IVXLC]+|\\d{1,2})$");
 	// Example (first lore line of an enchanted book): "Sharpness VI"
-	private static final Pattern BOOK = Pattern.compile("^[A-Za-z' ]+ ([IVXL]+|\\d{1,2})$");
+	private static final Pattern BOOK = Patterns.compile("inventory.SlotDecor.BOOK", "^[A-Za-z' ]+ ([IVXL]+|\\d{1,2})$");
 
 	private static final Deco NONE = new Deco(0, null);
 	private static final Map<ItemStack, Deco> CACHE = new WeakHashMap<>();

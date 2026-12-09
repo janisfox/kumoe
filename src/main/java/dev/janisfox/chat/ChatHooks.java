@@ -7,6 +7,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.network.chat.Component;
@@ -32,7 +33,16 @@ public final class ChatHooks {
 		void remove();
 	}
 
-	private record Handler(Pattern pattern, Consumer<Matcher> action) {}
+	/** {@code id} is the {@link Patterns} id of the pattern (null for inline regexes), used to pick up pattern updates. */
+	private record Handler(Pattern pattern, String id, Consumer<Matcher> action) {
+		Handler(Pattern pattern, Consumer<Matcher> action) {
+			this(pattern, Patterns.idOf(pattern), action);
+		}
+
+		Pattern current() {
+			return id == null ? pattern : Patterns.current(id, pattern);
+		}
+	}
 
 	private static final List<Handler> CHAT = new CopyOnWriteArrayList<>();
 	private static final List<Handler> ACTION_BAR = new CopyOnWriteArrayList<>();
@@ -46,9 +56,16 @@ public final class ChatHooks {
 		initialized = true;
 		// Hypixel sends almost everything (including player chat) as system messages.
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || !isHidden(TextUtil.strip(message.getString())));
-		ClientReceiveMessageEvents.GAME.register((message, overlay) -> dispatch(overlay ? ACTION_BAR : CHAT, message));
+		ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
+			String text = dispatch(overlay ? ACTION_BAR : CHAT, message);
+			LineRecorder.record(overlay ? LineRecorder.Kind.ACTION_BAR : LineRecorder.Kind.CHAT, text);
+		});
 		// Hidden (by us or another mod) messages skip GAME, but hooks should still see them.
-		ClientReceiveMessageEvents.GAME_CANCELED.register((message, overlay) -> dispatch(overlay ? ACTION_BAR : CHAT, message));
+		ClientReceiveMessageEvents.GAME_CANCELED.register((message, overlay) -> {
+			String text = dispatch(overlay ? ACTION_BAR : CHAT, message);
+			LineRecorder.record(overlay ? LineRecorder.Kind.ACTION_BAR : LineRecorder.Kind.CHAT, text);
+		});
+		// Signed player chat: never recorded, it is other players' text.
 		ClientReceiveMessageEvents.CHAT.register((message, signed, sender, type, time) -> dispatch(CHAT, message));
 	}
 
@@ -88,17 +105,18 @@ public final class ChatHooks {
 		return false;
 	}
 
-	private static void dispatch(List<Handler> handlers, Component message) {
-		if (handlers.isEmpty()) return;
+	/** Runs every matching handler; returns the stripped text. */
+	private static String dispatch(List<Handler> handlers, Component message) {
 		String text = TextUtil.strip(message.getString());
 		for (Handler h : handlers) {
-			Matcher m = h.pattern.matcher(text);
+			Matcher m = h.current().matcher(text);
 			if (!m.matches()) continue;
 			try {
 				h.action.accept(m);
 			} catch (RuntimeException e) {
-				Kumoe.LOGGER.error("Chat hook {} failed on \"{}\"", h.pattern.pattern(), text, e);
+				Kumoe.LOGGER.error("Chat hook {} failed on \"{}\"", h.id != null ? h.id : h.pattern.pattern(), text, e);
 			}
 		}
+		return text;
 	}
 }

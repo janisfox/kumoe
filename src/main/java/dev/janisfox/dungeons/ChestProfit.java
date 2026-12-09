@@ -16,6 +16,7 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -32,13 +33,13 @@ import net.minecraft.world.item.ItemStack;
 final class ChestProfit {
 	private static final Set<String> CHEST_TITLES = Set.of("Wood Chest", "Gold Chest", "Diamond Chest", "Emerald Chest", "Obsidian Chest", "Bedrock Chest");
 	// Titles of Croesus screens: "Croesus", "The Catacombs - Floor VII", "Master Mode The Catacombs - Floor VII"
-	private static final Pattern CROESUS = Pattern.compile("Croesus|Catacombs - Floor");
+	private static final Pattern CROESUS = Patterns.compile("dungeons.ChestProfit.CROESUS", "Croesus|Catacombs - Floor");
 	// Lore: " 1,000,000 Coins" (after the "Cost" header)
-	private static final Pattern COINS = Pattern.compile("^\\s*([\\d,]+) Coins\\s*$");
+	private static final Pattern COINS = Patterns.compile("dungeons.ChestProfit.COINS", "^\\s*([\\d,]+) Coins\\s*$");
 	// Item name or lore line: "Wither Essence x20" / "Wither Essence (x20)"
-	private static final Pattern ESSENCE = Pattern.compile("^\\s*(\\w+) Essence(?: x| \\(x?)(\\d+)\\)?\\s*$");
+	private static final Pattern ESSENCE = Patterns.compile("dungeons.ChestProfit.ESSENCE", "^\\s*(\\w+) Essence(?: x| \\(x?)(\\d+)\\)?\\s*$");
 	// Lore line: "Enchanted Book (Ultimate Wise V)" or just "Ultimate Wise V"
-	private static final Pattern BOOK = Pattern.compile("^\\s*(?:Enchanted Book \\()?([A-Za-z' ]+?) ([IVXLC]+|\\d+)\\)?\\s*$");
+	private static final Pattern BOOK = Patterns.compile("dungeons.ChestProfit.BOOK", "^\\s*(?:Enchanted Book \\()?([A-Za-z' ]+?) ([IVXLC]+|\\d+)\\)?\\s*$");
 	private static final String OPEN_BUTTON = "Open Reward Chest";
 	private static final Set<String> NON_ITEMS = Set.of(OPEN_BUTTON, "Reroll Chest", "Reroll", "Go Back", "Close", "");
 

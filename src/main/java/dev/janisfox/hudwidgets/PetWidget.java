@@ -16,6 +16,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -28,16 +29,16 @@ import net.minecraft.network.chat.TextColor;
  */
 final class PetWidget {
 	/** Tab list: {@code "[Lvl 100] Golden Dragon"}, optionally prefixed {@code "Pet: "}. */
-	private static final Pattern TAB_PET = Pattern.compile("^(?:Pet:\\s*)?\\[Lvl (\\d+)\\] (.+?)$");
+	private static final Pattern TAB_PET = Patterns.compile("hudwidgets.PetWidget.TAB_PET", "^(?:Pet:\\s*)?\\[Lvl (\\d+)\\] (.+?)$");
 	/** Tab list XP row: {@code "1,234/5,000 XP (24.7%)"}, {@code "XP: 1.2k/5k"}. */
-	private static final Pattern TAB_XP = Pattern.compile("^(?:\\w+ )?(?:XP: )?([\\d,.]+[kKmMbB]?/[\\d,.]+[kKmMbB]?)(?: XP)?(?: \\(([\\d.]+)%\\))?$");
-	private static final Pattern TAB_MAX = Pattern.compile("^.*MAX LEVEL.*$");
+	private static final Pattern TAB_XP = Patterns.compile("hudwidgets.PetWidget.TAB_XP", "^(?:\\w+ )?(?:XP: )?([\\d,.]+[kKmMbB]?/[\\d,.]+[kKmMbB]?)(?: XP)?(?: \\(([\\d.]+)%\\))?$");
+	private static final Pattern TAB_MAX = Patterns.compile("hudwidgets.PetWidget.TAB_MAX", "^.*MAX LEVEL.*$");
 	/** Chat: {@code "You summoned your Golden Dragon!"}. */
-	private static final Pattern SUMMONED = Pattern.compile("^You summoned your (.+)!$");
+	private static final Pattern SUMMONED = Patterns.compile("hudwidgets.PetWidget.SUMMONED", "^You summoned your (.+)!$");
 	/** Chat: {@code "Autopet equipped your [Lvl 100] Golden Dragon! VIEW RULE"}. */
-	private static final Pattern AUTOPET = Pattern.compile("^Autopet equipped your \\[Lvl (\\d+)\\] (.+?)!(?: VIEW RULE)?$");
+	private static final Pattern AUTOPET = Patterns.compile("hudwidgets.PetWidget.AUTOPET", "^Autopet equipped your \\[Lvl (\\d+)\\] (.+?)!(?: VIEW RULE)?$");
 	/** Chat: {@code "You despawned your Golden Dragon!"}. */
-	private static final Pattern DESPAWNED = Pattern.compile("^You despawned your (.+)!$");
+	private static final Pattern DESPAWNED = Patterns.compile("hudwidgets.PetWidget.DESPAWNED", "^You despawned your (.+)!$");
 
 	static final class PetData {
 		String name = "";

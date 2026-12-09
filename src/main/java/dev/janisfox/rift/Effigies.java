@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -23,8 +24,8 @@ import net.minecraft.world.phys.Vec3;
  */
 final class Effigies {
 	/** Hologram: {@code "Respawn 12m34s (or click!)"} (unverified spacing). */
-	private static final Pattern RESPAWN = Pattern.compile("^Respawn (.+?) \\(or click!\\)$");
-	private static final Pattern DURATION = Pattern.compile("(?:(\\d+)h)?\\s*(?:(\\d+)m)?\\s*(?:(\\d+)s)?");
+	private static final Pattern RESPAWN = Patterns.compile("rift.Effigies.RESPAWN", "^Respawn (.+?) \\(or click!\\)$");
+	private static final Pattern DURATION = Patterns.compile("rift.Effigies.DURATION", "(?:(\\d+)h)?\\s*(?:(\\d+)m)?\\s*(?:(\\d+)s)?");
 	private static final double SAME = 2;
 
 	private record Stand(Vec3 pos, boolean ready, long readyAt) {}

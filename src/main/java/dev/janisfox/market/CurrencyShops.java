@@ -16,6 +16,7 @@ import dev.janisfox.repo.RepoItems;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -40,9 +41,9 @@ public final class CurrencyShops {
 		new BoolSetting("market.currency_shops.highlight", Category.BAZAAR_AH, "Outline the best offer", true).parent(FEATURE));
 
 	/** Lore line under "Cost": {@code "2,000 Bits"}, {@code "12 Pelts"}, {@code "1.2k North Stars"}. */
-	private static final Pattern COST = Pattern.compile("(?i)^([\\d,.]+[kKmM]?) (Bits|Pelts?|North Stars?|Fossil Dust|Glacite Powder)$");
+	private static final Pattern COST = Patterns.compile("market.CurrencyShops.COST", "(?i)^([\\d,.]+[kKmM]?) (Bits|Pelts?|North Stars?|Fossil Dust|Glacite Powder)$");
 	/** Shop offer names often end in a count: {@code "Kismet Feather x2"}. */
-	private static final Pattern NAME_COUNT = Pattern.compile("^(.+?) x([\\d,]+)$");
+	private static final Pattern NAME_COUNT = Patterns.compile("market.CurrencyShops.NAME_COUNT", "^(.+?) x([\\d,]+)$");
 	private static final long SCAN_MS = 500;
 
 	/** One priced offer. */

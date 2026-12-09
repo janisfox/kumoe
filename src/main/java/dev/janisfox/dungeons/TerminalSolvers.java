@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -25,12 +26,12 @@ import net.minecraft.world.item.ItemStack;
  */
 final class TerminalSolvers {
 	// Titles: "Click in order!", "Click the button on time!", "Select all the RED items!", "What starts with: 'B'?", "Correct all the panes!", "Change all to same color!"
-	private static final Pattern ORDER = Pattern.compile("^Click in order!$");
-	private static final Pattern COLOR = Pattern.compile("^Select all the (.+) items!$");
-	private static final Pattern STARTS = Pattern.compile("^What starts with: '(.)'\\?$");
-	private static final Pattern PANES = Pattern.compile("^Correct all the panes!$");
-	private static final Pattern TIMING = Pattern.compile("^Click the button on time!$");
-	private static final Pattern SAME = Pattern.compile("^Change all to same color!$");
+	private static final Pattern ORDER = Patterns.compile("dungeons.TerminalSolvers.ORDER", "^Click in order!$");
+	private static final Pattern COLOR = Patterns.compile("dungeons.TerminalSolvers.COLOR", "^Select all the (.+) items!$");
+	private static final Pattern STARTS = Patterns.compile("dungeons.TerminalSolvers.STARTS", "^What starts with: '(.)'\\?$");
+	private static final Pattern PANES = Patterns.compile("dungeons.TerminalSolvers.PANES", "^Correct all the panes!$");
+	private static final Pattern TIMING = Patterns.compile("dungeons.TerminalSolvers.TIMING", "^Click the button on time!$");
+	private static final Pattern SAME = Patterns.compile("dungeons.TerminalSolvers.SAME", "^Change all to same color!$");
 
 	/** Click order of the "same color" panes (verify): red, orange, yellow, green, blue. */
 	private static final String[] CYCLE = {"red_stained_glass_pane", "orange_stained_glass_pane", "yellow_stained_glass_pane",

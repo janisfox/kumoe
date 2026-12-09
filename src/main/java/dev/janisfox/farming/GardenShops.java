@@ -11,6 +11,7 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -26,11 +27,11 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class GardenShops {
 	/** Lore of an Anita item: {@code 8x Gold Medal} / {@code Cost: 8 Gold Medals}. */
-	private static final Pattern MEDAL_COST = Pattern.compile("(?i)([\\d,]+)x? (bronze|silver|gold)(?: jacob's contest)? medals?");
+	private static final Pattern MEDAL_COST = Patterns.compile("farming.GardenShops.MEDAL_COST", "(?i)([\\d,]+)x? (bronze|silver|gold)(?: jacob's contest)? medals?");
 	/** Lore of a SkyMart item: {@code 3,000 Copper} / {@code Cost: 3,000 Copper}. */
-	private static final Pattern COPPER_COST = Pattern.compile("(?i)([\\d,]+)x? copper");
+	private static final Pattern COPPER_COST = Patterns.compile("farming.GardenShops.COPPER_COST", "(?i)([\\d,]+)x? copper");
 	/** Tab header of the Greenhouse widgets: {@code Mutations:} / {@code Greenhouse:} / {@code Crop Mutation:}. */
-	private static final Pattern GH_HEADER = Pattern.compile("(?i)^\\s*(?:greenhouse|crop mutations?|mutations?)\\b.*:.*$");
+	private static final Pattern GH_HEADER = Patterns.compile("farming.GardenShops.GH_HEADER", "(?i)^\\s*(?:greenhouse|crop mutations?|mutations?)\\b.*:.*$");
 
 	private static List<Component> greenhouse = List.of();
 	private static int ticks;

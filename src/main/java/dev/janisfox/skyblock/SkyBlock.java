@@ -11,6 +11,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
+import dev.janisfox.chat.LineRecorder;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -31,6 +33,9 @@ import net.minecraft.world.scores.TeamColor;
  * <p>Refreshed every {@value #UPDATE_INTERVAL} ticks from the sidebar scoreboard and the tab list.
  * All getters are cheap and safe to call every frame from the client thread.
  *
+ * <p>When Hypixel's Mod API reports a location ({@link HypixelModApi}), it decides "on Hypixel", "in SkyBlock" and
+ * the island; the scoreboard and tab list remain the fallback and still provide the area.
+ *
  * <ul>
  *   <li>Hypixel: server brand or address contains "hypixel".</li>
  *   <li>SkyBlock: sidebar title contains "SKYBLOCK".</li>
@@ -40,7 +45,7 @@ import net.minecraft.world.scores.TeamColor;
  */
 public final class SkyBlock {
 	private static final int UPDATE_INTERVAL = 10;
-	private static final Pattern TAB_ISLAND = Pattern.compile("^(?:Area|Dungeon): (.+)$");
+	private static final Pattern TAB_ISLAND = Patterns.compile("skyblock.SkyBlock.TAB_ISLAND", "^(?:Area|Dungeon): (.+)$");
 	private static final Comparator<PlayerInfo> TAB_ORDER = Comparator.<PlayerInfo>comparingInt(p -> -p.getTabListOrder())
 		.thenComparing(p -> p.getTeam() == null ? "" : p.getTeam().getName())
 		.thenComparing(p -> p.getProfile().name(), String::compareToIgnoreCase);
@@ -61,6 +66,8 @@ public final class SkyBlock {
 	private SkyBlock() {}
 
 	public static void init() {
+		// A server switch: refresh on the next tick instead of waiting up to half a second.
+		HypixelModApi.onLocation(loc -> ticks = UPDATE_INTERVAL);
 		Safe.endTick(mc -> {
 			if (++ticks >= UPDATE_INTERVAL) {
 				ticks = 0;
@@ -114,8 +121,15 @@ public final class SkyBlock {
 		onHypixel = detectHypixel(mc, conn);
 		readScoreboard(mc);
 		readTabList(conn);
+		LineRecorder.recordAll(LineRecorder.Kind.SCOREBOARD, scoreboardLines);
+		LineRecorder.recordAll(LineRecorder.Kind.TAB, tabLines);
 
 		inSkyBlock = onHypixel && isSkyBlockTitle(scoreboardTitle);
+		ModApiWire.Location loc = HypixelModApi.location();
+		if (loc != null) {
+			onHypixel = true;
+			inSkyBlock = loc.isSkyBlock();
+		}
 
 		String newIslandName = "";
 		String newArea = "";
@@ -135,7 +149,11 @@ public final class SkyBlock {
 			}
 		}
 		area = newArea;
-		setIsland(inSkyBlock ? Island.fromName(newIslandName) : Island.NONE, newIslandName);
+		Island fromTab = Island.fromName(newIslandName);
+		Island fromApi = loc != null && inSkyBlock ? Island.fromMode(loc.mode()) : Island.UNKNOWN;
+		Island newIsland = !inSkyBlock ? Island.NONE : fromApi != Island.UNKNOWN ? fromApi : fromTab;
+		if (inSkyBlock && newIslandName.isEmpty() && newIsland != Island.UNKNOWN) newIslandName = newIsland.displayName;
+		setIsland(newIsland, newIslandName);
 	}
 
 	private static void reset() {

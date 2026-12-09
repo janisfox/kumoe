@@ -19,6 +19,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 
+import dev.janisfox.chat.LineRecorder;
 import dev.janisfox.config.ConfigMigration;
 import dev.janisfox.config.KumoeConfig;
 import dev.janisfox.config.Setting;
@@ -27,6 +28,7 @@ import dev.janisfox.config.StringSetting;
 import dev.janisfox.net.ServiceStatus;
 import dev.janisfox.profile.ProfileModule;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.ReportText;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -41,6 +43,7 @@ import net.minecraft.client.Minecraft;
 public final class BugReport {
 	public static final String REPO = "janisfox/kumoe";
 	private static final int LOG_LINES = 120;
+	private static final int UNMATCHED_LINES = 60;
 	/** Only the end of latest.log is read; enough for a session's recent lines. */
 	private static final int LOG_TAIL_BYTES = 512 * 1024;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -83,6 +86,16 @@ public final class BugReport {
 
 		sb.append("<details><summary>Config</summary>\n\n```json\n").append(config()).append("\n```\n</details>\n\n");
 		sb.append("<details><summary>Recent log lines</summary>\n\n```\n").append(String.join("\n", logLines())).append("\n```\n</details>\n");
+		List<String> overridden = Patterns.overridden();
+		if (!overridden.isEmpty()) sb.append("\nPatterns updated by patterns.json: ").append(String.join(", ", overridden)).append('\n');
+		if (LineRecorder.active()) {
+			List<LineRecorder.Line> unmatched = LineRecorder.unmatched();
+			sb.append("\n<details><summary>Game text no pattern matches (").append(unmatched.size()).append(")</summary>\n\n```\n");
+			for (LineRecorder.Line l : unmatched.subList(Math.max(0, unmatched.size() - UNMATCHED_LINES), unmatched.size())) {
+				sb.append(l.kind().name().toLowerCase()).append(": ").append(l.text()).append('\n');
+			}
+			sb.append("```\n</details>\n");
+		}
 		return ReportText.redact(sb.toString(), secrets());
 	}
 

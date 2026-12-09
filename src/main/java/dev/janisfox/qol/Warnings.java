@@ -11,6 +11,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,7 +33,7 @@ final class Warnings {
 			.parent(FULL));
 
 	/** Chat: {@code "[Important] This server will restart soon: Scheduled Reboot"} (also "Game Update"). */
-	private static final Pattern RESTART_SOON = Pattern.compile("^\\[Important] This server will restart soon: (.+)$");
+	private static final Pattern RESTART_SOON = Patterns.compile("qol.Warnings.RESTART_SOON", "^\\[Important] This server will restart soon: (.+)$");
 	private static final long RESTART_COOLDOWN_MS = 60_000;
 
 	private static long lastRestart;

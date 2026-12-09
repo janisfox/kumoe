@@ -5,6 +5,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.compat.Compat;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.AABB;
  */
 final class SlayerEntities {
 	// "Spawned by: Steve", tolerant of decoration, case and a missing colon
-	private static final Pattern SPAWNED_BY = Pattern.compile("^(?i).*spawned by:?\\s*([A-Za-z0-9_]{1,16}).*$");
+	private static final Pattern SPAWNED_BY = Patterns.compile("slayer.SlayerEntities.SPAWNED_BY", "^(?i).*spawned by:?\\s*([A-Za-z0-9_]{1,16}).*$");
 
 	private static final double XZ = 1.5, BELOW = 4.5, ABOVE = 1.0;
 

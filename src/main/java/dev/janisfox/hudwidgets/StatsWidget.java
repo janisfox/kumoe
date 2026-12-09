@@ -15,6 +15,7 @@ import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
@@ -31,11 +32,11 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class StatsWidget {
 	// Example (Soulflow item lore): "Internalized: 12,345⸎"
-	private static final Pattern SOULFLOW = Pattern.compile("^Internalized: ([\\d,]+)\\S*$");
+	private static final Pattern SOULFLOW = Patterns.compile("hudwidgets.StatsWidget.SOULFLOW", "^Internalized: ([\\d,]+)\\S*$");
 	// Example (accessory bag item lore): "Magical Power: 1,234" / "Total Magical Power: 1,234"
-	private static final Pattern MAGICAL_POWER = Pattern.compile("^(?:Total )?Magical Power: ([\\d,]+)$");
+	private static final Pattern MAGICAL_POWER = Patterns.compile("hudwidgets.StatsWidget.MAGICAL_POWER", "^(?:Total )?Magical Power: ([\\d,]+)$");
 	// Example (chat/title): "Accessory Bag (1/3)"
-	private static final Pattern BAG_TITLE = Pattern.compile("^Accessory Bag(?: \\(\\d+/\\d+\\))?$");
+	private static final Pattern BAG_TITLE = Patterns.compile("hudwidgets.StatsWidget.BAG_TITLE", "^Accessory Bag(?: \\(\\d+/\\d+\\))?$");
 
 	static final class Data {
 		int magicalPower = -1;

@@ -14,6 +14,7 @@ import dev.janisfox.config.StringListSetting;
 import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 
@@ -58,27 +59,27 @@ public final class ChatFilters {
 	private static volatile List<Pattern> custom = List.of();
 
 	// Example: "[MVP+] Steve joined the lobby!"  /  "✦ [MVP++] Steve spooked into the lobby!"
-	private static final Pattern LOBBY_JOIN = Pattern.compile("^[^:]*\\b(?:joined|spooked into|slid into|dropped into|warped into) the lobby!$");
+	private static final Pattern LOBBY_JOIN = Patterns.compile("chatqol.ChatFilters.LOBBY_JOIN", "^[^:]*\\b(?:joined|spooked into|slid into|dropped into|warped into) the lobby!$");
 	// Example: "Sending to server mini123A..."
-	private static final Pattern SENDING = Pattern.compile("^Sending to server .+\\.\\.\\.$");
+	private static final Pattern SENDING = Patterns.compile("chatqol.ChatFilters.SENDING", "^Sending to server .+\\.\\.\\.$");
 	// Example: "You are playing on profile: Strawberry"  /  "Profile ID: 0d6d2a94-0000-0000-0000-000000000000"
-	private static final Pattern PROFILE = Pattern.compile("^(?:You are playing on profile: .+|Profile ID: .+)$");
+	private static final Pattern PROFILE = Patterns.compile("chatqol.ChatFilters.PROFILE", "^(?:You are playing on profile: .+|Profile ID: .+)$");
 	// Example: "You have just received 1,000,000 coins as interest in your personal bank account!"
-	private static final Pattern BANK_INTEREST = Pattern.compile("^(?:Since you've been away you earned |You have just received ).*coins? as interest .*$");
+	private static final Pattern BANK_INTEREST = Patterns.compile("chatqol.ChatFilters.BANK_INTEREST", "^(?:Since you've been away you earned |You have just received ).*coins? as interest .*$");
 	// Example: "+5 Kill Combo +3% Magic Find"  /  "Your Kill Combo has expired! You reached a 25 Kill Combo!"
-	private static final Pattern KILL_COMBO = Pattern.compile("^(?:\\+\\d+ Kill Combo.*|Your Kill Combo has expired!.*)$");
+	private static final Pattern KILL_COMBO = Patterns.compile("chatqol.ChatFilters.KILL_COMBO", "^(?:\\+\\d+ Kill Combo.*|Your Kill Combo has expired!.*)$");
 	// Example: "Used Instant Transmission!"
-	private static final Pattern ABILITY_USED = Pattern.compile("^Used [^:]+!(?: \\(.*\\))?$");
+	private static final Pattern ABILITY_USED = Patterns.compile("chatqol.ChatFilters.ABILITY_USED", "^Used [^:]+!(?: \\(.*\\))?$");
 	// Example: "Your Implosion hit 5 enemies for 1,234,567.8 damage."
-	private static final Pattern IMPLOSION = Pattern.compile("^Your Implosion hit \\d+ enem(?:y|ies) for [\\d,.]+ damage\\.$");
+	private static final Pattern IMPLOSION = Patterns.compile("chatqol.ChatFilters.IMPLOSION", "^Your Implosion hit \\d+ enem(?:y|ies) for [\\d,.]+ damage\\.$");
 	// Example: "[WATCHDOG ANNOUNCEMENT]" / "Watchdog has banned 7,000 players in the last 7 days." / "Staff have banned an additional 1,000 players in the last 7 days." / "Blacklisted modifications are a bannable offense!"
-	private static final Pattern WATCHDOG = Pattern.compile("^(?:\\[WATCHDOG ANNOUNCEMENT\\]|Watchdog has banned .*|Staff have banned an additional .*|Blacklisted modifications are a bannable offense!)$");
+	private static final Pattern WATCHDOG = Patterns.compile("chatqol.ChatFilters.WATCHDOG", "^(?:\\[WATCHDOG ANNOUNCEMENT\\]|Watchdog has banned .*|Staff have banned an additional .*|Blacklisted modifications are a bannable offense!)$");
 	// Example: "Guild > Steve joined."  /  "Friend > Alex left."
-	private static final Pattern GUILD_FRIEND = Pattern.compile("^(?:Guild|Friend) > \\S+ (?:joined|left)\\.$");
+	private static final Pattern GUILD_FRIEND = Patterns.compile("chatqol.ChatFilters.GUILD_FRIEND", "^(?:Guild|Friend) > \\S+ (?:joined|left)\\.$");
 	// Example: "Whoa! Slow down there!"
-	private static final Pattern SLOW_DOWN = Pattern.compile("^Whoa! Slow down there!$");
+	private static final Pattern SLOW_DOWN = Patterns.compile("chatqol.ChatFilters.SLOW_DOWN", "^Whoa! Slow down there!$");
 	// Example: "Latest update: SkyBlock v0.21.5 (click to read)"
-	private static final Pattern UPDATE_NOTE = Pattern.compile("^(?:Latest update: SkyBlock v.*|Welcome to Hypixel SkyBlock!)$");
+	private static final Pattern UPDATE_NOTE = Patterns.compile("chatqol.ChatFilters.UPDATE_NOTE", "^(?:Latest update: SkyBlock v.*|Welcome to Hypixel SkyBlock!)$");
 
 	private ChatFilters() {}
 

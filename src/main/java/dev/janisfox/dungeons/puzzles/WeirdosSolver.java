@@ -9,6 +9,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.dungeons.map.RoomInfo;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -43,7 +44,7 @@ final class WeirdosSolver implements Solver {
 		".+ is telling the truth\\.",
 		"My chest has the reward\\.");
 
-	private static final Pattern NPC = Pattern.compile("\\[NPC] (.+?): (.+)");
+	private static final Pattern NPC = Patterns.compile("dungeons.puzzles.WeirdosSolver.NPC", "\\[NPC] (.+?): (.+)");
 
 	private final List<AABB> wrong = new ArrayList<>();
 	private AABB right;

@@ -18,6 +18,7 @@ import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import dev.janisfox.waypoint.Waypoint;
@@ -32,11 +33,11 @@ import net.minecraft.world.phys.AABB;
  */
 final class PestExtras {
 	/** Chat: {@code SPRAYONATOR! You sprayed Plot - 4 with Compost!}. */
-	private static final Pattern SPRAY = Pattern.compile("SPRAYONATOR! You sprayed Plot - (\\d+) with (.+?)!?");
+	private static final Pattern SPRAY = Patterns.compile("farming.PestExtras.SPRAY", "SPRAYONATOR! You sprayed Plot - (\\d+) with (.+?)!?");
 	/** Chat: {@code You received 3x Mutant Nether Wart for killing a Pest!}. */
-	private static final Pattern DROP = Pattern.compile(".*?(?:received|got) (?:(\\d+)x )?(.+?) (?:from|for) (?:killing|squashing) (?:a |an )?.*?[Pp]ests?.*?!?");
+	private static final Pattern DROP = Patterns.compile("farming.PestExtras.DROP", ".*?(?:received|got) (?:(\\d+)x )?(.+?) (?:from|for) (?:killing|squashing) (?:a |an )?.*?[Pp]ests?.*?!?");
 	/** Chat: {@code ൠ You killed a Fly!} (also counts squashed pests). */
-	private static final Pattern KILL = Pattern.compile("ൠ.*?(?:killed|squashed|defeated) (?:a |an )?(.+?)!?");
+	private static final Pattern KILL = Patterns.compile("farming.PestExtras.KILL", "ൠ.*?(?:killed|squashed|defeated) (?:a |an )?(.+?)!?");
 	private static final long SPRAY_MS = 30 * 60_000L;
 
 	private static final WaypointGroup GROUP = WaypointGroup.of("farming_pests", "Pests").islands(Island.GARDEN);

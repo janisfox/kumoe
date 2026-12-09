@@ -15,6 +15,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 
 /**
@@ -31,7 +32,7 @@ public final class ProfilePages {
 	public record Group(String title, List<Row> rows) {}
 
 	// Example key: "graveyard_zombie_30" or "zombie_1"; the trailing number is the mob tier/level and is dropped.
-	private static final Pattern TRAILING_NUMBER = Pattern.compile("_\\d+$");
+	private static final Pattern TRAILING_NUMBER = Patterns.compile("profile.ProfilePages.TRAILING_NUMBER", "_\\d+$");
 	private static final String[] DUNGEON_FLOORS = {"Entrance", "F1", "F2", "F3", "F4", "F5", "F6", "F7"};
 	private static final String[] KUUDRA_TIERS = {"none", "hot", "burning", "fiery", "infernal"};
 	private static final String[] KUUDRA_NAMES = {"Basic", "Hot", "Burning", "Fiery", "Infernal"};

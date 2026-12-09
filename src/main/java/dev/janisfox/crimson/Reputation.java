@@ -13,6 +13,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -28,9 +29,9 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class Reputation {
 	// Example lore line: "Reward: +30 Reputation" or "30 Reputation"
-	private static final Pattern REP = Pattern.compile("(?i).*?(\\d+)\\s+reputation.*");
+	private static final Pattern REP = Patterns.compile("crimson.Reputation.REP", "(?i).*?(\\d+)\\s+reputation.*");
 	// Example lore line: "Progress: 3/10" or "Fetched: 12/64"
-	private static final Pattern PROGRESS = Pattern.compile(".*?([\\d,]+)\\s*/\\s*([\\d,]+).*");
+	private static final Pattern PROGRESS = Patterns.compile("crimson.Reputation.PROGRESS", ".*?([\\d,]+)\\s*/\\s*([\\d,]+).*");
 	private static final long SCAN_GAP_MS = 500;
 
 	static final class Quest {

@@ -13,6 +13,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -34,19 +35,19 @@ public final class OrderTracker {
 	private static final String TITLE_MARKER = "bazaar orders";
 
 	/** Item name, e.g. {@code BUY Enchanted Diamond} / {@code SELL Enchanted Diamond} (also {@code Buy Order: ...}). */
-	private static final Pattern NAME = Pattern.compile("(?i)^(BUY|SELL)(?: Order| Offer)?:?\\s+(.+)$");
+	private static final Pattern NAME = Patterns.compile("market.OrderTracker.NAME", "(?i)^(BUY|SELL)(?: Order| Offer)?:?\\s+(.+)$");
 	/** Lore, e.g. {@code Order amount: 64x} / {@code Offer amount: 64x}. */
-	private static final Pattern AMOUNT = Pattern.compile("(?i)(?:Order|Offer) amount: ([\\d,]+)");
+	private static final Pattern AMOUNT = Patterns.compile("market.OrderTracker.AMOUNT", "(?i)(?:Order|Offer) amount: ([\\d,]+)");
 	/** Lore, e.g. {@code Price per unit: 1,234.5 coins}. */
-	private static final Pattern PRICE = Pattern.compile("(?i)Price per unit: ([\\d,]+(?:\\.\\d+)?) coins");
+	private static final Pattern PRICE = Patterns.compile("market.OrderTracker.PRICE", "(?i)Price per unit: ([\\d,]+(?:\\.\\d+)?) coins");
 	/** Lore, e.g. {@code Filled: 20/64 31.3%!}. */
-	private static final Pattern FILLED = Pattern.compile("(?i)Filled: ([\\d,]+)/([\\d,]+)");
+	private static final Pattern FILLED = Patterns.compile("market.OrderTracker.FILLED", "(?i)Filled: ([\\d,]+)/([\\d,]+)");
 	/** Chat, e.g. {@code [Bazaar] Your Buy Order for 64x Enchanted Diamond was filled!} */
-	private static final Pattern CHAT_FILLED = Pattern.compile("^\\[Bazaar] Your (Buy Order|Sell Offer) for ([\\d,]+)x (.+?) was filled!$");
+	private static final Pattern CHAT_FILLED = Patterns.compile("market.OrderTracker.CHAT_FILLED", "^\\[Bazaar] Your (Buy Order|Sell Offer) for ([\\d,]+)x (.+?) was filled!$");
 	/** Chat, e.g. {@code [Bazaar] Claimed 64x Enchanted Diamond worth 12,000 coins bought for 187.5 each!} */
-	private static final Pattern CHAT_CLAIM_BUY = Pattern.compile("^\\[Bazaar] Claimed ([\\d,]+)x (.+?) worth [\\d,.]+ coins bought for [\\d,.]+ each!$");
+	private static final Pattern CHAT_CLAIM_BUY = Patterns.compile("market.OrderTracker.CHAT_CLAIM_BUY", "^\\[Bazaar] Claimed ([\\d,]+)x (.+?) worth [\\d,.]+ coins bought for [\\d,.]+ each!$");
 	/** Chat, e.g. {@code [Bazaar] Claimed 12,000 coins from selling 64x Enchanted Diamond at 187.5 each!} */
-	private static final Pattern CHAT_CLAIM_SELL = Pattern.compile("^\\[Bazaar] Claimed [\\d,.]+ coins from selling ([\\d,]+)x (.+?) at [\\d,.]+ each!$");
+	private static final Pattern CHAT_CLAIM_SELL = Patterns.compile("market.OrderTracker.CHAT_CLAIM_SELL", "^\\[Bazaar] Claimed [\\d,.]+ coins from selling ([\\d,]+)x (.+?) at [\\d,.]+ each!$");
 
 	/** A tracked order. Public mutable fields for Gson. */
 	public static final class Order {

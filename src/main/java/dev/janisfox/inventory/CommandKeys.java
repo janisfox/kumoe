@@ -17,6 +17,7 @@ import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +40,7 @@ public final class CommandKeys {
 	private static final StringSetting[] HOLDING = new StringSetting[SLOTS];
 	private static final StringSetting[] CLASS = new StringSetting[SLOTS];
 	// Example (dungeon tab list): "[320] Steve (Mage XXVI)" or "[320] Steve (Berserk L)"; own name filled in at use
-	private static final Pattern TAB_CLASS = Pattern.compile("^(?:\\[\\d+\\] )?(?:\\S+ )?(\\w{3,16}) \\((Healer|Mage|Berserk|Archer|Tank)(?: [IVXL]+)?\\)");
+	private static final Pattern TAB_CLASS = Patterns.compile("inventory.CommandKeys.TAB_CLASS", "^(?:\\[\\d+\\] )?(?:\\S+ )?(\\w{3,16}) \\((Healer|Mage|Berserk|Archer|Tank)(?: [IVXL]+)?\\)");
 
 	private CommandKeys() {}
 

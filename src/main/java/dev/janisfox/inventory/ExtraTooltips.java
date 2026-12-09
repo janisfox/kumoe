@@ -20,6 +20,7 @@ import dev.janisfox.repo.RepoItems;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -59,11 +60,11 @@ public final class ExtraTooltips {
 			.description("Personal Compactor and Personal Deletor: the items each slot is set to, read from the item data.").parent(EXTRA));
 
 	/** Item data keys of compactor / deletor slots: {@code personal_compact_0}, {@code personal_deletor_3}. */
-	private static final Pattern PERSONAL_SLOT = Pattern.compile("^personal_(?:compact|compactor|deletor)_(\\d+)$");
+	private static final Pattern PERSONAL_SLOT = Patterns.compile("inventory.ExtraTooltips.PERSONAL_SLOT", "^personal_(?:compact|compactor|deletor)_(\\d+)$");
 	private static final int MAX_LISTED = 12;
 
 	// Example: "255:0:128" (the `color` attribute of dyed leather armor, r:g:b)
-	private static final Pattern COLOR = Pattern.compile("^(\\d{1,3}):(\\d{1,3}):(\\d{1,3})$");
+	private static final Pattern COLOR = Patterns.compile("inventory.ExtraTooltips.COLOR", "^(\\d{1,3}):(\\d{1,3}):(\\d{1,3})$");
 
 	private static Set<String> museumIds = Set.of();
 	private static boolean museumDirty = true;

@@ -13,6 +13,7 @@ import dev.janisfox.economy.ValueSettings;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -31,11 +32,11 @@ import net.minecraft.world.item.component.ItemLore;
  */
 public final class AuctionHelper {
 	/** Lore, e.g. {@code Buy it now: 1,234,567 coins}. */
-	private static final Pattern BUY_NOW = Pattern.compile("(?i)^Buy it now: ([\\d,]+(?:\\.\\d+)?) coins");
+	private static final Pattern BUY_NOW = Patterns.compile("market.AuctionHelper.BUY_NOW", "(?i)^Buy it now: ([\\d,]+(?:\\.\\d+)?) coins");
 	/** Lore, e.g. {@code Top bid: 1,234 coins}. */
-	private static final Pattern TOP_BID = Pattern.compile("(?i)^Top bid: ([\\d,]+(?:\\.\\d+)?) coins");
+	private static final Pattern TOP_BID = Patterns.compile("market.AuctionHelper.TOP_BID", "(?i)^Top bid: ([\\d,]+(?:\\.\\d+)?) coins");
 	/** Lore, e.g. {@code Starting bid: 1,234 coins}. */
-	private static final Pattern START_BID = Pattern.compile("(?i)^Starting bid: ([\\d,]+(?:\\.\\d+)?) coins");
+	private static final Pattern START_BID = Patterns.compile("market.AuctionHelper.START_BID", "(?i)^Starting bid: ([\\d,]+(?:\\.\\d+)?) coins");
 
 	/** Deal data of one listing. {@code bin} is the lowest BIN for the whole stack, or 0 when unknown. */
 	record Deal(double price, double bin) {

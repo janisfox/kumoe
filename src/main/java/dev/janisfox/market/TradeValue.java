@@ -14,6 +14,7 @@ import dev.janisfox.price.ItemValue;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -31,9 +32,9 @@ public final class TradeValue {
 			.step(10).format(v -> v + "% of what you get").parent(FEATURE));
 
 	// Example title: "You                  Steve"
-	private static final Pattern TITLE = Pattern.compile("^You\\s{2,}(\\S+)$");
+	private static final Pattern TITLE = Patterns.compile("market.TradeValue.TITLE", "^You\\s{2,}(\\S+)$");
 	// Example item name: "Coins: 1,500,000" or "1.5M coins"
-	private static final Pattern COINS = Pattern.compile("(?i)([\\d,.]+)\\s*([kmb])?\\s*coins|coins:?\\s*([\\d,.]+)\\s*([kmb])?");
+	private static final Pattern COINS = Patterns.compile("market.TradeValue.COINS", "(?i)([\\d,.]+)\\s*([kmb])?\\s*coins|coins:?\\s*([\\d,.]+)\\s*([kmb])?");
 
 	/** Values of both sides; {@code partner} is the other player. */
 	public record Sides(String partner, double mine, double theirs, int myItems, int theirItems) {

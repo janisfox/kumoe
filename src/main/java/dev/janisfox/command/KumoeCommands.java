@@ -15,6 +15,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.KumoeClient;
+import dev.janisfox.chat.LineRecorder;
 import dev.janisfox.config.CoreSettings;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.net.ServiceStatus;
@@ -27,6 +28,7 @@ import dev.janisfox.screen.settings.SettingsScreen;
 import dev.janisfox.screen.ShowcaseScreen;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.HudEditorScreen;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -108,7 +110,16 @@ public final class KumoeCommands {
 				.then(literal("actionbar").executes(KumoeCommands::debugActionBar))
 				.then(literal("sidebar").executes(KumoeCommands::debugSidebar))
 				.then(literal("slayer").executes(KumoeCommands::debugSlayer))
-				.then(literal("boss").executes(ctx -> dump(ctx, "Slayer boss", dev.janisfox.slayer.OwnBoss.debugDump()))));
+				.then(literal("boss").executes(ctx -> dump(ctx, "Slayer boss", dev.janisfox.slayer.OwnBoss.debugDump())))
+				.then(literal("lines")
+					.executes(KumoeCommands::debugLines)
+					.then(literal("save").executes(KumoeCommands::debugLinesSave))
+					.then(literal("clear").executes(ctx -> {
+						LineRecorder.clear();
+						ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Recorded lines cleared."));
+						return Command.SINGLE_SUCCESS;
+					})))
+				.then(literal("patterns").executes(KumoeCommands::debugPatterns)));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
 		return root;
 	}
@@ -232,6 +243,44 @@ public final class KumoeCommands {
 	}
 
 	/** Prints debug lines to chat (click to copy) and the log. */
+	/** The recorded lines no pattern matches, newest last. */
+	private static int debugLines(CommandContext<FabricClientCommandSource> ctx) {
+		if (!LineRecorder.ENABLED.get()) {
+			ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Turn on §fRecord game text§7 in the settings first."));
+			return 0;
+		}
+		List<String> out = new ArrayList<>();
+		List<LineRecorder.Line> all = LineRecorder.lines();
+		List<LineRecorder.Line> unmatched = LineRecorder.unmatched();
+		out.add(all.size() + " distinct lines recorded, " + unmatched.size() + " match no pattern. /kumoe debug lines save writes all of them.");
+		for (LineRecorder.Line l : unmatched.subList(Math.max(0, unmatched.size() - 30), unmatched.size())) {
+			out.add(l.kind().name().toLowerCase() + ": " + l.text());
+		}
+		return dump(ctx, "Unmatched lines", out);
+	}
+
+	private static int debugLinesSave(CommandContext<FabricClientCommandSource> ctx) {
+		try {
+			java.nio.file.Path file = LineRecorder.save();
+			ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Saved " + LineRecorder.lines().size() + " lines to §f"
+				+ file.getFileName() + "§7 (click to open the folder)")
+				.withStyle(st -> st.withClickEvent(new net.minecraft.network.chat.ClickEvent.OpenFile(file.getParent()))));
+			return Command.SINGLE_SUCCESS;
+		} catch (java.io.IOException e) {
+			ctx.getSource().sendError(Component.literal("Could not save the lines: " + e.getMessage()));
+			return 0;
+		}
+	}
+
+	/** Pattern count and the ids that use an update from patterns.json. */
+	private static int debugPatterns(CommandContext<FabricClientCommandSource> ctx) {
+		List<String> out = new ArrayList<>();
+		List<String> overridden = Patterns.overridden();
+		out.add(Patterns.all().size() + " named patterns, " + overridden.size() + " updated by patterns.json");
+		for (String id : overridden) out.add("updated: " + id);
+		return dump(ctx, "Patterns", out);
+	}
+
 	private static int dump(CommandContext<FabricClientCommandSource> ctx, String title, java.util.List<String> lines) {
 		FabricClientCommandSource src = ctx.getSource();
 		String all = String.join("\n", lines);

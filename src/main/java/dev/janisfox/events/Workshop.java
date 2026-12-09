@@ -16,6 +16,7 @@ import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -27,11 +28,11 @@ import net.minecraft.world.item.ItemStack;
  */
 final class Workshop {
 	// Example: "You found a Frozen Treasure!" / "FROZEN TREASURE! You found ..."
-	private static final Pattern TREASURE = Pattern.compile("^(?:.* )?(?:Frozen Treasure|FROZEN TREASURE).*$");
+	private static final Pattern TREASURE = Patterns.compile("events.Workshop.TREASURE", "^(?:.* )?(?:Frozen Treasure|FROZEN TREASURE).*$");
 	// Example: "You opened a Gift!" / "GIFT! You received ..." (guessed, not verified)
-	private static final Pattern GIFT = Pattern.compile("^(?:.*)\\b(?:opened|found|received)\\b.*\\b(?:Gift|Present)\\b.*$");
+	private static final Pattern GIFT = Patterns.compile("events.Workshop.GIFT", "^(?:.*)\\b(?:opened|found|received)\\b.*\\b(?:Gift|Present)\\b.*$");
 	// Example: "The Reindrake has spawned!" / "WINTER ISLAND The Reindrake has been summoned" (guessed)
-	private static final Pattern REINDRAKE = Pattern.compile("^.*Reindrake.*(?:spawned|summoned|appeared).*$");
+	private static final Pattern REINDRAKE = Patterns.compile("events.Workshop.REINDRAKE", "^.*Reindrake.*(?:spawned|summoned|appeared).*$");
 	private static final long WINDOW_MS = 8000;
 
 	static final class Data {

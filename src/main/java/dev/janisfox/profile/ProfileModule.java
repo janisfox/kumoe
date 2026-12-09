@@ -22,6 +22,7 @@ import dev.janisfox.module.Module;
 import dev.janisfox.net.Http;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.network.chat.ClickEvent;
@@ -54,7 +55,7 @@ public final class ProfileModule implements Module {
 		.defaultEnabled(false).parent(VIEWER));
 
 	// Examples: "Party Finder > Notch joined the dungeon group! (Archer Level 50)", "[MVP+] Notch joined the party."
-	private static final Pattern JOIN_LINE = Pattern.compile("^(?:Party Finder > )?(?:\\[[^\\]]+\\] )?(\\w{1,16}) joined (?:the party\\.|the dungeon group!.*)$");
+	private static final Pattern JOIN_LINE = Patterns.compile("profile.ProfileModule.JOIN_LINE", "^(?:Party Finder > )?(?:\\[[^\\]]+\\] )?(\\w{1,16}) joined (?:the party\\.|the dungeon group!.*)$");
 
 	private static String status() {
 		String k = API_KEY.get();

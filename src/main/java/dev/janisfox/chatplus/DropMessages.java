@@ -12,6 +12,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.price.Prices;
 import dev.janisfox.repo.RepoItems;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -20,11 +21,11 @@ import net.minecraft.network.chat.Style;
 /** Adds prices to rare drop messages and compacts {@code [Sacks]} change messages with their value. */
 public final class DropMessages {
 	// Example: "RARE DROP! Enchanted Book (+250% ✯ Magic Find)"  /  "PET DROP! Griffin (+10% ✯ Magic Find)"  /  "CRAZY RARE DROP! 2x Wither Essence"
-	private static final Pattern DROP = Pattern.compile("^(?:[A-Z]+ )*(?:RARE )?DROP! (?:(\\d+)x )?(.+?)(?: \\([^)]*Magic Find\\))?$");
+	private static final Pattern DROP = Patterns.compile("chatplus.DropMessages.DROP", "^(?:[A-Z]+ )*(?:RARE )?DROP! (?:(\\d+)x )?(.+?)(?: \\([^)]*Magic Find\\))?$");
 	// Example: "[Sacks] +24 items. (Last 5s.)"  /  "[Sacks] +1,200 items, -3 items. (Last 10s.)"
-	private static final Pattern SACKS = Pattern.compile("^\\[Sacks\\] (.*?)\\.? \\(Last (\\d+)s\\.?\\)$");
+	private static final Pattern SACKS = Patterns.compile("chatplus.DropMessages.SACKS", "^\\[Sacks\\] (.*?)\\.? \\(Last (\\d+)s\\.?\\)$");
 	// Example (hover line): "+12 Enchanted Coal" / "-3 Coal (Mining Sack)" / "Added 12 Coal"
-	private static final Pattern SACK_LINE = Pattern.compile("^(?:([+-])\\s?|(Added|Removed) )([\\d,]+)x? (.+?)(?: \\(.*\\))?$");
+	private static final Pattern SACK_LINE = Patterns.compile("chatplus.DropMessages.SACK_LINE", "^(?:([+-])\\s?|(Added|Removed) )([\\d,]+)x? (.+?)(?: \\(.*\\))?$");
 
 	public static final Feature DROPS = Features.register(new Feature("chat.drop_price", Category.CHAT, "Price on rare drops")
 		.description("Appends the value of the dropped item to rare drop messages."));

@@ -10,6 +10,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.repo.RemoteData;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.WaypointGroup;
 import com.google.gson.JsonElement;
@@ -45,21 +46,21 @@ final class Kuudra {
 
 	// Phase lines are matched on a distinctive part of Elle's line; all of them are from memory.
 	// Example: "[NPC] Elle: Okay adventurers, I will go and fish up Kuudra!"
-	private static final Pattern START = Pattern.compile("^\\[NPC\\] Elle: Okay adventurers, I will go and fish up Kuudra!.*");
+	private static final Pattern START = Patterns.compile("crimson.Kuudra.START", "^\\[NPC\\] Elle: Okay adventurers, I will go and fish up Kuudra!.*");
 	// Example: "[NPC] Elle: It's time to build the Ballista again! Cover me!"
-	private static final Pattern BUILD = Pattern.compile("^\\[NPC\\] Elle: It's time to build the Ballista.*");
+	private static final Pattern BUILD = Patterns.compile("crimson.Kuudra.BUILD", "^\\[NPC\\] Elle: It's time to build the Ballista.*");
 	// Example: "[NPC] Elle: Phew! The Ballista is finally ready! It should be strong enough to tank Kuudra's blows now!"
-	private static final Pattern FUEL = Pattern.compile("^\\[NPC\\] Elle: Phew! The Ballista is finally ready.*");
+	private static final Pattern FUEL = Patterns.compile("crimson.Kuudra.FUEL", "^\\[NPC\\] Elle: Phew! The Ballista is finally ready.*");
 	// Example: "[NPC] Elle: POW! SURELY THAT'S IT! I don't think he has any more in him!"
-	private static final Pattern LAIR = Pattern.compile("^\\[NPC\\] Elle: POW! SURELY THAT'S IT.*");
+	private static final Pattern LAIR = Patterns.compile("crimson.Kuudra.LAIR", "^\\[NPC\\] Elle: POW! SURELY THAT'S IT.*");
 	// Example: "                          KUUDRA DOWN!" or "DEFEAT"
-	private static final Pattern END = Pattern.compile("^\\s*(?:KUUDRA DOWN!|DEFEAT)\\s*$");
+	private static final Pattern END = Patterns.compile("crimson.Kuudra.END", "^\\s*(?:KUUDRA DOWN!|DEFEAT)\\s*$");
 	// Example: "Steve recovered one of Elle's supplies! (2/6)"
-	private static final Pattern SUPPLY = Pattern.compile("^(\\S+) recovered one of Elle's supplies! \\((\\d+)/(\\d+)\\)$");
+	private static final Pattern SUPPLY = Patterns.compile("crimson.Kuudra.SUPPLY", "^(\\S+) recovered one of Elle's supplies! \\((\\d+)/(\\d+)\\)$");
 	// Example scoreboard line: "Building Progress: 45%" (or "Progress: 45%")
-	private static final Pattern PROGRESS = Pattern.compile("(?i)progress:?\\s*(\\d{1,3})\\s*%");
+	private static final Pattern PROGRESS = Patterns.compile("crimson.Kuudra.PROGRESS", "(?i)progress:?\\s*(\\d{1,3})\\s*%");
 	// Example name tag: "﴾ Kuudra ﴿ 240M/240M❤" or "Kuudra 100,000,000❤"
-	private static final Pattern HP = Pattern.compile("([\\d.,]+[kKmMbB]?)(?:/([\\d.,]+[kKmMbB]?))?❤");
+	private static final Pattern HP = Patterns.compile("crimson.Kuudra.HP", "([\\d.,]+[kKmMbB]?)(?:/([\\d.,]+[kKmMbB]?))?❤");
 
 	private static final String[] POISONS = {"TOXIC_ARROW_POISON", "TWILIGHT_ARROW_POISON"};
 	private static final double SUPPLY_RANGE = 160;

@@ -15,6 +15,7 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -29,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class Minions {
 	/** Menu title: {@code "Cobblestone Minion XI"}. */
-	private static final Pattern TITLE = Pattern.compile("^.+ Minion [IVXLC]+$");
+	private static final Pattern TITLE = Patterns.compile("misc.Minions.TITLE", "^.+ Minion [IVXLC]+$");
 	private static final Type MAP = new TypeToken<Map<String, Long>>() {}.getType();
 	private static final DataStore<Map<String, Long>> STORE = DataStore.ofProfile("minion_collected", MAP, HashMap::new);
 	private static final long CLICK_WINDOW_MS = 15_000;

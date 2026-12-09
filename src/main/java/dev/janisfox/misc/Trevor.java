@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.render.Glow;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -22,15 +23,15 @@ import net.minecraft.network.chat.Component;
 /** Trevor the Trapper: remembers the animal and area from his chat line and shows the time spent hunting it. */
 final class Trevor {
 	/** Chat: {@code "[NPC] Trevor: You can find your TRACKABLE animal near the Desert Settlement."} (unverified). */
-	private static final Pattern START = Pattern.compile("^\\[NPC] Trevor(?: The Trapper)?: You can find your (.+?) animal near the (.+?)\\.$");
+	private static final Pattern START = Patterns.compile("misc.Trevor.START", "^\\[NPC] Trevor(?: The Trapper)?: You can find your (.+?) animal near the (.+?)\\.$");
 	/** Chat: {@code "Return to the Trapper soon to get a new animal to hunt!"}. */
-	private static final Pattern DONE = Pattern.compile("^Return to the Trapper soon to get a new animal to hunt!$");
+	private static final Pattern DONE = Patterns.compile("misc.Trevor.DONE", "^Return to the Trapper soon to get a new animal to hunt!$");
 	/** Chat: {@code "Your mob died randomly, you are rewarded..."} style failure lines end the hunt too (unverified). */
-	private static final Pattern FAILED = Pattern.compile("^Your mob died .*|^You failed to .*Trapper.*");
+	private static final Pattern FAILED = Patterns.compile("misc.Trevor.FAILED", "^Your mob died .*|^You failed to .*Trapper.*");
 
 	/** Chat: {@code "The target is around 40 blocks above, at a 45 degrees angle!"}. */
-	private static final Pattern HEIGHT = Pattern.compile("^The target is around ([\\d.]+) blocks (above|below), at a ([\\d.]+) degrees angle!$");
-	private static final Pattern EXACT = Pattern.compile("^You are at the exact height!$");
+	private static final Pattern HEIGHT = Patterns.compile("misc.Trevor.HEIGHT", "^The target is around ([\\d.]+) blocks (above|below), at a ([\\d.]+) degrees angle!$");
+	private static final Pattern EXACT = Patterns.compile("misc.Trevor.EXACT", "^You are at the exact height!$");
 	private static final IntOpenHashSet EMPTY = new IntOpenHashSet();
 	private static volatile IntOpenHashSet glowing = EMPTY;
 	private static volatile double mobX, mobY, mobZ;

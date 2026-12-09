@@ -5,6 +5,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.item.SkyBlockItem;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -21,13 +22,13 @@ final class DaggerHelper {
 	enum Family { NONE, FIREDUST, TWILIGHT }
 
 	// Item IDs: FIREDUST_DAGGER, BURSTFIRE_DAGGER, HEARTFIRE_DAGGER / MAWDREDGE_DAGGER, BURSTMAW_DAGGER, HEARTMAW_DAGGER
-	private static final Pattern FIRE_ID = Pattern.compile("^(?:FIREDUST|BURSTFIRE|HEARTFIRE)_DAGGER$");
-	private static final Pattern MAW_ID = Pattern.compile("^(?:MAWDREDGE|BURSTMAW|HEARTMAW)_DAGGER$");
+	private static final Pattern FIRE_ID = Patterns.compile("slayer.DaggerHelper.FIRE_ID", "^(?:FIREDUST|BURSTFIRE|HEARTFIRE)_DAGGER$");
+	private static final Pattern MAW_ID = Patterns.compile("slayer.DaggerHelper.MAW_ID", "^(?:MAWDREDGE|BURSTMAW|HEARTMAW)_DAGGER$");
 	// Display names as a fallback: "Firedust Dagger", "Kindlebane Dagger", "Pyrochaos Dagger", "Twilight Dagger", ...
-	private static final Pattern FIRE_NAME = Pattern.compile("(?i)\\b(?:Firedust|Kindlebane|Pyrochaos) Dagger\\b");
-	private static final Pattern MAW_NAME = Pattern.compile("(?i)\\b(?:Twilight|Mawdredge|Deathripper) Dagger\\b");
+	private static final Pattern FIRE_NAME = Patterns.compile("slayer.DaggerHelper.FIRE_NAME", "(?i)\\b(?:Firedust|Kindlebane|Pyrochaos) Dagger\\b");
+	private static final Pattern MAW_NAME = Patterns.compile("slayer.DaggerHelper.MAW_NAME", "(?i)\\b(?:Twilight|Mawdredge|Deathripper) Dagger\\b");
 	// Attunement of the held dagger, from its name or lore: "Attuned: Ashen", "Attunement: Spirit", "ASHEN ♨"
-	private static final Pattern HELD_ATTUNE = Pattern.compile("(?i)(?:attun\\w*:?\\s*)?\\b(ASHEN|SPIRIT|CRYSTAL|AURIC)\\b");
+	private static final Pattern HELD_ATTUNE = Patterns.compile("slayer.DaggerHelper.HELD_ATTUNE", "(?i)(?:attun\\w*:?\\s*)?\\b(ASHEN|SPIRIT|CRYSTAL|AURIC)\\b");
 
 	private DaggerHelper() {}
 

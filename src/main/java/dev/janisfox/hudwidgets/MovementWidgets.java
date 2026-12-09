@@ -11,6 +11,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -19,7 +20,7 @@ import net.minecraft.world.entity.player.Player;
 /** Movement speed, and the nearby player counter for Legion / Bobbin' Time. */
 final class MovementWidgets {
 	// Example (tab list stats widget): "Speed: ✦400"
-	private static final Pattern TAB_SPEED = Pattern.compile("^Speed:\\s*\\S?\\s*(\\d+)$");
+	private static final Pattern TAB_SPEED = Patterns.compile("hudwidgets.MovementWidgets.TAB_SPEED", "^Speed:\\s*\\S?\\s*(\\d+)$");
 	private static final int COUNT_TICKS = 10;
 
 	static final Feature SPEED = Features.register(new Feature("hud.speed", Category.HUD, "Movement speed")

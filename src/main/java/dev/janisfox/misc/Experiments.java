@@ -15,6 +15,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -36,11 +37,11 @@ final class Experiments {
 	private static final String TIMER = "Timer";
 
 	/** Chat: {@code "You claimed the Superpairs rewards!"}. */
-	private static final Pattern CLAIM = Pattern.compile("^You claimed the (\\S+) rewards!$");
+	private static final Pattern CLAIM = Patterns.compile("misc.Experiments.CLAIM", "^You claimed the (\\S+) rewards!$");
 	/** Chat: {@code "XX ULTRA-RARE BOOK! XX"} (the obfuscated XX are plain text once stripped). */
-	private static final Pattern ULTRA = Pattern.compile("ULTRA-RARE BOOK!");
+	private static final Pattern ULTRA = Patterns.compile("misc.Experiments.ULTRA", "ULTRA-RARE BOOK!");
 	/** Chat reward line: {@code " +149k Enchanting Exp"}. */
-	private static final Pattern EXP = Pattern.compile("^\\s*\\+\\s*([\\d,.]+[kKmMbB]?) Enchanting Exp");
+	private static final Pattern EXP = Patterns.compile("misc.Experiments.EXP", "^\\s*\\+\\s*([\\d,.]+[kKmMbB]?) Enchanting Exp");
 
 	/** Dry streak counters, remembered per profile. */
 	static final class Streak {

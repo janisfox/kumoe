@@ -11,6 +11,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import net.minecraft.network.chat.Component;
 
@@ -20,9 +21,9 @@ import net.minecraft.network.chat.Component;
  */
 final class Commissions {
 	/** Tab list row: {@code "Goblin Slayer: 45%"}, {@code "Mithril Miner: DONE"} (leading space trimmed). */
-	private static final Pattern ROW = Pattern.compile("^([^:]+): (\\d+(?:\\.\\d+)?%|DONE)$");
+	private static final Pattern ROW = Patterns.compile("mining.Commissions.ROW", "^([^:]+): (\\d+(?:\\.\\d+)?%|DONE)$");
 	/** Chat: {@code "Goblin Slayer Commission Complete! Visit the King to claim your rewards!"}. */
-	private static final Pattern COMPLETE = Pattern.compile("^(.+?) Commission Complete!.*$");
+	private static final Pattern COMPLETE = Patterns.compile("mining.Commissions.COMPLETE", "^(.+?) Commission Complete!.*$");
 
 	private static final RateTracker RATE = new RateTracker(Duration.ofMinutes(15));
 	private static int done;

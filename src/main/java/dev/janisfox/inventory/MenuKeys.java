@@ -15,6 +15,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Patterns;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -38,9 +39,9 @@ public final class MenuKeys {
 		.description("A key (and /kumoe laststorage) that opens the ender chest page or backpack you used last."));
 
 	// Example: "Wardrobe (2/2)"
-	private static final Pattern WARDROBE = Pattern.compile("^Wardrobe \\(\\d+/\\d+\\)$");
+	private static final Pattern WARDROBE = Patterns.compile("inventory.MenuKeys.WARDROBE", "^Wardrobe \\(\\d+/\\d+\\)$");
 	// Example: "Pets (1/4)"
-	private static final Pattern PETS = Pattern.compile("^Pets(?: \\(\\d+/\\d+\\))?$");
+	private static final Pattern PETS = Patterns.compile("inventory.MenuKeys.PETS", "^Pets(?: \\(\\d+/\\d+\\))?$");
 	/** Wardrobe: the bottom row holds the equip buttons of the nine sets. */
 	private static final int[] WARDROBE_SLOTS = {36, 37, 38, 39, 40, 41, 42, 43, 44};
 	/** Pets: the nine first pets of the page, row by row. */

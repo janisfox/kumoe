@@ -16,6 +16,7 @@ import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -45,7 +46,7 @@ public final class MarketGuard {
 		.description("Panel next to the BIN auction view with the price, the lowest BIN, a verdict and the coin difference."));
 
 	// Example lore: "Cost: 1,234,567 coins", "Buy it now: 1,234 coins", "Item price: 5,000,000 coins", "Starting bid: 1,000 coins"
-	private static final Pattern PRICE = Pattern.compile("(?i)^(?:Cost|Price|Buy it now|Item price|Starting bid|Total price):? ([\\d,]+(?:\\.\\d+)?) coins");
+	private static final Pattern PRICE = Patterns.compile("market.MarketGuard.PRICE", "(?i)^(?:Cost|Price|Buy it now|Item price|Starting bid|Total price):? ([\\d,]+(?:\\.\\d+)?) coins");
 	private static final String[] CONFIRM_NAMES = {"confirm", "create bin auction", "create auction"};
 	private static final int ITEM_SLOT = 13;
 

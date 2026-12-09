@@ -14,6 +14,7 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -33,9 +34,9 @@ import net.minecraft.world.item.component.ItemLore;
  */
 public final class SackValue {
 	/** Examples: "Mining Sack", "Enchanted Agronomy Sack" (not "Sack of Sacks"). */
-	private static final Pattern SACK_TITLE = Pattern.compile("^(?!Sack of Sacks).*\\bSack$");
+	private static final Pattern SACK_TITLE = Patterns.compile("economy.SackValue.SACK_TITLE", "^(?!Sack of Sacks).*\\bSack$");
 	/** Sack item lore: "Stored: 12,345/20,000" or "Stored: 1.2M/2.4M". */
-	private static final Pattern STORED = Pattern.compile("^Stored: ([\\d,.]+[kKmMbB]?)(?:/.*)?$");
+	private static final Pattern STORED = Patterns.compile("economy.SackValue.STORED", "^Stored: ([\\d,.]+[kKmMbB]?)(?:/.*)?$");
 	private static final int PAD = 5;
 	private static final int ROW = 11;
 

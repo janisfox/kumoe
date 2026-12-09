@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -24,11 +25,11 @@ public final class Deployables {
 	private record Found(String name, int seconds, double distance, boolean inRange) {}
 
 	// "Overflux Power Orb", "Mana Flux Power Orb", "Radiant Power Orb", "Plasmaflux Power Orb"
-	private static final Pattern ORB = Pattern.compile("(?i)(Radiant|Mana Flux|Overflux|Plasmaflux) Power Orb");
+	private static final Pattern ORB = Patterns.compile("combat.Deployables.ORB", "(?i)(Radiant|Mana Flux|Overflux|Plasmaflux) Power Orb");
 	// "Warning Flare", "Alert Flare", "SOS Flare"
-	private static final Pattern FLARE = Pattern.compile("(?i)(Warning|Alert|SOS) Flare");
+	private static final Pattern FLARE = Patterns.compile("combat.Deployables.FLARE", "(?i)(Warning|Alert|SOS) Flare");
 	// "18s", "Overflux Power Orb 18s"
-	private static final Pattern TIME = Pattern.compile("(?:^|\\s)(\\d{1,3})s$");
+	private static final Pattern TIME = Patterns.compile("combat.Deployables.TIME", "(?:^|\\s)(\\d{1,3})s$");
 
 	private static volatile List<Found> found = List.of();
 	private static int ticks;

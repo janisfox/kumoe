@@ -12,6 +12,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.inventory.Slot;
@@ -25,7 +26,7 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class KuudraProfit {
 	// Example lore line of the open button: "Cost" then "2,000,000 Coins" (the number is what counts).
-	private static final Pattern COST = Pattern.compile("(?i)^([\\d,]+) coins$");
+	private static final Pattern COST = Patterns.compile("crimson.KuudraProfit.COST", "(?i)^([\\d,]+) coins$");
 
 	private static ProfitTracker tracker;
 	private static Object lastScreen;

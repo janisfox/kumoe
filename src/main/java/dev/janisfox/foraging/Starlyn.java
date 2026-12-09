@@ -10,6 +10,7 @@ import dev.janisfox.farming.ItemNames;
 import dev.janisfox.price.PriceKeys;
 import dev.janisfox.price.Prices;
 import dev.janisfox.screen.ContainerHooks;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -25,7 +26,7 @@ import net.minecraft.world.item.component.ItemLore;
  * {@code "Cost"} header; this format is a guess and needs an in-game check.
  */
 final class Starlyn {
-	private static final Pattern COST_LINE = Pattern.compile("^(?:(\\d[\\d,]*)x )?(.+?)(?: x(\\d[\\d,]*))?$");
+	private static final Pattern COST_LINE = Patterns.compile("foraging.Starlyn.COST_LINE", "^(?:(\\d[\\d,]*)x )?(.+?)(?: x(\\d[\\d,]*))?$");
 
 	private Starlyn() {}
 

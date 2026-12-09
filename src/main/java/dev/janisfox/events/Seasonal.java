@@ -10,6 +10,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.skyblock.SkyBlockCalendar;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -21,16 +22,16 @@ import net.minecraft.network.chat.Component;
  */
 final class Seasonal {
 	// Example scoreboard lines: "Green Candy: 12 (+36 pts)", "Purple Candy: 3"
-	private static final Pattern CANDY = Pattern.compile("^(Green|Purple) Candy: (\\d+)");
+	private static final Pattern CANDY = Patterns.compile("events.Seasonal.CANDY", "^(Green|Purple) Candy: (\\d+)");
 	// Example: "Tickets: 124" (Carnival)
-	private static final Pattern TICKETS = Pattern.compile("^Tickets: ([\\d,]+)");
+	private static final Pattern TICKETS = Patterns.compile("events.Seasonal.TICKETS", "^Tickets: ([\\d,]+)");
 	// Example Carnival goal lines: "Fruit Digging", "Zombie Shootout", "Catch a Fish", "Fishing Time: 1:30"
-	private static final Pattern CARNIVAL_LINE = Pattern.compile("^(?:Fruit Digging|Zombie Shootout|Catch a Fish|Fishing Time|Score|Goal).*$");
+	private static final Pattern CARNIVAL_LINE = Patterns.compile("events.Seasonal.CARNIVAL_LINE", "^(?:Fruit Digging|Zombie Shootout|Catch a Fish|Fishing Time|Score|Goal).*$");
 	// Example: "TRICK OR TREAT! A Trick or Treat chest has spawned!" (guessed, not verified)
-	private static final Pattern CHEST = Pattern.compile("^.*Trick or Treat.*(?:chest|Chest).*$");
+	private static final Pattern CHEST = Patterns.compile("events.Seasonal.CHEST", "^.*Trick or Treat.*(?:chest|Chest).*$");
 
-	private static final Pattern STONK_BID = Pattern.compile("^Successfully placed your Stonk bid of ([\\d,]+) Coins!$");
-	private static final Pattern STONK_RAISE = Pattern.compile("^Successfully increased your Stonk bid by ([\\d,]+) Coins!$");
+	private static final Pattern STONK_BID = Patterns.compile("events.Seasonal.STONK_BID", "^Successfully placed your Stonk bid of ([\\d,]+) Coins!$");
+	private static final Pattern STONK_RAISE = Patterns.compile("events.Seasonal.STONK_RAISE", "^Successfully increased your Stonk bid by ([\\d,]+) Coins!$");
 	private static long bidRoundEnd;
 	private static double bidAmount;
 

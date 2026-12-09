@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -24,9 +25,9 @@ import net.minecraft.world.item.ItemStack;
  */
 final class SpiritLeap {
 	// Container titles: "Spirit Leap", "Infinileap"
-	private static final Pattern TITLE = Pattern.compile("^(?:Spirit Leap|Infinileap)$");
+	private static final Pattern TITLE = Patterns.compile("dungeons.SpiritLeap.TITLE", "^(?:Spirit Leap|Infinileap)$");
 	// Head name after stripping: "[MVP+] Name" or "Name"
-	private static final Pattern HEAD_NAME = Pattern.compile("^(?:\\[[^\\]]+\\] )?(\\w{3,16})$");
+	private static final Pattern HEAD_NAME = Patterns.compile("dungeons.SpiritLeap.HEAD_NAME", "^(?:\\[[^\\]]+\\] )?(\\w{3,16})$");
 
 	private record Card(int slotIndex, String name, String cls, String level, boolean dead) {}
 

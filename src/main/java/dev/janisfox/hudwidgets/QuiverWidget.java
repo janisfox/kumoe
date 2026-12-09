@@ -13,6 +13,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
@@ -27,13 +28,13 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class QuiverWidget {
 	// Example (chat): "You only have 50 arrows left in your Quiver!"
-	private static final Pattern LOW = Pattern.compile("^You only have ([\\d,]+) arrows? left in your Quiver!$");
+	private static final Pattern LOW = Patterns.compile("hudwidgets.QuiverWidget.LOW", "^You only have ([\\d,]+) arrows? left in your Quiver!$");
 	// Example (chat): "You don't have any more arrows left in your Quiver!"
-	private static final Pattern EMPTY = Pattern.compile("^You don't have any more arrows left in your Quiver!$");
+	private static final Pattern EMPTY = Patterns.compile("hudwidgets.QuiverWidget.EMPTY", "^You don't have any more arrows left in your Quiver!$");
 	// Example (quiver item lore): "Active Arrow: Flint Arrow"
-	private static final Pattern ACTIVE = Pattern.compile("^Active Arrow: (.+)$");
+	private static final Pattern ACTIVE = Patterns.compile("hudwidgets.QuiverWidget.ACTIVE", "^Active Arrow: (.+)$");
 	// Example (quiver item lore): "Amount: 1,234" or "Arrows: 1,234"
-	private static final Pattern AMOUNT = Pattern.compile("^(?:Amount|Arrows|Count): ([\\d,]+)$");
+	private static final Pattern AMOUNT = Patterns.compile("hudwidgets.QuiverWidget.AMOUNT", "^(?:Amount|Arrows|Count): ([\\d,]+)$");
 
 	static final Feature FEATURE = Features.register(new Feature("hud.quiver", Category.HUD, "Quiver display")
 		.description("Active arrow type and how many arrows are left, with a warning when the quiver runs low.")

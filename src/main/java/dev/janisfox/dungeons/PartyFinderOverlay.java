@@ -12,6 +12,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,21 +26,21 @@ import net.minecraft.world.item.ItemStack;
  */
 final class PartyFinderOverlay {
 	// Container titles: "Party Finder", "Party Applicants", "Your Party", "Party Members"
-	private static final Pattern TITLE = Pattern.compile("Party Finder|Applicants|Your Party|Party Members");
+	private static final Pattern TITLE = Patterns.compile("dungeons.PartyFinderOverlay.TITLE", "Party Finder|Applicants|Your Party|Party Members");
 	// Lore: " Catacombs Level: 42"
-	private static final Pattern CATA = Pattern.compile("^\\s*(?:Catacombs|Dungeon) Level: (\\d+).*$");
+	private static final Pattern CATA = Patterns.compile("dungeons.PartyFinderOverlay.CATA", "^\\s*(?:Catacombs|Dungeon) Level: (\\d+).*$");
 	// Lore: " Dungeon Level Required: 24" / "Catacombs Level Required: 24+"
-	private static final Pattern CATA_REQ = Pattern.compile("^\\s*(?:Catacombs|Dungeon) Level Required: (\\d+).*$");
+	private static final Pattern CATA_REQ = Patterns.compile("dungeons.PartyFinderOverlay.CATA_REQ", "^\\s*(?:Catacombs|Dungeon) Level Required: (\\d+).*$");
 	// Lore: " Janis: Archer (Lvl 34)" or "Archer (Lvl 34)" or " [MVP+] Janis: Mage (34)"
-	private static final Pattern MEMBER = Pattern.compile("^\\s*(?:\\[[^\\]]+\\] )?(?:(\\w{1,16}): )?(Archer|Berserk|Healer|Mage|Tank) \\((?:Lvl )?(\\d+)\\)\\s*$");
+	private static final Pattern MEMBER = Patterns.compile("dungeons.PartyFinderOverlay.MEMBER", "^\\s*(?:\\[[^\\]]+\\] )?(?:(\\w{1,16}): )?(Archer|Berserk|Healer|Mage|Tank) \\((?:Lvl )?(\\d+)\\)\\s*$");
 	// Lore: "Dungeon: The Catacombs"
-	private static final Pattern DUNGEON = Pattern.compile("^\\s*Dungeon: (.+)$");
+	private static final Pattern DUNGEON = Patterns.compile("dungeons.PartyFinderOverlay.DUNGEON", "^\\s*Dungeon: (.+)$");
 	// Lore: "Floor: Floor VII"
-	private static final Pattern FLOOR = Pattern.compile("^\\s*Floor: (.+)$");
+	private static final Pattern FLOOR = Patterns.compile("dungeons.PartyFinderOverlay.FLOOR", "^\\s*Floor: (.+)$");
 	// Lore: "Note: need S+"
-	private static final Pattern NOTE = Pattern.compile("^\\s*Note: (.+)$");
+	private static final Pattern NOTE = Patterns.compile("dungeons.PartyFinderOverlay.NOTE", "^\\s*Note: (.+)$");
 	// Lore: "Secrets: 12,345" (only if the lore shows it)
-	private static final Pattern SECRETS = Pattern.compile("^\\s*(?:Total )?Secrets(?: Found)?: ([\\d,]+)\\s*$");
+	private static final Pattern SECRETS = Patterns.compile("dungeons.PartyFinderOverlay.SECRETS", "^\\s*(?:Total )?Secrets(?: Found)?: ([\\d,]+)\\s*$");
 
 	record Member(String name, String cls, int level) {}
 

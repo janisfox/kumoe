@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import dev.janisfox.util.Patterns;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -45,9 +47,9 @@ public final class ProgressionData {
 
 	/** {@code skill.<name>}, {@code class.<name>}, {@code slayer.<type>}, {@code floor.<0-7>}, {@code master.<1-7>}, {@code kuudra.<tier>} or a plain key. */
 	/** Warp names: {@code /warp <name>} is sent as is, so nothing but a plain word. */
-	static final Pattern WARP = Pattern.compile("[a-z0-9_]*");
+	static final Pattern WARP = Patterns.compile("progression.ProgressionData.WARP", "[a-z0-9_]*");
 
-	public static final Pattern STAT_KEY = Pattern.compile(
+	public static final Pattern STAT_KEY = Patterns.compile("progression.ProgressionData.STAT_KEY", 
 		"skill\\.(farming|mining|combat|foraging|fishing|enchanting|alchemy|taming|carpentry|runecrafting|social)"
 			+ "|class\\.(healer|mage|berserk|archer|tank)"
 			+ "|slayer\\.(zombie|spider|wolf|enderman|blaze|vampire)"

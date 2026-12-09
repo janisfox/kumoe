@@ -8,6 +8,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -21,11 +22,11 @@ final class SkillTooltip {
 		.description("In the Skills menu, adds XP left to the next level and the time to reach it at your current XP/h."));
 
 	/** Lore: {@code "Progress to Level XXVI: 45.2%"} or {@code "Progress to Level 26: 45.2%"}. */
-	private static final Pattern PROGRESS = Pattern.compile("^Progress to Level ([IVXLCDM]+|\\d+): [\\d.]+%$");
+	private static final Pattern PROGRESS = Patterns.compile("hudwidgets.SkillTooltip.PROGRESS", "^Progress to Level ([IVXLCDM]+|\\d+): [\\d.]+%$");
 	/** Line under the progress bar: {@code "--------- 1,234.5/5,000"} (also with k/M suffixes). */
-	private static final Pattern XP = Pattern.compile("([\\d,.]+[kKmMbB]?)/([\\d,.]+[kKmMbB]?)\\s*$");
+	private static final Pattern XP = Patterns.compile("hudwidgets.SkillTooltip.XP", "([\\d,.]+[kKmMbB]?)/([\\d,.]+[kKmMbB]?)\\s*$");
 	/** Skill item names: {@code "Farming XXV"}, {@code "Farming 25"}, {@code "Runecrafting"}. */
-	private static final Pattern NAME = Pattern.compile("^([A-Z][a-z]+)(?: (?:[IVXLCDM]+|\\d+))?$");
+	private static final Pattern NAME = Patterns.compile("hudwidgets.SkillTooltip.NAME", "^([A-Z][a-z]+)(?: (?:[IVXLCDM]+|\\d+))?$");
 
 	private SkillTooltip() {}
 

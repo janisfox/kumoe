@@ -8,6 +8,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.ProfileState;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -23,7 +24,7 @@ public final class NpcShop {
 		.description("In NPC shops, tooltips show the cost per item and the most you can afford with your purse."));
 
 	// Example lore line after a "Cost" header: "1,500 Coins"
-	private static final Pattern COINS = Pattern.compile("(?i)^([\\d,]+(?:\\.\\d+)?) coins$");
+	private static final Pattern COINS = Patterns.compile("market.NpcShop.COINS", "(?i)^([\\d,]+(?:\\.\\d+)?) coins$");
 
 	private NpcShop() {}
 

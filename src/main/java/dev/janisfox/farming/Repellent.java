@@ -13,6 +13,7 @@ import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,7 @@ final class Repellent {
 		.description("Time left on your Pest Repellent / Pest Repellent MAX, with a toast when it runs out."));
 
 	/** Chat: {@code "YUM! Pests will now spawn 2x less while you break crops for the next 60m!"} (4x for MAX). */
-	private static final Pattern USED = Pattern.compile("^YUM! Pests will now spawn (\\d+)x less while you break crops for the next (\\d+)m!$");
+	private static final Pattern USED = Patterns.compile("farming.Repellent.USED", "^YUM! Pests will now spawn (\\d+)x less while you break crops for the next (\\d+)m!$");
 
 	public static final class State {
 		public long endsAt;

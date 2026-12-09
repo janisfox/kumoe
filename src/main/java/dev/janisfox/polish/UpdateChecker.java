@@ -13,6 +13,7 @@ import com.google.gson.JsonObject;
 import dev.janisfox.Kumoe;
 import dev.janisfox.net.Http;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -26,7 +27,7 @@ import net.minecraft.network.chat.Style;
  */
 final class UpdateChecker {
 	/** First run of digits and dots in a version, e.g. {@code 1.2.3} out of {@code 1.2.3+26.2}. */
-	private static final Pattern VERSION = Pattern.compile("(\\d+(?:\\.\\d+)*)");
+	private static final Pattern VERSION = Patterns.compile("polish.UpdateChecker.VERSION", "(\\d+(?:\\.\\d+)*)");
 	private static final String PROJECT_URL = "https://modrinth.com/mod/kumoe";
 
 	private static boolean started;

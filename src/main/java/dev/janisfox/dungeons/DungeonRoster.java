@@ -8,12 +8,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 
 /** The five (or fewer) players of the current run, read from the tab list twice a second. */
 final class DungeonRoster {
 	// Tab: "[MVP+] Name ♲ (Mage XX)", "Name (Healer 35)", "Name (DEAD)", "Name (EMPTY)" (class unknown while dead)
-	private static final Pattern MEMBER = Pattern.compile(
+	private static final Pattern MEMBER = Patterns.compile("dungeons.DungeonRoster.MEMBER", 
 		"^(?:\\[[^\\]]+\\] )?(\\w{3,16})(?: \\S+)* \\((?:(Archer|Berserk|Healer|Mage|Tank)(?: ([IVXLC]+|\\d+))?|(DEAD)|EMPTY)\\)$");
 
 	/** One player of the run; {@code cls} is "" while unknown. */

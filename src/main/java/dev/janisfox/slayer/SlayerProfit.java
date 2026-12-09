@@ -21,6 +21,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -53,10 +54,10 @@ public final class SlayerProfit {
 	private record Drop(String text, double value, boolean priced) {}
 
 	// "RARE DROP! (Foul Flesh)", "CRAZY RARE DROP! (Overflux Capacitor) (+123% ✯ Magic Find)", "PRAY TO RNGESUS DROP! (X)"
-	private static final Pattern DROP = Pattern.compile(
+	private static final Pattern DROP = Patterns.compile("slayer.SlayerProfit.DROP", 
 		"^\\s*(RARE|VERY RARE|CRAZY RARE|INSANE|PRAY TO RNGESUS) DROP!\\s*\\((.+?)\\)(?: \\(\\+[\\d,.]+% ✯ Magic Find\\))?\\s*$");
 	// "RNG METER! ..." / "RNG Meter - ..." (exact wording unknown, shown as-is in the last drops list)
-	private static final Pattern RNG_METER = Pattern.compile("^(?i)\\s*(.*RNG METER.*)$");
+	private static final Pattern RNG_METER = Patterns.compile("slayer.SlayerProfit.RNG_METER", "^(?i)\\s*(.*RNG METER.*)$");
 
 	/**
 	 * Quest start cost per tier I..V. Best-effort values: most slayers 2k / 7.5k / 20k / 50k / 100k, Inferno Demonlord

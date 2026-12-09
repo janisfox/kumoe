@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -28,9 +29,9 @@ final class HotmHelper {
 	/** Menu title: {@code "Heart of the Mountain"}. */
 	private static final String TITLE = "Heart of the Mountain";
 	/** Lore: {@code "Level 25/50"} (also {@code "Level 25"} for unlimited perks, then max is 0). */
-	private static final Pattern LEVEL = Pattern.compile("^Level (\\d+)(?:/(\\d+))?$");
+	private static final Pattern LEVEL = Patterns.compile("mining.HotmHelper.LEVEL", "^Level (\\d+)(?:/(\\d+))?$");
 	/** Lore under "Cost": {@code "12,345 Mithril Powder"}. */
-	private static final Pattern COST = Pattern.compile("^([\\d,]+) (Mithril|Gemstone|Glacite) Powder$");
+	private static final Pattern COST = Patterns.compile("mining.HotmHelper.COST", "^([\\d,]+) (Mithril|Gemstone|Glacite) Powder$");
 
 	private static final String[] TYPES = {"Mithril", "Gemstone", "Glacite"};
 	private static final Map<String, Long> CHEAPEST = new HashMap<>();

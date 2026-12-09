@@ -11,6 +11,7 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -31,11 +32,11 @@ public final class AuctionTotals {
 		.description("In Manage Auctions, a panel with the value of your running, sold (unclaimed) and expired auctions."));
 
 	/** Menu titles: {@code "Manage Auctions"}, {@code "Co-op Auctions"}. */
-	private static final Pattern TITLE = Pattern.compile("^(?:Manage|Co-op) Auctions$");
+	private static final Pattern TITLE = Patterns.compile("market.AuctionTotals.TITLE", "^(?:Manage|Co-op) Auctions$");
 	/** Lore: {@code "Buy it now: 1,500,000 coins"}, {@code "Starting bid: 10,000 coins"}, {@code "Top bid: 12,345 coins"}. */
-	private static final Pattern PRICE = Pattern.compile("^(Buy it now|Starting bid|Top bid|Sold for): ([\\d,]+) coins$");
+	private static final Pattern PRICE = Patterns.compile("market.AuctionTotals.PRICE", "^(Buy it now|Starting bid|Top bid|Sold for): ([\\d,]+) coins$");
 	/** Lore: {@code "Status: Sold!"}, {@code "Status: Expired!"}, {@code "Ends in: 5h 3m"}. */
-	private static final Pattern STATUS = Pattern.compile("^Status: (Sold|Expired|Ended)!?$");
+	private static final Pattern STATUS = Patterns.compile("market.AuctionTotals.STATUS", "^Status: (Sold|Expired|Ended)!?$");
 	private static final int PAD = 5, ROW = 11;
 
 	private static AbstractContainerScreen<?> lastScreen;

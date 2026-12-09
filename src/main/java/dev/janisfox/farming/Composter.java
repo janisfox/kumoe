@@ -13,6 +13,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -33,9 +34,9 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class Composter {
 	/** Lore: {@code Stored: 12,345 / 40,000} or {@code 12,345/40,000}. */
-	private static final Pattern LEVEL = Pattern.compile("([\\d,]+(?:\\.\\d+)?)\\s*/\\s*([\\d,]+(?:\\.\\d+)?)");
+	private static final Pattern LEVEL = Patterns.compile("farming.Composter.LEVEL", "([\\d,]+(?:\\.\\d+)?)\\s*/\\s*([\\d,]+(?:\\.\\d+)?)");
 	/** Lore: {@code Time Left: 1h 5m} or {@code Next compost in: 3m 20s}. */
-	private static final Pattern TIME = Pattern.compile("(?i)(?:time left|next compost|compost in|remaining)[^:]*:\\s*(.+)");
+	private static final Pattern TIME = Patterns.compile("farming.Composter.TIME", "(?i)(?:time left|next compost|compost in|remaining)[^:]*:\\s*(.+)");
 	/** Bazaar id -> organic matter per item. Enchanted crops are 160 raw items. */
 	private static final Map<String, Double> MATTER = new LinkedHashMap<>();
 	/** Bazaar id -> fuel per item. */

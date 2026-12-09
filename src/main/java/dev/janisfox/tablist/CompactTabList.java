@@ -8,6 +8,7 @@ import dev.janisfox.mixin.scoreboard.PlayerTabOverlayAccessor;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -29,7 +30,7 @@ final class CompactTabList {
 	private static final int GAP = 4;
 	private static final int TOP = 8;
 	/** Lines that carry no information: {@code "None"}, {@code "Not active"}, {@code "No pet"}. */
-	private static final Pattern BORING = Pattern.compile("^(?:None|Not active|Inactive|N/A|No [\\w ]+|\\?+|-+)$", Pattern.CASE_INSENSITIVE);
+	private static final Pattern BORING = Patterns.compile("tablist.CompactTabList.BORING", "^(?:None|Not active|Inactive|N/A|No [\\w ]+|\\?+|-+)$", Pattern.CASE_INSENSITIVE);
 
 	private record Card(int x, int y, int w, int h, FormattedCharSequence title, FormattedCharSequence[] lines) {}
 

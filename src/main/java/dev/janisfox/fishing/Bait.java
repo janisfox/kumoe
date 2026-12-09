@@ -7,6 +7,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -22,9 +23,9 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class Bait {
 	/** Rod lore: {@code "Bait: Whale Bait"} (unverified wording). */
-	private static final Pattern ROD_BAIT = Pattern.compile("^(?:Active )?Bait: (.+)$");
+	private static final Pattern ROD_BAIT = Patterns.compile("fishing.Bait.ROD_BAIT", "^(?:Active )?Bait: (.+)$");
 	/** Item name: {@code "Carrot Bait"}, {@code "Whale Bait"}. */
-	private static final Pattern BAIT_NAME = Pattern.compile("^(.+ Bait)$");
+	private static final Pattern BAIT_NAME = Patterns.compile("fishing.Bait.BAIT_NAME", "^(.+ Bait)$");
 
 	private static int total;
 	private static String summary = "";

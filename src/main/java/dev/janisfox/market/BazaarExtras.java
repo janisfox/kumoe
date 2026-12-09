@@ -18,6 +18,7 @@ import dev.janisfox.price.PriceKeys;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -44,11 +45,11 @@ public final class BazaarExtras {
 		.description("When you cancel a sell offer, copies the refunded item amount to the clipboard so you can paste it into the next order."));
 
 	// Example: "[Bazaar] Sold 1,000x Enchanted Diamond for 1,234,567 coins!"
-	private static final Pattern SOLD = Pattern.compile("^\\[Bazaar] Sold ([\\d,]+)x (.+?) for ([\\d,.]+) coins!$");
+	private static final Pattern SOLD = Patterns.compile("market.BazaarExtras.SOLD", "^\\[Bazaar] Sold ([\\d,]+)x (.+?) for ([\\d,.]+) coins!$");
 	// Example: "[Bazaar] Claimed 123,456 coins from selling 5x Enchanted Diamond at 24,000 each!"
-	private static final Pattern CLAIMED = Pattern.compile("^\\[Bazaar] Claimed ([\\d,.]+) coins from selling ([\\d,]+)x (.+?) at [\\d,.]+ each!$");
+	private static final Pattern CLAIMED = Patterns.compile("market.BazaarExtras.CLAIMED", "^\\[Bazaar] Claimed ([\\d,.]+) coins from selling ([\\d,]+)x (.+?) at [\\d,.]+ each!$");
 	// Example: "[Bazaar] Cancelled! Refunded 64x Enchanted Coal from cancelling Sell Offer!"
-	private static final Pattern CANCELLED = Pattern.compile("^\\[Bazaar] Cancelled! Refunded ([\\d,]+)x (.+?) from cancelling Sell Offer!$");
+	private static final Pattern CANCELLED = Patterns.compile("market.BazaarExtras.CANCELLED", "^\\[Bazaar] Cancelled! Refunded ([\\d,]+)x (.+?) from cancelling Sell Offer!$");
 
 	public static final class Daily {
 		public String day = "";

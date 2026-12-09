@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -40,21 +41,21 @@ public final class SlayerQuest {
 	}
 
 	// "Slayer Quest" (sometimes with stray decoration around it)
-	private static final Pattern HEADER_LINE = Pattern.compile("^(?i)\\W*slayer quest\\W*$");
+	private static final Pattern HEADER_LINE = Patterns.compile("slayer.SlayerQuest.HEADER_LINE", "^(?i)\\W*slayer quest\\W*$");
 	// "Revenant Horror IV"
-	private static final Pattern BOSS_LINE = Pattern.compile("^(.+?)\\s+(I{1,3}|IV|V)\\s*$");
+	private static final Pattern BOSS_LINE = Patterns.compile("slayer.SlayerQuest.BOSS_LINE", "^(.+?)\\s+(I{1,3}|IV|V)\\s*$");
 	// "(123/1,500) Combat XP", "(1.2k/1.5k) Combat XP", "(3/10) Kills", also without the parentheses
-	private static final Pattern PROGRESS_LINE = Pattern.compile("^\\(?\\s*([\\d,.]+[kKmM]?)\\s*/\\s*([\\d,.]+[kKmM]?)\\s*\\)?\\s*(.*)$");
+	private static final Pattern PROGRESS_LINE = Patterns.compile("slayer.SlayerQuest.PROGRESS_LINE", "^\\(?\\s*([\\d,.]+[kKmM]?)\\s*/\\s*([\\d,.]+[kKmM]?)\\s*\\)?\\s*(.*)$");
 	// "SLAYER QUEST STARTED!"
-	private static final Pattern CHAT_STARTED = Pattern.compile("^\\s*SLAYER QUEST STARTED!?\\s*$");
+	private static final Pattern CHAT_STARTED = Patterns.compile("slayer.SlayerQuest.CHAT_STARTED", "^\\s*SLAYER QUEST STARTED!?\\s*$");
 	// "SLAYER QUEST COMPLETE!"
-	private static final Pattern CHAT_COMPLETE = Pattern.compile("^\\s*SLAYER QUEST COMPLETED?!?\\s*$");
+	private static final Pattern CHAT_COMPLETE = Patterns.compile("slayer.SlayerQuest.CHAT_COMPLETE", "^\\s*SLAYER QUEST COMPLETED?!?\\s*$");
 	// "SLAYER QUEST FAILED!"
-	private static final Pattern CHAT_FAILED = Pattern.compile("^\\s*SLAYER QUEST FAILED!?\\s*$");
+	private static final Pattern CHAT_FAILED = Patterns.compile("slayer.SlayerQuest.CHAT_FAILED", "^\\s*SLAYER QUEST FAILED!?\\s*$");
 	/** Any chat line mentioning slayer, recorded for {@code /kumoe debug slayer} so wording changes are visible. */
-	private static final Pattern CHAT_ANY_SLAYER = Pattern.compile("^(?i)(.*slayer.*)$");
+	private static final Pattern CHAT_ANY_SLAYER = Patterns.compile("slayer.SlayerQuest.CHAT_ANY_SLAYER", "^(?i)(.*slayer.*)$");
 	// "SLAYER BOSS SPAWNED!", "Your Slayer boss has spawned"
-	private static final Pattern CHAT_SPAWNED = Pattern.compile("^(?i).*(?:slayer boss spawned|slayer boss has spawned).*$");
+	private static final Pattern CHAT_SPAWNED = Patterns.compile("slayer.SlayerQuest.CHAT_SPAWNED", "^(?i).*(?:slayer boss spawned|slayer boss has spawned).*$");
 
 	private static final long START_WINDOW_MS = 20_000;
 

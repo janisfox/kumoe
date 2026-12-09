@@ -17,6 +17,7 @@ import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
 
@@ -25,16 +26,16 @@ import net.minecraft.network.chat.Component;
  * Inquisitor, burrows dug, Magic Find, past events). Everything comes from the chat lines of burrow rewards.
  */
 final class DianaTrackers {
-	static final ProfitTracker TRACKER = new ProfitTracker("diana", "Diana", Category.DIANA);
-
 	// Example (stripped): "Wow! You dug out 123,456 coins!"
-	private static final Pattern COINS = Pattern.compile("^Wow! You dug out ([\\d,.]+) coins!$");
+	private static final Pattern COINS = Patterns.compile("diana.DianaTrackers.COINS", "^Wow! You dug out ([\\d,.]+) coins!$");
 	// Examples: "Uh oh! You dug out a Minos Hunter!", "Oi! You dug out a Minos Inquisitor!"
-	private static final Pattern MOB = Pattern.compile("^(?:[A-Z][A-Za-z']*! )?You dug (?:out|up) (?:an? |the )?(.+?)!$");
+	private static final Pattern MOB = Patterns.compile("diana.DianaTrackers.MOB", "^(?:[A-Z][A-Za-z' ]*! )?You dug (?:out|up) (?:an? |the )?(.+?)!$");
 	// Examples: "RARE DROP! You dug out a Griffin Feather!", "CRAZY RARE DROP! Daedalus Stick (+120 Magic Find)"
-	private static final Pattern DROP = Pattern.compile("^(?:RARE |CRAZY RARE |VERY RARE )?DROP! (?:You dug out an? )?(.+?)!?(?: \\(.*\\))?$");
+	private static final Pattern DROP = Patterns.compile("diana.DianaTrackers.DROP", "^(?:RARE |CRAZY RARE |VERY RARE )?DROP! (?:You dug out an? )?(.+?)!?(?: \\(.*\\))?$");
 	// Example (tab list): " Magic Find: ✯ 312"
-	private static final Pattern MAGIC_FIND = Pattern.compile("^\\s*Magic Find:\\s*\\W*(\\d[\\d,]*)");
+	private static final Pattern MAGIC_FIND = Patterns.compile("diana.DianaTrackers.MAGIC_FIND", "^\\s*Magic Find:\\s*\\W*(\\d[\\d,]*)");
+
+	static final ProfitTracker TRACKER = new ProfitTracker("diana", "Diana", Category.DIANA);
 
 	private static final Set<String> MOBS = Set.of("Minos Hunter", "Siamese Lynxes", "Minotaur", "Gaia Construct",
 		"Minos Champion", "Minos Inquisitor", "King Minos", "Manticore", "Sphinx");

@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
@@ -27,9 +28,9 @@ import net.minecraft.world.phys.Vec3;
  */
 final class Motes {
 	/** Tooltip line: {@code "Motes Sell Price: 1,234 Motes"} (unverified). */
-	private static final Pattern SELL = Pattern.compile("^Motes Sell Price: ([\\d,.]+) Motes?$");
+	private static final Pattern SELL = Patterns.compile("rift.Motes.SELL", "^Motes Sell Price: ([\\d,.]+) Motes?$");
 	/** Chat: {@code "ORB! Picked up +120 Motes (x2)"} (from the reference's colored form, unverified). */
-	private static final Pattern PICKED_UP = Pattern.compile("^ORB! Picked up \\+.* Motes.*");
+	private static final Pattern PICKED_UP = Patterns.compile("rift.Motes.PICKED_UP", "^ORB! Picked up \\+.* Motes.*");
 
 	private static final RateTracker RATE = new RateTracker();
 	private static final List<Orb> ORBS = new ArrayList<>();

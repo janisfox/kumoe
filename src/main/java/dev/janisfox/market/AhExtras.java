@@ -16,6 +16,7 @@ import dev.janisfox.price.PriceKeys;
 import dev.janisfox.price.Prices;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -29,6 +30,9 @@ import net.minecraft.world.inventory.Slot;
  * hovered item on a price website. All three act only on your key press or on a chat line, nothing is sent to the server.
  */
 public final class AhExtras {
+	// Example: "[Auction] Steve bid 1,234,567 coins on Hyperion and outbid you!"  (wording differs; matched loosely)
+	private static final Pattern OUTBID_CHAT = Patterns.compile("market.AhExtras.OUTBID_CHAT", "^\\[Auction] (\\w{1,16}) .*outbid you.*$");
+
 	public static final Feature OUTBID = Features.register(new Feature("market.outbid", Category.BAZAAR_AH, "Auction outbid warning")
 		.description("Warns with a toast when someone outbids you on an auction."));
 	public static final Feature COPY = Features.register(new Feature("market.underbid", Category.BAZAAR_AH, "Copy underbid price")
@@ -40,9 +44,6 @@ public final class AhExtras {
 		.description("Over an item in a container: copies lowest BIN minus one coin."));
 	public static final KeybindSetting SITE_KEY = Settings.register(new KeybindSetting("price_site", "Open price website", InputConstants.UNKNOWN.getValue())
 		.description("Over an item in a container: opens it on a price website."));
-
-	// Example: "[Auction] Steve bid 1,234,567 coins on Hyperion and outbid you!"  (wording differs; matched loosely)
-	private static final Pattern OUTBID_CHAT = Pattern.compile("^\\[Auction] (\\w{1,16}) .*outbid you.*$");
 
 	private AhExtras() {}
 

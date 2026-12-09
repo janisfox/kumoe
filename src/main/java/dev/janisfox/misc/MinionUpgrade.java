@@ -12,6 +12,7 @@ import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.price.Recipes;
 import dev.janisfox.repo.RepoItems;
 import dev.janisfox.repo.RepoRecipes;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,7 @@ final class MinionUpgrade {
 		.description("Minion tooltips show what the next tier and the highest tier cost in materials at market prices. Shift lists the materials."));
 
 	/** Minion item ids: {@code COBBLESTONE_GENERATOR_7}. */
-	private static final Pattern ID = Pattern.compile("^(.+_GENERATOR)_(\\d+)$");
+	private static final Pattern ID = Patterns.compile("misc.MinionUpgrade.ID", "^(.+_GENERATOR)_(\\d+)$");
 	private static final String[] ROMAN = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"};
 
 	private MinionUpgrade() {}

@@ -3,6 +3,8 @@ package dev.janisfox.waypoint;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import dev.janisfox.util.Patterns;
+
 /**
  * Finds coordinates in free text: {@code x: 12, y: 34, z: 56}, {@code (12, 34, 56)}, {@code 12,34,56} or
  * {@code 12 34 56}. The text around the numbers is returned as {@link Result#rest()} (usually a name).
@@ -10,9 +12,9 @@ import java.util.regex.Pattern;
 public final class CoordParser {
 	private static final String NUM = "(-?\\d+(?:\\.\\d+)?)";
 	// Example: "x: 12, y: 34, z: 56" / "X=12 Y=34 Z=56" / "x 12 y 34 z 56"
-	private static final Pattern LABELED = Pattern.compile("(?i)\\bx\\s*[:=]?\\s*" + NUM + "[,;\\s]+y\\s*[:=]?\\s*" + NUM + "[,;\\s]+z\\s*[:=]?\\s*" + NUM);
+	private static final Pattern LABELED = Patterns.compile("waypoint.CoordParser.LABELED", "(?i)\\bx\\s*[:=]?\\s*" + NUM + "[,;\\s]+y\\s*[:=]?\\s*" + NUM + "[,;\\s]+z\\s*[:=]?\\s*" + NUM);
 	// Example: "(12, 34, 56)" / "12,34,56" / "12 34 56"
-	private static final Pattern PLAIN = Pattern.compile("(?<![\\w.])\\(?\\s*" + NUM + "\\s*[,;\\s]\\s*" + NUM + "\\s*[,;\\s]\\s*" + NUM + "\\s*\\)?(?![\\w.])");
+	private static final Pattern PLAIN = Patterns.compile("waypoint.CoordParser.PLAIN", "(?<![\\w.])\\(?\\s*" + NUM + "\\s*[,;\\s]\\s*" + NUM + "\\s*[,;\\s]\\s*" + NUM + "\\s*\\)?(?![\\w.])");
 
 	/** Parsed position and the surrounding text with the coordinates cut out (trimmed). */
 	public record Result(int x, int y, int z, String rest, boolean labeled) {}

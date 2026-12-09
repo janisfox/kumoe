@@ -7,8 +7,8 @@ import java.util.regex.Pattern;
 
 /** String helpers for Hypixel text. */
 public final class TextUtil {
-	private static final Pattern FORMATTING = Pattern.compile("§[0-9a-fk-orA-FK-OR]");
-	private static final Pattern DURATION_PART = Pattern.compile("(\\d+)\\s*([dhms])", Pattern.CASE_INSENSITIVE);
+	private static final Pattern FORMATTING = Patterns.compile("util.TextUtil.FORMATTING", "§[0-9a-fk-orA-FK-OR]");
+	private static final Pattern DURATION_PART = Patterns.compile("util.TextUtil.DURATION_PART", "(\\d+)\\s*([dhms])", Pattern.CASE_INSENSITIVE);
 
 	private TextUtil() {}
 

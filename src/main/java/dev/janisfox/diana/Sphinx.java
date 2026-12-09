@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 
 /**
@@ -17,7 +18,7 @@ final class Sphinx {
 	private static final long SHOW_MS = 45_000;
 
 	// Example (stripped): "A) Slime" / "   B) Mushroom Desert"
-	private static final Pattern OPTION = Pattern.compile("^\\s*([ABC])\\) (.+?)\\s*$");
+	private static final Pattern OPTION = Patterns.compile("diana.Sphinx.OPTION", "^\\s*([ABC])\\) (.+?)\\s*$");
 
 	/** Question text (lower case) to answer. The set of answers is also used when the question line is not recognised. */
 	private static final Map<String, String> ANSWERS = new LinkedHashMap<>();

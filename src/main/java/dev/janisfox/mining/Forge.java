@@ -15,6 +15,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -32,11 +33,11 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class Forge {
 	/** Lore: {@code "Time Remaining: 1h 23m 4s"}, {@code "Time Remaining: Ready!"}. */
-	private static final Pattern REMAINING = Pattern.compile("^Time Remaining:\\s*(.+)$", Pattern.CASE_INSENSITIVE);
+	private static final Pattern REMAINING = Patterns.compile("mining.Forge.REMAINING", "^Time Remaining:\\s*(.+)$", Pattern.CASE_INSENSITIVE);
 	/** Lore: {@code "Ready!"}, {@code "Completed!"}, {@code "Done!"}, {@code "Click to pick up!"}. */
-	private static final Pattern READY = Pattern.compile("^(?:Ready|Completed|Done|Finished)!?$|^Click to pick up.*$", Pattern.CASE_INSENSITIVE);
+	private static final Pattern READY = Patterns.compile("mining.Forge.READY", "^(?:Ready|Completed|Done|Finished)!?$|^Click to pick up.*$", Pattern.CASE_INSENSITIVE);
 	/** Name or lore: {@code "Slot #3"}. */
-	private static final Pattern SLOT_NO = Pattern.compile("Slot #(\\d+)");
+	private static final Pattern SLOT_NO = Patterns.compile("mining.Forge.SLOT_NO", "Slot #(\\d+)");
 
 	static final class Entry {
 		String name = "";

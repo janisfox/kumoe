@@ -3,6 +3,7 @@ package dev.janisfox.fishing;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.Items;
@@ -13,7 +14,7 @@ import net.minecraft.world.item.Items;
  */
 public final class FishingActivity {
 	/** Action bar: {@code "+12.5 Fishing (1,234/5,000)"}. */
-	private static final Pattern FISHING_XP = Pattern.compile(".*\\+[\\d,.]+ Fishing \\(.*");
+	private static final Pattern FISHING_XP = Patterns.compile("fishing.FishingActivity.FISHING_XP", ".*\\+[\\d,.]+ Fishing \\(.*");
 	private static final long GRACE_MS = 8_000;
 
 	private static long lastActive;

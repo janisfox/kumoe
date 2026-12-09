@@ -16,6 +16,7 @@ import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
@@ -29,9 +30,9 @@ import net.minecraft.world.item.ItemStack;
  */
 final class ForagingProfit {
 	/** Action bar: {@code "+12.5 Foraging (45.32%)"} (percent form). */
-	private static final Pattern XP_PCT = Pattern.compile("\\+([\\d,.]+) Foraging \\(([\\d,.]+)%\\)");
+	private static final Pattern XP_PCT = Patterns.compile("foraging.ForagingProfit.XP_PCT", "\\+([\\d,.]+) Foraging \\(([\\d,.]+)%\\)");
 	/** Action bar: {@code "+12.5 Foraging (1,234/5,000)"} (raw form). */
-	private static final Pattern XP_RAW = Pattern.compile("\\+([\\d,.]+) Foraging \\(([\\d,.]+)/([\\d,.]+)\\)");
+	private static final Pattern XP_RAW = Patterns.compile("foraging.ForagingProfit.XP_RAW", "\\+([\\d,.]+) Foraging \\(([\\d,.]+)/([\\d,.]+)\\)");
 
 	private static ProfitTracker tracker;
 	private static final RateTracker XP_RATE = new RateTracker(java.time.Duration.ofSeconds(90));

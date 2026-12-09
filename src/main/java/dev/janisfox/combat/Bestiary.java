@@ -16,6 +16,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -38,9 +39,9 @@ public final class Bestiary {
 	}
 
 	// "Kills: 1,234/2,000", "Progress to Tier 5: 1,234/2,000"
-	private static final Pattern PROGRESS = Pattern.compile("([\\d,]+)\\s*/\\s*([\\d,]+)");
+	private static final Pattern PROGRESS = Patterns.compile("combat.Bestiary.PROGRESS", "([\\d,]+)\\s*/\\s*([\\d,]+)");
 	// trailing tier: "Zombie 12", "Zombie V"
-	private static final Pattern TIER = Pattern.compile("\\s+(?:\\d+|[IVXL]+)$");
+	private static final Pattern TIER = Patterns.compile("combat.Bestiary.TIER", "\\s+(?:\\d+|[IVXL]+)$");
 
 	private static DataStore<Data> store;
 	private static final Map<String, Integer> SINCE = new HashMap<>();

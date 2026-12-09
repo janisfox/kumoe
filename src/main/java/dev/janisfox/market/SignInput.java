@@ -21,6 +21,7 @@ import dev.janisfox.ui.UIScreen;
 import dev.janisfox.ui.widget.Button;
 import dev.janisfox.ui.widget.Label;
 import dev.janisfox.ui.widget.TextField;
+import dev.janisfox.util.Patterns;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -42,8 +43,8 @@ public final class SignInput {
 
 	/** A sign opened this soon after a menu closed was opened by that menu. */
 	private static final long MENU_MS = 2000;
-	private static final Pattern PROMPT_MARKER = Pattern.compile("^\\^+$");
-	private static final Pattern NUMERIC_PROMPT = Pattern.compile("amount|price|bid|coins|quantity|number|how many", Pattern.CASE_INSENSITIVE);
+	private static final Pattern PROMPT_MARKER = Patterns.compile("market.SignInput.PROMPT_MARKER", "^\\^+$");
+	private static final Pattern NUMERIC_PROMPT = Patterns.compile("market.SignInput.NUMERIC_PROMPT", "amount|price|bid|coins|quantity|number|how many", Pattern.CASE_INSENSITIVE);
 
 	private static String lastMenuTitle = "";
 	private static long lastMenuClosed;

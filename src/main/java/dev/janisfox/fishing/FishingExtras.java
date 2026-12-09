@@ -11,6 +11,7 @@ import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -28,11 +29,11 @@ import net.minecraft.world.phys.Vec3;
  */
 final class FishingExtras {
 	/** Chat: {@code "You spot a Golden Fish surface from beneath the lava!"} (wording from memory). */
-	private static final Pattern GOLDEN_SPOT = Pattern.compile("^You spot a Golden Fish surface from beneath the lava!$");
+	private static final Pattern GOLDEN_SPOT = Patterns.compile("fishing.FishingExtras.GOLDEN_SPOT", "^You spot a Golden Fish surface from beneath the lava!$");
 	/** Chat: {@code "The Golden Fish swims back beneath the lava..."}. */
-	private static final Pattern GOLDEN_GONE = Pattern.compile("^The Golden Fish swims back beneath the lava\\.*$");
+	private static final Pattern GOLDEN_GONE = Patterns.compile("fishing.FishingExtras.GOLDEN_GONE", "^The Golden Fish swims back beneath the lava\\.*$");
 	/** Chat: {@code "TROPHY FISH! You caught a Golden Fish GOLD."}. */
-	private static final Pattern GOLDEN_CAUGHT = Pattern.compile("^TROPHY FISH! You caught an? Golden Fish.*$");
+	private static final Pattern GOLDEN_CAUGHT = Patterns.compile("fishing.FishingExtras.GOLDEN_CAUGHT", "^TROPHY FISH! You caught an? Golden Fish.*$");
 
 	/** The golden fish can show up after this long of uninterrupted lava fishing. */
 	private static final long GOLDEN_AFTER = 180_000;

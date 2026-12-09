@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -25,7 +26,7 @@ public final class DamageSplash {
 	private record Entry(Component source, boolean damage, Result result) {}
 
 	// "✧12,345,678✧" (crit) or "12,345" or "12,345⚔"
-	private static final Pattern DAMAGE = Pattern.compile("^(✧)?\\s*(\\d[\\d,]*)\\s*(✧|[^\\d\\s,]{0,3})?$");
+	private static final Pattern DAMAGE = Patterns.compile("slayer.DamageSplash.DAMAGE", "^(✧)?\\s*(\\d[\\d,]*)\\s*(✧|[^\\d\\s,]{0,3})?$");
 	private static final Map<Integer, Entry> CACHE = new HashMap<>();
 	private static int ticks;
 

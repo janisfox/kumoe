@@ -8,6 +8,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 
 /**
  * Title when a pickaxe or drill ability is ready again ("Mining Speed Boost is now available!", "Pickobulus is now
@@ -18,7 +19,7 @@ final class AbilityReady {
 		.description("Big title when your mining ability (Mining Speed Boost, Pickobulus, ...) is ready again."));
 
 	/** Chat: {@code "Mining Speed Boost is now available!"}. Ability names are one to four words. */
-	private static final Pattern READY = Pattern.compile("^((?:[A-Z][\\w']*)(?: [A-Z][\\w']*){0,3}) is now available!$");
+	private static final Pattern READY = Patterns.compile("mining.AbilityReady.READY", "^((?:[A-Z][\\w']*)(?: [A-Z][\\w']*){0,3}) is now available!$");
 
 	private AbilityReady() {}
 

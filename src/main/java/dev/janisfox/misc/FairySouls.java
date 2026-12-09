@@ -19,6 +19,7 @@ import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
@@ -32,9 +33,9 @@ import net.minecraft.network.chat.Component;
  */
 final class FairySouls {
 	/** Chat: {@code "SOUL! You found a Fairy Soul!"}. */
-	private static final Pattern FOUND = Pattern.compile("^SOUL! You found a Fairy Soul!$");
+	private static final Pattern FOUND = Patterns.compile("misc.FairySouls.FOUND", "^SOUL! You found a Fairy Soul!$");
 	/** Chat: {@code "You have already found that Fairy Soul!"}. */
-	private static final Pattern ALREADY = Pattern.compile("^You have already found that Fairy Soul!$");
+	private static final Pattern ALREADY = Patterns.compile("misc.FairySouls.ALREADY", "^You have already found that Fairy Soul!$");
 
 	/** Saved per profile: keys {@code "<island>:x,y,z"}. */
 	public static final class Data {

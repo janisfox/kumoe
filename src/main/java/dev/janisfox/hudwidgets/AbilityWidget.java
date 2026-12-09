@@ -17,6 +17,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -31,13 +32,13 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class AbilityWidget {
 	/** {@code "-50 Mana (Instant Transmission)"}, possibly surrounded by health/defense text. */
-	private static final Pattern MANA_USE = Pattern.compile(".*?-[\\d,]+ Mana \\(([^)]+)\\).*");
+	private static final Pattern MANA_USE = Patterns.compile("hudwidgets.AbilityWidget.MANA_USE", ".*?-[\\d,]+ Mana \\(([^)]+)\\).*");
 	/** {@code "This ability is on cooldown for 5s."} */
-	private static final Pattern ON_COOLDOWN = Pattern.compile("^This ability is on cooldown for (\\d+(?:\\.\\d+)?)s\\.?$");
+	private static final Pattern ON_COOLDOWN = Patterns.compile("hudwidgets.AbilityWidget.ON_COOLDOWN", "^This ability is on cooldown for (\\d+(?:\\.\\d+)?)s\\.?$");
 	/** Lore: {@code "Ability: Instant Transmission  RIGHT CLICK"}. */
-	private static final Pattern LORE_ABILITY = Pattern.compile("^Ability: (.+?)(?:\\s+[A-Z][A-Z ]+)?$");
+	private static final Pattern LORE_ABILITY = Patterns.compile("hudwidgets.AbilityWidget.LORE_ABILITY", "^Ability: (.+?)(?:\\s+[A-Z][A-Z ]+)?$");
 	/** Lore: {@code "Cooldown: 10s"} or {@code "Cooldown: 1.5s"}. */
-	private static final Pattern LORE_COOLDOWN = Pattern.compile("^Cooldown: (\\d+(?:\\.\\d+)?)s$");
+	private static final Pattern LORE_COOLDOWN = Patterns.compile("hudwidgets.AbilityWidget.LORE_COOLDOWN", "^Cooldown: (\\d+(?:\\.\\d+)?)s$");
 
 	private static final long RETRIGGER_GUARD_MS = 3000; // the mana text stays on the action bar for a while
 	private static final long READY_SHOW_MS = 1500;

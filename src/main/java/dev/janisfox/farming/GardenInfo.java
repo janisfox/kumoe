@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -19,13 +20,13 @@ import net.minecraft.network.chat.Component;
  */
 final class GardenInfo {
 	/** Tab / scoreboard: {@code Garden Level: 7} or {@code Garden Level: VII}. */
-	private static final Pattern LEVEL = Pattern.compile("(?i)garden level:?\\s*([\\dIVXL]+)");
+	private static final Pattern LEVEL = Patterns.compile("farming.GardenInfo.LEVEL", "(?i)garden level:?\\s*([\\dIVXL]+)");
 	/** Tab: {@code Farming Fortune: ☘1,234.5}. */
-	private static final Pattern FORTUNE = Pattern.compile("Farming Fortune:?\\s*☘?\\s*([\\d,.]+)");
+	private static final Pattern FORTUNE = Patterns.compile("farming.GardenInfo.FORTUNE", "Farming Fortune:?\\s*☘?\\s*([\\d,.]+)");
 	/** Tab milestone widget: {@code Wheat 35: 12.3%}. */
-	private static final Pattern MILESTONE = Pattern.compile("^\\s*([A-Z][A-Za-z ]+?) (\\d+): ([\\d.]+)%");
+	private static final Pattern MILESTONE = Patterns.compile("farming.GardenInfo.MILESTONE", "^\\s*([A-Z][A-Za-z ]+?) (\\d+): ([\\d.]+)%");
 	/** Tab: {@code Speed: ✦123}. */
-	private static final Pattern SPEED = Pattern.compile("^\\s*Speed:?\\s*✦?\\s*(\\d+)");
+	private static final Pattern SPEED = Patterns.compile("farming.GardenInfo.SPEED", "^\\s*Speed:?\\s*✦?\\s*(\\d+)");
 
 	private static String level = "", fortune = "", milestone = "";
 	private static int speed = -1;

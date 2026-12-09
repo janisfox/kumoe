@@ -12,6 +12,7 @@ import dev.janisfox.render.Glow;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.core.component.DataComponents;
@@ -25,7 +26,7 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class CommissionHighlights {
 	/** Tab row: {@code "Goblin Slayer: 45%"}, {@code "Ice Walker Slayer: 3%"}, {@code "Star Sentry Puncher: DONE"}. */
-	private static final Pattern MOB_ROW = Pattern.compile("^(.+?) (?:Slayer|Puncher|Killer): (\\d+(?:\\.\\d+)?%|DONE)$");
+	private static final Pattern MOB_ROW = Patterns.compile("mining.CommissionHighlights.MOB_ROW", "^(.+?) (?:Slayer|Puncher|Killer): (\\d+(?:\\.\\d+)?%|DONE)$");
 	/** Menu title of the commissions list. */
 	private static final String MENU = "Commissions";
 

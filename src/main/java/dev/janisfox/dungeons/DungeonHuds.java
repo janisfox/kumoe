@@ -8,6 +8,7 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -16,13 +17,13 @@ import net.minecraft.network.chat.Component;
  */
 final class DungeonHuds {
 	// Action bar: "... ⚡ 3/7 Secrets ..." (stripped text of the whole bar)
-	private static final Pattern ACTION_SECRETS = Pattern.compile("^.*?(\\d+)/(\\d+) Secrets.*$");
+	private static final Pattern ACTION_SECRETS = Patterns.compile("dungeons.DungeonHuds.ACTION_SECRETS", "^.*?(\\d+)/(\\d+) Secrets.*$");
 	// Party chat or system: "Mimic Killed!" / "Mimic Dead!" (also the "$SKYTILS-DUNGEON-SCORE-MIMIC$" marker some mods send)
-	private static final Pattern MIMIC = Pattern.compile("^.*(?:Mimic (?:Killed|Dead)!?|\\$SKYTILS-DUNGEON-SCORE-MIMIC\\$).*$");
+	private static final Pattern MIMIC = Patterns.compile("dungeons.DungeonHuds.MIMIC", "^.*(?:Mimic (?:Killed|Dead)!?|\\$SKYTILS-DUNGEON-SCORE-MIMIC\\$).*$");
 	// Chat at the end of a run: "                     Team Score: 305 (S+)"
-	private static final Pattern TEAM_SCORE = Pattern.compile("^\\s*Team Score: (\\d+) \\((.+)\\)\\s*$");
+	private static final Pattern TEAM_SCORE = Patterns.compile("dungeons.DungeonHuds.TEAM_SCORE", "^\\s*Team Score: (\\d+) \\((.+)\\)\\s*$");
 	// Chat at the end of a run: "                > EXTRA STATS <"
-	private static final Pattern EXTRA_STATS = Pattern.compile("^\\s*> EXTRA STATS <\\s*$");
+	private static final Pattern EXTRA_STATS = Patterns.compile("dungeons.DungeonHuds.EXTRA_STATS", "^\\s*> EXTRA STATS <\\s*$");
 
 	private DungeonHuds() {}
 

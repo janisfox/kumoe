@@ -11,6 +11,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -20,7 +21,7 @@ import net.minecraft.client.Minecraft;
  */
 public final class GhostTracker {
 	// "RARE DROP! (Sorrow)", "VERY RARE DROP! (Volta) (+120% ✯ Magic Find)"
-	private static final Pattern DROP = Pattern.compile(
+	private static final Pattern DROP = Patterns.compile("combat.GhostTracker.DROP", 
 		"^\\s*(?:RARE|VERY RARE|CRAZY RARE|INSANE) DROP!\\s*\\((.+?)\\)(?: \\(\\+[\\d,.]+% ✯ Magic Find\\))?\\s*$");
 
 	private static ProfitTracker tracker;

@@ -10,6 +10,7 @@ import dev.janisfox.entity.SkyBlockMob;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -27,9 +28,9 @@ import net.minecraft.world.phys.Vec3;
  */
 final class BossHelpers {
 	// Chat: "[BOSS] The Watcher: Oh.. hello?" (the Watcher has a different greeting per floor; the blood room starts)
-	private static final Pattern BLOOD_START = Pattern.compile("^\\[BOSS\\] The Watcher: (?:Congratulations, you made it through the Entrance\\.|Ah, you've finally arrived\\.|Ah, we meet again.*|So you made it this far.*|You've managed to scratch and claw your way here, eh\\?|I'm starting to get tired of seeing you around here.*|Oh\\.\\. hello\\?|Things feel a little more roomy now, eh\\?)$");
+	private static final Pattern BLOOD_START = Patterns.compile("dungeons.BossHelpers.BLOOD_START", "^\\[BOSS\\] The Watcher: (?:Congratulations, you made it through the Entrance\\.|Ah, you've finally arrived\\.|Ah, we meet again.*|So you made it this far.*|You've managed to scratch and claw your way here, eh\\?|I'm starting to get tired of seeing you around here.*|Oh\\.\\. hello\\?|Things feel a little more roomy now, eh\\?)$");
 	// Chat: "[BOSS] The Watcher: Let's see how you can handle this." (the Watcher moves on)
-	private static final Pattern BLOOD_MOVE = Pattern.compile("^\\[BOSS\\] The Watcher: Let's see how you can handle this\\.$");
+	private static final Pattern BLOOD_MOVE = Patterns.compile("dungeons.BossHelpers.BLOOD_MOVE", "^\\[BOSS\\] The Watcher: Let's see how you can handle this\\.$");
 
 	/** The Watcher moves about 20.5 s after the blood room opens. */
 	private static final int MOVE_TICKS = 410;

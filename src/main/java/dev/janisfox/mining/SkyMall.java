@@ -16,6 +16,7 @@ import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.network.chat.Component;
 
@@ -30,7 +31,7 @@ final class SkyMall {
 		new BoolSetting("mining.skymall.toast", Category.MINING, "Toast when it changes", false).parent(FEATURE));
 
 	/** Chat (after "New day! Your Sky Mall buff changed!"): {@code "New buff: Gain +100 ⸕ Mining Speed."}. */
-	private static final Pattern BUFF = Pattern.compile("^New buff: (.+?)\\.?$");
+	private static final Pattern BUFF = Patterns.compile("mining.SkyMall.BUFF", "^New buff: (.+?)\\.?$");
 
 	/** Saved buff and the SkyBlock day it was announced. */
 	public static final class State {

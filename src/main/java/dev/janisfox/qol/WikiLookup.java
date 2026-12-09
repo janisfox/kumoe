@@ -16,6 +16,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -54,9 +55,9 @@ public final class WikiLookup {
 			.description("Which wiki to open.").parent(WIKI));
 
 	// Example: "[Lvl 100] Ender Dragon" -> "Ender Dragon"
-	private static final Pattern PET_LEVEL = Pattern.compile("^\\[Lvl \\d+\\]\\s*");
+	private static final Pattern PET_LEVEL = Patterns.compile("qol.WikiLookup.PET_LEVEL", "^\\[Lvl \\d+\\]\\s*");
 	// Example: "Withered Hyperion ✪✪✪✪✪➎" -> stars and master-star glyphs are removed
-	private static final Pattern STARS = Pattern.compile("[\\s✪✦➊➋➌➍➎⚚]+$");
+	private static final Pattern STARS = Patterns.compile("qol.WikiLookup.STARS", "[\\s✪✦➊➋➌➍➎⚚]+$");
 
 	private static KeyMapping wikiKey;
 

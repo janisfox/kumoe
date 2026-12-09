@@ -15,6 +15,7 @@ import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -24,7 +25,7 @@ import net.minecraft.network.chat.Component;
  */
 final class CenturyCakes {
 	// Example: "Yum! You gain +2❁ Strength for 48 hours!", "Big Yum! You refresh +5☘ Farming Fortune for 48 hours!"
-	private static final Pattern EAT = Pattern.compile("^(?:Big )?Yum! You (?:gain|refresh) (.+?) for (\\d+) hours?!$");
+	private static final Pattern EAT = Patterns.compile("events.CenturyCakes.EAT", "^(?:Big )?Yum! You (?:gain|refresh) (.+?) for (\\d+) hours?!$");
 	/** Reminder id prefix; one reminder per profile ({@code kumoe:century_cake:<profile>}). */
 	private static final String REMINDER_PREFIX = "kumoe:century_cake:";
 	/** Buffs ending within this window of each other are shown as one line. */

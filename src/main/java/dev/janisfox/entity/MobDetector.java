@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -39,7 +40,7 @@ public final class MobDetector {
 
 	// Examples: "[Lv25] ✯ Zombie 1,234/2,000❤", "✯ Lost Adventurer 5.4M❤", "[Lv100] Revenant Horror 12.3M/15M❤",
 	// "[Lv30] ♨ Corrupted Zombie 100/100❤" (the corruption symbol is a guess, "Corrupted" in the name also counts).
-	private static final Pattern TAG = Pattern.compile(
+	private static final Pattern TAG = Patterns.compile("entity.MobDetector.TAG", 
 		"^(?:\\[Lv(\\d+)\\]\\s*)?([✯♨☠]\\s*)*(.+?)\\s+([\\d,.]+[kKmMbB]?)(?:/([\\d,.]+[kKmMbB]?))?❤$");
 
 	private static final Map<Integer, SkyBlockMob> MOBS = new HashMap<>();

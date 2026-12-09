@@ -13,6 +13,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -24,13 +25,13 @@ import net.minecraft.world.effect.MobEffectInstance;
  */
 final class EffectsWidget {
 	/** Tab list header: {@code "Active Effects"} or {@code "Active Effects: (3)"}. */
-	private static final Pattern EFFECTS_HEADER = Pattern.compile("^Active Effects\\b.*$");
+	private static final Pattern EFFECTS_HEADER = Patterns.compile("hudwidgets.EffectsWidget.EFFECTS_HEADER", "^Active Effects\\b.*$");
 	/** Tab list: {@code "You have a God Potion active! 22:10:15"}. */
-	private static final Pattern GOD_POTION = Pattern.compile("^You have a God Potion active! (\\S+)$");
+	private static final Pattern GOD_POTION = Patterns.compile("hudwidgets.EffectsWidget.GOD_POTION", "^You have a God Potion active! (\\S+)$");
 	/** Tab list effect row: {@code "Strength VII 08:03"} or {@code "Speed 3 1:02:03"}. */
-	private static final Pattern EFFECT_ROW = Pattern.compile("^(.+?) (\\d+:\\d{2}(?::\\d{2})?)$");
+	private static final Pattern EFFECT_ROW = Patterns.compile("hudwidgets.EffectsWidget.EFFECT_ROW", "^(.+?) (\\d+:\\d{2}(?::\\d{2})?)$");
 	/** Tab list: {@code "Cookie Buff"} (value on the next line) or {@code "Cookie Buff: 3d 22h"}. */
-	private static final Pattern COOKIE = Pattern.compile("^Cookie Buff:?\\s*(.*)$");
+	private static final Pattern COOKIE = Patterns.compile("hudwidgets.EffectsWidget.COOKIE", "^Cookie Buff:?\\s*(.*)$");
 	private static final int MAX_EFFECTS = 8;
 
 	static final Feature FEATURE = Features.register(new Feature("hud.effects", Category.HUD, "Active effects")

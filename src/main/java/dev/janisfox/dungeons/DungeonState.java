@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 
 /**
@@ -15,23 +16,23 @@ import dev.janisfox.util.Safe;
  */
 final class DungeonState {
 	// Sidebar: "The Catacombs (F7)", "The Catacombs (M7)", "The Catacombs (E)"
-	private static final Pattern FLOOR = Pattern.compile("^The Catacombs \\(([FME]\\d?)\\)$");
+	private static final Pattern FLOOR = Patterns.compile("dungeons.DungeonState.FLOOR", "^The Catacombs \\(([FME]\\d?)\\)$");
 	// Sidebar: "Time Elapsed: 08m 23s", "Time Elapsed: 1h 02m 03s"
-	private static final Pattern TIME = Pattern.compile("^Time Elapsed: (?:(\\d+)h )?(?:(\\d+)m )?(\\d+)s$");
+	private static final Pattern TIME = Patterns.compile("dungeons.DungeonState.TIME", "^Time Elapsed: (?:(\\d+)h )?(?:(\\d+)m )?(\\d+)s$");
 	// Sidebar: "Cleared: 60% (123)" (the number in brackets is the game's own score estimate)
-	private static final Pattern CLEARED = Pattern.compile("^Cleared: (\\d+)%(?: \\((\\d+)\\))?$");
+	private static final Pattern CLEARED = Patterns.compile("dungeons.DungeonState.CLEARED", "^Cleared: (\\d+)%(?: \\((\\d+)\\))?$");
 	// Tab: "Secrets Found: 45%" (or "Secrets Found: 45.5%")
-	private static final Pattern SECRETS = Pattern.compile("^Secrets Found: (\\d+(?:\\.\\d+)?)%$");
+	private static final Pattern SECRETS = Patterns.compile("dungeons.DungeonState.SECRETS", "^Secrets Found: (\\d+(?:\\.\\d+)?)%$");
 	// Tab: "Crypts: 3"
-	private static final Pattern CRYPTS = Pattern.compile("^Crypts: (\\d+)$");
+	private static final Pattern CRYPTS = Patterns.compile("dungeons.DungeonState.CRYPTS", "^Crypts: (\\d+)$");
 	// Tab: "Deaths: (1)" or "Team Deaths: 1"
-	private static final Pattern DEATHS = Pattern.compile("^(?:Team )?Deaths: \\(?(\\d+)\\)?$");
+	private static final Pattern DEATHS = Patterns.compile("dungeons.DungeonState.DEATHS", "^(?:Team )?Deaths: \\(?(\\d+)\\)?$");
 	// Tab: "Completed Rooms: 12"
-	private static final Pattern ROOMS = Pattern.compile("^Completed Rooms: (\\d+)$");
+	private static final Pattern ROOMS = Patterns.compile("dungeons.DungeonState.ROOMS", "^Completed Rooms: (\\d+)$");
 	// Tab: "Puzzles: (3)"
-	private static final Pattern PUZZLES = Pattern.compile("^Puzzles: \\((\\d+)\\)$");
+	private static final Pattern PUZZLES = Patterns.compile("dungeons.DungeonState.PUZZLES", "^Puzzles: \\((\\d+)\\)$");
 	// Tab: "Water Board: [✔]", "Boulder: [✖] (Name)", "Creeper Beams: [✦]"
-	private static final Pattern PUZZLE_LINE = Pattern.compile("^(.+?): \\[([✔✖✦])\\].*$");
+	private static final Pattern PUZZLE_LINE = Patterns.compile("dungeons.DungeonState.PUZZLE_LINE", "^(.+?): \\[([✔✖✦])\\].*$");
 
 	/** Result of {@link #score()}. */
 	record Score(int skill, int explore, int speed, int bonus, int total, String rank, int toSPlus, int toS) {}

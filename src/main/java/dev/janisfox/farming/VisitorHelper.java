@@ -21,6 +21,7 @@ import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -54,15 +55,15 @@ public final class VisitorHelper {
 	private static final String REQUIRED = "Items Required:";
 	private static final String REWARDS = "Rewards:";
 	/** {@code Enchanted Hay Bale x12} or just {@code Wheat}. */
-	private static final Pattern REQ_LINE = Pattern.compile("^(.+?)(?: x([\\d,]+))?$");
+	private static final Pattern REQ_LINE = Patterns.compile("farming.VisitorHelper.REQ_LINE", "^(.+?)(?: x([\\d,]+))?$");
 	/** {@code +20 Copper}, {@code +1 Garden Experience}, {@code 2x Overgrown Grass}. */
-	private static final Pattern REW_LINE = Pattern.compile("^\\+?([\\d,]+)x? (.+)$");
+	private static final Pattern REW_LINE = Patterns.compile("farming.VisitorHelper.REW_LINE", "^\\+?([\\d,]+)x? (.+)$");
 	/** Tab list: {@code Visitors: (3)}. */
-	private static final Pattern TAB_VISITORS = Pattern.compile("^\\s*Visitors: \\((\\d+)\\)");
+	private static final Pattern TAB_VISITORS = Patterns.compile("farming.VisitorHelper.TAB_VISITORS", "^\\s*Visitors: \\((\\d+)\\)");
 	/** Tab list: {@code Next Visitor: 2m 10s}. */
-	private static final Pattern TAB_NEXT = Pattern.compile("^\\s*Next Visitor:\\s*(.+)$");
+	private static final Pattern TAB_NEXT = Patterns.compile("farming.VisitorHelper.TAB_NEXT", "^\\s*Next Visitor:\\s*(.+)$");
 	/** Chat: {@code [NPC] Jack: Hello there!} (visitor dialogue). */
-	private static final Pattern NPC_CHAT = Pattern.compile("\\[NPC\\] .+?: .*");
+	private static final Pattern NPC_CHAT = Patterns.compile("farming.VisitorHelper.NPC_CHAT", "\\[NPC\\] .+?: .*");
 	/** Reward names that are always worth a warning (substring, lower case). Unverified list. */
 	private static final String[] RARE_REWARDS = {"space helmet", "dedication", "cultivating", "turbo-", "overgrown grass", "jungle key", "rune", "pet", "bandana", "fine flour"};
 

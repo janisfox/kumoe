@@ -12,6 +12,7 @@ import dev.janisfox.command.KumoeCommands;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -21,11 +22,11 @@ import net.minecraft.network.chat.Component;
 final class DianaExtras {
 	// Examples (stripped): "You summoned your Griffin!", "Autopet equipped your [Lvl 100] Griffin! VIEW RULE",
 	// "You despawned your Griffin!"
-	private static final Pattern SUMMONED = Pattern.compile("^You summoned your (.+?)!$");
-	private static final Pattern AUTOPET = Pattern.compile("^Autopet equipped your (?:\\[Lvl \\d+\\] )?(.+?)! VIEW RULE$");
-	private static final Pattern DESPAWNED = Pattern.compile("^You despawned your .+!$");
+	private static final Pattern SUMMONED = Patterns.compile("diana.DianaExtras.SUMMONED", "^You summoned your (.+?)!$");
+	private static final Pattern AUTOPET = Patterns.compile("diana.DianaExtras.AUTOPET", "^Autopet equipped your (?:\\[Lvl \\d+\\] )?(.+?)! VIEW RULE$");
+	private static final Pattern DESPAWNED = Patterns.compile("diana.DianaExtras.DESPAWNED", "^You despawned your .+!$");
 	// Tab list pet widget: a "Pet:" header followed by "[Lvl 100] Griffin" (assumed layout).
-	private static final Pattern TAB_PET = Pattern.compile("^\\s*\\[Lvl \\d+\\] (.+?)\\s*$");
+	private static final Pattern TAB_PET = Patterns.compile("diana.DianaExtras.TAB_PET", "^\\s*\\[Lvl \\d+\\] (.+?)\\s*$");
 
 	private static final long WARN_GAP_MS = 20_000;
 

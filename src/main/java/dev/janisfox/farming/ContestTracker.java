@@ -18,6 +18,7 @@ import dev.janisfox.net.Http;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -43,11 +44,11 @@ public final class ContestTracker {
 	private static final long HOUR = 3_600_000L, MINUTE = 60_000L;
 	private static final long OFFSET = 15 * MINUTE, LENGTH = 20 * MINUTE;
 	/** Scoreboard: {@code Collected 12,345}. */
-	private static final Pattern SB_COLLECTED = Pattern.compile("^Collected ([\\d,]+)");
+	private static final Pattern SB_COLLECTED = Patterns.compile("farming.ContestTracker.SB_COLLECTED", "^Collected ([\\d,]+)");
 	/** Scoreboard: {@code BRONZE with 12,345} (also SILVER, GOLD, PLATINUM, DIAMOND). */
-	private static final Pattern SB_MEDAL = Pattern.compile("^([A-Z]+) with ([\\d,]+)");
+	private static final Pattern SB_MEDAL = Patterns.compile("farming.ContestTracker.SB_MEDAL", "^([A-Z]+) with ([\\d,]+)");
 	/** Scoreboard: {@code Top 12.5%} or {@code #123}. */
-	private static final Pattern SB_POSITION = Pattern.compile("^(?:Top [\\d.]+%|#[\\d,]+)");
+	private static final Pattern SB_POSITION = Patterns.compile("farming.ContestTracker.SB_POSITION", "^(?:Top [\\d.]+%|#[\\d,]+)");
 
 	private static volatile List<Crops> crops = List.of();
 	private static volatile boolean fetchFailed;

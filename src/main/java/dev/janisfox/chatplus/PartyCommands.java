@@ -12,6 +12,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.Party;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Patterns;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -22,7 +23,7 @@ import net.minecraft.client.Minecraft;
  */
 public final class PartyCommands {
 	// Example: "Party > [MVP+] Steve: !warp"  /  "Party > Steve: !ptme"
-	private static final Pattern PARTY_CHAT = Pattern.compile("^Party > (?:\\[[^\\]]+\\] )?(\\w{1,16}): !(\\w+)(?: (\\w{1,16}))?$");
+	private static final Pattern PARTY_CHAT = Patterns.compile("chatplus.PartyCommands.PARTY_CHAT", "^Party > (?:\\[[^\\]]+\\] )?(\\w{1,16}): !(\\w+)(?: (\\w{1,16}))?$");
 
 	public static final Feature FEATURE = Features.register(new Feature("chat.party_commands", Category.CHAT, "Party chat commands")
 		.description("Lets party members use !warp, !ptme and !allinvite in party chat while you lead the party. Off by default; the commands only run while \"Run the commands\" is on as well.")

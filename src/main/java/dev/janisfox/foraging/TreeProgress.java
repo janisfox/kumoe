@@ -8,6 +8,7 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
@@ -21,7 +22,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
  * {@code "FIG TREE 88%"}; the closest one within range is mirrored in a HUD while an axe is held. Display only.
  */
 final class TreeProgress {
-	private static final Pattern TREE = Pattern.compile("^(\\w+) TREE (\\d+)%$");
+	private static final Pattern TREE = Patterns.compile("foraging.TreeProgress.TREE", "^(\\w+) TREE (\\d+)%$");
 	private static final double RANGE_SQ = 24 * 24;
 
 	private static volatile List<Component> lines = List.of();

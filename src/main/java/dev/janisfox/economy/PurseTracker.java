@@ -15,6 +15,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.RateTracker;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
@@ -30,9 +31,9 @@ import net.minecraft.network.chat.Component;
  */
 public final class PurseTracker {
 	/** {@code Purse: 1,234,567}, {@code Piggy: 1,234}, {@code Purse: 1,234,567 (+5)}, {@code Piggy: 12,345 (-300)} */
-	private static final Pattern PURSE = Pattern.compile("^(?:Purse|Piggy):\\s*([\\d,]+(?:\\.\\d+)?)(?:\\s*\\([+-][\\d,.]+\\))?");
+	private static final Pattern PURSE = Patterns.compile("economy.PurseTracker.PURSE", "^(?:Purse|Piggy):\\s*([\\d,]+(?:\\.\\d+)?)(?:\\s*\\([+-][\\d,.]+\\))?");
 	/** Tab list: {@code Bank: 12.3M}, {@code Bank: 1,234,567}, possibly followed by {@code / 5.1M}. */
-	private static final Pattern BANK = Pattern.compile("^Bank:\\s*([\\d.,]+[kKmMbB]?)");
+	private static final Pattern BANK = Patterns.compile("economy.PurseTracker.BANK", "^Bank:\\s*([\\d.,]+[kKmMbB]?)");
 
 	private static final int POLL_TICKS = 10;
 

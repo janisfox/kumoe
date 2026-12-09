@@ -21,6 +21,7 @@ import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -37,13 +38,13 @@ import net.minecraft.world.item.component.ItemLore;
  */
 final class Hunting {
 	/** Chat: {@code "You caught a Hideonleaf Shard!"} / {@code "You caught 3x Invisibug Shard."} (unverified). */
-	private static final Pattern CATCH = Pattern.compile("^You caught (?:an? |(\\d+)x )?(.+?) Shard[!.]?$");
+	private static final Pattern CATCH = Patterns.compile("foraging.Hunting.CATCH", "^You caught (?:an? |(\\d+)x )?(.+?) Shard[!.]?$");
 	/** Menu titles (unverified): the shard box and the attribute menu. */
 	private static final String BOX = "Hunting Box", ATTRIBUTE_MENU = "Attribute Menu";
 	/** Lore: {@code "Level 3/10"} or {@code "Attribute Level: 3"}. */
-	private static final Pattern LEVEL = Pattern.compile("^(?:Attribute )?Level:? (\\d+)(?:/(\\d+))?$");
+	private static final Pattern LEVEL = Patterns.compile("foraging.Hunting.LEVEL", "^(?:Attribute )?Level:? (\\d+)(?:/(\\d+))?$");
 	/** Lore of a lasso: {@code "Cooldown: 3s"}, {@code "Charges: 2/3"}. */
-	private static final Pattern LASSO_LINE = Pattern.compile("^(Cooldown|Charges?|Uses|Range).*$");
+	private static final Pattern LASSO_LINE = Patterns.compile("foraging.Hunting.LASSO_LINE", "^(Cooldown|Charges?|Uses|Range).*$");
 
 	static final class Seen {
 		Set<String> names = new HashSet<>();

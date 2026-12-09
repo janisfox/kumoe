@@ -7,14 +7,15 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Patterns;
 import net.minecraft.network.chat.Component;
 
 /** Scatha: worm spawn cooldown HUD (counted from the spawn message) and a title for the pet drop. */
 final class Scatha {
 	/** Chat: {@code "You hear the sound of something approaching..."} (worm spawn; wording unverified). */
-	private static final Pattern SPAWN = Pattern.compile("^You hear the sound of something approaching.*$");
+	private static final Pattern SPAWN = Patterns.compile("mining.Scatha.SPAWN", "^You hear the sound of something approaching.*$");
 	/** Chat: {@code "PET DROP! Scatha (+1 Magic Find)"}, possibly with a rarity word before the name. */
-	private static final Pattern DROP = Pattern.compile("^PET DROP! (?:\\w+ )?Scatha.*$");
+	private static final Pattern DROP = Patterns.compile("mining.Scatha.DROP", "^PET DROP! (?:\\w+ )?Scatha.*$");
 
 	private static long spawnedAt;
 

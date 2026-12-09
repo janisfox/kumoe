@@ -13,6 +13,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Patterns;
 import dev.janisfox.util.Safe;
 
 /**
@@ -24,10 +25,10 @@ public final class PlayerFormat {
 	 * Groups: 1 channel prefix, 2 level, 3 icon before rank, 4 rank, 5 name, 6 icon after name.
 	 * Examples: "[217] ♲ [MVP+] Steve: hi", "Party > [VIP] Alex: hi", "[120] Steve ☀: hi", "Guild > Steve: hi".
 	 */
-	static final Pattern PLAYER_LINE = Pattern.compile(
+	static final Pattern PLAYER_LINE = Patterns.compile("chatplus.PlayerFormat.PLAYER_LINE", 
 		"^((?:Party|Guild|Officer|Co-op) > )?(?:\\[(\\d{1,4})\\] )?([♲☀Ⓑ] )?((?:\\[[^\\]]+\\] )?)(\\w{1,16})(?: ([♲☀Ⓑ]))?: .*$");
 	// Example (tab list): "[217] ♲ [MVP+] Steve" or "[217] Steve ♲"
-	private static final Pattern TAB_PLAYER = Pattern.compile("^\\[(\\d{1,4})\\] (?:([♲☀Ⓑ]) )?(?:\\[[^\\]]+\\] )?(\\w{3,16})(?: ([♲☀Ⓑ]))?\\b.*$");
+	private static final Pattern TAB_PLAYER = Patterns.compile("chatplus.PlayerFormat.TAB_PLAYER", "^\\[(\\d{1,4})\\] (?:([♲☀Ⓑ]) )?(?:\\[[^\\]]+\\] )?(\\w{3,16})(?: ([♲☀Ⓑ]))?\\b.*$");
 
 	public static final Feature FEATURE = Features.register(new Feature("chat.format", Category.CHAT, "Player chat formatting")
 		.description("Tidy up player chat lines: profile icons, level colors and shorter rank tags."));

@@ -19,6 +19,7 @@ import dev.janisfox.hudwidgets.MayorInfo;
 import dev.janisfox.skyblock.Party;
 import dev.janisfox.tablist.TabWidget;
 import dev.janisfox.tablist.TabWidgets;
+import dev.janisfox.util.Patterns;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -27,37 +28,37 @@ import net.minecraft.network.chat.Component;
  */
 final class Elements {
 	/** Sidebar: {@code "12/05/26 m42X"} (date and lobby code). */
-	private static final Pattern DATE_LOBBY = Pattern.compile("^\\d{1,2}/\\d{1,2}/\\d{2,4} (\\S+)$");
+	private static final Pattern DATE_LOBBY = Patterns.compile("scoreboard.Elements.DATE_LOBBY", "^\\d{1,2}/\\d{1,2}/\\d{2,4} (\\S+)$");
 	/** Sidebar: {@code "Late Spring 15th"}. */
-	private static final Pattern SB_DATE = Pattern.compile("^(?:(?:Early|Late) )?(?:Spring|Summer|Autumn|Winter) \\d+\\w\\w$");
+	private static final Pattern SB_DATE = Patterns.compile("scoreboard.Elements.SB_DATE", "^(?:(?:Early|Late) )?(?:Spring|Summer|Autumn|Winter) \\d+\\w\\w$");
 	/** Sidebar: {@code "10:20pm ☽"} or {@code "10:20am ☀"}. */
-	private static final Pattern SB_TIME = Pattern.compile("^(\\d{1,2}:\\d{2}[ap]m)\\s*(.*)$");
+	private static final Pattern SB_TIME = Patterns.compile("scoreboard.Elements.SB_TIME", "^(\\d{1,2}:\\d{2}[ap]m)\\s*(.*)$");
 	/** Sidebar: {@code "⏣ Village"}, {@code "ф Wizard Tower"} in the Rift. */
-	private static final Pattern LOCATION = Pattern.compile("^([⏣ф]) (.+)$");
+	private static final Pattern LOCATION = Patterns.compile("scoreboard.Elements.LOCATION", "^([⏣ф]) (.+)$");
 	/**
 	 * Sidebar: {@code "Purse: 1,234"}, {@code "Piggy: 1,234"}, optionally {@code "Purse: 1,234 (+5)"}. Hypixel cuts long
 	 * sidebar lines, so the change may come without its closing parenthesis ({@code "Purse: 12,345,678 (+1,23"}).
 	 */
-	private static final Pattern PURSE = Pattern.compile("^(Purse|Piggy): ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
-	private static final Pattern BITS = Pattern.compile("^Bits: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
-	private static final Pattern MOTES = Pattern.compile("^Motes: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
-	private static final Pattern COPPER = Pattern.compile("^Copper: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
-	private static final Pattern NORTH_STARS = Pattern.compile("^North Stars: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
+	private static final Pattern PURSE = Patterns.compile("scoreboard.Elements.PURSE", "^(Purse|Piggy): ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
+	private static final Pattern BITS = Patterns.compile("scoreboard.Elements.BITS", "^Bits: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
+	private static final Pattern MOTES = Patterns.compile("scoreboard.Elements.MOTES", "^Motes: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
+	private static final Pattern COPPER = Patterns.compile("scoreboard.Elements.COPPER", "^Copper: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
+	private static final Pattern NORTH_STARS = Patterns.compile("scoreboard.Elements.NORTH_STARS", "^North Stars: ([\\d,.]+)\\s*(\\([^)]*\\)?)?.*$");
 	/** Tab list: {@code "Gems: 1,234"}. */
-	private static final Pattern GEMS = Pattern.compile("^Gems: (.+)$");
+	private static final Pattern GEMS = Patterns.compile("scoreboard.Elements.GEMS", "^Gems: (.+)$");
 	/** Tab list: {@code "Bank: 12.5M"} or {@code "Bank: 12.5M / 1.2M"} (co-op). */
-	private static final Pattern BANK = Pattern.compile("^Bank: (.+)$");
+	private static final Pattern BANK = Patterns.compile("scoreboard.Elements.BANK", "^Bank: (.+)$");
 	/** Sidebar: {@code "Cold: -20❄"}. */
-	private static final Pattern COLD = Pattern.compile("^Cold: (.+)$");
+	private static final Pattern COLD = Patterns.compile("scoreboard.Elements.COLD", "^Cold: (.+)$");
 	/** Sidebar: {@code "Heat: 35♨"}. */
-	private static final Pattern HEAT = Pattern.compile("^Heat: (.+)$");
+	private static final Pattern HEAT = Patterns.compile("scoreboard.Elements.HEAT", "^Heat: (.+)$");
 	/** Sidebar or tab list: {@code "Mithril Powder: 12,345"} or {@code "Mithril: 12,345"}. */
-	private static final Pattern POWDER = Pattern.compile("^(Mithril|Gemstone|Glacite)(?: Powder)?: (.+)$");
+	private static final Pattern POWDER = Patterns.compile("scoreboard.Elements.POWDER", "^(Mithril|Gemstone|Glacite)(?: Powder)?: (.+)$");
 	/** Tab list: {@code "God Potion: 23h 4m"}. */
-	private static final Pattern GOD_POTION = Pattern.compile("^God Potion: (.+)$");
+	private static final Pattern GOD_POTION = Patterns.compile("scoreboard.Elements.GOD_POTION", "^God Potion: (.+)$");
 	/** Tab list: {@code "You have a God Potion active! 23h 4m"}. */
-	private static final Pattern GOD_POTION_ALT = Pattern.compile("^You have a God Potion active! (.+)$");
-	private static final Pattern FOOTER = Pattern.compile("^(?:www\\.)?[\\w.-]+\\.(?:net|com)$");
+	private static final Pattern GOD_POTION_ALT = Patterns.compile("scoreboard.Elements.GOD_POTION_ALT", "^You have a God Potion active! (.+)$");
+	private static final Pattern FOOTER = Patterns.compile("scoreboard.Elements.FOOTER", "^(?:www\\.)?[\\w.-]+\\.(?:net|com)$");
 	private static final DateTimeFormatter IRL = DateTimeFormatter.ofPattern("HH:mm");
 
 	private Elements() {}
