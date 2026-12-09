@@ -24,8 +24,9 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.HudManager;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
+import dev.janisfox.util.SafeFiles;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -58,10 +59,16 @@ public class KumoeClient implements ClientModInitializer {
 
 		openMenu = Settings.register(new KeybindSetting("menu", "Open the Kumoe menu", GLFW.GLFW_KEY_RIGHT_SHIFT)).mapping();
 
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (pendingScreen != null) {
 				mc.gui.setScreen(pendingScreen);
 				pendingScreen = null;
+			}
+			if (mc.player != null) {
+				for (SafeFiles.Kept kept : SafeFiles.drainUnreported()) {
+					Notify.chat("§cCould not read §f" + kept.name() + "§c, so its defaults are used. The old file was kept as §f"
+						+ kept.keptAs() + "§c next to it in config/kumoe.");
+				}
 			}
 			while (openMenu.consumeClick()) {
 				if (mc.gui.screen() == null) mc.gui.setScreen(new MenuScreen(null));

@@ -12,9 +12,9 @@ import dev.janisfox.util.DataStore;
 import dev.janisfox.repo.RepoConstants;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -39,7 +39,7 @@ final class EnigmaSouls {
 	static void init() {
 		store = DataStore.ofProfile("rift_enigma", Data.class, Data::new);
 		ChatHooks.onChat(FOUND, m -> markNearest());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 40) return;
 			ticks = 0;
 			if (!RiftModule.ENIGMA.isEnabled() || !SkyBlock.isOn(Island.THE_RIFT)) {

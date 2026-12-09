@@ -10,8 +10,8 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.skyblock.SkyBlockCalendar;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -57,7 +57,7 @@ final class Seasonal {
 		TextHud.of("events.stonks", "Stonks Auction", Seasonal::stonksLines)
 			.title("Stonks Auction").refreshTicks(10).minWidth(110).at(0.01f, 0.9f)
 			.showWhen(() -> EventsModule.STONKS.isEnabled() && SkyBlock.inSkyBlock() && stonksRunning()).register();
-		ClientTickEvents.END_CLIENT_TICK.register(Seasonal::tick);
+		Safe.endTick(Seasonal::tick);
 		TextHud.of("events.spooky", "Spooky candy", Seasonal::spookyLines)
 			.title("Spooky Festival").refreshTicks(10).minWidth(110).at(0.01f, 0.6f)
 			.showWhen(() -> EventsModule.SPOOKY.isEnabled() && SkyBlock.inSkyBlock() && CANDY_START[0] >= 0).register();

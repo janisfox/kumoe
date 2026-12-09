@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -23,7 +23,7 @@ public final class Nametags {
 	private Nametags() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			enabled = RenderModule.NAMETAGS.isEnabled();
 			hideOthers = enabled && RenderModule.HIDE_NAMETAGS.enabled();
 			if (!enabled) return;

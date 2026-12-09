@@ -11,8 +11,8 @@ import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -37,7 +37,7 @@ final class WishingCompass {
 	private WishingCompass() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			long now = System.currentTimeMillis();
 			synchronized (TRAIL) {
 				if (!TRAIL.isEmpty() && now - lastParticle > TRAIL_GAP_MS) finishTrail();

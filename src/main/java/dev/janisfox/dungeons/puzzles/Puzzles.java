@@ -6,7 +6,7 @@ import dev.janisfox.dungeons.map.RoomInfo;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 
 /** Runs the solvers of the room the player is in. Higher or Lower (blaze) lives in the dungeon highlights. */
@@ -22,7 +22,7 @@ public final class Puzzles {
 
 	public static void init() {
 		PuzzleSettings.init();
-		ClientTickEvents.END_CLIENT_TICK.register(Puzzles::tick);
+		Safe.endTick(Puzzles::tick);
 		WorldRender.onRender(Puzzles::render);
 	}
 

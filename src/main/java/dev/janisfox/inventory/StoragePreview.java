@@ -12,8 +12,8 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -33,7 +33,7 @@ public final class StoragePreview {
 	private StoragePreview() {}
 
 	public static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!PREVIEW.isEnabled() || !SkyBlock.inSkyBlock()) return;
 			String name = TextUtil.strip(stack.getHoverName().getString()).strip();
 			String key = keyOf(name);

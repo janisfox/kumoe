@@ -12,8 +12,8 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -64,7 +64,7 @@ public final class BossHelpers {
 		ChatHooks.onChat(COCOON, m -> {
 			if (active() && BossSettings.HELPER_ALERTS.get()) alert("cocoon", "COCOONED", "Break out of the cocoon");
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < SCAN_TICKS) return;
 			ticks = 0;
 			scan(mc);

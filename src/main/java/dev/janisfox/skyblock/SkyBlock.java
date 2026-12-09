@@ -11,8 +11,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -61,7 +61,7 @@ public final class SkyBlock {
 	private SkyBlock() {}
 
 	public static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks >= UPDATE_INTERVAL) {
 				ticks = 0;
 				try {

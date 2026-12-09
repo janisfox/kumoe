@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /**
  * Live data of the current dungeon run, parsed from the tab list and the sidebar (twice a second), the action bar and
@@ -69,7 +69,7 @@ final class DungeonState {
 		if (tickHooked) return;
 		tickHooked = true;
 		int[] counter = {0};
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++counter[0] < 10) return;
 			counter[0] = 0;
 			update();

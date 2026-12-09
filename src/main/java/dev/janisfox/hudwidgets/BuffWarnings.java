@@ -11,7 +11,7 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 
 /**
  * Booster Cookie and God Potion warnings from the tab list: a toast when the time left drops below a threshold and
@@ -39,7 +39,7 @@ final class BuffWarnings {
 	private BuffWarnings() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 100) return;
 			ticks = 0;
 			if (FEATURE.isEnabled() && SkyBlock.inSkyBlock()) check(SkyBlock.tabLines());

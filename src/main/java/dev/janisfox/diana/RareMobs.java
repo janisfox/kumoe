@@ -15,8 +15,8 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.Party;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 
@@ -62,7 +62,7 @@ final class RareMobs {
 			ALERTED.remove(mob.entity().getId());
 			if (lastRare != null && lastRare.entity() == mob.entity()) lastRare = null;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(RareMobs::tick);
+		Safe.endTick(RareMobs::tick);
 		DianaModule.SHARE_KEY.onPress(RareMobs::share);
 		ChatHooks.onChat(SHARED, m -> {
 			if (!DianaModule.RECEIVE.isEnabled() || !Diana.inHub()) return;

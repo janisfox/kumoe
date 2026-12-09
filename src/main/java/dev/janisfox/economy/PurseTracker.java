@@ -16,8 +16,8 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.RateTracker;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -64,7 +64,7 @@ public final class PurseTracker {
 	private PurseTracker() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < POLL_TICKS) return;
 			ticks = 0;
 			poll();

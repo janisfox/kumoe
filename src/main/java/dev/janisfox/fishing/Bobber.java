@@ -5,8 +5,8 @@ import java.util.List;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -26,7 +26,7 @@ final class Bobber {
 	private Bobber() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(Bobber::tick);
+		Safe.endTick(Bobber::tick);
 		TextHud.of("fishing.bobber", "Bobber timer", Bobber::lines)
 			.refreshTicks(2)
 			.at(0.5f, 0.58f)

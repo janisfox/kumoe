@@ -17,8 +17,8 @@ import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.RateTracker;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +51,7 @@ final class ForagingProfit {
 		TrackerHud.register(tracker, () -> ForagingModule.TREES.isEnabled() && here(), 0.01f, 0.45f);
 		ChatHooks.onActionBar(XP_PCT, m -> xp(m, false));
 		ChatHooks.onActionBar(XP_RAW, m -> xp(m, true));
-		ClientTickEvents.END_CLIENT_TICK.register(ForagingProfit::tick);
+		Safe.endTick(ForagingProfit::tick);
 		TextHud.of("foraging.progress", "Foraging progress", ForagingProfit::lines)
 			.title("Foraging")
 			.refreshTicks(10)

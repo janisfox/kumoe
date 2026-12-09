@@ -7,8 +7,8 @@ import dev.janisfox.price.Prices;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -50,7 +50,7 @@ final class NpcSellHelper {
 
 	static void init() {
 		ContainerHooks.slotOverlay(NpcSellHelper::overlay);
-		ItemTooltipCallback.EVENT.register((stack, tooltipContext, flag, lines) -> {
+		Safe.tooltip((stack, tooltipContext, flag, lines) -> {
 			if (!ValueSettings.NPC_SELL.isEnabled() || !ValueSettings.NPC_SELL_TOOLTIP.get()) return;
 			if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> screen) || !inShop(screen)) return;
 			Component line = tooltip(quote(stack));

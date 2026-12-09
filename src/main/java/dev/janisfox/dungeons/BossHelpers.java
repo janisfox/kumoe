@@ -10,7 +10,7 @@ import dev.janisfox.entity.SkyBlockMob;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -69,7 +69,7 @@ final class BossHelpers {
 		});
 		ChatHooks.onChat(BLOOD_MOVE, m -> moveAt = -1);
 		MobDetector.onMobDespawn(BossHelpers::mobGone);
-		ClientTickEvents.END_CLIENT_TICK.register(BossHelpers::tick);
+		Safe.endTick(BossHelpers::tick);
 		WorldRender.onRender(BossHelpers::render);
 		TextHud.of("dungeons.boss_timers", "Boss timers", BossHelpers::lines)
 			.title("Boss").refreshTicks(2).at(0.40f, 0.30f).minWidth(80)

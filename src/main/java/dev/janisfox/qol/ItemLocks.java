@@ -15,8 +15,8 @@ import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.KeyMapping;
@@ -74,7 +74,7 @@ public final class ItemLocks {
 			if (slot.index >= 0 && slot.index < lockedSlots.length && lockedSlots[slot.index]) drawLock(g, slot.x, slot.y);
 		});
 
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.gui.screen() instanceof AbstractContainerScreen<?> screen && PROTECTION.isEnabled()) refresh(screen);
 			else if (lockedSlots.length > 0) lockedSlots = new boolean[0];
 			while (lockKey.consumeClick()) {

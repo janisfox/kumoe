@@ -13,8 +13,8 @@ import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -50,7 +50,7 @@ final class Repellent {
 				s.warned = false;
 			});
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 20) return;
 			ticks = 0;
 			State s = STORE.get();

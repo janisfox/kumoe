@@ -21,8 +21,8 @@ import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -108,7 +108,7 @@ public final class VisitorHelper {
 
 	static void init() {
 		ContainerHooks.onRender(VisitorHelper::renderPanel);
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!isOffer(stack) || !FarmingConfig.VISITORS.isEnabled() || !SkyBlock.isOn(Island.GARDEN)) return;
 			Analysis a = analyze(stack);
 			if (a == null) return;
@@ -132,7 +132,7 @@ public final class VisitorHelper {
 			.at(0.02f, 0.12f)
 			.showWhen(() -> FarmingConfig.VISITOR_TIMER.isEnabled() && SkyBlock.isOn(Island.GARDEN) && !timer.isEmpty())
 			.register();
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		dev.janisfox.util.Safe.endTick(mc -> {
 			boolean garden = SkyBlock.isOn(Island.GARDEN);
 			boolean compact = garden && FarmingConfig.VISITOR_COMPACT.isEnabled();
 			if (compact && compactHook == null) compactHook = ChatHooks.hide(NPC_CHAT);

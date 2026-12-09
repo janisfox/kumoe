@@ -1,7 +1,9 @@
 package dev.janisfox.ui.hud;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -42,7 +44,7 @@ import net.minecraft.network.chat.Component;
  *
  * <p>The sidebar lists every widget by section: the eye toggles it, a click selects it. The selected widget's inspector
  * sets its list, scale and the islands it shows on. Scroll over a widget to scale it, right-click to hide it, R to reset
- * it, arrow keys to nudge a free widget. Changes are saved when the screen closes.
+ * it, arrow keys to nudge a free widget (Shift: 10 px), Ctrl+Z to undo. Changes are saved when the screen closes.
  */
 public class HudEditorScreen extends UIScreen {
 	static final float MIN_SCALE = 0.5f, MAX_SCALE = 3f;
@@ -64,6 +66,30 @@ public class HudEditorScreen extends UIScreen {
 	private static boolean sidebarOpen = true;
 
 	private HudWidget selected, dragging, hoveredWidget;
+
+	/** Layout of one widget, for undo. */
+	private record WidgetState(HudAnchor anchor, int order, float x, float y, float scale, boolean enabled, Set<Island> islands) {
+		static WidgetState of(HudWidget w) {
+			return new WidgetState(w.anchor, w.order, w.posX, w.posY, w.scale, w.enabled,
+				w.islands == null ? null : EnumSet.copyOf(w.islands));
+		}
+
+		void applyTo(HudWidget w) {
+			w.anchor = anchor;
+			w.order = order;
+			w.posX = x;
+			w.posY = y;
+			w.scale = scale;
+			w.enabled = enabled;
+			w.islands = islands == null ? null : EnumSet.copyOf(islands);
+		}
+	}
+
+	private static final int UNDO_LIMIT = 50;
+	/** Layouts before each change, newest first. */
+	private final Deque<Map<String, WidgetState>> undo = new ArrayDeque<>();
+	/** Layout after the last recorded change. */
+	private Map<String, WidgetState> lastLayout = snapshot();
 	private double grabX, grabY, pressX, pressY;
 	private boolean dragStarted;
 	private int mouseX, mouseY;
@@ -386,10 +412,19 @@ public class HudEditorScreen extends UIScreen {
 		if (shown.isEmpty()) {
 			g.centeredText(font, "No widgets on this island yet. Use the sidebar to show more.", width / 2, height / 2 - 4, t.textMuted());
 		}
-		String help = "Drag into a list · Shift: place freely · Scroll: scale · Right-click: hide · R: reset · Tab: sidebar";
-		int hw = font.width(help);
-		int hx = sidebarOpen && !sidebarRight ? SIDEBAR_W + 8 + (width - SIDEBAR_W - 8 - hw) / 2 : sidebarOpen ? (width - SIDEBAR_W - 8 - hw) / 2 : (width - hw) / 2;
-		g.text(font, help, Math.max(2, hx), height - 12, t.textMuted(), false);
+		// one line when it fits next to the sidebar, otherwise two
+		int left = sidebarOpen && !sidebarRight ? SIDEBAR_W + 8 : 0;
+		int avail = width - (sidebarOpen ? SIDEBAR_W + 8 : 0);
+		String help1 = "Drag into a list · Shift: place freely · Scroll: scale · Right-click: hide";
+		String help2 = "R: reset · Ctrl+Z: undo · Arrows: nudge · Tab: sidebar";
+		String one = help1 + " · " + help2;
+		List<String> helpLines = font.width(one) + 8 <= avail ? List.of(one) : List.of(help1, help2);
+		int hy = height - 12 * helpLines.size();
+		for (String line : helpLines) {
+			int hw = font.width(line);
+			g.text(font, line, Math.max(left + 2, left + (avail - hw) / 2), hy, t.textMuted(), false);
+			hy += 12;
+		}
 
 		if (root != null) {
 			// sidebar (or its open button) on top of the widgets
@@ -549,6 +584,7 @@ public class HudEditorScreen extends UIScreen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		checkpoint();
 		if (overSidebar(event.x(), event.y()) || (!sidebarOpen && root != null && root.contains(event.x(), event.y()))) {
 			return super.mouseClicked(event, doubleClick);
 		}
@@ -606,8 +642,42 @@ public class HudEditorScreen extends UIScreen {
 		return super.mouseReleased(event);
 	}
 
+	// ---------------------------------------------------------------- undo
+
+	private static Map<String, WidgetState> snapshot() {
+		Map<String, WidgetState> out = new LinkedHashMap<>();
+		for (HudWidget w : HudManager.widgets()) out.put(w.getId(), WidgetState.of(w));
+		return out;
+	}
+
+	/**
+	 * Records the layout before the last change. Called at the start of every click, scroll and key press, so every way
+	 * of changing a widget (dragging, the sidebar, keys, "Reset all") becomes one undo step without hooking each of them.
+	 */
+	private void checkpoint() {
+		Map<String, WidgetState> now = snapshot();
+		if (now.equals(lastLayout)) return;
+		undo.push(lastLayout);
+		while (undo.size() > UNDO_LIMIT) undo.removeLast();
+		lastLayout = now;
+	}
+
+	private boolean undo() {
+		checkpoint();
+		Map<String, WidgetState> previous = undo.poll();
+		if (previous == null) return false;
+		for (HudWidget w : HudManager.widgets()) {
+			WidgetState st = previous.get(w.getId());
+			if (st != null) st.applyTo(w);
+		}
+		lastLayout = previous;
+		refresh();
+		return true;
+	}
+
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+		checkpoint();
 		if (overSidebar(mx, my)) return super.mouseScrolled(mx, my, scrollX, scrollY);
 		HudWidget w = widgetAt(mx, my);
 		if (w == null) return false;
@@ -619,8 +689,13 @@ public class HudEditorScreen extends UIScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
+		checkpoint();
 		if (getFocus() == null) {
 			int key = event.key();
+			if (key == GLFW.GLFW_KEY_Z && event.hasControlDownWithQuirk()) {
+				undo();
+				return true;
+			}
 			HudWidget target = hoveredWidget != null ? hoveredWidget : selected;
 			if (key == GLFW.GLFW_KEY_TAB) {
 				sidebarOpen = !sidebarOpen;
@@ -638,8 +713,9 @@ public class HudEditorScreen extends UIScreen {
 				return true;
 			}
 			if (selected != null && !selected.anchor.isList()) {
-				int dx = key == GLFW.GLFW_KEY_LEFT ? -1 : key == GLFW.GLFW_KEY_RIGHT ? 1 : 0;
-				int dy = key == GLFW.GLFW_KEY_UP ? -1 : key == GLFW.GLFW_KEY_DOWN ? 1 : 0;
+				int step = event.hasShiftDown() ? 10 : 1;
+				int dx = key == GLFW.GLFW_KEY_LEFT ? -step : key == GLFW.GLFW_KEY_RIGHT ? step : 0;
+				int dy = key == GLFW.GLFW_KEY_UP ? -step : key == GLFW.GLFW_KEY_DOWN ? step : 0;
 				if (dx != 0 || dy != 0) {
 					selected.moveTo(selected.screenX(width) + dx, selected.screenY(height) + dy, width, height);
 					return true;

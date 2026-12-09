@@ -8,7 +8,7 @@ import dev.janisfox.Kumoe;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.UIComponent;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -137,7 +137,7 @@ public final class TextHud {
 	private static void hookTicks() {
 		if (tickHooked) return;
 		tickHooked = true;
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> ticks++);
+		Safe.endTick(mc -> ticks++);
 	}
 
 	private static final class Body extends UIComponent<Body> implements HudWidget.Stretchable {

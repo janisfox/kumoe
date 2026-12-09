@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.world.entity.Entity;
 
 /**
@@ -43,7 +43,7 @@ public final class Glow {
 	public static void init() {
 		if (initialized) return;
 		initialized = true;
-		ClientTickEvents.START_CLIENT_TICK.register(mc -> CACHE.clear());
+		Safe.startTick(mc -> CACHE.clear());
 	}
 
 	/** Entities matching {@code matches} glow in the fixed color {@code color.getAsInt()} (RGB). */

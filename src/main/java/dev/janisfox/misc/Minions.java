@@ -15,8 +15,8 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionResult;
@@ -61,7 +61,7 @@ final class Minions {
 			STORE.edit(m -> m.put(p[0] + "," + p[1] + "," + p[2], System.currentTimeMillis()));
 			return false;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(Minions::tick);
+		Safe.endTick(Minions::tick);
 		WorldRender.onRender(Minions::render);
 	}
 

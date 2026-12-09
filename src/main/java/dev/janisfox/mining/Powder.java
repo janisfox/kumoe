@@ -50,7 +50,7 @@ final class Powder {
 		});
 		ChatHooks.onChat(DOUBLE_START, m -> doubleActive = true);
 		ChatHooks.onChat(DOUBLE_END, m -> doubleActive = false);
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		dev.janisfox.util.Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			if (MiningModule.POWDER.isEnabled() && MiningModule.inMiningArea()) readTab();

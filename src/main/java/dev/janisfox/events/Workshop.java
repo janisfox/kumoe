@@ -16,7 +16,7 @@ import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.CommandSender;
 import dev.janisfox.util.DataStore;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
@@ -68,7 +68,7 @@ final class Workshop {
 			if (!EventsModule.REINDRAKE.isEnabled()) return;
 			Notify.title("Reindrake", "has spawned", true);
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(Workshop::tick);
+		Safe.endTick(Workshop::tick);
 	}
 
 	private static void open(boolean gift) {

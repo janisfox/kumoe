@@ -16,8 +16,8 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -56,7 +56,7 @@ final class PickupLog {
 	private PickupLog() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks % SCAN_TICKS != 0 || !FEATURE.isEnabled() || !SkyBlock.inSkyBlock() || mc.player == null) {
 				return;
 			}

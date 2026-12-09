@@ -4,7 +4,7 @@ import java.util.List;
 
 import dev.janisfox.render.Glow;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -22,7 +22,7 @@ public final class RenderHide {
 	private RenderHide() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> refresh());
+		Safe.endTick(mc -> refresh());
 	}
 
 	private static void refresh() {

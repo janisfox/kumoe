@@ -13,8 +13,8 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -45,7 +45,7 @@ final class RiftTrackers {
 		});
 		TrackerHud.register(VERMIN, () -> RiftModule.VERMIN.isEnabled() && SkyBlock.isOn(Island.THE_RIFT), 0.02f, 0.55f);
 
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 40) return;
 			ticks = 0;
 			crux = RiftModule.CRUX.isEnabled() && mc.player != null ? buildCrux(mc) : List.of();

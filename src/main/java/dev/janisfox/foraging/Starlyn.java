@@ -10,8 +10,8 @@ import dev.janisfox.farming.ItemNames;
 import dev.janisfox.price.PriceKeys;
 import dev.janisfox.price.Prices;
 import dev.janisfox.screen.ContainerHooks;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -30,7 +30,7 @@ final class Starlyn {
 	private Starlyn() {}
 
 	static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!ForagingModule.STARLYN.isEnabled() || stack.isEmpty()) return;
 			if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> screen)) return;
 			String title = ContainerHooks.title(screen);

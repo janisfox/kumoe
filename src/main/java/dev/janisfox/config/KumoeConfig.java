@@ -2,7 +2,6 @@ package dev.janisfox.config;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -15,6 +14,7 @@ import com.google.gson.JsonPrimitive;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.SafeFiles;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
@@ -103,6 +103,9 @@ public final class KumoeConfig {
 				if (loaded != null) instance = loaded;
 			} catch (Exception e) {
 				Kumoe.LOGGER.error("Failed to load config from {}", file, e);
+				// keep it: the next save would otherwise replace every setting with its default
+				SafeFiles.keepBroken(file);
+				existed = false;
 			}
 		}
 		instance.apply();
@@ -114,11 +117,8 @@ public final class KumoeConfig {
 		instance.apply();
 		Path file = file();
 		try {
-			Files.createDirectories(file.getParent());
-			try (Writer w = Files.newBufferedWriter(file)) {
-				GSON.toJson(instance, w);
-			}
-		} catch (IOException e) {
+			SafeFiles.write(file, w -> GSON.toJson(instance, w));
+		} catch (IOException | RuntimeException e) {
 			Kumoe.LOGGER.error("Failed to save config to {}", file, e);
 		}
 	}

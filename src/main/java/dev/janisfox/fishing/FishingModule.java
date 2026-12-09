@@ -18,8 +18,8 @@ import dev.janisfox.feature.Feature;
 import dev.janisfox.feature.Features;
 import dev.janisfox.module.Module;
 import dev.janisfox.ui.Notify;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 /**
  * Entry point of the Fishing workstream: bobber timer and fish-on alert, sea creature tracker and trophy fish
@@ -113,7 +113,7 @@ public final class FishingModule implements Module {
 		Bait.init();
 		CreatureWatch.init();
 		FishingExtras.init();
-		ClientTickEvents.END_CLIENT_TICK.register(FishingHooks::tick);
+		Safe.endTick(FishingHooks::tick);
 		Bobber.init();
 		SeaCreatures.init();
 		TrophyFish.init();

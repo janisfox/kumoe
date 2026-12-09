@@ -9,8 +9,8 @@ import java.util.regex.Pattern;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -36,7 +36,7 @@ final class Effigies {
 
 	static void init() {
 		SkyBlock.onIslandChange(i -> KNOWN.clear());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			if (!RiftModule.EFFIGIES.isEnabled() || !SkyBlock.isOn(Island.THE_RIFT) || mc.level == null) return;

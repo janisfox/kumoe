@@ -3,7 +3,7 @@ package dev.janisfox.fishing;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.Items;
 
@@ -22,7 +22,7 @@ public final class FishingActivity {
 
 	static void init() {
 		ChatHooks.onActionBar(FISHING_XP, m -> lastActive = System.currentTimeMillis());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.player == null) return;
 			if (mc.player.fishing != null || mc.player.getMainHandItem().is(Items.FISHING_ROD)) lastActive = System.currentTimeMillis();
 		});

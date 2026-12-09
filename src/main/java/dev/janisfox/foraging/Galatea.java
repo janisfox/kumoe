@@ -3,7 +3,7 @@ package dev.janisfox.foraging;
 import dev.janisfox.render.Glow;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.world.entity.monster.Shulker;
 
 /**
@@ -14,7 +14,7 @@ final class Galatea {
 	private Galatea() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc ->
+		Safe.endTick(mc ->
 			ForagingHooks.setMutePhantoms(ForagingModule.MUTE_PHANTOMS.isEnabled() && SkyBlock.isOn(Island.GALATEA)));
 		Glow.register(e -> e instanceof Shulker && ForagingModule.SHULKERS.isEnabled() && SkyBlock.isOn(Island.GALATEA),
 			() -> ForagingModule.SHULKER_COLOR.argb());

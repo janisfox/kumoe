@@ -7,7 +7,7 @@ import dev.janisfox.feature.Category;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.tracker.ProfitTracker;
 import dev.janisfox.tracker.TrackerHud;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
@@ -31,7 +31,7 @@ final class FishingProfit {
 	static void init() {
 		tracker = new ProfitTracker("fishing", "Fishing", Category.FISHING);
 		TrackerHud.register(tracker, FishingModule.PROFIT::isEnabled, 0.01f, 0.2f);
-		ClientTickEvents.END_CLIENT_TICK.register(FishingProfit::tick);
+		Safe.endTick(FishingProfit::tick);
 	}
 
 	static void reset() {

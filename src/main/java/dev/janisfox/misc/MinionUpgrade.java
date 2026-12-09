@@ -12,8 +12,8 @@ import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.price.Recipes;
 import dev.janisfox.repo.RepoItems;
 import dev.janisfox.repo.RepoRecipes;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -32,7 +32,7 @@ final class MinionUpgrade {
 	private MinionUpgrade() {}
 
 	static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!FEATURE.isEnabled()) return;
 			Matcher m = ID.matcher(SkyBlockItem.idOf(stack));
 			if (!m.matches() || !dev.janisfox.repo.Repo.ready()) return;

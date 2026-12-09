@@ -11,9 +11,8 @@ import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -39,7 +38,7 @@ final class GardenShops {
 	private GardenShops() {}
 
 	static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			boolean anita = FarmingConfig.ANITA.isEnabled(), mart = FarmingConfig.SKYMART.isEnabled();
 			if ((!anita && !mart) || !SkyBlock.isOn(Island.GARDEN) || stack.isEmpty()) return;
 			if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> screen)) return;
@@ -67,7 +66,7 @@ final class GardenShops {
 			.at(0.02f, 0.3f)
 			.showWhen(() -> FarmingConfig.GREENHOUSE.isEnabled() && inGreenhouse() && !greenhouse.isEmpty())
 			.register();
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.level == null || !FarmingConfig.GREENHOUSE.isEnabled() || !inGreenhouse() || ++ticks % 20 != 0) return;
 			List<Component> out = new ArrayList<>();
 			boolean in = false;

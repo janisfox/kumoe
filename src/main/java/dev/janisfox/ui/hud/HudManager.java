@@ -2,7 +2,6 @@ package dev.janisfox.ui.hud;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -28,6 +27,8 @@ import dev.janisfox.config.Settings;
 import dev.janisfox.feature.Category;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
+import dev.janisfox.util.SafeFiles;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -65,21 +66,32 @@ public final class HudManager {
 		if (initialized) return;
 		initialized = true;
 		load();
-		// Not addLast: that attaches to the subtitles layer, which vanilla defers while an in-game screen is open and
-		// draws from Screen#extractBackground, i.e. above the inventory dim instead of under it.
-		HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Kumoe.id("hud_widgets"), (g, deltaTracker) -> {
+		// Before chat: chat and the tab list each start a new GUI stratum, so both draw above the widgets (like the
+		// vanilla sidebar) instead of the widgets covering an open chat or the held tab list. Not addLast: that
+		// attaches to the subtitles layer, which vanilla defers while an in-game screen is open and draws from
+		// Screen#extractBackground, i.e. above the inventory dim instead of under it.
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Kumoe.id("hud_widgets"), (g, deltaTracker) -> {
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.gui.screen() instanceof HudEditorScreen) return; // the editor draws them itself
 			float delta = deltaTracker.getGameTimeDeltaPartialTick(false);
 			FRAME.clear();
-			for (HudWidget w : WIDGETS.values()) if (w.shouldShow()) FRAME.add(w);
+			// A widget that throws (an unexpected scoreboard or tab line, ...) is skipped this frame instead of
+			// crashing the game; Safe logs it once.
+			for (HudWidget w : WIDGETS.values()) {
+				Safe.run("HUD widget " + w.getId(), () -> {
+					if (!w.shouldShow()) return;
+					w.layout();
+					FRAME.add(w);
+				});
+			}
 			Theme prev = Theme.beginHud();
 			try {
-				HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get());
+				if (!Safe.run("HUD layout", () -> HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get()))) return;
 				long now = System.currentTimeMillis();
 				for (HudWidget w : FRAME) {
-					w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta);
-					if (w.scaledHeight() > 0) {
+					boolean ok = Safe.run("HUD widget " + w.getId(),
+						() -> w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta));
+					if (ok && w.scaledHeight() > 0) {
 						w.lastShown = now;
 						if (SEEN.add(w.getId())) dirty = true;
 					}
@@ -187,6 +199,7 @@ public final class HudManager {
 			if (obj != null) saved = obj;
 		} catch (Exception e) {
 			Kumoe.LOGGER.error("Failed to load HUD layout from {}", file, e);
+			SafeFiles.keepBroken(file);
 		}
 		JsonObject meta = saved.has(META) && saved.get(META).isJsonObject() ? saved.getAsJsonObject(META) : null;
 		savedVersion = meta == null ? 1 : meta.has("version") ? meta.get("version").getAsInt() : 1;
@@ -282,11 +295,8 @@ public final class HudManager {
 		saved.add(META, meta);
 		Path file = file();
 		try {
-			Files.createDirectories(file.getParent());
-			try (Writer wr = Files.newBufferedWriter(file)) {
-				GSON.toJson(saved, wr);
-			}
-		} catch (IOException e) {
+			SafeFiles.write(file, wr -> GSON.toJson(saved, wr));
+		} catch (IOException | RuntimeException e) {
 			Kumoe.LOGGER.error("Failed to save HUD layout to {}", file, e);
 		}
 	}

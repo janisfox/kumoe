@@ -17,10 +17,10 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.CommandSender;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
@@ -66,7 +66,7 @@ final class Bosses {
 		ChatHooks.onChat(VANQ_SPAWN, m -> onVanquisherSpawn());
 		ChatHooks.onChat(PARTY, Bosses::onParty);
 		CrimsonModule.SHARE_KEY.onPress(Bosses::share);
-		ClientTickEvents.END_CLIENT_TICK.register(Bosses::tick);
+		Safe.endTick(Bosses::tick);
 		TextHud.of("crimson.bosses", "Crimson bosses", () -> lines)
 			.title("Bosses")
 			.refreshTicks(5)

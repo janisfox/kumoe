@@ -18,8 +18,8 @@ import dev.janisfox.net.Http;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -63,7 +63,7 @@ public final class ContestTracker {
 	private ContestTracker() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(ContestTracker::tick);
+		Safe.endTick(ContestTracker::tick);
 		TextHud.of("farming.contest", "Jacob's contest", () -> lines)
 			.title("Jacob's Contest")
 			.refreshTicks(10)

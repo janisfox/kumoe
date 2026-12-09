@@ -12,9 +12,8 @@ import dev.janisfox.skyblock.ProfileState;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.RateTracker;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
@@ -58,7 +57,7 @@ final class Motes {
 	private Motes() {}
 
 	static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!RiftModule.MOTES_PRICE.isEnabled() || stack.getCount() <= 1) return;
 			for (Component line : lines) {
 				Matcher m = SELL.matcher(TextUtil.strip(line.getString()).trim());
@@ -69,7 +68,7 @@ final class Motes {
 				return;
 			}
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (!SkyBlock.isOn(Island.THE_RIFT)) return;
 			double motes = ProfileState.motes();
 			if (motes >= 0 && RiftModule.MOTES_SESSION.isEnabled()) RATE.update(motes);

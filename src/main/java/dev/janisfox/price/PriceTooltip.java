@@ -9,8 +9,8 @@ import dev.janisfox.economy.ValueSettings;
 import dev.janisfox.economy.ValueTooltip;
 import dev.janisfox.feature.Features;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
@@ -37,7 +37,7 @@ public final class PriceTooltip {
 	private record Row(String label, double each, Component note) {}
 
 	public static void init() {
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			List<Component> extra = Features.PRICE_TOOLTIP.isEnabled() ? build(stack) : List.of();
 			List<Component> value = ValueTooltip.lines(stack);
 			if (extra.isEmpty() && value.isEmpty()) return;

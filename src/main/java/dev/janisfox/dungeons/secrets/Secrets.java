@@ -13,9 +13,9 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.waypoint.Waypoint;
 import dev.janisfox.waypoint.WaypointGroup;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
@@ -61,7 +61,7 @@ public final class Secrets {
 		SecretCommands.init();
 		SecretSettings.KEY_ADD.onPress(() -> addSecret(lastType, ""));
 		SecretSettings.KEY_POINT.onPress(Secrets::recordPoint);
-		ClientTickEvents.END_CLIENT_TICK.register(Secrets::tick);
+		Safe.endTick(Secrets::tick);
 		WorldRender.onRender(Secrets::render);
 	}
 

@@ -6,9 +6,9 @@ import java.util.UUID;
 
 import dev.janisfox.render.Glow;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +33,7 @@ public final class MobHighlight {
 
 	public static void init() {
 		Glow.register(e -> isMarked(e.getId()), e -> color(e.getId()));
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < SCAN_TICKS) return;
 			ticks = 0;
 			scan(mc);

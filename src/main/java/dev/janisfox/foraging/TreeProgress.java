@@ -8,8 +8,8 @@ import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
@@ -30,7 +30,7 @@ final class TreeProgress {
 	private TreeProgress() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(TreeProgress::tick);
+		Safe.endTick(TreeProgress::tick);
 		TextHud.of("foraging.tree_progress", "Tree growth", () -> lines)
 			.title("Tree")
 			.refreshTicks(5)

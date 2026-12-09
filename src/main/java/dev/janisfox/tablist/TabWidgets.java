@@ -8,8 +8,8 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -37,7 +37,7 @@ public final class TabWidgets {
 	private TabWidgets() {}
 
 	public static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < INTERVAL) return;
 			ticks = 0;
 			if (!SkyBlock.inSkyBlock()) {

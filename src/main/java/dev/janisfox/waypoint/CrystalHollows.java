@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 
@@ -56,7 +56,7 @@ final class CrystalHollows {
 
 	static void init() {
 		SkyBlock.onIslandChange(CrystalHollows::onIslandChange);
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 20) return;
 			ticks = 0;
 			Waypoints.purgeExpired();

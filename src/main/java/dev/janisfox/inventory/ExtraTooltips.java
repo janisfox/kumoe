@@ -20,8 +20,8 @@ import dev.janisfox.repo.RepoItems;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.storage.StorageCache;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 
@@ -74,7 +74,7 @@ public final class ExtraTooltips {
 		StorageCache.onUpdate(key -> {
 			if (key.startsWith("museum")) museumDirty = true;
 		});
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+		Safe.tooltip((stack, context, flag, lines) -> {
 			if (!EXTRA.isEnabled() || !SkyBlock.inSkyBlock()) return;
 			SkyBlockItem sb = SkyBlockItem.of(stack);
 			if (sb == null) return;

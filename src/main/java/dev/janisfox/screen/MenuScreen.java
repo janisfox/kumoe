@@ -54,7 +54,7 @@ public class MenuScreen extends UIScreen {
 		return panel.add(
 			Spacer.divider(),
 			new Button(Lang.tr("kumoe.menu.done", "Done"), b -> onClose()).accent().fill(),
-			new Label("§8Right Shift · /kumoe · /km").centered().fill()
+			new Label("§8Right Shift · /kumoe · /kumoe help").centered().fill()
 		);
 	}
 

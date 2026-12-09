@@ -13,8 +13,8 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.hud.TextHud;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
@@ -82,7 +82,7 @@ public final class OrderTracker {
 
 	public static void init() {
 		store = DataStore.of("bazaar_orders", Orders.class, Orders::new);
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks % 10 == 0 && MarketSettings.ORDERS.isEnabled()) scanOpenScreen(mc);
 		});
 		BazaarData.onRefresh(OrderTracker::evaluate);

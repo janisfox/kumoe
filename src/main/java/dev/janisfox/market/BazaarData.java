@@ -18,8 +18,8 @@ import dev.janisfox.config.CoreSettings;
 import dev.janisfox.net.Http;
 import dev.janisfox.price.Prices;
 import dev.janisfox.skyblock.SkyBlock;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 /**
  * The Bazaar feed with the extra fields {@link Prices} doesn't keep (weekly moved volume, order counts), plus item
@@ -65,7 +65,7 @@ public final class BazaarData {
 	private BazaarData() {}
 
 	public static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < CHECK_INTERVAL_TICKS) return;
 			ticks = 0;
 			if (SkyBlock.onHypixel() && MarketSettings.needsBazaar()) refresh(false);

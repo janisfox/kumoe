@@ -10,6 +10,7 @@ import org.lwjgl.glfw.GLFW;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import dev.janisfox.KumoeClient;
 import dev.janisfox.command.KumoeCommands;
@@ -29,8 +30,9 @@ import dev.janisfox.input.KeybindSetting;
 import dev.janisfox.module.Module;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.SharedSuggestionProvider;
 
@@ -110,9 +112,9 @@ public final class PolishModule implements Module {
 		Settings.register(new ActionSetting("polish.backup", Category.GENERAL, "Back up config", "Back up",
 			PolishModule::backup).description("Copy the config to config/kumoe/backups/."));
 		Settings.register(new ActionSetting("polish.export", Category.GENERAL, "Export config", "Copy to clipboard",
-			PolishModule::exportClipboard).description("Copy your settings to the clipboard. /kumoe export file writes a file instead."));
+			PolishModule::exportClipboard).description("Copy your settings to the clipboard. /kumoe config export file writes a file instead."));
 		Settings.register(new ActionSetting("polish.import", Category.GENERAL, "Import config", "Paste from clipboard",
-			PolishModule::importClipboard).description("Replace your settings with the ones on the clipboard. A backup is made first."));
+			PolishModule::importClipboard).description("Replace your settings with the ones on the clipboard (or /kumoe config import file <name>). A backup is made first."));
 		Settings.register(new ActionSetting("polish.reset_defaults", Category.GENERAL, "Reset to default settings", "Reset all",
 			PolishModule::resetDefaults).confirm()
 			.description("Put every setting and feature back to its default. The config is backed up first; HUD layout and tracked data are kept."));
@@ -134,7 +136,7 @@ public final class PolishModule implements Module {
 			KillSwitch.restore();
 			WhatsNew.scan();
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(PolishModule::tick);
+		Safe.endTick(PolishModule::tick);
 		KumoeCommands.sub(() -> literal("whatsnew").executes(open(() -> new WhatsNewScreen(null))));
 		KumoeCommands.sub(() -> literal("setup").executes(open(() -> new FirstRunScreen(null))));
 		KumoeCommands.sub(() -> literal("packs").executes(open(() -> new TexturePackScreen(null))));
@@ -146,16 +148,29 @@ public final class PolishModule implements Module {
 			backup();
 			return Command.SINGLE_SUCCESS;
 		}));
-		KumoeCommands.sub(() -> literal("export")
-			.executes(ctx -> {
-				exportClipboard();
-				return Command.SINGLE_SUCCESS;
-			})
-			.then(literal("file").executes(ctx -> {
-				exportFile();
-				return Command.SINGLE_SUCCESS;
-			})));
-		KumoeCommands.sub(() -> literal("import")
+		// Settings export / import live under /kumoe config; bare /kumoe export is the profile export (ProfileModule).
+		// "/kumoe export file" and "/kumoe import ..." keep working for people who learned them before.
+		KumoeCommands.sub(() -> literal("config")
+			.then(literal("export")
+				.executes(ctx -> {
+					exportClipboard();
+					return Command.SINGLE_SUCCESS;
+				})
+				.then(literal("file").executes(ctx -> {
+					exportFile();
+					return Command.SINGLE_SUCCESS;
+				})))
+			.then(importCommand()));
+		KumoeCommands.sub(() -> literal("export").then(literal("file").executes(ctx -> {
+			exportFile();
+			return Command.SINGLE_SUCCESS;
+		})));
+		KumoeCommands.sub(PolishModule::importCommand);
+	}
+
+	/** {@code import} (from the clipboard) and {@code import file <name>}. */
+	private static LiteralArgumentBuilder<FabricClientCommandSource> importCommand() {
+		return literal("import")
 			.executes(ctx -> {
 				importClipboard();
 				return Command.SINGLE_SUCCESS;
@@ -165,7 +180,7 @@ public final class PolishModule implements Module {
 				.executes(ctx -> {
 					importFile(StringArgumentType.getString(ctx, "name"));
 					return Command.SINGLE_SUCCESS;
-				}))));
+				})));
 	}
 
 	private static com.mojang.brigadier.Command<net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource> open(

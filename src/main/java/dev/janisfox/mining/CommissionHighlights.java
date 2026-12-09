@@ -12,8 +12,8 @@ import dev.janisfox.render.Glow;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -35,7 +35,7 @@ final class CommissionHighlights {
 	private CommissionHighlights() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 20) return;
 			ticks = 0;
 			if (!MiningModule.COMMISSION_HL.isEnabled() || !MiningModule.inMiningArea()) {

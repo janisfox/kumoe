@@ -9,7 +9,7 @@ import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Draw;
 import dev.janisfox.ui.Theme;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -36,7 +36,7 @@ final class ItemMarks {
 	private ItemMarks() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.player != null && mc.player.tickCount % 10 == 0) plan(mc);
 		});
 		ContainerHooks.slotOverlay(ItemMarks::slot);

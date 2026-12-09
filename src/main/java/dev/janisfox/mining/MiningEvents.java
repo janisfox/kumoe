@@ -12,8 +12,8 @@ import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -45,7 +45,7 @@ final class MiningEvents {
 		});
 		ChatHooks.onChat(ENDED, (Matcher m) -> ACTIVE.remove(title(m.group(1))));
 		SkyBlock.onIslandChange(i -> ACTIVE.clear());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < 10) return;
 			ticks = 0;
 			if (!MiningModule.EVENTS.isEnabled() || !MiningModule.inMiningArea()) return;

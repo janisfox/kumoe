@@ -10,8 +10,8 @@ import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.ui.hud.TextHud;
+import dev.janisfox.util.Safe;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -52,7 +52,7 @@ final class FarmingTools {
 	private FarmingTools() {}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(FarmingTools::tick);
+		Safe.endTick(FarmingTools::tick);
 		ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> restoreSensitivity(mc));
 		ClientLifecycleEvents.CLIENT_STOPPING.register(FarmingTools::restoreSensitivity);
 		TextHud.of("farming.speed", "Farming speed and angles", () -> lines)

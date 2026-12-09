@@ -12,8 +12,8 @@ import java.util.regex.Pattern;
 import dev.janisfox.Kumoe;
 import dev.janisfox.chat.ChatHooks;
 import dev.janisfox.util.DataStore;
+import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -73,7 +73,7 @@ public final class ProfileState {
 	public static void init() {
 		ChatHooks.onChat(CHAT_PROFILE, m -> setName(m.group(1)));
 		ChatHooks.onChat(CHAT_CHANGED, m -> setName(m.group(1)));
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (++ticks < CHECK_TICKS) return;
 			ticks = 0;
 			try {

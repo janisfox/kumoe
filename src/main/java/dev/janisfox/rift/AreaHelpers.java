@@ -11,7 +11,7 @@ import dev.janisfox.render.Glow;
 import dev.janisfox.render.WorldRender;
 import dev.janisfox.skyblock.Island;
 import dev.janisfox.skyblock.SkyBlock;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import dev.janisfox.util.Safe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -41,7 +41,7 @@ final class AreaHelpers {
 			&& e instanceof ArmorStand s && s.getItemBySlot(EquipmentSlot.HEAD).is(Items.PLAYER_HEAD),
 			() -> RiftModule.LARVA_COLOR.argb());
 		Glow.register(AreaHelpers::isListedMob, () -> RiftModule.MOB_COLOR.argb());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		Safe.endTick(mc -> {
 			if (mc.player == null) return;
 			String held = SkyBlockItem.idOf(mc.player.getMainHandItem());
 			larvaHook = held.equals("LARVA_HOOK");
