@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.function.LongFunction;
 
 import dev.janisfox.config.BoolSetting;
+import dev.janisfox.hudwidgets.MayorInfo;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.skyblock.SkyBlockCalendar;
 import dev.janisfox.ui.Notify;
@@ -12,8 +13,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 /**
  * Toasts a few minutes before calendar events start. Start times come from {@link SkyBlockCalendar} (and, for Jacob's
- * contest, the same wall-clock rule the farming module uses: :15 of every real hour). Fishing Festival and the
- * Mythological ritual have no fixed schedule, so they are not covered.
+ * contest, the same wall-clock rule the farming module uses: :15 of every real hour). The Fishing Festival is only
+ * announced while a mayor or minister has the "Fishing Festival" perk (it then starts on day 1 of every month). The
+ * Mythological ritual runs for Diana's whole term, so there is nothing to count down to.
  */
 final class EventToasts {
 	private static final long HOUR = 3_600_000L, MINUTE = 60_000L;
@@ -41,6 +43,12 @@ final class EventToasts {
 		}),
 		new Entry("A new mayor takes office", EventsModule.TOAST_MAYOR, now -> SkyBlockCalendar.mayorTermChange(now).startMs()),
 		new Entry("Chocolate egg spawn", EventsModule.TOAST_EGGS, now -> Hoppity.nextSpawnAny(now)),
+		// Marina's perk: a Fishing Festival on day 1-3 of every SkyBlock month.
+		new Entry("Fishing Festival", EventsModule.TOAST_FISHING_FESTIVAL, now -> {
+			if (!MayorInfo.hasPerk("Fishing Festival")) return Long.MAX_VALUE;
+			long since = now - SkyBlockCalendar.EPOCH_MS;
+			return SkyBlockCalendar.EPOCH_MS + (since / SkyBlockCalendar.MONTH_MS + 1) * SkyBlockCalendar.MONTH_MS;
+		}),
 	};
 
 	private EventToasts() {}

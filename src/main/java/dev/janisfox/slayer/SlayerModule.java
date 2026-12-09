@@ -23,5 +23,6 @@ public final class SlayerModule implements Module {
 		SlayerQuest.init();
 		MobHighlight.init();
 		DamageSplash.init();
+		DpsMeter.init();
 	}
 }

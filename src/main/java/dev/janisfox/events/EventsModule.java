@@ -40,6 +40,9 @@ public final class EventsModule implements Module {
 	public static final BoolSetting TOAST_EGGS = Settings.register(
 		new BoolSetting("events.toasts.eggs", Category.EVENTS, "Hoppity eggs", false)
 			.description("Also when a chocolate egg is about to spawn (needs the Hoppity timers).").parent(TOASTS));
+	public static final BoolSetting TOAST_FISHING_FESTIVAL = Settings.register(
+		new BoolSetting("events.toasts.fishing_festival", Category.EVENTS, "Fishing Festival", true)
+			.description("While Marina's Fishing Festival perk is active: before each festival (day 1 of every SkyBlock month).").parent(TOASTS));
 	public static final SoundSetting TOAST_SOUND = Settings.register(
 		new SoundSetting("events.toasts.sound", Category.EVENTS, "Toast sound", "minecraft:block.note_block.pling", 60).parent(TOASTS));
 
