@@ -33,6 +33,12 @@ public final class Levels {
 		38000000, 48000000, 60000000, 75000000, 93000000, 116250000};
 	public static final long CATA_OVERFLOW = 200_000_000L;
 
+	/**
+	 * Heart of the Mountain XP per tier from tier 1 (tier = computed level + 1, max 10). Current API:
+	 * {@code skill_tree.experience.mining}; older profiles: {@code mining_core.experience}.
+	 */
+	public static final long[] HOTM = {3_000, 9_000, 25_000, 60_000, 100_000, 150_000, 210_000, 290_000, 400_000};
+
 	/** Slayer cumulative XP thresholds for levels 1..9 (and 1..5 for vampire). */
 	public static long[] slayer(String type) {
 		return switch (type) {
