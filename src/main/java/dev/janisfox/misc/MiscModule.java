@@ -64,6 +64,7 @@ public final class MiscModule implements Module {
 	@Override
 	public void init() {
 		Minions.init();
+		MinionUpgrade.init();
 		Experiments.init();
 		Harp.init();
 		Pets.init();

@@ -22,6 +22,7 @@ public final class QolModule implements Module {
 		ItemSearch.init();
 		WikiLookup.init();
 		Reminders.init();
+		Warnings.init();
 		RemindCommand.register();
 		TooltipTweaks.init();
 		ChatFilters.init();

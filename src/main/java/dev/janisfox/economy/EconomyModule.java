@@ -28,6 +28,7 @@ public final class EconomyModule implements Module {
 		PurseTracker.init();
 		SackValue.init();
 		Networth.init();
+		NpcSellHelper.init();
 		ProfileState.onProfileChange(name -> ItemValue.invalidate());
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
@@ -39,6 +40,14 @@ public final class EconomyModule implements Module {
 				return false;
 			});
 		});
+		KumoeCommands.sub(() -> literal("session").executes(ctx -> {
+			dev.janisfox.KumoeClient.openScreen(new dev.janisfox.tracker.SessionScreen(null));
+			return Command.SINGLE_SUCCESS;
+		}));
+		KumoeCommands.sub(() -> literal("accessories").executes(ctx -> {
+			dev.janisfox.KumoeClient.openScreen(new AccessoryScreen(null));
+			return Command.SINGLE_SUCCESS;
+		}));
 		KumoeCommands.sub(() -> literal("purse")
 			.then(literal("reset").executes(ctx -> {
 				PurseTracker.reset();

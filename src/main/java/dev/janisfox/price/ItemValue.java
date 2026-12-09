@@ -323,6 +323,27 @@ public final class ItemValue {
 			}
 		}
 		addPart(parts, Kind.GEMSTONES, n + (n == 1 ? " gemstone" : " gemstones"), sum * scale);
+		slotParts(parts, tag.getStringOr("id", ""), gems, scale);
+	}
+
+	/** Unlocked gemstone slots ({@code gems.unlocked_slots: ["JASPER_0", "COMBAT_0"]}) at their unlock cost. */
+	private static void slotParts(List<Part> parts, String itemId, CompoundTag gems, double scale) {
+		if (ValueSettings.npcOnly()) return;
+		var unlocked = gems.getListOrEmpty("unlocked_slots");
+		double sum = 0;
+		int n = 0;
+		for (int i = 0; i < unlocked.size(); i++) {
+			String slot = unlocked.getString(i).orElse("");
+			double cost = 0;
+			for (Prices.SlotCost c : Prices.gemSlotCost(itemId, slot)) {
+				cost += c.itemId() == null ? c.coins() : componentPrice(c.itemId()) * c.amount();
+			}
+			if (cost > 0) {
+				sum += cost;
+				n++;
+			}
+		}
+		addPart(parts, Kind.GEMSTONES, n + (n == 1 ? " unlocked slot" : " unlocked slots"), sum * scale);
 	}
 
 	// ---------------------------------------------------------------- other applied items
