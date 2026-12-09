@@ -17,6 +17,8 @@ import dev.janisfox.Kumoe;
 import dev.janisfox.KumoeClient;
 import dev.janisfox.config.CoreSettings;
 import dev.janisfox.item.SkyBlockItem;
+import dev.janisfox.net.ServiceStatus;
+import dev.janisfox.polish.BugReportScreen;
 import dev.janisfox.price.PriceKeys;
 import dev.janisfox.price.Prices;
 import dev.janisfox.price.Recipes;
@@ -41,6 +43,7 @@ import net.minecraft.world.item.ItemStack;
  *   <li>{@code /kumoe help} – every subcommand with its arguments, click one to put it in the chat box</li>
  *   <li>{@code /kumoe config} / {@code settings} – settings</li>
  *   <li>{@code /kumoe hud} – HUD editor</li>
+ *   <li>{@code /kumoe bugreport} – copy report data and open a GitHub issue</li>
  *   <li>{@code /kumoe showcase} – UI widget showcase (Debug mode only)</li>
  *   <li>{@code /kumoe debug location} – detected Hypixel / SkyBlock location</li>
  *   <li>{@code /kumoe debug item} – SkyBlock data of the held item</li>
@@ -94,6 +97,7 @@ public final class KumoeCommands {
 			.then(literal("settings").executes(open(() -> new SettingsScreen(null))))
 			.then(literal("hud").executes(open(() -> new HudEditorScreen(null))))
 			.then(literal("help").executes(KumoeCommands::help))
+			.then(literal("bugreport").executes(open(() -> new BugReportScreen(null))))
 			.then(literal("showcase").requires(src -> CoreSettings.DEBUG_MODE.get()).executes(open(() -> new ShowcaseScreen(null))))
 			.then(literal("prices")
 				.executes(KumoeCommands::priceStatus)
@@ -269,6 +273,10 @@ public final class KumoeCommands {
 		String error = Prices.lastError();
 		if (!error.isEmpty()) line(src, "Last error", "§c" + error);
 		if (Recipes.error() != null) line(src, "Recipe error", "§c" + Recipes.error());
+		for (ServiceStatus.Outage o : ServiceStatus.outages()) {
+			line(src, o.service(), "§eunreachable (" + o.error() + "), data "
+				+ (o.dataAge() == null ? "never loaded" : TextUtil.formatAge(o.dataAge()) + " old"));
+		}
 		ItemStack held = src.getPlayer().getMainHandItem();
 		PriceKeys keys = PriceKeys.of(held);
 		if (keys != null) {

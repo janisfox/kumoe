@@ -32,6 +32,7 @@
 	"kumoe.settings.open": "%s öffnen",
 	"kumoe.settings.back": "Zurück",
 	"kumoe.settings.done": "Fertig",
+	"kumoe.settings.bug_report": "Fehler melden",
 	"kumoe.hud.title": "HUD-Editor",
 	"key.kumoe.toggle_all": "Alle Funktionen pausieren / fortsetzen",
 	"key.kumoe.dungeon_secret_add": "Secret am Fadenkreuz aufzeichnen",

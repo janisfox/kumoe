@@ -243,7 +243,7 @@ public final class Prices {
 
 	// ---------------------------------------------------------------- parsing
 
-	private static Map<String, BazaarPrice> parseBazaar(JsonElement json) {
+	static Map<String, BazaarPrice> parseBazaar(JsonElement json) {
 		JsonObject root = json.getAsJsonObject();
 		if (!root.has("success") || !root.get("success").getAsBoolean()) throw new IllegalStateException("success=false");
 		JsonObject products = root.getAsJsonObject("products");
@@ -268,7 +268,7 @@ public final class Prices {
 		return quick.has(fallback) ? quick.get(fallback).getAsDouble() : 0;
 	}
 
-	private static Map<String, Double> parseLowestBin(JsonElement json) {
+	static Map<String, Double> parseLowestBin(JsonElement json) {
 		JsonObject root = json.getAsJsonObject();
 		Map<String, Double> out = new HashMap<>(root.size() * 2);
 		for (Map.Entry<String, JsonElement> e : root.entrySet()) {
@@ -280,7 +280,7 @@ public final class Prices {
 	}
 
 	/** Entries are objects with {@code price} / {@code count}, or plain numbers. */
-	private static Map<String, Average> parseAverages(JsonElement json) {
+	static Map<String, Average> parseAverages(JsonElement json) {
 		JsonObject root = json.getAsJsonObject();
 		Map<String, Average> out = new HashMap<>(root.size() * 2);
 		for (Map.Entry<String, JsonElement> e : root.entrySet()) {
@@ -296,7 +296,7 @@ public final class Prices {
 		return out;
 	}
 
-	private static Map<String, Double> parseNpc(JsonElement json) {
+	static Map<String, Double> parseNpc(JsonElement json) {
 		JsonObject root = json.getAsJsonObject();
 		if (!root.has("success") || !root.get("success").getAsBoolean()) throw new IllegalStateException("success=false");
 		Map<String, Double> out = new HashMap<>();

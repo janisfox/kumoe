@@ -2,11 +2,13 @@ package dev.janisfox.util;
 
 import java.time.Duration;
 import java.util.Locale;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** String helpers for Hypixel text. */
 public final class TextUtil {
 	private static final Pattern FORMATTING = Pattern.compile("§[0-9a-fk-orA-FK-OR]");
+	private static final Pattern DURATION_PART = Pattern.compile("(\\d+)\\s*([dhms])", Pattern.CASE_INSENSITIVE);
 
 	private TextUtil() {}
 
@@ -98,5 +100,31 @@ public final class TextUtil {
 		} catch (NumberFormatException e) {
 			return Double.NaN;
 		}
+	}
+
+	/** Parses {@code 1h30m} / {@code 45m} / {@code 2d 3h} / {@code 90s}; null if it is not a duration. */
+	public static Duration parseDuration(String text) {
+		if (text == null) return null;
+		Matcher m = DURATION_PART.matcher(text);
+		long seconds = 0;
+		int end = 0;
+		while (m.find()) {
+			if (!text.substring(end, m.start()).isBlank()) return null;
+			end = m.end();
+			long n;
+			try {
+				n = Long.parseLong(m.group(1));
+			} catch (NumberFormatException e) {
+				return null;
+			}
+			seconds += n * switch (Character.toLowerCase(m.group(2).charAt(0))) {
+				case 'd' -> 86_400L;
+				case 'h' -> 3_600L;
+				case 'm' -> 60L;
+				default -> 1L;
+			};
+		}
+		if (end == 0 || !text.substring(end).isBlank() || seconds <= 0) return null;
+		return Duration.ofSeconds(seconds);
 	}
 }

@@ -25,6 +25,12 @@ public final class CoreSettings {
 		new BoolSetting("general.debug_mode", Category.GENERAL, "Debug mode", false)
 			.description("Show developer tools: the UI showcase, /kumoe debug commands and advanced settings."));
 
+	/** Shows {@code OfflineBanner} while a web service Kumoe depends on cannot be reached. */
+	public static final BoolSetting OFFLINE_BANNER = Settings.register(
+		new BoolSetting("general.offline_banner", Category.GENERAL, "Offline banner", true)
+			.description("When the Hypixel API or another data source can't be reached, show a small banner saying so "
+				+ "and how old the data in use is, instead of quietly showing stale prices."));
+
 	public static final IntSetting PRICE_REFRESH_MINUTES = Settings.register(
 		new IntSetting("prices.refresh_minutes", Category.PRICES, "Refresh interval", 2, 1, 30)
 			.format(v -> v + " min")

@@ -1,10 +1,12 @@
-# Automatically build the project and run any configured tests for every push
-# and submitted pull request. This can help catch issues that only occur on
-# certain platforms or Java versions, and provides a first line of defence
-# against bad commits.
+# Builds and tests the mod for every supported Minecraft version on each push and pull request,
+# and checks the repo's JSON / YAML files. Unit tests live in src/test and run as part of `build`.
 
 name: build
 on: [pull_request, push]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -17,19 +19,72 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
-      - name: validate gradle wrapper
-        uses: gradle/actions/wrapper-validation@v6
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
           java-version: '25'
           distribution: 'microsoft'
+      - name: setup gradle (wrapper validation and cache)
+        uses: gradle/actions/setup-gradle@v6
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
-      - name: build
+      - name: build and test
         run: ./gradlew build -Pmc=${{ matrix.mc }}
+      - name: test summary
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import glob, xml.etree.ElementTree as ET
+          total = failed = skipped = 0
+          failures = []
+          for f in glob.glob("build/test-results/test/*.xml"):
+              s = ET.parse(f).getroot()
+              total += int(s.get("tests", 0)); skipped += int(s.get("skipped", 0))
+              for case in s.iter("testcase"):
+                  for bad in list(case.iter("failure")) + list(case.iter("error")):
+                      failed += 1
+                      failures.append(f"- `{case.get('classname')}.{case.get('name')}`: {(bad.get('message') or '')[:200]}")
+          print(f"### Tests (Minecraft ${{ matrix.mc }})\n\n{total} run, {failed} failed, {skipped} skipped\n")
+          print("\n".join(failures))
+          EOF
+      - name: upload test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report-${{ matrix.mc }}
+          path: build/reports/tests/
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
           name: kumoe-${{ matrix.mc }}
           path: build/libs/
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: check JSON and YAML files parse
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'EOF'
+          import glob, json, sys, yaml
+          bad = 0
+          for f in glob.glob("src/main/resources/**/*.json", recursive=True):
+              try:
+                  json.load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  print(f"::error file={f}::{e}"); bad += 1
+          for f in glob.glob(".github/**/*.yml", recursive=True):
+              try:
+                  yaml.safe_load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  print(f"::error file={f}::{e}"); bad += 1
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: check every Minecraft version folder is in the build matrix
+        run: |
+          for d in versions/*/; do
+            v=$(basename "$d")
+            grep -q "'$v'" .github/workflows/build.yml || { echo "::error::versions/$v is not built in CI"; exit 1; }
+          done

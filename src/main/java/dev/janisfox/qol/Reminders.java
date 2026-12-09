@@ -5,8 +5,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import dev.janisfox.config.IntSetting;
 import dev.janisfox.config.Settings;
@@ -16,6 +14,7 @@ import dev.janisfox.feature.Features;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.DataStore;
 import dev.janisfox.util.Safe;
+import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -73,7 +72,6 @@ public final class Reminders {
 	private static final String CAKE_ID = "kumoe:new_year_cake";
 
 	// Example: "1h30m", "45m", "2d 3h", "90s"
-	private static final Pattern DURATION_PART = Pattern.compile("(\\d+)\\s*([dhms])", Pattern.CASE_INSENSITIVE);
 
 	private static DataStore<Data> store;
 
@@ -117,26 +115,9 @@ public final class Reminders {
 		store().edit(d -> d.entries.clear());
 	}
 
-	/**
-	 * Parses {@code 1h30m} / {@code 45m} / {@code 2d 3h} / {@code 90s}; null if it is not a duration.
-	 */
+	/** See {@link TextUtil#parseDuration}. */
 	public static Duration parseDuration(String text) {
-		Matcher m = DURATION_PART.matcher(text);
-		long seconds = 0;
-		int end = 0;
-		while (m.find()) {
-			if (!text.substring(end, m.start()).isBlank()) return null;
-			end = m.end();
-			long n = Long.parseLong(m.group(1));
-			seconds += n * switch (Character.toLowerCase(m.group(2).charAt(0))) {
-				case 'd' -> 86_400L;
-				case 'h' -> 3_600L;
-				case 'm' -> 60L;
-				default -> 1L;
-			};
-		}
-		if (end == 0 || !text.substring(end).isBlank() || seconds <= 0) return null;
-		return Duration.ofSeconds(seconds);
+		return TextUtil.parseDuration(text);
 	}
 
 	// ---------------------------------------------------------------- tick

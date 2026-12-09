@@ -45,6 +45,7 @@
 	"kumoe.settings.open": "Open %s",
 	"kumoe.settings.back": "Back",
 	"kumoe.settings.done": "Done",
+	"kumoe.settings.bug_report": "Report a bug",
 	"kumoe.hud.title": "HUD editor",
 	"kumoe.category.general.name": "General",
 	"kumoe.category.general.description": "Look and feel of Kumoe, sounds and global options.",

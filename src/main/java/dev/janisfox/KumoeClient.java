@@ -53,6 +53,7 @@ public class KumoeClient implements ClientModInitializer {
 		PriceTooltip.init();
 		DataStore.init();
 		Notify.init();
+		dev.janisfox.ui.OfflineBanner.init();
 		ContainerHooks.init();
 		Modules.init();
 		KumoeCommands.register();

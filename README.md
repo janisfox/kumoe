@@ -13,6 +13,7 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe config` / `/kumoe settings` | Settings |
 | `/kumoe config export [file]` / `/kumoe config import [file <name>]` | Copy your settings to the clipboard (or a file) and back |
 | `/kumoe hud` | HUD editor |
+| `/kumoe bugreport` | Report a bug: copy report data, then open a GitHub issue (also in the settings) |
 | `/kumoe pv [player]` | Profile viewer (3D model, gear, wardrobe preview, skills) |
 | `/kumoe pets [player]` | Profile viewer on the pets tab (stats and abilities at the pet's level) |
 | `/kumoe setup` | Setup wizard: pick what you play, the HUD arranges itself |
@@ -66,7 +67,12 @@ Each build targets one Minecraft version, 26.2 by default:
 ./gradlew build              # build/libs/kumoe-<version>+26.2.jar
 ./gradlew build -Pmc=26.3    # build/libs/kumoe-<version>+26.3.jar
 ./gradlew runClient -Pmc=26.3
+./gradlew test               # unit tests in src/test (also part of build)
 ```
+
+Unit tests cover code that runs without a game: number / price / duration parsing and formatting, API response
+parsing, waypoint import, service status, bug report redaction, and resource checks (every mixin listed in a mixin
+config exists, translations only use known keys). CI builds and tests every version in `versions/`.
 
 Almost all code in `src/main` is shared. `versions/<mc>/version.properties` holds the Minecraft and Fabric API
 versions, and `versions/<mc>/src/main/java` holds the classes whose code differs between versions: the `compat`

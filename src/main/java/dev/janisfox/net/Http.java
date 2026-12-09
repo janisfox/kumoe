@@ -38,6 +38,8 @@ import net.minecraft.client.Minecraft;
  *   <li>If a request fails and an older cached body exists, that stale body is returned instead.</li>
  *   <li>Requests per host are spread out by a {@link RateLimiter} (default {@value #DEFAULT_PER_MINUTE}/min,
  *       override with {@link #limit}). A 429 pauses that host for its {@code Retry-After}.</li>
+ *   <li>Every request's outcome goes to {@link ServiceStatus}, which drives the offline banner, so a stale
+ *       fallback is never silent.</li>
  * </ul>
  *
  * Futures complete on HTTP worker threads; hop to {@link #CLIENT_THREAD} before touching game state.
@@ -167,6 +169,10 @@ public final class Http {
 				}
 				if (status < 200 || status >= 300) throw new HttpException(url, status);
 				return response.body();
+			})
+			.whenComplete((body, error) -> {
+				if (error == null) ServiceStatus.success(url);
+				else ServiceStatus.failure(url, error);
 			});
 	}
 

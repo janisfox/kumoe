@@ -1,5 +1,6 @@
 package dev.janisfox.screen.settings;
 
+import dev.janisfox.polish.BugReportScreen;
 import dev.janisfox.polish.Lang;
 import dev.janisfox.polish.WhatsNew;
 import java.util.ArrayList;
@@ -77,7 +78,11 @@ public class SettingsScreen extends UIScreen {
 			search,
 			list.fill(),
 			Spacer.divider(),
-			new Button(Lang.tr("kumoe.settings.done", "Done"), b -> onClose()).accent().fill()
+			Box.row().gap(4).add(
+				new Button(Lang.tr("kumoe.settings.bug_report", "Report a bug"),
+					b -> Minecraft.getInstance().gui.setScreen(new BugReportScreen(this))).fill(),
+				new Button(Lang.tr("kumoe.settings.done", "Done"), b -> onClose()).accent().fill()
+			).fill()
 		);
 	}
 

@@ -45,6 +45,10 @@ public final class StringSetting extends AbstractSetting<String, StringSetting> 
 		return this;
 	}
 
+	public boolean isMasked() {
+		return masked;
+	}
+
 	/** Shows {@code *} instead of the text (API keys). */
 	public StringSetting masked() {
 		this.masked = true;

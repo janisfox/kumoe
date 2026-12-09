@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Kumoe is broken or behaves wrong.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Easiest way: in game open **Kumoe settings → Report a bug** (or `/kumoe bugreport`), press **Copy report data**, then **Open GitHub issue** and paste it below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to the Bazaar
+        2. Hover over an item
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Kumoe and Minecraft version
+      placeholder: 1.0.0+26.2 on Minecraft 26.2
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report data
+      description: Paste what "Copy report data" put on your clipboard (versions, config, recent log lines; personal data is removed).
