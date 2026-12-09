@@ -17,6 +17,7 @@ public final class HudWidgetsModule implements Module {
 		SkillTooltip.init();
 		AbilityWidget.init();
 		EffectsWidget.init();
+		BuffWarnings.init();
 		PetWidget.init();
 		CalendarWidget.init();
 		MayorWidget.init();
