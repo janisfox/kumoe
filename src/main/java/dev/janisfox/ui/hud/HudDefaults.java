@@ -143,6 +143,7 @@ public final class HudDefaults {
 		put("hud.pickup_log", RIGHT, 700, "general");
 		hidden("events.auction", RIGHT, 800, "events");
 		hidden("events.stonks", RIGHT, 810, "events");
+		put("events.century_cake", RIGHT, 815, "events");
 		hidden("misc.experiment_streak", RIGHT, 820, "misc", Island.PRIVATE_ISLAND);
 		hidden("hud.performance", RIGHT, 900, "general");
 		hidden("hud.coords", RIGHT, 910, "general");

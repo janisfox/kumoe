@@ -92,6 +92,11 @@ public final class EventsModule implements Module {
 		.description("Countdown to the end of the current Stonks Auction round (estimated from the calendar) and your bid."));
 	public static final Feature CAKES = Features.register(new Feature("events.cakes", Category.EVENTS, "New Year cake tracker")
 		.description("Cakes found in your cached storage and the years you are missing. /kumoe cakes lists them."));
+	public static final Feature CENTURY_CAKE = Features.register(new Feature("events.century_cake", Category.EVENTS, "Century Cake timers")
+		.description("Time left on your Century Cake buffs (48 hours each), started from the chat line when you eat one."));
+	public static final BoolSetting CENTURY_CAKE_REMIND = Settings.register(
+		new BoolSetting("events.century_cake.remind", Category.EVENTS, "Remind when they run out", true)
+			.description("Reminder (toast and chat) when the first buff ends. Needs Reminders on.").parent(CENTURY_CAKE));
 	public static final Feature CITY = Features.register(new Feature("events.city", Category.EVENTS, "City project reminder")
 		.description("Reminds you to contribute to the city project again after a while."));
 	public static final IntSetting CITY_HOURS = Settings.register(
@@ -107,6 +112,7 @@ public final class EventsModule implements Module {
 		Workshop.init();
 		Seasonal.init();
 		Cakes.init();
+		CenturyCakes.init();
 		CityBingo.init();
 	}
 }
