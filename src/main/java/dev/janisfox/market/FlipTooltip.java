@@ -8,8 +8,6 @@ import dev.janisfox.price.PriceKeys;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -49,7 +47,7 @@ public final class FlipTooltip {
 	}
 
 	private static boolean inBazaarMenu() {
-		if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> screen)) return false;
-		return ContainerHooks.title(screen).startsWith("Bazaar") || ContainerHooks.title(screen).contains("Bazaar Orders");
+		String title = ContainerHooks.openMenuTitle();
+		return title != null && (title.startsWith("Bazaar") || title.contains("Bazaar Orders"));
 	}
 }

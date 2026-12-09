@@ -23,11 +23,14 @@ Open the menu with **Right Shift** or `/kumoe` (alias `/km`).
 | `/kumoe watch above\|below <price> <item>` | Price alert; `/kumoe watch` lists, `/kumoe watch remove <n>` removes |
 | `/kumoe price [item]` | Price history of the held or named item |
 | `/kumoe export [player] [profile]` | Writes a whole SkyBlock profile to a JSON file |
+| `/kumoe menus preview pf\|ah\|bazaar` | Custom Party Finder / Auction House / Bazaar screen with sample items (layout check, clicks do nothing) |
 | `/kumoe showcase` | UI widget showcase |
 | `/kumoe debug location` | Prints detected Hypixel / SkyBlock island / area |
 | `/kumoe debug item` | Prints SkyBlock data of the held item |
 
 Every command also works with `/km`.
+
+With **Custom Menus** on (settings, *Custom Menus* category), the Party Finder, Auction House browser and Bazaar open in Kumoe's own screens with search, filters and sorting. Each click still sends one click to the real menu. The **Vanilla** button switches back to the chest view until the menu closes, and **Custom view** switches back again.
 
 ## HUD layout
 

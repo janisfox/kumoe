@@ -248,7 +248,9 @@ public class TextField extends UIComponent<TextField> {
 
 		int tx = x + 4, ty = y + (height - font().lineHeight) / 2 + 1;
 		if (text.isEmpty() && !focused) {
-			g.text(font(), placeholder, tx, ty, t.textDisabled(), false);
+			String hint = font().width(placeholder) <= inner ? placeholder
+				: font().plainSubstrByWidth(placeholder, Math.max(0, inner - font().width("..."))) + "...";
+			g.text(font(), hint, tx, ty, t.textDisabled(), false);
 			return;
 		}
 

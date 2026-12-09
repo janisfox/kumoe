@@ -21,9 +21,10 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Party finder overlay: parses party / applicant item lore, draws a small level number on each slot, highlights
- * parties by the settings and shows a member panel for the hovered slot. Display only, no API calls.
+ * parties by the settings and shows a member panel for the hovered slot. Display only, no API calls. The parser is
+ * shared with the custom Party Finder screen ({@code menus.PartyFinderMenu}).
  */
-final class PartyFinderOverlay {
+public final class PartyFinderOverlay {
 	// Container titles: "Party Finder", "Party Applicants", "Your Party", "Party Members"
 	private static final Pattern TITLE = Pattern.compile("Party Finder|Applicants|Your Party|Party Members");
 	// Lore: " Catacombs Level: 42"
@@ -41,14 +42,14 @@ final class PartyFinderOverlay {
 	// Lore: "Secrets: 12,345" (only if the lore shows it)
 	private static final Pattern SECRETS = Pattern.compile("^\\s*(?:Total )?Secrets(?: Found)?: ([\\d,]+)\\s*$");
 
-	record Member(String name, String cls, int level) {}
+	public record Member(String name, String cls, int level) {}
 
-	record Info(String dungeon, String floor, String note, int cata, int required, String secrets, List<Member> members, int minLevel) {
-		boolean empty() {
+	public record Info(String dungeon, String floor, String note, int cata, int required, String secrets, List<Member> members, int minLevel) {
+		public boolean empty() {
 			return members.isEmpty() && cata < 0 && dungeon.isEmpty();
 		}
 
-		boolean hasClass(String cls) {
+		public boolean hasClass(String cls) {
 			for (Member m : members) if (m.cls.equalsIgnoreCase(cls)) return true;
 			return false;
 		}
@@ -73,7 +74,8 @@ final class PartyFinderOverlay {
 		return cachedMatch && DungeonSettings.PARTY_FINDER.isEnabled() && SkyBlock.inSkyBlock();
 	}
 
-	private static Info info(ItemStack stack) {
+	/** Parsed lore of a party finder item (cached per stack), or null for an empty stack. */
+	public static Info info(ItemStack stack) {
 		if (stack.isEmpty()) return null;
 		Info cached = CACHE.get(stack);
 		if (cached != null) return cached;
@@ -127,7 +129,8 @@ final class PartyFinderOverlay {
 		}
 	}
 
-	private static int classColor(String cls) {
+	/** Text color of a dungeon class name. */
+	public static int classColor(String cls) {
 		return switch (cls) {
 			case "Archer" -> 0xFFFFAA00;
 			case "Berserk" -> 0xFFFF5555;

@@ -22,6 +22,7 @@
 		"kumoe.qol.mixins.json",
 		"kumoe.waypoints.mixins.json",
 		"kumoe.market.mixins.json",
+		"kumoe.menus.mixins.json",
 		"kumoe.mining.mixins.json",
 		"kumoe.fishing.mixins.json",
 		"kumoe.farming.mixins.json",

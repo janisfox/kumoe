@@ -9,6 +9,7 @@ import dev.janisfox.farming.FarmingModule;
 import dev.janisfox.fishing.FishingModule;
 import dev.janisfox.hudwidgets.HudWidgetsModule;
 import dev.janisfox.market.MarketModule;
+import dev.janisfox.menus.MenusModule;
 import dev.janisfox.mining.MiningModule;
 import dev.janisfox.polish.PolishModule;
 import dev.janisfox.profile.ProfileModule;
@@ -37,6 +38,7 @@ public final class Modules {
 		new QolModule(),
 		new WaypointModule(),
 		new MarketModule(),
+		new MenusModule(),
 		new MiningModule(),
 		new FishingModule(),
 		new FarmingModule(),

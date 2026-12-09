@@ -72,6 +72,8 @@
 	"kumoe.category.scoreboard.description": "Eigene Seitenleiste und Tab-Listen-Layouts.",
 	"kumoe.category.inventory.name": "Inventar",
 	"kumoe.category.inventory.description": "Item-Overlays, Lagersuche, Ausrüstung und Inventar-Buttons.",
+	"kumoe.category.menus.name": "Eigene Menüs",
+	"kumoe.category.menus.description": "Kumoes eigene Ansichten für Hypixel-Menüs: Party Finder, Auktionshaus und Bazaar.",
 	"kumoe.category.recipes.name": "Rezepte & Itemliste",
 	"kumoe.category.recipes.description": "Itemliste, Rezeptansicht, Crafting-Helfer und Rezeptbaum.",
 	"kumoe.category.scam.name": "Betrugsschutz",

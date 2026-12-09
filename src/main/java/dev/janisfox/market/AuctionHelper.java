@@ -15,8 +15,6 @@ import dev.janisfox.ui.Colors;
 import dev.janisfox.ui.Theme;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -38,9 +36,9 @@ public final class AuctionHelper {
 	private static final Pattern START_BID = Pattern.compile("(?i)^Starting bid: ([\\d,]+(?:\\.\\d+)?) coins");
 
 	/** Deal data of one listing. {@code bin} is the lowest BIN for the whole stack, or 0 when unknown. */
-	record Deal(double price, double bin) {
+	public record Deal(double price, double bin) {
 		/** Price relative to the lowest BIN, e.g. -0.12 = 12% cheaper; NaN when unknown. */
-		double ratio() {
+		public double ratio() {
 			return bin > 0 ? price / bin - 1 : Double.NaN;
 		}
 	}
@@ -91,7 +89,8 @@ public final class AuctionHelper {
 	}
 
 	private static boolean inAuctionMenu() {
-		return Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> s && isAuctionTitle(ContainerHooks.title(s));
+		String title = ContainerHooks.openMenuTitle();
+		return title != null && isAuctionTitle(title);
 	}
 
 	/** Titles such as {@code Auctions Browser}, {@code Auction View}, {@code BIN Auction View}, {@code Auctions: "hyperion"}. */
@@ -101,7 +100,7 @@ public final class AuctionHelper {
 	}
 
 	/** The deal for a listing stack, or {@link #NONE} when it isn't a listing. Cached per stack until prices change. */
-	static Deal deal(ItemStack stack) {
+	public static Deal deal(ItemStack stack) {
 		if (stack.isEmpty()) return NONE;
 		long stamp = Prices.stamp();
 		Entry e = CACHE.get(stack);

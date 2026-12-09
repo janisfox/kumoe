@@ -15,7 +15,7 @@ import dev.janisfox.ui.Theme;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 
 /**
@@ -36,8 +36,9 @@ public final class SignComplete {
 
 	static void init() {
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
-			if (screen instanceof AbstractContainerScreen<?> c) {
-				String t = dev.janisfox.screen.ContainerHooks.title(c).toLowerCase(Locale.ROOT);
+			if (screen instanceof MenuAccess<?>) {
+				// container screens and Kumoe's custom menus (custom Bazaar / Auction House) alike
+				String t = dev.janisfox.util.TextUtil.strip(screen.getTitle().getString()).toLowerCase(Locale.ROOT);
 				if (t.contains("bazaar") || t.contains("auction") || t.contains("search")) lastMarketScreen = System.currentTimeMillis();
 				return;
 			}

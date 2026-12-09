@@ -23,6 +23,7 @@ public enum Category {
 	PROFILE("Profile", "Profile viewer and API access.", Items.PLAYER_HEAD),
 	SCOREBOARD("Scoreboard & Tab List", "Custom sidebar and tab list layouts.", Items.OAK_SIGN),
 	INVENTORY("Inventory", "Item overlays, storage search, equipment and inventory buttons.", Items.CHEST),
+	MENUS("Custom Menus", "Kumoe's own screens for Hypixel menus: Party Finder, Auction House and Bazaar.", Items.ITEM_FRAME),
 	RECIPES("Recipes & Item List", "Item list, recipe screen, craft helper and recipe tree.", Items.CRAFTING_TABLE),
 	SCAM("Scam Protection", "Warnings about scams, risky trades and suspicious offers.", Items.SHIELD),
 	CRIMSON("Kuudra & Crimson Isle", "Kuudra, reputation, miniboss timers and the Dojo.", Items.NETHERRACK),

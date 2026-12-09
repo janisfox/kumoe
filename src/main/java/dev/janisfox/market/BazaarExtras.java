@@ -21,7 +21,6 @@ import dev.janisfox.util.DataStore;
 import dev.janisfox.util.Safe;
 import dev.janisfox.util.TextUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -62,8 +61,9 @@ public final class BazaarExtras {
 	static void init() {
 		store = DataStore.of("market_bazaar_daily", Daily.class, Daily::new);
 		Safe.tooltip((stack, context, flag, lines) -> {
-			if (!(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> s)) return;
-			String title = ContainerHooks.title(s).toLowerCase(Locale.ROOT);
+			String menuTitle = ContainerHooks.openMenuTitle();
+			if (menuTitle == null) return;
+			String title = menuTitle.toLowerCase(Locale.ROOT);
 			if (!title.contains("bazaar") && !title.contains("orders")) return;
 			if (ORDER_TIP.isEnabled() && title.contains("orders")) {
 				orderTip(stack, lines);

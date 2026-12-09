@@ -76,6 +76,8 @@
 	"kumoe.category.scoreboard.description": "Custom sidebar and tab list layouts.",
 	"kumoe.category.inventory.name": "Inventory",
 	"kumoe.category.inventory.description": "Item overlays, storage search, equipment and inventory buttons.",
+	"kumoe.category.menus.name": "Custom Menus",
+	"kumoe.category.menus.description": "Kumoe's own screens for Hypixel menus: Party Finder, Auction House and Bazaar.",
 	"kumoe.category.recipes.name": "Recipes & Item List",
 	"kumoe.category.recipes.description": "Item list, recipe screen, craft helper and recipe tree.",
 	"kumoe.category.scam.name": "Scam Protection",

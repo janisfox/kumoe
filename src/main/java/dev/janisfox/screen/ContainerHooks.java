@@ -9,8 +9,11 @@ import dev.janisfox.mixin.core.AbstractContainerScreenAccessor;
 import dev.janisfox.util.CommandSender;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
@@ -133,6 +136,16 @@ public final class ContainerHooks {
 	/** The container's title with formatting codes removed, e.g. {@code "Your Bazaar Orders"}. */
 	public static String title(AbstractContainerScreen<?> screen) {
 		return TextUtil.strip(screen.getTitle().getString());
+	}
+
+	/**
+	 * Title (formatting removed) of the open menu, or null when no menu is open. Unlike checking for an
+	 * {@link AbstractContainerScreen}, this also covers Kumoe's custom menu screens ({@code menus.CustomMenuScreen}),
+	 * which show a Hypixel menu without being a container screen. Use it for tooltip lines that depend on the menu.
+	 */
+	public static String openMenuTitle() {
+		Screen screen = Minecraft.getInstance().gui.screen();
+		return screen instanceof MenuAccess<?> ? TextUtil.strip(screen.getTitle().getString()) : null;
 	}
 
 	/** Slots that belong to the opened container (chest contents, menu buttons), not the player's inventory. */
