@@ -38,6 +38,7 @@ public final class MarketModule implements Module {
 		NpcShop.init();
 		PriceWatch.init();
 		CurrencyShops.init();
+		AuctionTotals.init();
 
 		KumoeCommands.sub(() -> literal("flips").executes(ctx -> {
 			KumoeClient.openScreen(new FlipsScreen(null));
