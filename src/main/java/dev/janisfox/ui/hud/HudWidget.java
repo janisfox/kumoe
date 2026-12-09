@@ -107,6 +107,14 @@ public class HudWidget {
 	// ---------------------------------------------------------------- state
 
 	public String getId() { return id; }
+
+	private String sourceName;
+
+	/** {@code "HUD widget <id>"}, for error reports and the profiler (built once, not every frame). */
+	public String sourceName() {
+		if (sourceName == null) sourceName = "HUD widget " + id;
+		return sourceName;
+	}
 	public Component getName() { return name; }
 	public UIComponent<?> getContent() { return content; }
 	public boolean isEnabled() { return enabled; }

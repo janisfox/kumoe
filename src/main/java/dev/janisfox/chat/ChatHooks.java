@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.util.Patterns;
+import dev.janisfox.util.Profiler;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.network.chat.Component;
@@ -34,9 +35,9 @@ public final class ChatHooks {
 	}
 
 	/** {@code id} is the {@link Patterns} id of the pattern (null for inline regexes), used to pick up pattern updates. */
-	private record Handler(Pattern pattern, String id, Consumer<Matcher> action) {
+	private record Handler(Pattern pattern, String id, String source, Consumer<Matcher> action) {
 		Handler(Pattern pattern, Consumer<Matcher> action) {
-			this(pattern, Patterns.idOf(pattern), action);
+			this(pattern, Patterns.idOf(pattern), "chat hook " + (Patterns.idOf(pattern) != null ? Patterns.idOf(pattern) : pattern.pattern()), action);
 		}
 
 		Pattern current() {
@@ -107,16 +108,20 @@ public final class ChatHooks {
 
 	/** Runs every matching handler; returns the stripped text. */
 	private static String dispatch(List<Handler> handlers, Component message) {
+		long all = Profiler.start();
 		String text = TextUtil.strip(message.getString());
 		for (Handler h : handlers) {
 			Matcher m = h.current().matcher(text);
 			if (!m.matches()) continue;
+			long t = Profiler.start();
 			try {
 				h.action.accept(m);
 			} catch (RuntimeException e) {
 				Kumoe.LOGGER.error("Chat hook {} failed on \"{}\"", h.id != null ? h.id : h.pattern.pattern(), text, e);
 			}
+			Profiler.end(h.source, t);
 		}
+		Profiler.end(handlers == ACTION_BAR ? "chat: match every action bar hook" : "chat: match every chat hook", all);
 		return text;
 	}
 }

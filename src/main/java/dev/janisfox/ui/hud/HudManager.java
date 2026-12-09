@@ -78,7 +78,7 @@ public final class HudManager {
 			// A widget that throws (an unexpected scoreboard or tab line, ...) is skipped this frame instead of
 			// crashing the game; Safe logs it once.
 			for (HudWidget w : WIDGETS.values()) {
-				Safe.run("HUD widget " + w.getId(), () -> {
+				Safe.run(w.sourceName(), () -> {
 					if (!w.shouldShow()) return;
 					w.layout();
 					FRAME.add(w);
@@ -89,7 +89,7 @@ public final class HudManager {
 				if (!Safe.run("HUD layout", () -> HudLayout.arrange(FRAME, g.guiWidth(), g.guiHeight(), EQUAL_WIDTHS.get()))) return;
 				long now = System.currentTimeMillis();
 				for (HudWidget w : FRAME) {
-					boolean ok = Safe.run("HUD widget " + w.getId(),
+					boolean ok = Safe.run(w.sourceName(),
 						() -> w.render(g, g.guiWidth(), g.guiHeight(), Integer.MIN_VALUE / 2, Integer.MIN_VALUE / 2, delta));
 					if (ok && w.scaledHeight() > 0) {
 						w.lastShown = now;

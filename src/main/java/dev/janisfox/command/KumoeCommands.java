@@ -29,6 +29,7 @@ import dev.janisfox.screen.ShowcaseScreen;
 import dev.janisfox.skyblock.SkyBlock;
 import dev.janisfox.ui.hud.HudEditorScreen;
 import dev.janisfox.util.Patterns;
+import dev.janisfox.util.Profiler;
 import dev.janisfox.util.TextUtil;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -119,7 +120,14 @@ public final class KumoeCommands {
 						ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Recorded lines cleared."));
 						return Command.SINGLE_SUCCESS;
 					})))
-				.then(literal("patterns").executes(KumoeCommands::debugPatterns)));
+				.then(literal("patterns").executes(KumoeCommands::debugPatterns))
+				.then(literal("perf")
+					.executes(ctx -> dump(ctx, "Time per source", Profiler.report(20)))
+					.then(literal("reset").executes(ctx -> {
+						Profiler.reset();
+						ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Timings reset; play a bit, then run /kumoe debug perf."));
+						return Command.SINGLE_SUCCESS;
+					}))));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
 		return root;
 	}

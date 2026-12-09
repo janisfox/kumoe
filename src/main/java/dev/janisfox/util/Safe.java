@@ -27,11 +27,13 @@ public final class Safe {
 	public static void endTick(ClientTickEvents.EndTick handler) {
 		String source = "tick handler " + name(handler);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			long t = Profiler.start();
 			try {
 				handler.onEndTick(mc);
 			} catch (RuntimeException e) {
 				report(source, e);
 			}
+			Profiler.end(source, t);
 		});
 	}
 
@@ -39,11 +41,13 @@ public final class Safe {
 	public static void startTick(ClientTickEvents.StartTick handler) {
 		String source = "tick handler " + name(handler);
 		ClientTickEvents.START_CLIENT_TICK.register(mc -> {
+			long t = Profiler.start();
 			try {
 				handler.onStartTick(mc);
 			} catch (RuntimeException e) {
 				report(source, e);
 			}
+			Profiler.end(source, t);
 		});
 	}
 
@@ -51,22 +55,27 @@ public final class Safe {
 	public static void tooltip(ItemTooltipCallback callback) {
 		String source = "tooltip " + name(callback);
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			long t = Profiler.start();
 			try {
 				callback.getTooltip(stack, context, flag, lines);
 			} catch (RuntimeException e) {
 				report(source, e);
 			}
+			Profiler.end(source, t);
 		});
 	}
 
 	/** Runs {@code task}; an exception is reported under {@code source} and swallowed. Returns false if it threw. */
 	public static boolean run(String source, Runnable task) {
+		long t = Profiler.start();
 		try {
 			task.run();
 			return true;
 		} catch (RuntimeException e) {
 			report(source, e);
 			return false;
+		} finally {
+			Profiler.end(source, t);
 		}
 	}
 

@@ -1,0 +1,130 @@
+# Publishes a release when a version tag is pushed (git tag v1.1.0 && git push origin v1.1.0):
+# builds and tests one jar per Minecraft version in versions/, creates a GitHub release with the jars and,
+# if the MODRINTH_TOKEN secret and the MODRINTH_PROJECT_ID variable are set, uploads each jar to Modrinth
+# (the in-game update checker reads Modrinth). Release notes come from the tag's section in CHANGELOG.md,
+# or from the commit subjects since the previous tag when there is none.
+# Tags with a suffix (v1.1.0-beta.1) become pre-releases on GitHub and beta versions on Modrinth.
+
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)publish, e.g. v1.1.0'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      versions: ${{ steps.meta.outputs.versions }}
+      version: ${{ steps.meta.outputs.version }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+      - name: check tag and list Minecraft versions
+        id: meta
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties | tr -d '[:space:]')
+          tag_version="${TAG#v}"
+          base="${tag_version%%-*}"
+          if [ "$base" != "$version" ]; then
+            echo "::error::Tag $TAG does not match version=$version in gradle.properties"
+            exit 1
+          fi
+          versions=$(ls versions | python3 -c 'import json,sys; print(json.dumps(sorted(l.strip() for l in sys.stdin if l.strip())))')
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+          echo "version=$tag_version" >> "$GITHUB_OUTPUT"
+          if [ "$tag_version" != "$base" ]; then echo "prerelease=true" >> "$GITHUB_OUTPUT"; else echo "prerelease=false" >> "$GITHUB_OUTPUT"; fi
+      - name: release notes
+        run: python3 .github/scripts/release_notes.py "$TAG" > release-notes.md && cat release-notes.md
+      - name: upload release notes
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-notes
+          path: release-notes.md
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: true
+      matrix:
+        mc: ${{ fromJson(needs.prepare.outputs.versions) }}
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle (wrapper validation and cache)
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+      - name: build and test
+        run: chmod +x ./gradlew && ./gradlew build -Pmc=${{ matrix.mc }} -Pversion=${{ needs.prepare.outputs.version }}
+      - name: upload jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: jar-${{ matrix.mc }}
+          # the mod jar only, not the -sources jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
+      - name: download jars and notes
+        uses: actions/download-artifact@v7
+        with:
+          path: dist
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          if [ "${{ needs.prepare.outputs.prerelease }}" = "true" ]; then flags="--prerelease"; fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/jar-*/*.jar --clobber
+            gh release edit "$TAG" --notes-file dist/release-notes/release-notes.md
+          else
+            gh release create "$TAG" dist/jar-*/*.jar --title "Kumoe ${TAG#v}" --notes-file dist/release-notes/release-notes.md $flags
+          fi
+      - name: Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          if [ -z "$MODRINTH_TOKEN" ] || [ -z "$MODRINTH_PROJECT_ID" ]; then
+            echo "MODRINTH_TOKEN secret or MODRINTH_PROJECT_ID variable not set, skipping Modrinth."
+            exit 0
+          fi
+          python3 .github/scripts/modrinth_upload.py "${{ needs.prepare.outputs.version }}" \
+            "${{ needs.prepare.outputs.prerelease }}" dist/release-notes/release-notes.md dist/jar-*/*.jar
