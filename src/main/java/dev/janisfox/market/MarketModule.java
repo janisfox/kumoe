@@ -40,7 +40,14 @@ public final class MarketModule implements Module {
 		KumoeCommands.sub(() -> literal("flips").executes(ctx -> {
 			KumoeClient.openScreen(new FlipsScreen(null));
 			return Command.SINGLE_SUCCESS;
-		}));
+		})
+			.then(literal("bazaar").executes(ctx -> {
+				KumoeClient.openScreen(new FlipsScreen(null));
+				return Command.SINGLE_SUCCESS;
+			}))
+			.then(literal("craft").executes(ctx -> recipeFlips(RecipeFlips.Mode.CRAFT)))
+			.then(literal("forge").executes(ctx -> recipeFlips(RecipeFlips.Mode.FORGE)))
+			.then(literal("npc").executes(ctx -> recipeFlips(RecipeFlips.Mode.NPC))));
 		KumoeCommands.sub(() -> literal("price")
 			.executes(MarketModule::priceHeld)
 			.then(argument("item", StringArgumentType.greedyString())
@@ -57,6 +64,11 @@ public final class MarketModule implements Module {
 					return builder.buildFuture();
 				})
 				.executes(ctx -> priceOf(ctx, StringArgumentType.getString(ctx, "item")))));
+	}
+
+	private static int recipeFlips(RecipeFlips.Mode mode) {
+		KumoeClient.openScreen(new RecipeFlipsScreen(mode, null));
+		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int priceHeld(CommandContext<FabricClientCommandSource> ctx) {
