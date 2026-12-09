@@ -102,6 +102,6 @@ public final class MarketSettings {
 
 	/** Whether the Bazaar feed must be fetched. */
 	public static boolean needsBazaar() {
-		return ORDERS.isEnabled() || FLIPS.isEnabled();
+		return ORDERS.isEnabled() || FLIPS.isEnabled() || PriceWatch.active();
 	}
 }
