@@ -105,8 +105,8 @@ public final class RecipeFlips {
 	public static List<Entry> top(Mode mode, Sort sort, long minVolume, double maxCost, int limit) {
 		List<Entry> out = new ArrayList<>();
 		for (Entry e : all(mode)) {
-			// Auction outputs of crafts and the Forge, and Kat pets, have no volume figure: only filter known volumes.
-			if (minVolume > 0 && (e.volume() > 0 || mode == Mode.AUCTION) && e.volume() < minVolume) continue;
+			// Auction outputs, Kat pets and averages without sale counts have volume 0 (unknown): only filter known volumes.
+			if (minVolume > 0 && e.volume() > 0 && e.volume() < minVolume) continue;
 			if (maxCost > 0 && e.cost() > maxCost) continue;
 			out.add(e);
 		}
@@ -176,7 +176,7 @@ public final class RecipeFlips {
 		List<Entry> out = new ArrayList<>();
 		for (Map.Entry<String, Double> e : Prices.lowestBins().entrySet()) {
 			double bin = e.getValue() == null ? 0 : e.getValue();
-			if (bin <= 0) continue;
+			if (bin <= 0 || BazaarData.get(e.getKey()) != null) continue;
 			Prices.Average avg = Prices.average(e.getKey(), 3);
 			if (avg == null || avg.price() <= bin) continue;
 			double sell = avg.price();

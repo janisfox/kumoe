@@ -133,7 +133,9 @@ public final class Accessories {
 			out.add(new Missing(id, item.rawName(), item.rarity(), gain, price(id), upgrade));
 		}
 		out.sort(BY_VALUE);
-		return new Result(List.copyOf(out), owned.size(), ownedMp, accessories.size(), bagUpdated());
+		int ownedAccessories = 0;
+		for (String id : owned) if (accessories.containsKey(id)) ownedAccessories++;
+		return new Result(List.copyOf(out), ownedAccessories, ownedMp, accessories.size(), bagUpdated());
 	}
 
 	private static String highestOwned(List<String> family, Set<String> owned) {

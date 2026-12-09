@@ -38,7 +38,7 @@ public final class AccessoryScreen extends UIScreen {
 	private final Box list = Box.column().gap(0).scrollable().size(W, LIST_H).padding(2);
 	private boolean showUnpriced;
 	private Accessories.Result result;
-	private String builtKey = "";
+	private String builtKey = "", resultKey = "";
 
 	public AccessoryScreen(Screen parent) {
 		super(Component.literal("Accessories"), parent);
@@ -77,10 +77,14 @@ public final class AccessoryScreen extends UIScreen {
 	}
 
 	private void refreshRows() {
-		String key = Repo.version() + "|" + Prices.stamp() + "|" + maxCost.getText() + "|" + search.getText() + "|" + showUnpriced;
+		String dataKey = Repo.version() + "|" + Prices.stamp();
+		String key = dataKey + "|" + maxCost.getText() + "|" + search.getText() + "|" + showUnpriced;
 		if (key.equals(builtKey)) return;
 		builtKey = key;
-		result = Accessories.compute();
+		if (result == null || !dataKey.equals(resultKey)) {
+			result = Accessories.compute();
+			resultKey = dataKey;
+		}
 		double max = maxCost.getText().isBlank() ? Double.NaN : TextUtil.parseNumber(maxCost.getText());
 		String q = search.getText().strip().toLowerCase(java.util.Locale.ROOT);
 		list.clear();

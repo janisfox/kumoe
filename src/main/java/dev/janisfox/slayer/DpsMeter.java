@@ -2,9 +2,7 @@ package dev.janisfox.slayer;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -43,7 +41,8 @@ final class DpsMeter {
 	private record Hit(long time, double damage) {}
 
 	private static final ArrayDeque<Hit> HITS = new ArrayDeque<>();
-	private static final Set<Integer> SEEN = new HashSet<>();
+	private static final java.util.Map<Integer, Long> SEEN = new java.util.HashMap<>();
+	private static Object seenLevel;
 	private static double fightTotal, lastFightTotal;
 	private static long fightStart, lastHit, lastFightMs;
 	private static double peak;
@@ -68,13 +67,17 @@ final class DpsMeter {
 			return;
 		}
 		long now = System.currentTimeMillis();
+		if (mc.level != seenLevel) {
+			seenLevel = mc.level;
+			SEEN.clear();
+		}
 		double r = RADIUS.value();
 		AABB box = mc.player.getBoundingBox().inflate(r, r, r);
 		for (ArmorStand s : mc.level.getEntitiesOfClass(ArmorStand.class, box, ArmorStand::hasCustomName)) {
-			if (SEEN.contains(s.getId())) continue;
+			if (SEEN.containsKey(s.getId())) continue;
 			Matcher m = DAMAGE.matcher(TextUtil.strip(s.getCustomName().getString()).strip());
 			if (!m.matches()) continue;
-			SEEN.add(s.getId());
+			SEEN.put(s.getId(), now);
 			double dmg;
 			try {
 				dmg = Double.parseDouble(m.group(2).replace(",", ""));
@@ -94,7 +97,8 @@ final class DpsMeter {
 			fightTotal += dmg;
 			lastHit = now;
 		}
-		if (SEEN.size() > 4000) SEEN.clear();
+		// Splash stands live about a second; forget ids well after that.
+		if (SEEN.size() > 500) SEEN.values().removeIf(t -> now - t > 30_000);
 		long window = WINDOW.value() * 1000L;
 		while (!HITS.isEmpty() && now - HITS.peekFirst().time() > window) HITS.removeFirst();
 		if (mc.level.getGameTime() % 5 == 0) lines = build(now, window);

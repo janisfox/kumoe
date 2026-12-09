@@ -328,6 +328,7 @@ public final class ItemValue {
 
 	/** Unlocked gemstone slots ({@code gems.unlocked_slots: ["JASPER_0", "COMBAT_0"]}) at their unlock cost. */
 	private static void slotParts(List<Part> parts, String itemId, CompoundTag gems, double scale) {
+		if (ValueSettings.npcOnly()) return;
 		var unlocked = gems.getListOrEmpty("unlocked_slots");
 		double sum = 0;
 		int n = 0;

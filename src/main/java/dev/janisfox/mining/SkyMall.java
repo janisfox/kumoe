@@ -48,7 +48,8 @@ final class SkyMall {
 			String buff = m.group(1).strip();
 			STORE.edit(s -> {
 				s.buff = buff;
-				s.dayStart = dayStart(System.currentTimeMillis());
+				// The message comes at the start of a day; allow for a local clock that is a little behind.
+				s.dayStart = dayStart(System.currentTimeMillis() + 120_000L);
 			});
 			if (TOAST.get()) Notify.toast("Sky Mall", buff);
 		});
