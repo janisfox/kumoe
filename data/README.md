@@ -12,6 +12,7 @@ reaches players without a release. A download is only used when its `revision` i
 | `mining/fetchur.json` | Fetchur's request (Dwarven Mines HUD) | community wiki, Fetchur |
 | `mining/block_strength.json` | Block strength guide (mining HUD) | community wiki, Block Strength and block pages |
 | `pets/george.json` | George's price in pet tooltips | community wiki, George |
+| `events/dark_auction.json` | Minimum bid and market value in Dark Auction tooltips | community wiki, Dark Auction |
 
 `DataFilesTest` checks every file here parses, has a `revision`, and that every key in `patterns.json` is a regex the
 mod really uses and the replacement keeps its capturing groups.

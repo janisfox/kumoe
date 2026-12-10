@@ -16,6 +16,8 @@ Modrinth.
 - Block strength guide: strength, break time at your mining speed, softcap and instant-break speed of the block you
   look at (off by default).
 - George's price in pet tooltips.
+- F7/M7 boss timers: Wither King dragon timer and statue count, Goldor gate timer, Necron frenzy timer.
+- Dark Auction: minimum bid and market value in item tooltips.
 
 ### Fixed
 - Chat and action bar readings that could never match: Superpairs ultra-rare book alert, slayer RNG meter, dungeon

@@ -1,9 +1,7 @@
 package dev.janisfox.ui.hud;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Deque;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -49,7 +47,6 @@ import net.minecraft.network.chat.Component;
 public class HudEditorScreen extends UIScreen {
 	static final float MIN_SCALE = 0.5f, MAX_SCALE = 3f;
 	private static final int SIDEBAR_W = 178;
-	private static final int SNAP = 4;
 
 	private enum Show {
 		HERE("Here"), USED("Used"), ALL("All");
@@ -67,29 +64,7 @@ public class HudEditorScreen extends UIScreen {
 
 	private HudWidget selected, dragging, hoveredWidget;
 
-	/** Layout of one widget, for undo. */
-	private record WidgetState(HudAnchor anchor, int order, float x, float y, float scale, boolean enabled, Set<Island> islands) {
-		static WidgetState of(HudWidget w) {
-			return new WidgetState(w.anchor, w.order, w.posX, w.posY, w.scale, w.enabled,
-				w.islands == null ? null : EnumSet.copyOf(w.islands));
-		}
-
-		void applyTo(HudWidget w) {
-			w.anchor = anchor;
-			w.order = order;
-			w.posX = x;
-			w.posY = y;
-			w.scale = scale;
-			w.enabled = enabled;
-			w.islands = islands == null ? null : EnumSet.copyOf(islands);
-		}
-	}
-
-	private static final int UNDO_LIMIT = 50;
-	/** Layouts before each change, newest first. */
-	private final Deque<Map<String, WidgetState>> undo = new ArrayDeque<>();
-	/** Layout after the last recorded change. */
-	private Map<String, WidgetState> lastLayout = snapshot();
+	private final HudUndo history = new HudUndo();
 	private double grabX, grabY, pressX, pressY;
 	private boolean dragStarted;
 	private int mouseX, mouseY;
@@ -497,8 +472,10 @@ public class HudEditorScreen extends UIScreen {
 			w.anchor = HudAnchor.FREE;
 			w.layout();
 			int x = (int) Math.round(mx - grabX), y = (int) Math.round(my - grabY);
-			int[] snapped = snap(w, x, y);
-			w.moveTo(snapped[0], snapped[1], width, height);
+			HudSnap.Result snapped = HudSnap.snap(w, x, y, width, height, shown);
+			snapGuideX = snapped.guideX();
+			snapGuideY = snapped.guideY();
+			w.moveTo(snapped.x(), snapped.y(), width, height);
 			return;
 		}
 		// lay out the target list without the dragged widget and find the nearest neighbour
@@ -528,45 +505,6 @@ public class HudEditorScreen extends UIScreen {
 		dropLine = new int[] {nearest.layoutX, lineY, nearest.scaledWidth()};
 	}
 
-	/** Snaps a free widget's edges to the screen margins, the screen center and the edges of other free widgets. */
-	private int[] snap(HudWidget w, int x, int y) {
-		int ww = w.scaledWidth(), wh = w.scaledHeight();
-		List<Integer> xs = new ArrayList<>(List.of(HudLayout.MARGIN, width - HudLayout.MARGIN, width / 2));
-		List<Integer> ys = new ArrayList<>(List.of(HudLayout.MARGIN, height - HudLayout.MARGIN, height / 2));
-		for (HudWidget o : shown) {
-			if (o == w || o.anchor.isList()) continue;
-			int ox = o.screenX(width), oy = o.screenY(height);
-			xs.add(ox);
-			xs.add(ox + o.scaledWidth());
-			ys.add(oy);
-			ys.add(oy + o.scaledHeight());
-		}
-		int bestDx = SNAP + 1, bestDy = SNAP + 1, sx = x, sy = y;
-		for (int gx : xs) {
-			for (int edge : new int[] {x, x + ww / 2, x + ww}) {
-				int d = gx - edge;
-				if (Math.abs(d) < Math.abs(bestDx)) {
-					bestDx = d;
-					snapGuideX = gx;
-				}
-			}
-		}
-		for (int gy : ys) {
-			for (int edge : new int[] {y, y + wh / 2, y + wh}) {
-				int d = gy - edge;
-				if (Math.abs(d) < Math.abs(bestDy)) {
-					bestDy = d;
-					snapGuideY = gy;
-				}
-			}
-		}
-		if (Math.abs(bestDx) <= SNAP) sx = x + bestDx;
-		else snapGuideX = null;
-		if (Math.abs(bestDy) <= SNAP) sy = y + bestDy;
-		else snapGuideY = null;
-		return new int[] {sx, sy};
-	}
-
 	/** Renumbers a list so orders are spaced by 10 again (keeps hidden widgets in their relative place). */
 	private static void renumber(HudAnchor anchor) {
 		if (!anchor.isList()) return;
@@ -584,7 +522,7 @@ public class HudEditorScreen extends UIScreen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		checkpoint();
+		history.checkpoint();
 		if (overSidebar(event.x(), event.y()) || (!sidebarOpen && root != null && root.contains(event.x(), event.y()))) {
 			return super.mouseClicked(event, doubleClick);
 		}
@@ -642,42 +580,15 @@ public class HudEditorScreen extends UIScreen {
 		return super.mouseReleased(event);
 	}
 
-	// ---------------------------------------------------------------- undo
-
-	private static Map<String, WidgetState> snapshot() {
-		Map<String, WidgetState> out = new LinkedHashMap<>();
-		for (HudWidget w : HudManager.widgets()) out.put(w.getId(), WidgetState.of(w));
-		return out;
-	}
-
-	/**
-	 * Records the layout before the last change. Called at the start of every click, scroll and key press, so every way
-	 * of changing a widget (dragging, the sidebar, keys, "Reset all") becomes one undo step without hooking each of them.
-	 */
-	private void checkpoint() {
-		Map<String, WidgetState> now = snapshot();
-		if (now.equals(lastLayout)) return;
-		undo.push(lastLayout);
-		while (undo.size() > UNDO_LIMIT) undo.removeLast();
-		lastLayout = now;
-	}
-
 	private boolean undo() {
-		checkpoint();
-		Map<String, WidgetState> previous = undo.poll();
-		if (previous == null) return false;
-		for (HudWidget w : HudManager.widgets()) {
-			WidgetState st = previous.get(w.getId());
-			if (st != null) st.applyTo(w);
-		}
-		lastLayout = previous;
+		if (!history.undo()) return false;
 		refresh();
 		return true;
 	}
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-		checkpoint();
+		history.checkpoint();
 		if (overSidebar(mx, my)) return super.mouseScrolled(mx, my, scrollX, scrollY);
 		HudWidget w = widgetAt(mx, my);
 		if (w == null) return false;
@@ -689,7 +600,7 @@ public class HudEditorScreen extends UIScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		checkpoint();
+		history.checkpoint();
 		if (getFocus() == null) {
 			int key = event.key();
 			if (key == InputConstants.KEY_Z && event.hasControlDownWithQuirk()) {

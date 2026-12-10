@@ -300,7 +300,7 @@ Shared plumbing that most features below depend on.
 - [x] Kumoe data repo for the paths (`data/` in this repo: bundled in the jar and fetched from `main`, see `data/README.md`)
 
 ## Rendering & performance
-- [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island) (all done except lesser orbs, which is unclear)
+- [x] Hide far entities, particles, armor, XP orbs, other players (per island) ("lesser orbs" are the Lesser Orb of Healing, a power orb that circles the healed player; hiding it needs its head texture, check in game first)
 - [x] Block overlay and glowing dropped items (rarity color)
 - [x] Custom names / nametag tweaks for players (client-side only)
 - [x] Item customization: client-side name, dye color, glint, armor trim for your own items
