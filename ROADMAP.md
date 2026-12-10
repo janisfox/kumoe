@@ -157,7 +157,7 @@ Shared plumbing that most features below depend on.
 - [x] Score alerts (270 / 300), crypt reminder, mimic / prince killed message, death counter
 - [x] Teammate features: low health alert, class color outlines, leap announce, missing teammate warning
 - [x] Wither / blood door and key highlight, blood camp timers, starred mob and Fel highlight
-- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers (Livid, Spirit Bear, Terracotta and Watcher done; M7 dragons, Goldor and Sadan/Necron timers missing)
+- [ ] Boss helpers: Livid finder, Spirit Bear timer, Terracotta timers, wither dragon spawn timers and priority (M7), Goldor terminal waypoints, Sadan / Necron tick timers (Livid, Spirit Bear, Terracotta, Watcher, M7 dragon timer and statue count, Goldor gate timer and Necron frenzy timer done; dragon priority and Goldor terminal waypoints missing: spawn positions and terminal coordinates aren't documented, check in game)
 - [x] Terminal times, terminal status HUD and terminal tracker per player
 - [x] Croesus helper: opened chests, best chest per run, Kismet hint; splits / run timer
 - [x] Sellable item and salvage highlighter after runs
@@ -177,7 +177,7 @@ Shared plumbing that most features below depend on.
 - [x] Crystal Hollows waypoints (manual + shared via chat coords)
 - [x] HOTM tree helper: level as stack size, total progress, next level cost, powder needed to max, powder reminders
 - [x] Commission highlights: commission mobs and blocks, completed commissions in the menu
-- [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...) (active events in your lobby only)
+- [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...) (active events in your lobby only; other lobbies need a shared server that collects reports, which Kumoe doesn't have)
 - [x] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count
 - [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit (skipped: the community wiki only shows the fossil shapes as images; add them to `data/` to unblock)
 - [x] Metal detector solver (Mines of Divan) and wishing compass solver
@@ -262,11 +262,11 @@ Shared plumbing that most features below depend on.
 - [x] Event notifications: toast before calendar events start (Jacob, Dark Auction, Spooky, Jerry, mayor, Fishing Festival while Marina's perk is active; the Mythological ritual runs all term, so there is nothing to count down)
 - [x] Hoppity's Hunt: egg locator, egg spawn timers, collection stats, duplicate / new rabbit summary
 - [x] Chocolate Factory: best upgrade per chocolate, time tower and rabbit barn helpers, stray rabbit highlight, upgrade reminders
-- [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints (present waypoints missing)
+- [ ] Jerry's Workshop: frozen treasure tracker, Reindrake warp helper, gift profit and unique gift counter, present waypoints (present waypoints skipped: White Gifts move every SkyBlock year; the Gift Compass points to them)
 - [ ] Spooky Festival: chest alert, candy tracker; Carnival helpers (fruit digging solver, zombie shootout, goals) (chest alert, candy and Carnival goals done; fruit digging and zombie shootout solvers missing)
-- [ ] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers (Dark Auction countdown, Stonks timer and Year 400 countdown done; DA item display missing)
+- [x] Dark Auction item display, Stonks auction timer, Year 400 / special year helpers (all done: DA items show their minimum bid and market value in the Dark Auction)
 - [ ] New Year and Century cake trackers (missing years, cheapest missing) (missing years done; cheapest missing needs per-year prices)
-- [ ] City project and fame reminders, Bingo card display and next step helper (city project reminder and Bingo done; fame reminders missing)
+- [ ] City project and fame reminders, Bingo card display and next step helper (city project reminder and Bingo done; fame reminders missing: needs the menu or API field with your current fame)
 
 ## Minions, pets & misc islands
 - [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (last collected time and upgrade cost done; XP and Inferno profit need data)
