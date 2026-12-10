@@ -1,0 +1,41 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[foraging/ForagingProfit XP_PCT]
++12.5 Foraging (45.32%)
+
+[foraging/ForagingProfit XP_RAW]
++12.5 Foraging (1,234/5,000)
+
+[foraging/Hotf LEVEL]
+Level 3/10
+
+[foraging/Hotf COST]
+1,234 Whispers
+1,234 Forest Whispers
+
+[foraging/Hotf OWNED]
+Forest Whispers: 12,345
+
+[foraging/Hotf GAIN]
++25 Forest Whispers
+
+[foraging/Hunting CATCH]
+You caught a Hideonleaf Shard!
+You caught 3x Invisibug Shard.
+
+[foraging/Hunting LEVEL]
+Level 3/10
+Attribute Level: 3
+
+[foraging/Hunting LASSO_LINE]
+Cooldown: 3s
+Charges: 2/3
+
+# regression: action bar hooks search the bar, which also holds health and mana
+[foraging/ForagingProfit XP_PCT]
+❤ 2000/2000     +12.5 Foraging (45.2%)     ❈ 500/500✎ Mana => 12.5 | 45.2
+[foraging/Hotf GAIN]
++25 Forest Whispers => 25

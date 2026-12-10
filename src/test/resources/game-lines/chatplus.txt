@@ -1,0 +1,35 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[chatplus/ChatPlusModule COINS]
+Auction sold for 12,500,000 coins!
+
+[chatplus/DropMessages DROP]
+RARE DROP! Enchanted Book (+250% ✯ Magic Find)
+PET DROP! Griffin (+10% ✯ Magic Find)
+CRAZY RARE DROP! 2x Wither Essence
+
+[chatplus/DropMessages SACKS]
+[Sacks] +24 items. (Last 5s.)
+[Sacks] +1,200 items, -3 items. (Last 10s.)
+
+[chatplus/DropMessages SACK_LINE]
++12 Enchanted Coal
+-3 Coal (Mining Sack)
+Added 12 Coal
+
+[chatplus/PartyCommands PARTY_CHAT]
+Party > [MVP+] Steve: !warp
+Party > Steve: !ptme
+
+[chatplus/PlayerFormat PLAYER_LINE]
+[217] ♲ [MVP+] Steve: hi
+Party > [VIP] Alex: hi
+[120] Steve ☀: hi
+Guild > Steve: hi
+
+[chatplus/PlayerFormat TAB_PLAYER]
+[217] ♲ [MVP+] Steve
+[217] Steve ♲

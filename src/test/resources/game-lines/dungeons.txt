@@ -1,0 +1,186 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[dungeons/BossHelpers BLOOD_START]
+[BOSS] The Watcher: Oh.. hello?
+
+[dungeons/BossHelpers BLOOD_MOVE]
+[BOSS] The Watcher: Let's see how you can handle this.
+
+[dungeons/ChestProfit CROESUS]
+Croesus
+The Catacombs - Floor VII
+Master Mode The Catacombs - Floor VII
+
+[dungeons/ChestProfit COINS]
+ 1,000,000 Coins
+
+[dungeons/ChestProfit ESSENCE]
+Wither Essence x20
+Wither Essence (x20)
+
+[dungeons/ChestProfit BOOK]
+Enchanted Book (Ultimate Wise V)
+Ultimate Wise V
+
+[dungeons/DungeonHuds MIMIC]
+Mimic Killed!
+Mimic Dead!
+$SKYTILS-DUNGEON-SCORE-MIMIC$
+
+[dungeons/DungeonHuds TEAM_SCORE]
+                     Team Score: 305 (S+)
+
+[dungeons/DungeonHuds EXTRA_STATS]
+                > EXTRA STATS <
+
+[dungeons/DungeonRoster MEMBER]
+[MVP+] Name ♲ (Mage XX)
+Name (Healer 35)
+Name (DEAD)
+Name (EMPTY)
+
+[dungeons/DungeonState FLOOR]
+The Catacombs (F7)
+The Catacombs (M7)
+The Catacombs (E)
+
+[dungeons/DungeonState TIME]
+Time Elapsed: 08m 23s
+Time Elapsed: 1h 02m 03s
+
+[dungeons/DungeonState CLEARED]
+Cleared: 60% (123)
+
+[dungeons/DungeonState SECRETS]
+Secrets Found: 45%
+Secrets Found: 45.5%
+
+[dungeons/DungeonState CRYPTS]
+Crypts: 3
+
+[dungeons/DungeonState DEATHS]
+Deaths: (1)
+Team Deaths: 1
+
+[dungeons/DungeonState ROOMS]
+Completed Rooms: 12
+
+[dungeons/DungeonState PUZZLES]
+Puzzles: (3)
+
+[dungeons/DungeonState PUZZLE_LINE]
+Water Board: [✔]
+Boulder: [✖] (Name)
+Creeper Beams: [✦]
+
+[dungeons/ItemMarks SELL_TITLE]
+Salvage Items
+Trades
+Sell
+Dungeon Shop
+
+[dungeons/ItemMarks CROESUS]
+Croesus
+The Catacombs - Floor VII
+Master Mode The Catacombs - Floor VII
+
+[dungeons/ItemMarks OPENED]
+Opened Chest: Gold Chest
+
+[dungeons/ItemMarks DUNGEON_GEAR]
+EPIC DUNGEON CHESTPLATE
+
+[dungeons/PartyFinderOverlay TITLE]
+Party Finder
+Party Applicants
+Your Party
+Party Members
+
+[dungeons/PartyFinderOverlay CATA]
+ Catacombs Level: 42
+
+[dungeons/PartyFinderOverlay CATA_REQ]
+ Dungeon Level Required: 24
+Catacombs Level Required: 24+
+
+[dungeons/PartyFinderOverlay MEMBER]
+ Janis: Archer (Lvl 34)
+Archer (Lvl 34)
+ [MVP+] Janis: Mage (34)
+
+[dungeons/PartyFinderOverlay DUNGEON]
+Dungeon: The Catacombs
+
+[dungeons/PartyFinderOverlay FLOOR]
+Floor: Floor VII
+
+[dungeons/PartyFinderOverlay NOTE]
+Note: need S+
+
+[dungeons/PartyFinderOverlay SECRETS]
+Secrets: 12,345
+
+[dungeons/RunEvents PRINCE]
+A Prince falls. +1 Bonus Score
+
+[dungeons/RunEvents DEATH]
+ ☠ Name was killed by Zombie and became a ghost.
+ ☠ You died and became a ghost.
+
+[dungeons/RunEvents PROGRESS]
+Name activated a terminal! (3/7)
+Name completed a device! (1/1)
+Name activated a lever! (2/2)
+
+[dungeons/RunEvents BLOOD_OPENED]
+[BOSS] The Watcher: Oh.. hello?
+
+[dungeons/RunEvents BLOOD_DONE]
+[BOSS] The Watcher: You have proven yourself. You may pass.
+
+[dungeons/RunEvents BOSS_LINE]
+[BOSS] Maxor: WELL! WELL! WELL!
+
+[dungeons/RunEvents TEAM_SCORE]
+                     Team Score: 305 (S+)
+
+[dungeons/RunEvents LEAPED]
+You have teleported to Name!
+
+[dungeons/RunEvents PF_JOIN]
+Party Finder > Name joined the dungeon group! (Archer Level 50)
+
+[dungeons/SpiritLeap TITLE]
+Spirit Leap
+Infinileap
+
+[dungeons/SpiritLeap HEAD_NAME]
+[MVP+] Name
+Name
+
+[dungeons/TerminalSolvers ORDER]
+Click in order!
+
+[dungeons/map/DungeonMap CLEARED]
+Cleared: 60% (123)
+
+[dungeons/map/DungeonMap FLOOR]
+The Catacombs (F7)
+
+[dungeons/map/DungeonMap SECRETS]
+Secrets Found: 45%
+Secrets Found: 45.5%
+
+[dungeons/map/DungeonMap CRYPTS]
+Crypts: 3
+
+[dungeons/map/DungeonMap DEATHS]
+Team Deaths: 1
+Deaths: (1)
+
+[dungeons/map/DungeonMap MIMIC]
+Mimic Killed!
+Mimic Dead!

@@ -73,7 +73,11 @@ Each build targets one Minecraft version, 26.2 by default:
 
 Unit tests cover code that runs without a game: number / price / duration parsing and formatting, API response
 parsing, waypoint import, service status, bug report redaction, and resource checks (every mixin listed in a mixin
-config exists, translations only use known keys). CI builds and tests every version in `versions/`.
+config exists, translations only use known keys). `PatternFixturesTest` checks every Hypixel text pattern in the sources
+against the game lines in `src/test/resources/game-lines/` (see the header of any of those files). To collect real
+lines, turn on Debug mode and run `/kumoe debug capture start`, play, then `/kumoe debug capture stop`: the file in
+`config/kumoe/debug/` lists chat lines no hook read, action bar, sidebar and tab lines, and how often each hook fired.
+`/kumoe debug patterns` lists the hooks that haven't fired this session. CI builds and tests every version in `versions/`.
 
 Almost all code in `src/main` is shared. `versions/<mc>/version.properties` holds the Minecraft and Fabric API
 versions, and `versions/<mc>/src/main/java` holds the classes whose code differs between versions: the `compat`

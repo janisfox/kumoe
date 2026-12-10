@@ -1,0 +1,13 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[farming/Repellent USED]
+YUM! Pests will now spawn 2x less while you break crops for the next 60m!
+
+# regression: Hypixel puts an exclamation or symbol in front
+[farming/PestTracker CHAT_SPAWN]
+ൠ Pest has appeared in Plot - 4! =>  | 4
+ൠ 3 Pests have spawned in Plot - 12! => 3 | 12
+GROSS! A Pest has appeared in Plot - 7! =>  | 7

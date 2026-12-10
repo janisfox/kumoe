@@ -1,0 +1,14 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[waypoint/ChatWaypoints MESSAGE]
+Party > [MVP+] Steve: x: 12, y: 34, z: 56
+Guild > Steve [Member]: 12 34 56
+[301] [MVP+] Steve: Jungle Temple 12 34 56
+Co-op > Steve: (12, 34, 56)
+From [VIP] Steve: x: 1 y: 2 z: 3
+
+[waypoint/WaypointIo OWN_LINE]
+Jungle Temple|-17|60|202|A78BFA

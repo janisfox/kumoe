@@ -1,0 +1,58 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[crimson/Bosses VANQ_SPAWN]
+A Vanquisher is spawning nearby!
+
+[crimson/Bosses PARTY]
+Party > [MVP+] Steve: x: 123, y: 80, z: -456 | Vanquisher
+
+[crimson/Dojo CHALLENGE]
+Challenge: Force
+
+[crimson/Dojo RESULT]
+Challenge Rank: A
+
+[crimson/Dojo EXPLOSIVITY]
+Volcano Explosivity: Low
+Explosivity: Medium
+
+[crimson/Kuudra START]
+[NPC] Elle: Okay adventurers, I will go and fish up Kuudra!
+
+[crimson/Kuudra BUILD]
+[NPC] Elle: It's time to build the Ballista again! Cover me!
+
+[crimson/Kuudra FUEL]
+[NPC] Elle: Phew! The Ballista is finally ready! It should be strong enough to tank Kuudra's blows now!
+
+[crimson/Kuudra LAIR]
+[NPC] Elle: POW! SURELY THAT'S IT! I don't think he has any more in him!
+
+[crimson/Kuudra END]
+                          KUUDRA DOWN!
+DEFEAT
+
+[crimson/Kuudra SUPPLY]
+Steve recovered one of Elle's supplies! (2/6)
+
+[crimson/Kuudra PROGRESS]
+Building Progress: 45%
+Progress: 45%
+
+[crimson/Kuudra HP]
+﴾ Kuudra ﴿ 240M/240M❤
+Kuudra 100,000,000❤
+
+[crimson/KuudraProfit COST]
+2,000,000 Coins
+
+[crimson/Reputation REP]
+Reward: +30 Reputation
+30 Reputation
+
+[crimson/Reputation PROGRESS]
+Progress: 3/10
+Fetched: 12/64

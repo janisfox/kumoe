@@ -1,0 +1,26 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[fishing/Bait ROD_BAIT]
+Bait: Whale Bait
+
+[fishing/Bait BAIT_NAME]
+Carrot Bait
+Whale Bait
+
+[fishing/FishingActivity FISHING_XP]
++12.5 Fishing (1,234/5,000)
+
+[fishing/FishingExtras GOLDEN_SPOT]
+You spot a Golden Fish surface from beneath the lava!
+
+[fishing/FishingExtras GOLDEN_CAUGHT]
+TROPHY FISH! You caught a Golden Fish GOLD.
+
+[fishing/SeaCreatures DOUBLE_HOOK]
+It's a Double Hook! Woot woot!
+
+[fishing/TrophyFish CATCH]
+TROPHY FISH! You caught a Sulphur Skitter BRONZE.

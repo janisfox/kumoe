@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class BossHud {
 	// "RNG Meter - 45.2%", "RNG METER! ... (45%)": exact wording unknown, the first percent after "RNG Meter" counts.
-	private static final Pattern RNG = Pattern.compile("(?i)RNG METER\\D{0,40}?(\\d+(?:\\.\\d+)?)\\s*%");
+	private static final Pattern RNG = Pattern.compile("(?i)^.*RNG METER\\D{0,40}?(\\d+(?:\\.\\d+)?)\\s*%.*$");
 
 	/** Names of dungeon and world bosses shown when no slayer boss is around (substring, lower case). */
 	private static final List<String> OTHER_BOSSES = List.of(
@@ -36,7 +36,7 @@ public final class BossHud {
 		"yeti", "bal", "dragon", "arachne", "broodmother", "kuudra");
 
 	/** Dungeon boss speech: {@code "[BOSS] Maxor: ..."}. The speaker is the current fight stage. */
-	private static final Pattern DUNGEON_BOSS = Pattern.compile("^\\[BOSS] ([^:]{2,30}): ");
+	private static final Pattern DUNGEON_BOSS = Pattern.compile("^\\[BOSS] ([^:]{2,30}): .*$");
 	/** Master mode F7 speakers in fight order, shown as phase numbers. */
 	private static final List<String> F7_ORDER = List.of("Maxor", "Storm", "Goldor", "Necron", "Wither King");
 

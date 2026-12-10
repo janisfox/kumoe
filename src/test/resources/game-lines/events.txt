@@ -1,0 +1,75 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[events/Cakes CAKE]
+New Year Cake (Year 400)
+
+[events/CenturyCakes EAT]
+Yum! You gain +2❁ Strength for 48 hours!
+Big Yum! You refresh +5☘ Farming Fortune for 48 hours!
+
+[events/ChocolateFactory COST]
+123,456 Chocolate
+
+[events/ChocolateFactory GAIN]
++2 Chocolate per second
++0.5 Chocolate per second
+Total production: +1.2 Chocolate per second
+
+[events/ChocolateFactory HAVE]
+123,456 Chocolate
+
+[events/ChocolateFactory CHARGES]
+Charges: 2/3
+
+[events/ChocolateFactory BARN]
+Your Barn: 12/20 Rabbits
+
+[events/CityBingo CONTRIBUTED]
+You contributed 12,345 Ender Pearls to the Community Project!
+
+[events/CityBingo DONE]
+GOAL REACHED
+
+[events/Hoppity FOUND_EGG]
+HOPPITY'S HUNT You found a Chocolate Breakfast Egg #3!
+
+[events/Hoppity EGG_SPAWNED]
+HOPPITY'S HUNT A Chocolate Lunch Egg has appeared!
+
+[events/Hoppity FOUND_RABBIT]
+HOPPITY'S HUNT You found Sir Hopsalot! (Rare)
+
+[events/Hoppity NEW_RABBIT]
+NEW RABBIT! +2 Chocolate and +0.002x Chocolate per second!
+
+[events/Hoppity DUPLICATE_RABBIT]
+DUPLICATE RABBIT! +4,500 Chocolate
+
+[events/Seasonal CANDY]
+Green Candy: 12 (+36 pts)
+Purple Candy: 3
+
+[events/Seasonal TICKETS]
+Tickets: 124
+
+[events/Seasonal CARNIVAL_LINE]
+Fruit Digging
+Zombie Shootout
+Catch a Fish
+Fishing Time: 1:30
+
+[events/Seasonal CHEST]
+TRICK OR TREAT! A Trick or Treat chest has spawned!
+
+[events/Workshop TREASURE]
+You found a Frozen Treasure!
+
+[events/Workshop GIFT]
+You opened a Gift!
+
+[events/Workshop REINDRAKE]
+The Reindrake has spawned!
+WINTER ISLAND The Reindrake has been summoned

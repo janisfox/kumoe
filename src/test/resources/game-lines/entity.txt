@@ -1,0 +1,10 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[entity/MobDetector TAG]
+[Lv25] ✯ Zombie 1,234/2,000❤
+✯ Lost Adventurer 5.4M❤
+[Lv100] Revenant Horror 12.3M/15M❤
+[Lv30] ♨ Corrupted Zombie 100/100❤

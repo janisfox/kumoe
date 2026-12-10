@@ -1,0 +1,47 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[combat/Bestiary PROGRESS]
+Kills: 1,234/2,000
+Progress to Tier 5: 1,234/2,000
+
+[combat/Bestiary TIER]
+Zombie 12
+Zombie V
+
+[combat/Deployables ORB]
+Overflux Power Orb
+Mana Flux Power Orb
+Radiant Power Orb
+Plasmaflux Power Orb
+
+[combat/Deployables FLARE]
+Warning Flare
+Alert Flare
+SOS Flare
+
+[combat/Deployables TIME]
+18s
+Overflux Power Orb 18s
+
+[combat/EndTracker NODE]
+ENDER NODE! You found 3x Enchanted End Stone!
+ENDER NODE! You found Ender Pearl!
+
+[combat/EndTracker DROP]
+RARE DROP! (Aspect of the Dragons)
+
+[combat/EndTracker DRAGON_DOWN]
+The Protector Dragon has been defeated
+Superior Dragon was slain
+
+[combat/GhostTracker DROP]
+RARE DROP! (Sorrow)
+VERY RARE DROP! (Volta) (+120% ✯ Magic Find)
+
+[combat/SpidersDen STATE]
+Broodmother: Soon
+Broodmother: Slain
+Broodmother: Imminent

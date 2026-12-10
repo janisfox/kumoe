@@ -1,0 +1,82 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[mining/AbilityReady READY]
+Mining Speed Boost is now available!
+
+[mining/ColdWarning COLD]
+Cold: -25❄
+
+[mining/CommissionHighlights MOB_ROW]
+Goblin Slayer: 45%
+Ice Walker Slayer: 3%
+Star Sentry Puncher: DONE
+
+[mining/Commissions ROW]
+Goblin Slayer: 45%
+Mithril Miner: DONE
+
+[mining/Commissions COMPLETE]
+Goblin Slayer Commission Complete! Visit the King to claim your rewards!
+
+[mining/Forge REMAINING]
+Time Remaining: 1h 23m 4s
+Time Remaining: Ready!
+
+[mining/Forge READY]
+Ready!
+Completed!
+Done!
+Click to pick up!
+
+[mining/Forge SLOT_NO]
+Slot #3
+
+[mining/HotmHelper LEVEL]
+Level 25/50
+Level 25
+
+[mining/HotmHelper COST]
+12,345 Mithril Powder
+
+[mining/MetalDetector READING]
+TREASURE: 12.3m
+Treasure: 12.3m
+
+[mining/Mineshaft PITY]
+Glacite Mineshafts: 124/2,000
+
+[mining/MiningEvents CHAT]
+PASSIVE EVENT RAFFLE RUNNING FOR 5:00!
+ACTIVE EVENT GOBLIN RAID RUNNING FOR 0:20!
+
+[mining/MiningEvents ENDED]
+2X POWDER ENDED!
+MITHRIL GOURMAND ENDED!
+PASSIVE EVENT RAFFLE ENDED!
+
+[mining/MiningEvents TAB_EVENT]
+Event: Gone with the Wind
+
+[mining/Powder TAB_ROW]
+Mithril: 1,234,567
+
+[mining/Powder CHAT_GAIN]
+You received +1,234 Mithril Powder.
+
+[mining/Powder DOUBLE_START]
+2X POWDER STARTED!
+
+[mining/Scatha DROP]
+PET DROP! Scatha (+1 Magic Find)
+
+[mining/SkyMall BUFF]
+New buff: Gain +100 ⸕ Mining Speed.
+
+[mining/MiningEvents ENDED]
+MITHRIL GOURMAND ENDED! => MITHRIL GOURMAND
+PASSIVE EVENT RAFFLE ENDED! => RAFFLE
+[mining/MetalDetector READING]
+❤ 1500/1500     TREASURE: 12.3m     ❈ 300/300✎ Mana => 12.3

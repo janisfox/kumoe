@@ -1,0 +1,15 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[economy/SackValue SACK_TITLE]
+Mining Sack
+Enchanted Agronomy Sack
+
+[economy/SackValue STORED]
+Stored: 12,345/20,000
+Stored: 1.2M/2.4M
+
+[economy/SackValue SACK_TITLE]
+!Sack of Sacks

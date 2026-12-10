@@ -1,0 +1,38 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[misc/Experiments CLAIM]
+You claimed the Superpairs rewards!
+
+[misc/Experiments EXP]
+ +149k Enchanting Exp
+
+[misc/FairySouls FOUND]
+SOUL! You found a Fairy Soul!
+
+[misc/FairySouls ALREADY]
+You have already found that Fairy Soul!
+
+[misc/Minions TITLE]
+Cobblestone Minion XI
+
+[misc/Pets AUTOPET]
+Autopet equipped your [Lvl 100] Tiger! VIEW RULE
+
+[misc/Pets PROGRESS]
+Progress to Level 51: 45.6%
+
+[misc/Trevor START]
+[NPC] Trevor: You can find your TRACKABLE animal near the Desert Settlement.
+
+[misc/Trevor DONE]
+Return to the Trapper soon to get a new animal to hunt!
+
+[misc/Trevor HEIGHT]
+The target is around 40 blocks above, at a 45 degrees angle!
+
+[misc/Experiments ULTRA]
+XX ULTRA-RARE BOOK! XX
+ULTRA-RARE BOOK!

@@ -15,6 +15,8 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 
 import dev.janisfox.Kumoe;
 import dev.janisfox.KumoeClient;
+import dev.janisfox.chat.ChatHooks;
+import dev.janisfox.chat.LineCapture;
 import dev.janisfox.config.CoreSettings;
 import dev.janisfox.item.SkyBlockItem;
 import dev.janisfox.net.ServiceStatus;
@@ -49,6 +51,8 @@ import net.minecraft.world.item.ItemStack;
  *   <li>{@code /kumoe debug item} – SkyBlock data of the held item</li>
  *   <li>{@code /kumoe debug slayer} – parsed slayer quest, tracker state and recent slayer events</li>
  *   <li>{@code /kumoe debug boss} – "Spawned by" tags nearby and which entity was picked as the boss</li>
+ *   <li>{@code /kumoe debug patterns} – chat and action bar hooks that have not fired yet</li>
+ *   <li>{@code /kumoe debug capture start|stop} – record the session's game text lines to {@code config/kumoe/debug/}</li>
  *   <li>{@code /kumoe <module command>} – subcommands added with {@link #sub}</li>
  *   <li>{@code /kumoe prices} – price data status; {@code /kumoe prices refresh} fetches now</li>
  * </ul>
@@ -108,7 +112,12 @@ public final class KumoeCommands {
 				.then(literal("actionbar").executes(KumoeCommands::debugActionBar))
 				.then(literal("sidebar").executes(KumoeCommands::debugSidebar))
 				.then(literal("slayer").executes(KumoeCommands::debugSlayer))
-				.then(literal("boss").executes(ctx -> dump(ctx, "Slayer boss", dev.janisfox.slayer.OwnBoss.debugDump()))));
+				.then(literal("boss").executes(ctx -> dump(ctx, "Slayer boss", dev.janisfox.slayer.OwnBoss.debugDump())))
+				.then(literal("patterns").executes(KumoeCommands::debugPatterns))
+				.then(literal("capture")
+					.executes(KumoeCommands::debugCaptureStatus)
+					.then(literal("start").executes(KumoeCommands::debugCaptureStart))
+					.then(literal("stop").executes(KumoeCommands::debugCaptureStop))));
 		for (Supplier<LiteralArgumentBuilder<FabricClientCommandSource>> sub : SUBCOMMANDS) root.then(sub.get());
 		return root;
 	}
@@ -229,6 +238,56 @@ public final class KumoeCommands {
 	/** Slayer quest parse result, internal state and recent slayer events; also written to the log, click to copy. */
 	private static int debugSlayer(CommandContext<FabricClientCommandSource> ctx) {
 		return dump(ctx, "Slayer quest", dev.janisfox.slayer.SlayerQuest.debugDump());
+	}
+
+	/** Chat and action bar hooks that haven't fired since the last reset (game start or capture start), by class. */
+	private static int debugPatterns(CommandContext<FabricClientCommandSource> ctx) {
+		java.util.List<ChatHooks.Handler> all = ChatHooks.handlers();
+		java.util.Map<String, java.util.List<String>> idle = new java.util.TreeMap<>();
+		int fired = 0, overridden = 0;
+		for (ChatHooks.Handler h : all) {
+			if (h.isOverridden()) overridden++;
+			if (h.hits() > 0) fired++;
+			else idle.computeIfAbsent(h.owner(), k -> new java.util.ArrayList<>()).add(h.kind() + " " + h.regex());
+		}
+		java.util.List<String> lines = new java.util.ArrayList<>();
+		lines.add(all.size() + " hooks, " + fired + " fired" + (overridden > 0 ? ", " + overridden + " replaced by the data repo" : "")
+			+ ". Not fired yet (normal for activities you haven't done):");
+		idle.forEach((owner, regexes) -> {
+			lines.add(owner + " (" + regexes.size() + ")");
+			for (String r : regexes) lines.add("   " + r);
+		});
+		lines.add("Record what Hypixel sends with /kumoe debug capture start.");
+		return dump(ctx, "Chat hooks", lines);
+	}
+
+	private static int debugCaptureStatus(CommandContext<FabricClientCommandSource> ctx) {
+		if (!LineCapture.running()) {
+			ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Not capturing. §f/kumoe debug capture start §7records chat, action bar, sidebar and tab lines (not other players' chat) until §f/kumoe debug capture stop§7."));
+		} else {
+			ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Capturing: " + LineCapture.counts() + ". §f/kumoe debug capture stop §7writes the file."));
+		}
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int debugCaptureStart(CommandContext<FabricClientCommandSource> ctx) {
+		LineCapture.start();
+		ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Capture started. Play normally, then §f/kumoe debug capture stop§7."));
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int debugCaptureStop(CommandContext<FabricClientCommandSource> ctx) {
+		if (!LineCapture.running()) return debugCaptureStatus(ctx);
+		try {
+			java.nio.file.Path file = LineCapture.stop();
+			String path = file.toAbsolutePath().toString();
+			ctx.getSource().sendFeedback(Component.literal("§d[Kumoe] §7Capture saved: §f" + file.getFileName() + " §8(click to open)")
+				.withStyle(st -> st.withClickEvent(new ClickEvent.OpenFile(path))));
+		} catch (java.io.IOException e) {
+			Kumoe.LOGGER.error("Writing line capture failed", e);
+			ctx.getSource().sendError(Component.literal("[Kumoe] Couldn't write the capture: " + e.getMessage()));
+		}
+		return Command.SINGLE_SUCCESS;
 	}
 
 	/** Prints debug lines to chat (click to copy) and the log. */

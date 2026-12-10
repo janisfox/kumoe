@@ -38,9 +38,9 @@ final class Experiments {
 	/** Chat: {@code "You claimed the Superpairs rewards!"}. */
 	private static final Pattern CLAIM = Pattern.compile("^You claimed the (\\S+) rewards!$");
 	/** Chat: {@code "XX ULTRA-RARE BOOK! XX"} (the obfuscated XX are plain text once stripped). */
-	private static final Pattern ULTRA = Pattern.compile("ULTRA-RARE BOOK!");
+	private static final Pattern ULTRA = Pattern.compile("^.*ULTRA-RARE BOOK!.*$");
 	/** Chat reward line: {@code " +149k Enchanting Exp"}. */
-	private static final Pattern EXP = Pattern.compile("^\\s*\\+\\s*([\\d,.]+[kKmMbB]?) Enchanting Exp");
+	private static final Pattern EXP = Pattern.compile("^\\s*\\+\\s*([\\d,.]+[kKmMbB]?) Enchanting Exp.*$");
 
 	/** Dry streak counters, remembered per profile. */
 	static final class Streak {

@@ -1,0 +1,122 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[hudwidgets/AbilityWidget MANA_USE]
+-50 Mana (Instant Transmission)
+
+[hudwidgets/AbilityWidget ON_COOLDOWN]
+This ability is on cooldown for 5s.
+
+[hudwidgets/AbilityWidget LORE_ABILITY]
+Ability: Instant Transmission  RIGHT CLICK
+
+[hudwidgets/AbilityWidget LORE_COOLDOWN]
+Cooldown: 10s
+Cooldown: 1.5s
+
+[hudwidgets/BuffWarnings GOD_POTION]
+You have a God Potion active! 22:10:15
+
+[hudwidgets/BuffWarnings COOKIE]
+Cookie Buff
+Cookie Buff: 3d 22h
+
+[hudwidgets/BuffWarnings UNIT]
+3d 22h
+22h 5m
+5m 3s
+
+[hudwidgets/EffectsWidget EFFECTS_HEADER]
+Active Effects
+Active Effects: (3)
+
+[hudwidgets/EffectsWidget GOD_POTION]
+You have a God Potion active! 22:10:15
+
+[hudwidgets/EffectsWidget EFFECT_ROW]
+Strength VII 08:03
+Speed 3 1:02:03
+
+[hudwidgets/EffectsWidget COOKIE]
+Cookie Buff
+Cookie Buff: 3d 22h
+
+[hudwidgets/MovementWidgets TAB_SPEED]
+Speed: ✦400
+
+[hudwidgets/PetWidget TAB_PET]
+[Lvl 100] Golden Dragon
+
+[hudwidgets/PetWidget TAB_XP]
+1,234/5,000 XP (24.7%)
+XP: 1.2k/5k
+
+[hudwidgets/PetWidget SUMMONED]
+You summoned your Golden Dragon!
+
+[hudwidgets/PetWidget AUTOPET]
+Autopet equipped your [Lvl 100] Golden Dragon! VIEW RULE
+
+[hudwidgets/PetWidget DESPAWNED]
+You despawned your Golden Dragon!
+
+[hudwidgets/PickupLog SACKS]
+[Sacks] +25 items. (Last 5s.)
+[Sacks] +1,200 Gold Ingot, -64 Cobblestone. (Last 3s.)
+
+[hudwidgets/QuiverWidget LOW]
+You only have 50 arrows left in your Quiver!
+
+[hudwidgets/QuiverWidget EMPTY]
+You don't have any more arrows left in your Quiver!
+
+[hudwidgets/QuiverWidget ACTIVE]
+Active Arrow: Flint Arrow
+
+[hudwidgets/QuiverWidget AMOUNT]
+Amount: 1,234
+Arrows: 1,234
+
+[hudwidgets/SkillTooltip PROGRESS]
+Progress to Level XXVI: 45.2%
+Progress to Level 26: 45.2%
+
+[hudwidgets/SkillTooltip XP]
+--------- 1,234.5/5,000
+
+[hudwidgets/SkillTooltip NAME]
+Farming XXV
+Farming 25
+Runecrafting
+
+[hudwidgets/SkillXpWidget GAIN]
++12.5 Farming (1,234/5,000)
++12.5 Farming (45.6%)
+
+[hudwidgets/StatsWidget SOULFLOW]
+Internalized: 12,345⸎
+
+[hudwidgets/StatsWidget MAGICAL_POWER]
+Magical Power: 1,234
+Total Magical Power: 1,234
+
+[hudwidgets/StatsWidget BAG_TITLE]
+Accessory Bag (1/3)
+
+[hudwidgets/StatusBars HEALTH]
+❤ 1,234/1,234
+1234/1234❤
+
+[hudwidgets/StatusBars MANA]
+✎ 456/456 Mana
+456/456✎ Mana
+
+[hudwidgets/StatusBars OVERFLOW]
+ʬ 120
+120ʬ
+
+[hudwidgets/StatusBars DEFENSE]
+❈ 450 Defense
+450❈ Defense

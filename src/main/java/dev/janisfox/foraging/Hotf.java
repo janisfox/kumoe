@@ -33,7 +33,7 @@ final class Hotf {
 	/** Lore: {@code "Forest Whispers: 12,345"} (the amount you own). */
 	private static final Pattern OWNED = Pattern.compile("^(?:Forest )?Whispers: ([\\d,]+)$");
 	/** Chat or action bar: {@code "+25 Forest Whispers"}. */
-	private static final Pattern GAIN = Pattern.compile("\\+([\\d,]+) (?:Forest )?Whispers");
+	private static final Pattern GAIN = Pattern.compile("^.*?\\+([\\d,]+) (?:Forest )?Whispers.*$");
 
 	private static final RateTracker RATE = new RateTracker(Duration.ofSeconds(120));
 	private static long owned = -1, cheapest = -1, nextTotal;

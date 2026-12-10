@@ -1,0 +1,47 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[scoreboard/Elements DATE_LOBBY]
+12/05/26 m42X
+
+[scoreboard/Elements SB_DATE]
+Late Spring 15th
+
+[scoreboard/Elements SB_TIME]
+10:20pm ☽
+10:20am ☀
+
+[scoreboard/Elements LOCATION]
+⏣ Village
+ф Wizard Tower
+
+[scoreboard/Elements PURSE]
+Purse: 1,234
+Piggy: 1,234
+Purse: 1,234 (+5)
+Purse: 12,345,678 (+1,23
+
+[scoreboard/Elements GEMS]
+Gems: 1,234
+
+[scoreboard/Elements BANK]
+Bank: 12.5M
+Bank: 12.5M / 1.2M
+
+[scoreboard/Elements COLD]
+Cold: -20❄
+
+[scoreboard/Elements HEAT]
+Heat: 35♨
+
+[scoreboard/Elements POWDER]
+Mithril Powder: 12,345
+Mithril: 12,345
+
+[scoreboard/Elements GOD_POTION]
+God Potion: 23h 4m
+
+[scoreboard/Elements GOD_POTION_ALT]
+You have a God Potion active! 23h 4m

@@ -30,7 +30,7 @@ final class DianaTrackers {
 	// Example (stripped): "Wow! You dug out 123,456 coins!"
 	private static final Pattern COINS = Pattern.compile("^Wow! You dug out ([\\d,.]+) coins!$");
 	// Examples: "Uh oh! You dug out a Minos Hunter!", "Oi! You dug out a Minos Inquisitor!"
-	private static final Pattern MOB = Pattern.compile("^(?:[A-Z][A-Za-z']*! )?You dug (?:out|up) (?:an? |the )?(.+?)!$");
+	private static final Pattern MOB = Pattern.compile("^(?:[A-Z][A-Za-z' ]{0,20}! )?You dug (?:out|up) (?:an? |the )?(.+?)!$");
 	// Examples: "RARE DROP! You dug out a Griffin Feather!", "CRAZY RARE DROP! Daedalus Stick (+120 Magic Find)"
 	private static final Pattern DROP = Pattern.compile("^(?:RARE |CRAZY RARE |VERY RARE )?DROP! (?:You dug out an? )?(.+?)!?(?: \\(.*\\))?$");
 	// Example (tab list): " Magic Find: ✯ 312"

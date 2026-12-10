@@ -1,0 +1,85 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[slayer/BossHelpers HITS]
+☠ Voidgloom Seraph IV 5 Hits
+5 Hits
+
+[slayer/BossHelpers ATTUNE]
+SPIRIT
+CRYSTAL
+AURIC
+
+[slayer/BossHelpers PILLAR]
+Fire Pillar 5s
+FIRE PILLAR 5.0s
+
+[slayer/BossHelpers EGG_SAC]
+Egg Sac
+
+[slayer/BossHelpers COCOON]
+You have been cocooned!
+cocooned
+
+[slayer/BossHud RNG]
+RNG Meter - 45.2%
+
+[slayer/DaggerHelper FIRE_NAME]
+Firedust Dagger
+Kindlebane Dagger
+Pyrochaos Dagger
+
+[slayer/DaggerHelper HELD_ATTUNE]
+Attuned: Ashen
+Attunement: Spirit
+ASHEN ♨
+
+[slayer/DamageSplash DAMAGE]
+✧12,345,678✧
+12,345
+12,345⚔
+
+[slayer/DpsMeter DAMAGE]
+✧12,345,678✧
+12,345
+12,345⚔
+
+[slayer/SlayerEntities SPAWNED_BY]
+Spawned by: Steve
+
+[slayer/SlayerProfit DROP]
+RARE DROP! (Foul Flesh)
+CRAZY RARE DROP! (Overflux Capacitor) (+123% ✯ Magic Find)
+PRAY TO RNGESUS DROP! (X)
+
+[slayer/SlayerQuest HEADER_LINE]
+Slayer Quest
+
+[slayer/SlayerQuest BOSS_LINE]
+Revenant Horror IV
+
+[slayer/SlayerQuest PROGRESS_LINE]
+(123/1,500) Combat XP
+(1.2k/1.5k) Combat XP
+(3/10) Kills
+
+[slayer/SlayerQuest CHAT_STARTED]
+SLAYER QUEST STARTED!
+
+[slayer/SlayerQuest CHAT_COMPLETE]
+SLAYER QUEST COMPLETE!
+
+[slayer/SlayerQuest CHAT_FAILED]
+SLAYER QUEST FAILED!
+
+[slayer/SlayerQuest CHAT_SPAWNED]
+SLAYER BOSS SPAWNED!
+Your Slayer boss has spawned
+
+# regression: chat hooks need the whole line
+[slayer/BossHud RNG]
+RNG Meter - 45.2% => 45.2
+[slayer/BossHud DUNGEON_BOSS]
+[BOSS] Maxor: WELL! WELL! WELL! => Maxor

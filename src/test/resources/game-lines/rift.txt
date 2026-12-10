@@ -1,0 +1,24 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[rift/Effigies RESPAWN]
+Respawn 12m34s (or click!)
+
+[rift/EnigmaSouls FOUND]
+SOUL! You unlocked an Enigma Soul!
+You have already found that Enigma Soul!
+
+[rift/Motes SELL]
+Motes Sell Price: 1,234 Motes
+
+[rift/Motes PICKED_UP]
+ORB! Picked up +120 Motes (x2)
+
+[rift/RiftTrackers VACUUMED]
+You vacuumed a Silverfish!
+
+[rift/RiftTrackers CRUX_LINE]
+3 Shy: 88/100 kills
+4 Puff: MAXED

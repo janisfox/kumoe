@@ -35,7 +35,7 @@ public final class PestTracker {
 	/** Tab list: {@code Plots: 2, 5, 12} (some versions say {@code Infested Plots:}). */
 	private static final Pattern TAB_PLOTS = Pattern.compile("^\\s*(?:Infested )?Plots?: ([\\d, ]+)$");
 	/** Chat: {@code ൠ Pest has appeared in Plot - 4!} / {@code ൠ 3 Pests have spawned in Plot - 4!}. */
-	private static final Pattern CHAT_SPAWN = Pattern.compile("(?:(\\d+) )?Pests? (?:has|have) (?:appeared|spawned) in Plot - (\\d+)!?");
+	private static final Pattern CHAT_SPAWN = Pattern.compile("^(?:.*?\\b)?(?:(\\d+) )?Pests? (?:has|have) (?:appeared|spawned) in Plot - (\\d+)!?$");
 	/** Armor stand / mob names of pests, e.g. {@code ൠ Fly}. Unverified, so intentionally strict. */
 	private static final Pattern PEST_NAME = Pattern.compile("ൠ|(?i:\\bpest\\b)");
 

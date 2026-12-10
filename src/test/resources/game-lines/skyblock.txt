@@ -1,0 +1,47 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[skyblock/Party YOU_LEFT]
+You left the party.
+
+[skyblock/Party KICKED]
+You have been kicked from the party by Notch
+
+[skyblock/Party NOT_IN_PARTY]
+You are not in a party right now.
+You are not currently in a party.
+
+[skyblock/Party LIST_MEMBERS]
+Party Moderators: [VIP] A ● [MVP] B ●
+Party Members: Dinnerbone ● Grumm ●
+
+[skyblock/Party LIST_HEADER]
+Party Members (3)
+
+[skyblock/Party PARTYING_WITH]
+You'll be partying with: Notch, Dinnerbone
+
+[skyblock/ProfileState TAB_PROFILE]
+Profile: Apple
+Profile: Apple ♲
+
+[skyblock/ProfileState CHAT_PROFILE]
+You are playing on profile: Apple
+You are playing on profile: Apple (Co-op)
+
+[skyblock/ProfileState CHAT_CHANGED]
+Your profile was changed to: Apple
+
+[skyblock/ProfileState PURSE]
+Purse: 1,234,567
+Purse: 1,234,567 (+10)
+Piggy: 1,234
+
+[skyblock/ProfileState BITS]
+Bits: 12,345
+Bits: 12,345 (+250)
+
+[skyblock/ProfileState MOTES]
+Motes: 5,000

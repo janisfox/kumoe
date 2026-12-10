@@ -1,0 +1,12 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[profile/ProfileModule JOIN_LINE]
+Party Finder > Notch joined the dungeon group! (Archer Level 50)
+[MVP+] Notch joined the party.
+
+[profile/ProfilePages TRAILING_NUMBER]
+graveyard_zombie_30
+zombie_1

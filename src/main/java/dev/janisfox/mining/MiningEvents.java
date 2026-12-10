@@ -24,8 +24,8 @@ import net.minecraft.network.chat.Component;
 final class MiningEvents {
 	/** Chat: {@code "PASSIVE EVENT RAFFLE RUNNING FOR 5:00!"} / {@code "ACTIVE EVENT GOBLIN RAID RUNNING FOR 0:20!"}. */
 	private static final Pattern CHAT = Pattern.compile("^(?:PASSIVE|ACTIVE) EVENT (.+?) RUNNING FOR (\\d+):(\\d+)!?$");
-	/** Chat: {@code "2X POWDER STARTED!"}, {@code "MITHRIL GOURMAND ENDED!"} style lines (no duration). */
-	private static final Pattern ENDED = Pattern.compile("^(?:PASSIVE|ACTIVE) EVENT (.+?) (?:ENDED|OVER)!?$");
+	/** Chat: {@code "2X POWDER ENDED!"}, {@code "MITHRIL GOURMAND ENDED!"}, {@code "PASSIVE EVENT RAFFLE ENDED!"} (no duration). */
+	private static final Pattern ENDED = Pattern.compile("^(?:(?:PASSIVE|ACTIVE) EVENT )?([A-Z0-9][A-Z0-9 ]+?) (?:ENDED|OVER)!?$");
 	/** Tab row: {@code "Event: Gone with the Wind"} (sometimes followed by {@code "Ends in: 12m"} on the next row). */
 	private static final Pattern TAB_EVENT = Pattern.compile("^Event: (.+)$");
 	private static final Pattern TAB_ENDS = Pattern.compile("^Ends in: (?:(\\d+)m)?\\s*(?:(\\d+)s)?$");

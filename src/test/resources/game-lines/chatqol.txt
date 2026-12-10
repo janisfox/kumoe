@@ -1,0 +1,41 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[chatqol/ChatFilters LOBBY_JOIN]
+[MVP+] Steve joined the lobby!
+✦ [MVP++] Steve spooked into the lobby!
+
+[chatqol/ChatFilters PROFILE]
+You are playing on profile: Strawberry
+Profile ID: 0d6d2a94-0000-0000-0000-000000000000
+
+[chatqol/ChatFilters BANK_INTEREST]
+You have just received 1,000,000 coins as interest in your personal bank account!
+
+[chatqol/ChatFilters KILL_COMBO]
++5 Kill Combo +3% Magic Find
+Your Kill Combo has expired! You reached a 25 Kill Combo!
+
+[chatqol/ChatFilters ABILITY_USED]
+Used Instant Transmission!
+
+[chatqol/ChatFilters IMPLOSION]
+Your Implosion hit 5 enemies for 1,234,567.8 damage.
+
+[chatqol/ChatFilters WATCHDOG]
+[WATCHDOG ANNOUNCEMENT]
+Watchdog has banned 7,000 players in the last 7 days.
+Staff have banned an additional 1,000 players in the last 7 days.
+Blacklisted modifications are a bannable offense!
+
+[chatqol/ChatFilters GUILD_FRIEND]
+Guild > Steve joined.
+Friend > Alex left.
+
+[chatqol/ChatFilters SLOW_DOWN]
+Whoa! Slow down there!
+
+[chatqol/ChatFilters UPDATE_NOTE]
+Latest update: SkyBlock v0.21.5 (click to read)

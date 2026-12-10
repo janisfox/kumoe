@@ -1,0 +1,53 @@
+# Game text lines (formatting stripped) and the pattern that must read them. Checked by PatternFixturesTest.
+# [path/Class FIELD] names a Pattern field in src/main/java/dev/janisfox/. Lines starting with "!" must NOT match.
+# "line => a | b" also checks the capturing groups. Seeded from the example in each pattern's comment; replace with
+# real lines from /kumoe debug capture where they differ.
+
+[market/AhExtras OUTBID_CHAT]
+[Auction] Steve bid 1,234,567 coins on Hyperion and outbid you!
+
+[market/AuctionTotals TITLE]
+Manage Auctions
+Co-op Auctions
+
+[market/AuctionTotals PRICE]
+Buy it now: 1,500,000 coins
+Starting bid: 10,000 coins
+Top bid: 12,345 coins
+
+[market/AuctionTotals STATUS]
+Status: Sold!
+Status: Expired!
+
+[market/BazaarExtras SOLD]
+[Bazaar] Sold 1,000x Enchanted Diamond for 1,234,567 coins!
+
+[market/BazaarExtras CLAIMED]
+[Bazaar] Claimed 123,456 coins from selling 5x Enchanted Diamond at 24,000 each!
+
+[market/BazaarExtras CANCELLED]
+[Bazaar] Cancelled! Refunded 64x Enchanted Coal from cancelling Sell Offer!
+
+[market/CurrencyShops COST]
+2,000 Bits
+12 Pelts
+1.2k North Stars
+
+[market/CurrencyShops NAME_COUNT]
+Kismet Feather x2
+
+[market/MarketGuard PRICE]
+Cost: 1,234,567 coins
+Buy it now: 1,234 coins
+Item price: 5,000,000 coins
+Starting bid: 1,000 coins
+
+[market/NpcShop COINS]
+1,500 Coins
+
+[market/TradeValue TITLE]
+You                  Steve
+
+[market/TradeValue COINS]
+Coins: 1,500,000
+1.5M coins
