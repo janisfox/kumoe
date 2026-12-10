@@ -162,7 +162,8 @@ public final class DungeonSettings {
 
 	// ---- boss helpers
 	public static final Feature BOSS_HELPERS = Features.register(new Feature("dungeons.boss_helpers", Category.DUNGEONS, "Boss and blood camp helpers")
-		.description("Livid finder (F5), Spirit Bear timer (F4), Terracotta respawn timers (F6) and the Watcher move timer. Display only."));
+		.description("Livid finder (F5), Spirit Bear timer (F4), Terracotta respawn timers (F6), the Watcher move timer and the "
+			+ "F7/M7 boss timers (dragons, Goldor's gates, Necron's frenzy). Display only."));
 	public static final BoolSetting LIVID = Settings.register(
 		new BoolSetting("dungeons.boss_helpers.livid", Category.DUNGEONS, "Livid finder", true)
 			.description("Outlines the real Livid of the F5 boss (the one matching the color of the wool).").parent(BOSS_HELPERS));
@@ -175,6 +176,16 @@ public final class DungeonSettings {
 	public static final BoolSetting BLOOD_TIMER = Settings.register(
 		new BoolSetting("dungeons.boss_helpers.blood", Category.DUNGEONS, "Watcher move timer", true)
 			.description("Counts down until the Watcher moves in the blood room.").parent(BOSS_HELPERS));
+
+	public static final BoolSetting DRAGON_TIMER = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.dragons", Category.DUNGEONS, "Wither King dragon timer (M7)", true)
+			.description("Counts down to the next dragon (one every 30 s) and counts destroyed statues.").parent(BOSS_HELPERS));
+	public static final BoolSetting GOLDOR_GATE = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.goldor_gate", Category.DUNGEONS, "Goldor gate timer", true)
+			.description("Counts down the 5 s until the gate opens once a terminal section is done.").parent(BOSS_HELPERS));
+	public static final BoolSetting NECRON_FRENZY = Settings.register(
+		new BoolSetting("dungeons.boss_helpers.necron_frenzy", Category.DUNGEONS, "Necron frenzy timer", true)
+			.description("Counts down Necron's frenzy (about 10 s) after he announces it.").parent(BOSS_HELPERS));
 
 	// ---- croesus
 	public static final BoolSetting CROESUS_OPENED = Settings.register(

@@ -1,0 +1,298 @@
+{
+	"_comment": "Items sold in the Dark Auction (Darker Auction with mayor Scorpius: darkerOnly items too) and their minimum bids. match: by item name, by pet name + rarity, or by enchantment id + level on a book.",
+	"revision": 1,
+	"source": "https://hypixel-skyblock.fandom.com/wiki/Dark_Auction",
+	"updated": "2026-12-10",
+	"items": [
+		{
+			"name": "Dark Purple Dye",
+			"minBid": 20000000,
+			"match": {
+				"name": "Dark Purple Dye"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Ender Artifact",
+			"minBid": 20000000,
+			"match": {
+				"name": "Ender Artifact"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Wither Artifact",
+			"minBid": 10000000,
+			"match": {
+				"name": "Wither Artifact"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Nether Artifact",
+			"minBid": 10000000,
+			"match": {
+				"name": "Nether Artifact"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Midas' Sword",
+			"minBid": 100000,
+			"match": {
+				"name": "Midas' Sword"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Magic 8 Ball",
+			"minBid": 20000000,
+			"match": {
+				"name": "Magic 8 Ball"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Sirius' Personal Phone Number",
+			"minBid": 1000000,
+			"match": {
+				"name": "Sirius' Personal Phone Number"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Hocus-Pocus Cipher",
+			"minBid": 10000000,
+			"match": {
+				"name": "Hocus-Pocus Cipher"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Travel Scroll to Dark Auction",
+			"minBid": 1000000,
+			"match": {
+				"name": "Travel Scroll to Dark Auction"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Eccentric Painting Bundle",
+			"minBid": 20000000,
+			"match": {
+				"name": "Eccentric Painting Bundle"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Turtle Pet (Epic)",
+			"minBid": 500000,
+			"match": {
+				"pet": "Turtle",
+				"rarity": "EPIC"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Parrot Pet (Epic)",
+			"minBid": 1000000,
+			"match": {
+				"pet": "Parrot",
+				"rarity": "EPIC"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Jellyfish Pet (Epic)",
+			"minBid": 10000000,
+			"match": {
+				"pet": "Jellyfish",
+				"rarity": "EPIC"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Turtle Pet (Legendary)",
+			"minBid": 1000000,
+			"match": {
+				"pet": "Turtle",
+				"rarity": "LEGENDARY"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Parrot Pet (Legendary)",
+			"minBid": 1000000,
+			"match": {
+				"pet": "Parrot",
+				"rarity": "LEGENDARY"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Jellyfish Pet (Legendary)",
+			"minBid": 10000000,
+			"match": {
+				"pet": "Jellyfish",
+				"rarity": "LEGENDARY"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book (Sharpness VI)",
+			"minBid": 500000,
+			"match": {
+				"enchant": "sharpness",
+				"level": 6
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book (Giant Killer VI)",
+			"minBid": 500000,
+			"match": {
+				"enchant": "giant_killer",
+				"level": 6
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book (Protection VI)",
+			"minBid": 500000,
+			"match": {
+				"enchant": "protection",
+				"level": 6
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book (Growth VI)",
+			"minBid": 500000,
+			"match": {
+				"enchant": "growth",
+				"level": 6
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book (Power VI)",
+			"minBid": 500000,
+			"match": {
+				"enchant": "power",
+				"level": 6
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book (Vicious V)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "vicious",
+				"level": 5
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Flower Minion",
+			"minBid": 2500000,
+			"match": {
+				"name": "Flower Minion"
+			},
+			"darkerOnly": false
+		},
+		{
+			"name": "Enchanted Book Bundle (Vicious)",
+			"minBid": 10000000,
+			"match": {
+				"name": "Enchanted Book Bundle (Vicious)"
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book Bundle (Big Brain)",
+			"minBid": 10000000,
+			"match": {
+				"name": "Enchanted Book Bundle (Big Brain)"
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book (Protection VII)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "protection",
+				"level": 7
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book (Sharpness VII)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "sharpness",
+				"level": 7
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book (Power VII)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "power",
+				"level": 7
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book (Growth VII)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "growth",
+				"level": 7
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book (Giant Killer VII)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "giant_killer",
+				"level": 7
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Enchanted Book (Counter-Strike V)",
+			"minBid": 10000000,
+			"match": {
+				"enchant": "counter_strike",
+				"level": 5
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Plasma Nucleus",
+			"minBid": 20000000,
+			"match": {
+				"name": "Plasma Nucleus"
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Hegemony Artifact",
+			"minBid": 100000000,
+			"match": {
+				"name": "Hegemony Artifact"
+			},
+			"darkerOnly": true
+		},
+		{
+			"name": "Midas Staff",
+			"minBid": 100000,
+			"match": {
+				"name": "Midas Staff"
+			},
+			"darkerOnly": true
+		}
+	]
+}

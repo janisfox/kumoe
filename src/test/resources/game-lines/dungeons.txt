@@ -184,3 +184,20 @@ Deaths: (1)
 [dungeons/map/DungeonMap MIMIC]
 Mimic Killed!
 Mimic Dead!
+
+# F7 boss timers (dialogue from the community wiki)
+[dungeons/BossTimers DRAGONS_START]
+[BOSS] The Wither King: My enemies are now my strongest allies!
+[dungeons/BossTimers STATUE]
+[BOSS] The Wither King: Oh, this one hurts!
+[BOSS] The Wither King: My soul is disposable.
+[BOSS] The Wither King: I have more of those.
+![BOSS] The Wither King: Futile.
+[dungeons/BossTimers KING_END]
+[BOSS] The Wither King: Incredible. You did what I couldn't do myself.
+[BOSS] The Wither King: Thank you for coming all the way here.
+[dungeons/BossTimers FRENZY]
+[BOSS] Necron: WITNESS MY RAW NUCLEAR POWER!
+[BOSS] Necron: Sometimes when you have a problem, you just need to destroy it all and start again.
+[dungeons/RunEvents PROGRESS]
+Steve activated a terminal! (7/7) => Steve | terminal | 7 | 7

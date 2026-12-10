@@ -35,7 +35,7 @@ final class RunEvents {
 	// Chat: " ☠ Name was killed by Zombie and became a ghost." / " ☠ You died and became a ghost."
 	private static final Pattern DEATH = Pattern.compile("^\\s*☠ (\\w{3,16}|You) .*became a ghost\\.?\\s*$");
 	// Chat: "Name activated a terminal! (3/7)", "Name completed a device! (1/1)", "Name activated a lever! (2/2)"
-	private static final Pattern PROGRESS = Pattern.compile("^(\\w{3,16}) (?:activated|completed) a (terminal|device|lever)! \\((\\d+)/(\\d+)\\)$");
+	static final Pattern PROGRESS = Pattern.compile("^(\\w{3,16}) (?:activated|completed) a (terminal|device|lever)! \\((\\d+)/(\\d+)\\)$");
 	// Chat: "[BOSS] The Watcher: Oh.. hello?" (blood door opened; the Watcher greets differently per floor, verify wording)
 	private static final Pattern BLOOD_OPENED = Pattern.compile("^\\[BOSS\\] The Watcher: (?:Congratulations, you made it through the Entrance\\.|Ah, you've finally arrived\\.|Ah, we meet again.*|So you made it this far.*|You've managed to scratch and claw your way here, eh\\?|I'm starting to get tired of seeing you around here.*|Oh\\.\\. hello\\?|Things feel a little more roomy now, eh\\?)$");
 	// Chat: "[BOSS] The Watcher: You have proven yourself. You may pass." (blood cleared)
