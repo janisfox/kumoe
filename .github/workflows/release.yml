@@ -1,0 +1,157 @@
+# Publishes a release when a version tag is pushed (git tag v1.2.3 && git push origin v1.2.3).
+# The tag must match `version` in gradle.properties. Builds one jar per Minecraft version in versions/, runs the tests,
+# attaches the jars to a GitHub release (notes: the tag's section of CHANGELOG.md, else generated), and uploads them to
+# Modrinth when the MODRINTH_TOKEN secret and MODRINTH_PROJECT_ID variable are set (the in-game update checker reads
+# Modrinth).
+
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  versions:
+    runs-on: ubuntu-24.04
+    outputs:
+      mc: ${{ steps.list.outputs.mc }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: check the tag matches gradle.properties
+        id: check
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties | tr -d '[:space:]')
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version=$version in gradle.properties"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: list Minecraft versions
+        id: list
+        run: echo "mc=$(ls versions | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+      - name: release notes from CHANGELOG.md
+        run: |
+          python3 - "${{ steps.check.outputs.version }}" <<'EOF' > notes.md
+          import re, sys
+          version = sys.argv[1]
+          try:
+              text = open("CHANGELOG.md", encoding="utf-8").read()
+          except FileNotFoundError:
+              sys.exit(0)
+          m = re.search(r"^## \[?" + re.escape(version) + r"\]?.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+          if m:
+              print(m.group(1).strip())
+          EOF
+          cat notes.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notes
+          path: notes.md
+
+  build:
+    needs: versions
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: true
+      matrix:
+        mc: ${{ fromJson(needs.versions.outputs.mc) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+      - run: chmod +x ./gradlew
+      - name: build and test
+        run: ./gradlew build -Pmc=${{ matrix.mc }}
+      - name: keep only the mod jar
+        run: |
+          mkdir -p out
+          cp "build/libs/kumoe-${{ needs.versions.outputs.version }}+${{ matrix.mc }}.jar" out/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jar-${{ matrix.mc }}
+          path: out/*.jar
+          if-no-files-found: error
+
+  github-release:
+    needs: [versions, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: jar-*
+          merge-multiple: true
+          path: jars
+      - uses: actions/download-artifact@v7
+        with:
+          name: notes
+      - name: create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(--title "Kumoe ${{ needs.versions.outputs.version }}" --verify-tag)
+          if [ -s notes.md ]; then args+=(--notes-file notes.md); else args+=(--generate-notes); fi
+          gh release create "$GITHUB_REF_NAME" jars/*.jar "${args[@]}"
+
+  modrinth:
+    needs: [versions, build]
+    runs-on: ubuntu-24.04
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: jar-*
+          merge-multiple: true
+          path: jars
+      - uses: actions/download-artifact@v7
+        with:
+          name: notes
+      - name: upload each jar as a Modrinth version
+        if: env.MODRINTH_TOKEN != '' && env.MODRINTH_PROJECT_ID != ''
+        run: |
+          version="${{ needs.versions.outputs.version }}"
+          for jar in jars/*.jar; do
+            mc=$(basename "$jar" .jar); mc="${mc##*+}"
+            data=$(python3 - "$version" "$mc" <<'EOF'
+          import json, os, sys
+          version, mc = sys.argv[1], sys.argv[2]
+          print(json.dumps({
+              "project_id": os.environ["MODRINTH_PROJECT_ID"],
+              "name": f"Kumoe {version} for {mc}",
+              "version_number": f"{version}+{mc}",
+              "changelog": open("notes.md").read() if os.path.exists("notes.md") else "",
+              "version_type": "release",
+              "game_versions": [mc],
+              "loaders": ["fabric"],
+              "featured": True,
+              # Fabric API
+              "dependencies": [{"project_id": "P7dR8mSH", "dependency_type": "required"}],
+              "file_parts": ["file"],
+              "primary_file": "file",
+          }))
+          EOF
+            )
+            curl --fail-with-body -sS -X POST https://api.modrinth.com/v2/version \
+              -H "Authorization: $MODRINTH_TOKEN" \
+              -H "User-Agent: kumoe-release-workflow" \
+              --form-string "data=$data" \
+              -F "file=@$jar;type=application/java-archive"
+            echo
+          done
+      - name: skipped
+        if: env.MODRINTH_TOKEN == '' || env.MODRINTH_PROJECT_ID == ''
+        run: echo "::notice::Modrinth upload skipped; set the MODRINTH_TOKEN secret and MODRINTH_PROJECT_ID variable to enable it."

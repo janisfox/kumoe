@@ -39,6 +39,16 @@ clear of chat, status effects, the vanilla sidebar, boss bars and the hotbar. Hi
 In the HUD editor, drag a widget into a list (Shift to place it freely, with snapping) and limit it to islands from the
 sidebar inspector. The default layout lives in `ui/hud/HudDefaults`.
 
+## Releasing
+
+1. In `CHANGELOG.md`, rename `## Unreleased` to the version (e.g. `## 1.0.0`) and set `version=` in
+   `gradle.properties` to the same number.
+2. Commit, then `git tag v1.0.0 && git push origin v1.0.0`.
+
+The `release` workflow checks the tag matches `gradle.properties`, builds and tests every Minecraft version, and
+creates a GitHub release with the jars and that changelog section. It also uploads them to Modrinth (which the in-game
+update checker reads) once the repo has a `MODRINTH_TOKEN` secret and a `MODRINTH_PROJECT_ID` variable.
+
 ## Project layout
 
 ```
