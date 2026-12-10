@@ -44,6 +44,18 @@ final class Minions {
 
 	private Minions() {}
 
+	/** Key ({@code "x,y,z"}) of the minion you opened in the last 15 seconds on your island, or null. */
+	static String openedKey() {
+		int[] p = opened;
+		if (p == null || System.currentTimeMillis() - openedAt > CLICK_WINDOW_MS) return null;
+		return p[0] + "," + p[1] + "," + p[2];
+	}
+
+	/** Whether {@code title} is a minion menu title. */
+	static boolean isMinionMenu(String title) {
+		return TITLE.matcher(title).matches();
+	}
+
 	static void init() {
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (level.isClientSide() && entity instanceof ArmorStand && SkyBlock.isOn(Island.PRIVATE_ISLAND)) {

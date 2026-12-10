@@ -15,6 +15,9 @@ import dev.janisfox.module.Module;
 public final class MiscModule implements Module {
 	public static final Feature MINION_COLLECTED = Features.register(new Feature("misc.minion_collected", Category.MISC, "Minion last collected")
 		.description("Shows how long ago you last collected from each minion on your island (remembered per profile)."));
+	public static final Feature MINION_PROFIT = Features.register(new Feature("misc.minion_profit", Category.MISC, "Measured minion profit")
+		.description("In a minion's menu, shows coins per hour from what it actually produced between your looks, minus fuel. "
+			+ "Works for Inferno minions (no drop rates needed). Needs an hour of production; a hopper selling items makes it read low."));
 
 	public static final Feature CHRONOMATRON = Features.register(new Feature("misc.chronomatron", Category.MISC, "Chronomatron helper")
 		.description("Outlines the next slot of the pattern. Highlight only, you click yourself."));
@@ -66,6 +69,7 @@ public final class MiscModule implements Module {
 	@Override
 	public void init() {
 		Minions.init();
+		MinionProfit.init();
 		MinionUpgrade.init();
 		Experiments.init();
 		Harp.init();

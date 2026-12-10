@@ -270,7 +270,7 @@ Shared plumbing that most features below depend on.
 - [ ] City project and fame reminders, Bingo card display and next step helper (city project reminder and Bingo done; fame reminders missing)
 
 ## Minions, pets & misc islands
-- [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (last collected time and upgrade cost done; XP and Inferno profit need data)
+- [x] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (Inferno and every other minion: profit measured from what the minion produced between your looks, minus fuel; minion XP not shown)
 - [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit (solvers and dry streak done; profit missing)
 - [x] Harp helper (highlight next note)
 - [x] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (George: his offer vs. lowest BIN in his menu; menu text unverified)

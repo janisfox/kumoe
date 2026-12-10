@@ -236,3 +236,7 @@ events.Cakes.BIN | Buy it now: 45,000 coins
 misc.GeorgeOffer.MENU | Offer Pets
 misc.GeorgeOffer.OFFER | Offer: 1,250,000 coins
 misc.GeorgeOffer.OFFER | George will pay 1,250,000 Coins
+# Minion fuel lore, joined with spaces (item repo: INFERNO_FUEL_CRUDE_GABAGOOL, CATALYST, ENCHANTED_LAVA_BUCKET)
+~misc.MinionTrack.FUEL_DURATION | Can be used as minion fuel exclusively in the Inferno minion for 24 hours!
+~misc.MinionTrack.FUEL_DURATION | When in a minion, this increases the number of resources created by 3x for 3 hours!
+~misc.MinionTrack.FUEL_UNLIMITED | Increases the speed of your minion by 25%. Unlimited Duration!

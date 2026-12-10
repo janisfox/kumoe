@@ -19,6 +19,8 @@ lists the commits since the previous tag.
 - SkyBlock level next steps (`/kumoe sblevel`).
 - Cheapest missing New Year cakes, from the Auction House listings you have looked at (`/kumoe cakes`).
 - George's pet offer compared with the pet's lowest BIN.
+- Measured minion profit in the minion menu: coins per hour from what the minion actually produced, minus fuel.
+  Works for Inferno minions without drop rates.
 - Release workflow: a `v*` tag builds every version and publishes to GitHub Releases and Modrinth.
 
 ### Fixed
