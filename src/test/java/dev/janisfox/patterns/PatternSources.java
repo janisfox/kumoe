@@ -47,6 +47,7 @@ final class PatternSources {
 	/** Quoted text in a comment: {@code "..."}, possibly inside {@code {@code ...}}. */
 	/** {@code ChatHooks.onChat(FIELD, ...)} / {@code hide(FIELD)}: these must match whole lines (action bar hooks search). */
 	private static final Pattern HOOKED = Pattern.compile("ChatHooks\\.(?:onChat|hide)\\(\\s*(\\w+)\\s*[,)]");
+	private static final Pattern INLINE = Pattern.compile("ChatHooks\\.(onChat|onActionBar|hide)\\((\\s*)\"");
 	private static final Pattern QUOTED = Pattern.compile("\"((?:[^\"\\\\]|\\\\.)+)\"");
 
 	private PatternSources() {}
@@ -78,6 +79,16 @@ final class PatternSources {
 			Matcher f = FIELD.matcher(before);
 			String field = f.find() ? f.group(1) : "line" + lineOf(src, m.start());
 			out.add(new Source(file, lineOf(src, m.start()), field, regex, flags, hooked.contains(field), examplesAbove(src, lineStart)));
+		}
+		// Regexes handed to ChatHooks as strings: ChatHooks.onChat("^...$", ...)
+		Matcher inline = INLINE.matcher(src);
+		while (inline.find()) {
+			int[] end = new int[1];
+			String regex = readLiterals(src, inline.end(2), end);
+			if (regex == null) continue;
+			int line = lineOf(src, inline.start());
+			int lineStart = src.lastIndexOf('\n', inline.start()) + 1;
+			out.add(new Source(file, line, "inline" + line, regex, 0, !inline.group(1).equals("onActionBar"), examplesAbove(src, lineStart)));
 		}
 		return out;
 	}

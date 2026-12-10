@@ -56,6 +56,12 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand "version": version, "minecraft_dependency": minecraftDependency
 	}
+
+	// The Kumoe data repo (data/) ships inside the jar; the mod also fetches newer revisions from GitHub at runtime.
+	from("data") {
+		into "assets/kumoe/data"
+		include "**/*.json"
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {

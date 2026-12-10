@@ -1,0 +1,389 @@
+{
+	"_comment": "What George (Pet Care, Hub) pays for a pet, by pet name and rarity. Pets not listed: unknown.",
+	"revision": 1,
+	"source": "https://hypixel-skyblock.fandom.com/wiki/George",
+	"updated": "2026-12-10",
+	"groups": [
+		{
+			"way": "Traveling Zoo Pets",
+			"pets": [
+				"Blue Whale",
+				"Elephant",
+				"Giraffe",
+				"Lion",
+				"Monkey",
+				"Tiger"
+			],
+			"prices": {
+				"COMMON": 5000,
+				"UNCOMMON": 12500,
+				"RARE": 50000,
+				"EPIC": 500000,
+				"LEGENDARY": 5000000
+			}
+		},
+		{
+			"way": "Craftable Pets",
+			"pets": [
+				"Bat",
+				"Blaze",
+				"Chicken",
+				"Endermite",
+				"Horse",
+				"Jerry",
+				"Mooshroom Cow",
+				"Ocelot",
+				"Pig",
+				"Pigman",
+				"Rabbit",
+				"Sheep",
+				"Silverfish",
+				"Skeleton",
+				"Snail",
+				"Spider",
+				"Wither Skeleton",
+				"Wolf",
+				"Zombie"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 1000,
+				"EPIC": 2000,
+				"LEGENDARY": 5000,
+				"MYTHIC": 10000
+			}
+		},
+		{
+			"way": "Mob Drops",
+			"pets": [
+				"Baby Yeti"
+			],
+			"prices": {
+				"COMMON": 1000000,
+				"UNCOMMON": 1250000,
+				"RARE": 1500000,
+				"EPIC": 2000000,
+				"LEGENDARY": 2500000
+			}
+		},
+		{
+			"way": "Mob Drops",
+			"pets": [
+				"Enderman",
+				"Magma Cube"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 2000,
+				"EPIC": 10000,
+				"LEGENDARY": 1000000,
+				"MYTHIC": 2500000
+			}
+		},
+		{
+			"way": "Mob Drops",
+			"pets": [
+				"Ghoul",
+				"Hound"
+			],
+			"prices": {
+				"EPIC": 2000,
+				"LEGENDARY": 100000
+			}
+		},
+		{
+			"way": "Mob Drops",
+			"pets": [
+				"Tarantula"
+			],
+			"prices": {
+				"EPIC": 2000,
+				"LEGENDARY": 100000,
+				"MYTHIC": 150000
+			}
+		},
+		{
+			"way": "Mob Drops",
+			"pets": [
+				"Phoenix"
+			],
+			"prices": {
+				"EPIC": 500000,
+				"LEGENDARY": 5000000
+			}
+		},
+		{
+			"way": "Mob Drops",
+			"pets": [
+				"Slug"
+			],
+			"prices": {
+				"EPIC": 500000,
+				"LEGENDARY": 5000000
+			}
+		},
+		{
+			"way": "Milestone Pets",
+			"pets": [
+				"Dolphin",
+				"Rock"
+			],
+			"prices": {
+				"COMMON": 10000,
+				"UNCOMMON": 50000,
+				"RARE": 500000,
+				"EPIC": 2500000,
+				"LEGENDARY": 10000000
+			}
+		},
+		{
+			"way": "Dark Auction Pets",
+			"pets": [
+				"Turtle",
+				"Parrot",
+				"Jellyfish"
+			],
+			"prices": {
+				"EPIC": 500000,
+				"LEGENDARY": 5000000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Ammonite"
+			],
+			"prices": {
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Armadillo"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 1000,
+				"EPIC": 2000,
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Bal"
+			],
+			"prices": {
+				"EPIC": 2000,
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Bee",
+				"Bingo"
+			],
+			"prices": {
+				"COMMON": 2500,
+				"UNCOMMON": 5000,
+				"RARE": 25000,
+				"EPIC": 100000,
+				"LEGENDARY": 325000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Black Cat",
+				"Eerie"
+			],
+			"prices": {
+				"LEGENDARY": 5000000,
+				"MYTHIC": 10000000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Ender Dragon"
+			],
+			"prices": {
+				"EPIC": 500000,
+				"LEGENDARY": 5000000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Flying Fish"
+			],
+			"prices": {
+				"EPIC": 100000,
+				"LEGENDARY": 250000,
+				"MYTHIC": 10000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Golden Dragon"
+			],
+			"prices": {
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Golem"
+			],
+			"prices": {
+				"EPIC": 500000,
+				"LEGENDARY": 2500000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Grandma Wolf"
+			],
+			"prices": {
+				"COMMON": 5000,
+				"UNCOMMON": 10000,
+				"RARE": 25000,
+				"EPIC": 50000,
+				"LEGENDARY": 200000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Griffin"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 1000,
+				"EPIC": 500000,
+				"LEGENDARY": 2500000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Guardian"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 1000,
+				"EPIC": 100000,
+				"LEGENDARY": 250000,
+				"MYTHIC": 500000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Kuudra"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 1000,
+				"EPIC": 2000,
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Megalodon"
+			],
+			"prices": {
+				"EPIC": 500000,
+				"LEGENDARY": 2500000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Mithril Golem"
+			],
+			"prices": {
+				"COMMON": 5000,
+				"UNCOMMON": 10000,
+				"RARE": 25000,
+				"EPIC": 50000,
+				"LEGENDARY": 200000,
+				"MYTHIC": 10000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Rat"
+			],
+			"prices": {
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Rift Ferret"
+			],
+			"prices": {
+				"EPIC": 50000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Scatha"
+			],
+			"prices": {
+				"RARE": 1000,
+				"EPIC": 2000,
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Skeleton Horse"
+			],
+			"prices": {
+				"LEGENDARY": 500000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Spirit"
+			],
+			"prices": {
+				"EPIC": 2000,
+				"LEGENDARY": 5000
+			}
+		},
+		{
+			"way": "Other Pets",
+			"pets": [
+				"Squid"
+			],
+			"prices": {
+				"COMMON": 100,
+				"UNCOMMON": 500,
+				"RARE": 100000,
+				"EPIC": 200000,
+				"LEGENDARY": 500000
+			}
+		}
+	]
+}

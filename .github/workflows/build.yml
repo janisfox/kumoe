@@ -70,7 +70,7 @@ jobs:
           python3 - <<'EOF'
           import glob, json, sys, yaml
           bad = 0
-          for f in glob.glob("src/main/resources/**/*.json", recursive=True):
+          for f in glob.glob("src/main/resources/**/*.json", recursive=True) + glob.glob("data/**/*.json", recursive=True):
               try:
                   json.load(open(f, encoding="utf-8"))
               except Exception as e:

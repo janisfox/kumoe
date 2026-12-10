@@ -1,0 +1,85 @@
+{
+	"_comment": "Fetchur's daily request. Day of the month in Hypixel server time (US Eastern, resets at midnight): item index = (day - 1) % 12. 'alternatives' are other items the request accepts.",
+	"revision": 1,
+	"source": "https://hypixel-skyblock.fandom.com/wiki/Fetchur",
+	"updated": "2026-12-10",
+	"items": [
+		{
+			"name": "Yellow Stained Glass",
+			"amount": 20,
+			"alternatives": [],
+			"hint": "yellow and see through"
+		},
+		{
+			"name": "Compass",
+			"amount": 1,
+			"alternatives": [],
+			"hint": "circular and sometimes moves"
+		},
+		{
+			"name": "Mithril",
+			"amount": 20,
+			"alternatives": [],
+			"hint": "expensive minerals"
+		},
+		{
+			"name": "Firework Rocket",
+			"amount": 1,
+			"alternatives": [],
+			"hint": "useful during celebrations"
+		},
+		{
+			"name": "Cheap Coffee",
+			"amount": 1,
+			"alternatives": [
+				"Decent Coffee",
+				"Black Coffee"
+			],
+			"hint": "hot and gives energy"
+		},
+		{
+			"name": "Wooden Door",
+			"amount": 1,
+			"alternatives": [
+				"Iron Door"
+			],
+			"hint": "tall and can be opened"
+		},
+		{
+			"name": "Rabbit's Foot",
+			"amount": 3,
+			"alternatives": [],
+			"hint": "brown and fluffy"
+		},
+		{
+			"name": "Superboom TNT",
+			"amount": 1,
+			"alternatives": [],
+			"hint": "explosive but more than usual"
+		},
+		{
+			"name": "Pumpkin",
+			"amount": 1,
+			"alternatives": [],
+			"hint": "wearable and grows"
+		},
+		{
+			"name": "Flint and Steel",
+			"amount": 1,
+			"alternatives": [],
+			"hint": "shiny and makes sparks"
+		},
+		{
+			"name": "Emerald",
+			"amount": 50,
+			"alternatives": [],
+			"hint": "green and some dudes trade stuff for it"
+		},
+		{
+			"name": "Red Wool",
+			"amount": 50,
+			"alternatives": [],
+			"hint": "red and soft"
+		}
+	]
+}

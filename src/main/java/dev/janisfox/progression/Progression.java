@@ -49,7 +49,7 @@ import net.minecraft.world.item.ItemStack;
  * {@code inventory.*}, {@code pets_data.pets[]}, and {@code skyblock/garden} {@code garden.garden_experience}.
  */
 public final class Progression {
-	private static final String BUNDLED = "/assets/kumoe/progression/paths.json";
+	private static final String BUNDLED = "/assets/kumoe/data/progression/paths.json";
 	private static final String REMOTE_PATH = "progression/paths.json";
 	private static final String[] SKILLS = {"farming", "mining", "combat", "foraging", "fishing", "enchanting", "alchemy",
 		"taming", "carpentry", "runecrafting", "social"};

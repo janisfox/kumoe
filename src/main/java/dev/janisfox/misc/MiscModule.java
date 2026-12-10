@@ -45,6 +45,8 @@ public final class MiscModule implements Module {
 		.description("Adds the XP missing to the next level to pet tooltips."));
 	public static final Feature PET_CANDY = Features.register(new Feature("misc.pet_candy", Category.MISC, "Pet candy count")
 		.description("Shows the pet candy used on each pet in the pets menu."));
+	public static final Feature GEORGE_PRICE = Features.register(new Feature("misc.george_price", Category.MISC, "George's pet price")
+		.description("Adds what George in the Hub pays for a pet to its tooltip (from the Kumoe data repo)."));
 	public static final Feature AUTOPET = Features.register(new Feature("misc.autopet", Category.MISC, "Autopet toast")
 		.description("Shows a toast when an autopet rule swaps your pet."));
 

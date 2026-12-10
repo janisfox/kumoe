@@ -4,6 +4,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.janisfox.chat.ChatHooks;
+import dev.janisfox.item.SkyBlockItem;
+import dev.janisfox.repo.KumoeData;
 import dev.janisfox.screen.ContainerHooks;
 import dev.janisfox.ui.Notify;
 import dev.janisfox.util.Safe;
@@ -13,7 +15,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
 
-/** Pet extras: outline of the summoned pet in the pets menu, XP left in tooltips and an autopet toast. */
+/** Pet extras: outline of the summoned pet in the pets menu, XP left and George's price in tooltips, and an autopet toast. */
 final class Pets {
 	/** Chat: {@code "Autopet equipped your [Lvl 100] Tiger! VIEW RULE"}. */
 	private static final Pattern AUTOPET = Pattern.compile("^Autopet equipped your \\[Lvl (\\d+)] (.+?)! VIEW RULE$");
@@ -25,7 +27,19 @@ final class Pets {
 
 	private Pets() {}
 
+	private static GeorgePrices george;
+
 	static void init() {
+		KumoeData.json("pets/george.json", json -> george = GeorgePrices.parse(json));
+		Safe.tooltip((stack, context, flag, lines) -> {
+			if (!MiscModule.GEORGE_PRICE.isEnabled() || george == null || lines.isEmpty()) return;
+			String pet = GeorgePrices.petName(TextUtil.strip(lines.getFirst().getString()));
+			if (pet == null) return;
+			SkyBlockItem item = SkyBlockItem.of(stack);
+			if (item == null) return;
+			long coins = george.price(pet, item.rarity().name());
+			if (coins >= 0) lines.add(Component.literal("§7George pays: §6" + TextUtil.formatCoins(coins) + " coins"));
+		});
 		ChatHooks.onChat(AUTOPET, m -> {
 			if (MiscModule.AUTOPET.isEnabled()) Notify.toast("Autopet", m.group(2) + " (Lvl " + m.group(1) + ")");
 		});

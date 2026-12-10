@@ -1,0 +1,267 @@
+{
+	"_comment": "Block strength of mining blocks. Ticks to break = round(strength * 30 / mining speed), at least 4 ticks (softcap: mining speed 20/3 x strength) unless mining speed is 30x strength (60x for ores) for an instant break. 'islands' limits where a block id means this block (cyan terracotta is Mithril in the Dwarven Mines, Hard Stone in the Crystal Hollows; the Glacite Tunnels count as DWARVEN_MINES); an id matching several entries shows all of them. 'confirm': the wiki marks the value as unconfirmed. The wiki shows Sapphire and Aquamarine both as blue glass.",
+	"revision": 1,
+	"source": "https://hypixel-skyblock.fandom.com/wiki/Block_Strength",
+	"sources": [
+		"https://hypixel-skyblock.fandom.com/wiki/Mithril",
+		"https://hypixel-skyblock.fandom.com/wiki/Titanium",
+		"https://hypixel-skyblock.fandom.com/wiki/Tungsten",
+		"https://hypixel-skyblock.fandom.com/wiki/Umber",
+		"https://hypixel-skyblock.fandom.com/wiki/Glacite",
+		"https://hypixel-skyblock.fandom.com/wiki/Hard_Stone",
+		"https://hypixel-skyblock.fandom.com/wiki/Gemstones"
+	],
+	"updated": "2026-12-10",
+	"ores": [
+		"Gray Mithril",
+		"Green Mithril",
+		"Blue Mithril",
+		"Titanium",
+		"Tungsten",
+		"Umber",
+		"Glacite",
+		"Ruby",
+		"Amethyst",
+		"Jade",
+		"Sapphire",
+		"Amber",
+		"Topaz",
+		"Jasper",
+		"Opal",
+		"Aquamarine",
+		"Onyx",
+		"Citrine",
+		"Peridot"
+	],
+	"blocks": [
+		{
+			"name": "Gray Mithril",
+			"strength": 500,
+			"blocks": [
+				"minecraft:gray_wool",
+				"minecraft:cyan_terracotta"
+			],
+			"islands": [
+				"DWARVEN_MINES"
+			]
+		},
+		{
+			"name": "Green Mithril",
+			"strength": 800,
+			"blocks": [
+				"minecraft:prismarine",
+				"minecraft:prismarine_bricks",
+				"minecraft:dark_prismarine"
+			],
+			"islands": [
+				"DWARVEN_MINES"
+			]
+		},
+		{
+			"name": "Blue Mithril",
+			"strength": 1500,
+			"blocks": [
+				"minecraft:light_blue_wool"
+			],
+			"islands": [
+				"DWARVEN_MINES"
+			]
+		},
+		{
+			"name": "Titanium",
+			"strength": 2000,
+			"blocks": [
+				"minecraft:polished_diorite"
+			],
+			"islands": [
+				"DWARVEN_MINES"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Hard Stone",
+			"strength": 50,
+			"blocks": [
+				"minecraft:stone"
+			],
+			"islands": [
+				"CRYSTAL_HOLLOWS",
+				"MINESHAFT",
+				"DWARVEN_MINES"
+			]
+		},
+		{
+			"name": "Hard Stone",
+			"strength": 50,
+			"blocks": [
+				"minecraft:cyan_terracotta"
+			],
+			"islands": [
+				"CRYSTAL_HOLLOWS"
+			]
+		},
+		{
+			"name": "Tungsten",
+			"strength": 5600,
+			"blocks": [
+				"minecraft:cobblestone",
+				"minecraft:clay",
+				"minecraft:cobblestone_slab",
+				"minecraft:cobblestone_stairs"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			]
+		},
+		{
+			"name": "Umber",
+			"strength": 5600,
+			"blocks": [
+				"minecraft:terracotta",
+				"minecraft:brown_terracotta",
+				"minecraft:red_sandstone"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			]
+		},
+		{
+			"name": "Glacite",
+			"strength": 6000,
+			"blocks": [
+				"minecraft:packed_ice"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Ruby",
+			"strength": 2300,
+			"blocks": [
+				"minecraft:red_stained_glass",
+				"minecraft:red_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Amethyst",
+			"strength": 3000,
+			"blocks": [
+				"minecraft:purple_stained_glass",
+				"minecraft:purple_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Jade",
+			"strength": 3000,
+			"blocks": [
+				"minecraft:lime_stained_glass",
+				"minecraft:lime_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Sapphire",
+			"strength": 3000,
+			"blocks": [
+				"minecraft:blue_stained_glass",
+				"minecraft:blue_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Amber",
+			"strength": 3000,
+			"blocks": [
+				"minecraft:orange_stained_glass",
+				"minecraft:orange_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Topaz",
+			"strength": 3800,
+			"blocks": [
+				"minecraft:yellow_stained_glass",
+				"minecraft:yellow_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Jasper",
+			"strength": 4800,
+			"blocks": [
+				"minecraft:magenta_stained_glass",
+				"minecraft:magenta_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Opal",
+			"strength": 3000,
+			"blocks": [
+				"minecraft:white_stained_glass",
+				"minecraft:white_stained_glass_pane"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Aquamarine",
+			"strength": 5200,
+			"blocks": [
+				"minecraft:blue_stained_glass",
+				"minecraft:blue_stained_glass_pane"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Onyx",
+			"strength": 5200,
+			"blocks": [
+				"minecraft:black_stained_glass",
+				"minecraft:black_stained_glass_pane"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Citrine",
+			"strength": 5200,
+			"blocks": [
+				"minecraft:brown_stained_glass",
+				"minecraft:brown_stained_glass_pane"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			],
+			"confirm": true
+		},
+		{
+			"name": "Peridot",
+			"strength": 5200,
+			"blocks": [
+				"minecraft:green_stained_glass",
+				"minecraft:green_stained_glass_pane"
+			],
+			"islands": [
+				"DWARVEN_MINES",
+				"MINESHAFT"
+			],
+			"confirm": true
+		}
+	]
+}

@@ -28,7 +28,9 @@ import net.fabricmc.loader.api.FabricLoader;
  * <ul>
  * <li>{@link Source#SKYBLOCKER}: https://github.com/SkyblockerMod/Skyblocker, branch {@code main}, LGPL-3.0</li>
  * <li>{@link Source#ODIN}: https://github.com/odtheking/Odin, branch {@code main}, BSD 3-Clause</li>
- * <li>{@link Source#KUMOE}: Kumoe's own data repo (progression paths). Features using it also ship a bundled copy.</li>
+ * <li>{@link Source#KUMOE}: Kumoe's own data ({@code data/} in https://github.com/janisfox/kumoe): progression paths,
+ * chat pattern fixes, Fetchur, block strengths, George's prices. Load these through {@code KumoeData}, which also
+ * reads the copy bundled in the jar.</li>
  * </ul>
  *
  * <p>Behaviour: the cached copy (if any) is delivered first, then GitHub is asked for a newer one, at most once per
@@ -47,19 +49,24 @@ public final class RemoteData {
 	public enum Source {
 		SKYBLOCKER("skyblocker", "SkyblockerMod/Skyblocker", "main"),
 		ODIN("odin", "odtheking/Odin", "main"),
-		/** Kumoe's own data. The repo does not exist yet; until it does, downloads fail and the bundled copies are used. */
-		KUMOE("kumoe", "janisfox/kumoe-data", "main");
+		/** Kumoe's own data: the {@code data/} folder of the mod's repo (also bundled in the jar, see {@code KumoeData}). */
+		KUMOE("kumoe", "janisfox/kumoe", "main", "data/");
 
-		final String dir, repo, branch;
+		final String dir, repo, branch, prefix;
 
 		Source(String dir, String repo, String branch) {
+			this(dir, repo, branch, "");
+		}
+
+		Source(String dir, String repo, String branch, String prefix) {
 			this.dir = dir;
 			this.repo = repo;
 			this.branch = branch;
+			this.prefix = prefix;
 		}
 
 		String url(String path) {
-			return "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + path;
+			return "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + prefix + path;
 		}
 	}
 

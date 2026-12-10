@@ -27,7 +27,7 @@ import dev.janisfox.progression.ProgressionData.Path;
 
 class ProgressionDataTest {
 	private static Data bundled() throws IOException {
-		try (InputStream in = ProgressionDataTest.class.getClassLoader().getResourceAsStream("assets/kumoe/progression/paths.json")) {
+		try (InputStream in = ProgressionDataTest.class.getClassLoader().getResourceAsStream("assets/kumoe/data/progression/paths.json")) {
 			assertNotNull(in, "missing bundled paths.json");
 			return ProgressionData.parse(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)));
 		}

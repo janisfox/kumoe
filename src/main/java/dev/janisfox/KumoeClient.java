@@ -44,6 +44,7 @@ public class KumoeClient implements ClientModInitializer {
 		HudManager.init();
 		Prices.init();
 		dev.janisfox.repo.RemoteData.init();
+		dev.janisfox.chat.PatternOverrides.init();
 		Repo.init();
 		ProfileState.init();
 		Party.init();

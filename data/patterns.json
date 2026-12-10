@@ -1,0 +1,5 @@
+{
+	"_comment": "Chat / action bar regex fixes, applied by ChatHooks without a mod update. Key: the regex exactly as in the code; value: the replacement with the same capturing groups. Bump revision on every change.",
+	"revision": 1,
+	"overrides": {}
+}

@@ -179,15 +179,15 @@ Shared plumbing that most features below depend on.
 - [x] Commission highlights: commission mobs and blocks, completed commissions in the menu
 - [ ] Mining events tracker: upcoming / active events per lobby (Goblin Raid, Raffle, Mithril Gourmand, ...) (active events in your lobby only)
 - [x] Glacite Mineshaft: mineshaft detection, pity counter, corpse waypoints, corpse loot and key count
-- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit (skipped: fossil shapes only exist inside other mods' code)
+- [ ] Fossil excavator solver (highlight the likely fossil tiles) and excavation profit (skipped: the community wiki only shows the fossil shapes as images; add them to `data/` to unblock)
 - [x] Metal detector solver (Mines of Divan) and wishing compass solver
-- [ ] Fetchur and Puzzler solvers (skipped: answers only exist inside other mods' code)
+- [ ] Fetchur and Puzzler solvers (Fetchur's request done, `data/mining/fetchur.json`; Puzzler skipped: the wiki doesn't say whether the arrows are relative to where you face, check in game first)
 - [x] Crystal Hollows: chest highlight, nucleus run tracker and profit, area labels, walls
 - [x] Gemstone / mining profit per hour, powder chest timer and highlight
 - [x] Sky Mall buff display and ability ready alert
 - [x] Cold overlay and warnings (Glacite Tunnels)
 - [x] Scatha: worm spawn cooldown, pet drop title
-- [ ] Golden goblin and precision mining highlights, block strength guide (block strength data is in the SkyHanni repo, not downloaded yet)
+- [x] Golden goblin and precision mining highlights, block strength guide (`data/mining/block_strength.json`, from the community wiki)
 
 ## Farming
 - [x] Garden visitor helper: show required items and their cost
@@ -272,7 +272,7 @@ Shared plumbing that most features below depend on.
 - [ ] Minion helpers: upgrade cost, XP from collecting, last collected time, Inferno minion profit (last collected time and upgrade cost done; XP and Inferno profit need data)
 - [ ] Experimentation table: Superpairs / Chronomatron / Ultrasequencer solvers (highlight only), dry streak, profit (solvers and dry streak done; profit missing)
 - [x] Harp helper (highlight next note)
-- [ ] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (XP tooltip, candy, current pet and autopet done; George prices missing)
+- [x] Pets: pet XP tooltip, candy used, highlight current pet in menu, autopet title, George pet prices (George prices from `data/pets/george.json`)
 - [x] Fairy souls tracker with waypoints (repo data)
 - [x] Trevor the Trapper: mob tracker and direction
 
@@ -297,7 +297,7 @@ Shared plumbing that most features below depend on.
 ## Progression helper
 - [x] Pick what you main (Mage, Berserk, Archer, Tank, Healer, Slayer, Kuudra, Mining, Farming, Fishing, Foraging) and get a staged path: levels, gear, pets, areas and tips (`/kumoe progress`)
 - [x] Goals checked against the Hypixel API and the in-game caches, cost to finish a stage, tick goals off by hand
-- [ ] Kumoe data repo for the paths (the client already asks it for a newer `progression/paths.json`; the repo does not exist yet)
+- [x] Kumoe data repo for the paths (`data/` in this repo: bundled in the jar and fetched from `main`, see `data/README.md`)
 
 ## Rendering & performance
 - [ ] Hide far entities, particles, armor, lesser orbs, XP orbs, other players (per island) (all done except lesser orbs, which is unclear)
